@@ -185,10 +185,10 @@ function ResetCardList(props: {
         {t("account.usage.resetCards.title")} ({props.cards.available ?? "—"})
       </Button>
       <Show when={expanded()}>
-        <span>
-          {t(props.cards.recommended ? "account.usage.resetCards.recommended" : "account.usage.resetCards.wait")}
-        </span>
         <Show when={props.cards.available !== null} fallback={<span>{t("account.usage.resetCards.unknown")}</span>}>
+          <span>
+            {t(props.cards.recommended ? "account.usage.resetCards.recommended" : "account.usage.resetCards.wait")}
+          </span>
           <Show when={cards().length > 0} fallback={<span>{t("account.usage.resetCards.empty")}</span>}>
             <For each={cards()}>
               {(card) => (
@@ -204,7 +204,9 @@ function ResetCardList(props: {
             </For>
           </Show>
         </Show>
-        <span>{t("account.usage.resetCards.confirm")}</span>
+        <Show when={(props.cards.available ?? 0) > 0}>
+          <span>{t("account.usage.resetCards.confirm")}</span>
+        </Show>
       </Show>
     </span>
   );

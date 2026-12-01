@@ -4,7 +4,8 @@ export const messages = defineMessages("account", {
   "account.usage.resetCards.title": "Reset cards",
   "account.usage.resetCards.unknown": "Could not read reset cards.",
   "account.usage.resetCards.empty": "No reset cards available.",
-  "account.usage.resetCards.recommended": "Recommended: this account has full quota and the earliest expiring card.",
+  "account.usage.resetCards.recommended":
+    "Recommended: this account has no quota left and has the earliest expiring card.",
   "account.usage.resetCards.wait": "No reset recommended for this account now.",
   "account.usage.resetCards.expires": "Expires {time}",
   "account.usage.resetCards.noExpiry": "Expiry not reported",
