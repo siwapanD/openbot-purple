@@ -1,6 +1,15 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("account", {
+  "account.usage.resetCards.title": "Reset cards",
+  "account.usage.resetCards.unknown": "Could not read reset cards.",
+  "account.usage.resetCards.empty": "No reset cards available.",
+  "account.usage.resetCards.recommended": "Recommended: this account has full quota and the earliest expiring card.",
+  "account.usage.resetCards.wait": "No reset recommended for this account now.",
+  "account.usage.resetCards.expires": "Expires {time}",
+  "account.usage.resetCards.noExpiry": "Expiry not reported",
+  "account.usage.resetCards.confirm":
+    "Ask your agent to use a reset card. You confirm before use. 9Router chooses the card.",
   "account.menu.billing": "Billing",
   "account.menu.sendFeedback": "Send feedback",
   "account.menu.signOut": "Sign out",

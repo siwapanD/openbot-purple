@@ -232,6 +232,7 @@ function UsageRings(props: {
                 <circle
                   class="window-rail-usage-arc"
                   data-usage-tone={window().tone}
+                  data-weekly={window().durationMins === 10_080 ? "true" : undefined}
                   cx={RING.size / 2}
                   cy={RING.size / 2}
                   r={outerRadius - index * RING.spacing}
@@ -295,8 +296,11 @@ function mostLeftRing(rings: readonly UsageRing[]): UsageRing {
 }
 
 function providerRings(rings: readonly UsageRing[]): UsageRing[] {
-  const byProvider = new Map<AccountUsageProviderRow["provider"], UsageRing[]>();
-  for (const ring of rings) byProvider.set(ring.row.provider, [...(byProvider.get(ring.row.provider) ?? []), ring]);
+  const byProvider = new Map<string, UsageRing[]>();
+  for (const ring of rings) {
+    const key = ring.row.routerAccount ? accountUsageRowKey(ring.row) : ring.row.provider;
+    byProvider.set(key, [...(byProvider.get(key) ?? []), ring]);
+  }
   return [...byProvider.values()].map((group) => {
     const best = mostLeftRing(group);
     const others = group.filter((ring) => ring !== best);
