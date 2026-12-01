@@ -96,7 +96,7 @@ const answer = (message) => {
       const used = control().growUsage ? 84000 + 6000 * (count - 1) : usedTokens;
       write({ method: "thread/tokenUsage/updated", params: { threadId: params.threadId, turnId, tokenUsage: { total: { totalTokens: used }, last: { totalTokens: used }, modelContextWindow: 100000 } } });
       const finish = () => {
-        const text = topicCheck ? (topicPrompt.includes('"latest":"Plan a trip to Chiang Mai."') ? "NEW" : "KEEP") : "Done.";
+        const text = topicCheck ? (topicPrompt.includes('"latest":"เปลี่ยนเรื่อง ช่วยวางแผนเที่ยวเชียงใหม่"') ? "NEW" : "KEEP") : "Done.";
         const item = { type: "agentMessage", id: "message-" + turnId, text, phase: "final_answer" };
         write({ method: "item/completed", params: { threadId: params.threadId, turnId, item } });
         write({ method: "turn/completed", params: { threadId: params.threadId, turn: { id: turnId, status: "completed" } } });
@@ -650,7 +650,10 @@ try {
     }),
   );
   assert.ok(settings.options.some((option) => option.id === "openbot:long-chat" && option.currentValue === true));
-  for (const text of ["Add a rollback step.", "Plan a trip to Chiang Mai."]) {
+  const followUp = "เพิ่มขั้นตอนย้อนกลับด้วย";
+  const mixedTopics = "แก้แผน rollout ต่อ แล้วช่วยคิดแผนเที่ยวด้วย";
+  const newTopic = "เปลี่ยนเรื่อง ช่วยวางแผนเที่ยวเชียงใหม่";
+  for (const text of [followUp, mixedTopics, newTopic]) {
     await runCauseEffect(agents.sendMessage({ agentId: longChat.id, text }));
     await waitFor("the message to complete", () =>
       agents
@@ -659,19 +662,19 @@ try {
     );
     const current = store.activeProviderSession(longChat.id);
     assert.ok(current);
-    if (text.startsWith("Add")) assert.equal(current.id, firstTopicSession.id);
-    else assert.notEqual(current.id, firstTopicSession.id);
+    if (text === newTopic) assert.notEqual(current.id, firstTopicSession.id);
+    else assert.equal(current.id, firstTopicSession.id);
   }
   const publicThreadId = store.get(longChat.id)?.threadId;
   assert.ok(publicThreadId);
   const currentTopic = database.readAgentHistory(longChat.id, publicThreadId, { limit: 10 });
   assert.ok(currentTopic.resetMessageId);
-  assert.ok(currentTopic.messages.some(({ message }) => message.text === "Plan a trip to Chiang Mai."));
-  assert.ok(!currentTopic.messages.some(({ message }) => message.text === "Add a rollback step."));
+  assert.ok(currentTopic.messages.some(({ message }) => message.text === newTopic));
+  assert.ok(!currentTopic.messages.some(({ message }) => message.text === followUp || message.text === mixedTopics));
   assert.ok(
     database
       .readAgentHistory(longChat.id, publicThreadId, { limit: 10, acrossResets: true })
-      .messages.some(({ message }) => message.text === "Add a rollback step."),
+      .messages.some(({ message }) => message.text === mixedTopics),
   );
   Object.assign(report, { longChat: "same-topic session retained; new topic started; history retained" });
 
