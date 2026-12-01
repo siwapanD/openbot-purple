@@ -109,6 +109,9 @@ export function AccountUsageDetails(props: {
                             ? t("account.usage.value.loading")
                             : t("account.usage.value.unavailable")}
                       </strong>
+                      <Show when={row().routerAccount?.resetCards}>
+                        {(cards) => <ResetCardList cards={cards()} now={now()} />}
+                      </Show>
                     </>
                   }
                 >
@@ -174,9 +177,10 @@ function ResetCardList(props: {
       (a, b) => (a.expiresAt ?? Number.POSITIVE_INFINITY) - (b.expiresAt ?? Number.POSITIVE_INFINITY),
     );
   return (
-    <span class="account-usage-windows">
+    <span class="account-usage-reset-cards">
       <Button
         variant="ghost"
+        type="button"
         aria-expanded={expanded() ? "true" : "false"}
         onClick={() => {
           setExpanded(!expanded());

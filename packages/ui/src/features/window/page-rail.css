@@ -143,7 +143,7 @@
   overflow: hidden;
   flex-direction: column;
   transition: none;
-  transform-origin: var(--kb-tooltip-content-transform-origin);
+  transform-origin: var(--kb-popover-content-transform-origin, var(--kb-tooltip-content-transform-origin));
 }
 
 .window-rail-usage-card .account-usage-popover-header {

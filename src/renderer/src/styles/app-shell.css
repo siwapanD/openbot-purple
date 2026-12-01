@@ -3101,6 +3101,17 @@ textarea {
   row-gap: var(--openbot-space-1);
 }
 
+.account-usage-reset-cards {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  grid-column: 2 / -1;
+  gap: var(--openbot-space-1);
+  font-size: var(--openbot-text-sm);
+  line-height: var(--openbot-leading-sm);
+  overflow-wrap: anywhere;
+}
+
 .account-usage-window {
   --account-usage-window-tone: var(--openbot-text-secondary);
 
