@@ -449,6 +449,7 @@ const MAC_PERMISSION_NAMES: Record<MacPermissionId, string> = {
 export interface OpenBotToolRouterHooks {
   listAgents(): AgentSummary[];
   listModels(): AgentModelOption[];
+  codexResetCredits?: Pick<import("./nine-router-usage").NineRouterUsage, "resetOptions" | "redeem">;
   hiddenModels?(provider: AgentProvider): ReadonlySet<string> | undefined;
   agentModels(choice: Pick<AgentModelChoice, "provider" | "providerAccountId">): AgentModelOption[];
   poolModel?(provider: AgentProvider, model: string): AgentModelOption | undefined;
@@ -2206,6 +2207,53 @@ export class OpenBotToolRouter {
         };
       });
       return openBotToolResult({ agents });
+    }
+
+    if (params.tool === "codex_reset_credit") {
+      const service = this.#hooks.codexResetCredits;
+      if (!service) return openBotToolResult({ status: "not_configured" });
+      if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
+        return openBotToolFailure("Ask the host owner to open a private OpenBot chat to manage Codex reset credits.");
+      const args = z
+        .object({
+          accountId: z
+            .string()
+            .regex(/^[a-zA-Z0-9_-]{1,128}$/u)
+            .optional(),
+        })
+        .strict()
+        .parse(params.arguments ?? {});
+      const options = yield* Effect.result(service.resetOptions());
+      if (Result.isFailure(options)) return openBotToolResult({ status: "read_failed" });
+      const accounts = options.success.map((account) => ({
+        ...account,
+        label: this.#hooks.redactMcp(redactText(account.label)),
+      }));
+      if (!args.accountId)
+        return openBotToolResult({
+          status: "ready",
+          recommendedAccountId: accounts.find((item) => item.blockedUntil > 0 && (item.available ?? 0) > 0)?.id ?? null,
+          accounts,
+        });
+      const account = accounts.find((item) => item.id === args.accountId);
+      if (!account || account.blockedUntil <= 0 || (account.available ?? 0) <= 0)
+        return openBotToolResult({ status: "noLongerEligible" });
+      const decision = yield* this.#ownerApproval(
+        client,
+        request,
+        params,
+        senderAgentId,
+        sourceText("status.agent.codexResetCredit", { name: account.label, accountId: account.id }),
+      );
+      if (decision !== "accept") return openBotToolResult({ status: "not_approved" });
+      const result = yield* Effect.result(service.redeem(account.id));
+      const status = Result.isSuccess(result) ? result.success : "read_failed";
+      return openBotToolResult({
+        status,
+        ...(status === "checkBeforeRetry"
+          ? { next: "Do not submit again. Ask the user to check the credit balance and quota in 9Router first." }
+          : {}),
+      });
     }
 
     if (params.tool === "list_models") {

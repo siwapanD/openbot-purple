@@ -286,6 +286,7 @@ import {
   startingModel,
   workflowProvider,
 } from "./agent/model-choice";
+import { NineRouterUsage } from "./agent/nine-router-usage";
 import {
   type AgentFeedback,
   type AgentMessageSteer,
@@ -630,6 +631,9 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #hiddenModels: AgentServiceOptions["hiddenModels"];
   readonly #clearPictureBackground: AgentServiceOptions["clearPictureBackground"];
   readonly #providers: ProviderRuntime;
+  readonly #nineRouterUsage = process.env.OPENBOT_9ROUTER_URL
+    ? new NineRouterUsage(process.env.OPENBOT_9ROUTER_URL, process.env.OPENBOT_9ROUTER_PASSWORD_FILE)
+    : undefined;
   readonly #providerUseChanges = Semaphore.makeUnsafe(1);
   readonly #endpoints: CustomEndpoints;
   readonly #prepareAgentWorkspace: (agent: AgentSummary) => Effect.Effect<void, AgentLifecycleFailed>;
@@ -2306,6 +2310,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       hooks: {
         listAgents: () => this.listAgents(),
         listModels: () => this.listModels(),
+        ...(this.#nineRouterUsage ? { codexResetCredits: this.#nineRouterUsage } : {}),
         hiddenModels: (provider) => this.#hiddenModels?.(provider),
         agentModels: (choice) => this.#agentModels(choice),
         poolModel: (provider, model) => {
@@ -2424,13 +2429,29 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#turn.takeTurnTiming(turnId);
   }
 
-  readonly getUsage = Effect.fn("AgentService.getUsage")(function* (this: AgentService, agentId?: string) {
+  readonly getUsage = Effect.fn("AgentService.getUsage")(function* (
+    this: AgentService,
+    agentId?: string,
+    showRouterAccountNames = false,
+  ) {
     const agent = yield* lifecycleStep("find usage agent", () => {
       if (!agentId) return null;
       const found = this.listAgents().find((candidate) => candidate.id === agentId);
       if (!found) throw new Error(sourceText("error.team.agentNotFound"));
       return found;
     });
+    if (this.#nineRouterUsage) {
+      if (agent) return { limits: [] };
+      return yield* this.#nineRouterUsage.read(showRouterAccountNames).pipe(
+        Effect.mapError(
+          () =>
+            new AgentLifecycleFailed({
+              operation: "get usage",
+              cause: new Error(sourceText("error.team.requestFailed")),
+            }),
+        ),
+      );
+    }
     return yield* this.#providers
       .usage(
         agent
@@ -2445,7 +2466,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   }).bind(this);
 
   getProviderAccountUsage() {
-    return this.#providers.accountUsage();
+    return this.#nineRouterUsage ? Effect.succeed({ limits: [] }) : this.#providers.accountUsage();
   }
 
   listAgents(): AgentSummary[] {
@@ -8120,7 +8141,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   #emit(event: AgentEvent, memberId?: string): void {
     recordAgentRestartActivity(event);
-    if (event.type === "usage-changed") for (const provider of AGENT_PROVIDERS) this.#refreshPoolInUse(provider);
+    if (event.type === "usage-changed") {
+      for (const provider of AGENT_PROVIDERS) this.#refreshPoolInUse(provider);
+      if (this.#nineRouterUsage) return;
+    }
     this.#liveVoice?.observe(event);
     if (event.type === "turn-started") this.#steerAfterTurnStart(event.agentId, event.threadId);
     if (this.channels?.event(event) || this.messaging?.event(event, this.#scope) || this.#tasks?.event(event)) return;

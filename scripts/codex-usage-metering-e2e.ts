@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { AGENT_PROVIDERS, decodeUsageTokens, type UsageTokens } from "@openbot/contracts/ipc";
 import { Effect } from "effect";
+import { NineRouterUsage } from "../src/backend/agent/nine-router-usage";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-usage-metering-e2e");
@@ -345,6 +346,33 @@ try {
 
   const today = new Date().toISOString().slice(0, 10);
   const analytics = agents.getAnalytics({ agentId: agent.id, startDate: today, endDate: today, timeZone: "UTC" });
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = Object.assign(
+      async (input: string | URL | Request, init?: RequestInit) => {
+        if (!(input instanceof URL) || input.origin !== "http://127.0.0.1:20128") return originalFetch(input, init);
+        return Response.json(
+          input.pathname === "/api/providers/client"
+            ? { connections: [{ id: "router-codex", provider: "codex" }], pagination: { totalPages: 1 } }
+            : { quotas: { weekly: { used: 75, total: 100 } } },
+        );
+      },
+      { preconnect: originalFetch.preconnect },
+    );
+    const router = new NineRouterUsage("http://127.0.0.1:20128", undefined);
+    for (const local of [true, false]) {
+      const quota = await runCauseEffect(router.read(local));
+      const reading = quota.limits[0];
+      assert.equal(local ? reading?.secondary?.usedPercent : reading?.primary?.usedPercent, 75);
+    }
+    assert.deepEqual(
+      agents.getAnalytics({ agentId: agent.id, startDate: today, endDate: today, timeZone: "UTC" }),
+      analytics,
+      "Reading plan limits must not change recorded usage.",
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
   const recorded = report.cases.flatMap((entry) => entry.records);
   report.analytics = {
     estimatedCostUsd: analytics.totals.estimatedCostUsd,
