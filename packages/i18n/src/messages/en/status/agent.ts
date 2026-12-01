@@ -57,6 +57,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.reportPhoneProblem":
     "This becomes a public GitHub issue, with the app version, your system, and the version, system and support log of your phone. Your name is not shown.",
   "status.agent.sendIdea": "This becomes a public GitHub issue. Your name is not shown.",
+  "status.agent.codexResetCredit":
+    "Use one Codex reset credit for {name} (9Router account {accountId}). You cannot undo this action.",
   "status.agent.feedbackRecentErrors": "Recent errors in the chat:",
   "status.agent.feedbackSameAs": "Adds to issue #{issue}",
   "status.agent.feedbackSent": "Sent to the OpenBot team: {title}",

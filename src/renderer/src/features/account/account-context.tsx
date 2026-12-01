@@ -309,5 +309,6 @@ export const AuthProvider = Auth.provider;
 export const useAuth = Auth.use;
 
 function usageLimitKey(limit: AccountUsageLimit): string {
+  if (limit.routerAccount) return `${limit.id}\nrouter\n${limit.routerAccount.connectionId}`;
   return `${limit.id}\n${limit.accountId ?? ""}`;
 }
