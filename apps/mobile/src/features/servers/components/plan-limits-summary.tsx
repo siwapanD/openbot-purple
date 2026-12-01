@@ -23,7 +23,10 @@ export function PlanLimitsSummary({ serverId }: { serverId: string }) {
   return (
     <SettingsSection title={t("mobile.server.planLimits.title")} footer={t("mobile.server.usage.planLimitsNote")}>
       {lowestPlanLimitsFirst(rows).map((row) => (
-        <View key={`${row.provider}-${row.accountId ?? ""}`} className="gap-1 px-4 py-3">
+        <View
+          key={`${row.provider}-${row.routerAccount?.connectionId ?? row.accountId ?? ""}`}
+          className="gap-1 px-4 py-3"
+        >
           <Typography.Paragraph
             className="font-semibold"
             numberOfLines={1}

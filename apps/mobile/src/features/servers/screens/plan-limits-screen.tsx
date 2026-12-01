@@ -30,7 +30,7 @@ export function PlanLimitsScreen() {
     <SettingsContent>
       {!loading && lowest.length === 0 ? <SettingsNote>{t("mobile.server.planLimits.empty")}</SettingsNote> : null}
       {lowest.map((row) => (
-        <SettingsSection key={`${row.provider}-${row.accountId ?? ""}`}>
+        <SettingsSection key={`${row.provider}-${row.routerAccount?.connectionId ?? row.accountId ?? ""}`}>
           <View className="min-h-14 flex-row items-center gap-3 px-4 py-3">
             <PlanLimitRing row={row} size={RING_SIZE} />
             <Typography.Paragraph className="min-w-0 flex-1 font-semibold" numberOfLines={1}>
@@ -40,6 +40,10 @@ export function PlanLimitsScreen() {
           {row.listedWindows.map((window, index) => (
             <PlanLimitWindowRow key={planLimitWindowKey(window, index)} window={window} />
           ))}
+          {row.listedWindows.length === 0 ? (
+            <SettingsNote>{t("mobile.server.planLimits.notReported")}</SettingsNote>
+          ) : null}
+          {row.routerAccount?.resetCards ? <ResetCards cards={row.routerAccount.resetCards} /> : null}
         </SettingsSection>
       ))}
       {notReported.map((provider) => (
@@ -64,8 +68,13 @@ export function PlanLimitsScreen() {
 function PlanLimitWindowRow({ window }: { window: PlanLimitListedWindow }) {
   const { t, format } = useText();
   const track = String(useThemeColor("foreground"));
-  const [success, warning, danger] = useCSSVariable(["--openbot-success", "--openbot-warning", "--openbot-danger"]);
-  const fill = { neutral: success, warning, critical: danger }[window.tone];
+  const [success, warning, danger, accent] = useCSSVariable([
+    "--openbot-success",
+    "--openbot-warning",
+    "--openbot-danger",
+    "--openbot-accent",
+  ]);
+  const fill = window.durationMins === 10_080 ? accent : { neutral: success, warning, critical: danger }[window.tone];
   const resetsAt = planLimitResetDate(window);
   const pace = usagePaceRemainingPercent(window.durationMins, window.resetsAt, Date.now());
   return (
@@ -96,6 +105,55 @@ function PlanLimitWindowRow({ window }: { window: PlanLimitListedWindow }) {
       {resetsAt ? (
         <Typography.Paragraph type="body-xs" className="text-grouped-secondary">
           {t("mobile.server.planLimits.resetsAt", { time: format.date(resetsAt, PLAN_LIMIT_RESET_FORMAT) })}
+        </Typography.Paragraph>
+      ) : null}
+    </View>
+  );
+}
+
+function ResetCards({
+  cards,
+}: {
+  cards: NonNullable<NonNullable<import("@openbot/contracts/ipc").AccountUsageLimit["routerAccount"]>["resetCards"]>;
+}) {
+  const { t, format } = useText();
+  const sorted = [...cards.cards].sort((a, b) => (a.expiresAt ?? Infinity) - (b.expiresAt ?? Infinity));
+  const occurrences = new Map<string, number>();
+  const entries = sorted.map((card) => {
+    const identity = `${card.grantedAt}-${card.expiresAt}`;
+    const occurrence = (occurrences.get(identity) ?? 0) + 1;
+    occurrences.set(identity, occurrence);
+    return { ...card, key: `${identity}-${occurrence}` };
+  });
+  return (
+    <View className="gap-2 px-4 py-3">
+      <Typography.Paragraph className="font-semibold">
+        {t("mobile.server.planLimits.resetCards.title")} ({cards.available ?? "—"})
+      </Typography.Paragraph>
+      <Typography.Paragraph type="body-xs" className="text-grouped-secondary">
+        {t(
+          cards.available === null
+            ? "mobile.server.planLimits.resetCards.unknown"
+            : cards.recommended
+              ? "mobile.server.planLimits.resetCards.recommended"
+              : "mobile.server.planLimits.resetCards.wait",
+        )}
+      </Typography.Paragraph>
+      {cards.available === 0 ? (
+        <Typography.Paragraph>{t("mobile.server.planLimits.resetCards.empty")}</Typography.Paragraph>
+      ) : null}
+      {entries.map((card) => (
+        <Typography.Paragraph key={card.key} type="body-xs">
+          {card.expiresAt === null
+            ? t("mobile.server.planLimits.resetCards.noExpiry")
+            : t("mobile.server.planLimits.resetCards.expires", {
+                time: format.date(new Date(card.expiresAt * 1000), PLAN_LIMIT_RESET_FORMAT),
+              })}
+        </Typography.Paragraph>
+      ))}
+      {(cards.available ?? 0) > 0 ? (
+        <Typography.Paragraph type="body-xs" className="text-grouped-secondary">
+          {t("mobile.server.planLimits.resetCards.confirm")}
         </Typography.Paragraph>
       ) : null}
     </View>

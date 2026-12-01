@@ -132,6 +132,7 @@ function planLimitsNotReported(accounts: PlanLimits["accounts"], rows: readonly 
 
 export function planLimitName(row: PlanLimitRow, accounts: PlanLimits["accounts"], t: Translate): string {
   const provider = agentProviderName(row.provider);
+  if (row.routerAccount) return `${provider} · ${row.routerAccount.label}`;
   const list = accounts?.find((entry) => entry.provider === row.provider)?.accounts ?? [];
   if (list.length < 2) return provider;
   const index = Math.max(
