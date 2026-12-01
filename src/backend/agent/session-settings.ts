@@ -15,6 +15,13 @@ import type { DrainScheduler } from "./drain-scheduler";
 import type { ProviderRuntime } from "./provider-runtime";
 import type { ThreadLifecycle } from "./thread-lifecycle";
 
+const LONG_CHAT_IDENTITY = "openbot:conversation";
+const LONG_CHAT_SETTING = "openbot:long-chat";
+
+export function longChatEnabled(agent: AgentSummary): boolean {
+  return agent.sessionSettingOverrides?.[LONG_CHAT_IDENTITY]?.[LONG_CHAT_SETTING] === true;
+}
+
 export function sessionSettingsIdentity(agent: AgentSummary): string {
   return agent.provider === "acp" ? `acp:${customAgentIdOfModel(agent.model) ?? ""}` : agent.provider;
 }
@@ -63,6 +70,10 @@ export class SessionSettings {
     this: SessionSettings,
     input: SetAgentSessionSettingInput,
   ) {
+    if (input.settingId === LONG_CHAT_SETTING) {
+      if (typeof input.value !== "boolean") return yield* settingsFailure("error.provider.sessionSettingInvalid");
+      return yield* this.#saveLongChat(input.agentId, input.value);
+    }
     return yield* this.#withHold(
       input.agentId,
       Effect.gen({ self: this }, function* () {
@@ -85,6 +96,7 @@ export class SessionSettings {
     this: SessionSettings,
     input: ResetAgentSessionSettingInput,
   ) {
+    if (input.settingId === LONG_CHAT_SETTING) return yield* this.#saveLongChat(input.agentId, false);
     return yield* this.#withHold(
       input.agentId,
       Effect.gen({ self: this }, function* () {
@@ -93,6 +105,23 @@ export class SessionSettings {
       }),
     );
   });
+
+  #saveLongChat(agentId: string, enabled: boolean) {
+    return this.#withHold(
+      agentId,
+      Effect.gen({ self: this }, function* () {
+        yield* settingsStep(() => {
+          const agent = this.#agent(agentId);
+          const overrides = { ...agent.sessionSettingOverrides };
+          if (enabled) overrides[LONG_CHAT_IDENTITY] = { [LONG_CHAT_SETTING]: true };
+          else delete overrides[LONG_CHAT_IDENTITY];
+          this.options.store.setSessionSettingOverrides(agentId, overrides);
+          this.options.changed(agentId);
+        });
+        return yield* this.#read(agentId);
+      }),
+    );
+  }
 
   readonly #withHold = Effect.fn("SessionSettings.withHold")(function* <A>(
     this: SessionSettings,
@@ -205,7 +234,16 @@ export class SessionSettings {
         pending ||
         this.options.threads.runtimeRefreshPending(agentId) ||
         Boolean(agent.sessionSettingResets?.includes(sessionSettingsIdentity(agent))),
-      ...snapshot,
+      options: [
+        {
+          id: LONG_CHAT_SETTING,
+          name: sourceText("status.agent.longChatTitle"),
+          description: sourceText("status.agent.longChatDescription"),
+          type: "boolean",
+          currentValue: longChatEnabled(agent),
+        },
+        ...snapshot.options.filter((option) => option.id !== LONG_CHAT_SETTING).slice(0, 63),
+      ],
     };
   });
 }

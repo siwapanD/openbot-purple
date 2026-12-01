@@ -52,7 +52,7 @@ import { isPlanLimitDiagnostic, providerResetDelayMs } from "./provider-diagnost
 import type { ProviderRuntime } from "./provider-runtime";
 import type { RoutineScheduler } from "./routine-scheduler";
 import { RoutineStartRetry } from "./routine-start-retry";
-import { sessionSettingsOverrides } from "./session-settings";
+import { longChatEnabled, sessionSettingsOverrides } from "./session-settings";
 import {
   isCodexCompactionRefusal,
   isCodexThreadInUse,
@@ -130,6 +130,7 @@ export interface DrainHooks {
   turnRestarting(turnId: string): void;
   deliveriesStarting(deliveryIds: readonly string[], start: DeliveryStart): void;
   startRequestedNewChat(agentId: string, queuedRuns?: readonly string[]): Effect.Effect<void>;
+  startChatOnTopicChange?(agent: AgentSummary, context: DeliveryContext): Effect.Effect<void>;
   dropRequestedNewChat(agentId: string): void;
   signInWait(agentId: string, provider: AgentProvider): void;
 }
@@ -764,6 +765,24 @@ export class DrainScheduler {
           )
             yield* this.#hooks.startRequestedNewChat(agentId, queued);
           this.#hooks.dropRequestedNewChat(agentId);
+          if (
+            !ownSession &&
+            !assignment &&
+            planNote === null &&
+            context.delivery.sender.kind === "user" &&
+            longChatEnabled(agent)
+          ) {
+            yield* this.#hooks.startChatOnTopicChange?.(agent, context) ?? Effect.void;
+            const current = this.#mailbox.nextQueued(agentId, taskId)?.delivery;
+            if (
+              current?.id !== context.delivery.id ||
+              current.text !== context.delivery.text ||
+              current.replyToMessageId !== context.delivery.replyToMessageId ||
+              current.editing ||
+              current.attachments.length !== context.delivery.attachments.length
+            )
+              return;
+          }
         }
         const session =
           agent && publicThreadId && !ownSession

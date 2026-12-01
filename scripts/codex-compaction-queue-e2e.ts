@@ -85,6 +85,8 @@ const answer = (message) => {
       }
       const turnId = "turn-" + (++turns);
       const { editMemory } = control();
+      const topicPrompt = params.input?.find((item) => item.type === "text")?.text ?? "";
+      const topicCheck = topicPrompt.startsWith("Decide whether the newest message explicitly changes");
       const memoryWasEdited = editMemory && fs.existsSync(memorySaved);
       const usedTokens = memoryWasEdited ? 16000 : 90000;
       write({ id: message.id, result: { turn: { id: turnId, status: "inProgress", items: [] } } });
@@ -94,7 +96,8 @@ const answer = (message) => {
       const used = control().growUsage ? 84000 + 6000 * (count - 1) : usedTokens;
       write({ method: "thread/tokenUsage/updated", params: { threadId: params.threadId, turnId, tokenUsage: { total: { totalTokens: used }, last: { totalTokens: used }, modelContextWindow: 100000 } } });
       const finish = () => {
-        const item = { type: "agentMessage", id: "message-" + turnId, text: "Done.", phase: "final_answer" };
+        const text = topicCheck ? (topicPrompt.includes('"latest":"Plan a trip to Chiang Mai."') ? "NEW" : "KEEP") : "Done.";
+        const item = { type: "agentMessage", id: "message-" + turnId, text, phase: "final_answer" };
         write({ method: "item/completed", params: { threadId: params.threadId, turnId, item } });
         write({ method: "turn/completed", params: { threadId: params.threadId, turn: { id: turnId, status: "completed" } } });
       };
@@ -622,6 +625,55 @@ try {
   assert.equal(ineffectiveCompactions.turns, 4, "ineffective compactions: not every message ran");
   assert.equal(ineffectiveCompactions.compactStarts, 2, "ineffective compactions: OpenBot did not stop after 2");
   assert.equal(ineffectiveCompactions.notices, 1, "ineffective compactions: one notice");
+
+  await writeFile(controlPath, JSON.stringify({ compactionMs: 120, editMemory: true }));
+  const longChat = await runCauseEffect(
+    agents.createAgent({
+      name: "Long conversations test",
+      description: "Checks topic changes in a private chat.",
+      avatarSeed: "long-conversations",
+      avatarHue: null,
+      initialMessage: "Let's plan the API rollout.",
+    }),
+  );
+  const firstTopicSession = await waitFor("API planning to finish", () => {
+    const session = store.activeProviderSession(longChat.id);
+    return session && agents.listQueue(longChat.id).deliveries.some((delivery) => delivery.status === "completed")
+      ? session
+      : null;
+  });
+  const settings = await runCauseEffect(
+    agents.setAgentSessionSetting({
+      agentId: longChat.id,
+      settingId: "openbot:long-chat",
+      value: true,
+    }),
+  );
+  assert.ok(settings.options.some((option) => option.id === "openbot:long-chat" && option.currentValue === true));
+  for (const text of ["Add a rollback step.", "Plan a trip to Chiang Mai."]) {
+    await runCauseEffect(agents.sendMessage({ agentId: longChat.id, text }));
+    await waitFor("the message to complete", () =>
+      agents
+        .listQueue(longChat.id)
+        .deliveries.some((delivery) => delivery.text === text && delivery.status === "completed"),
+    );
+    const current = store.activeProviderSession(longChat.id);
+    assert.ok(current);
+    if (text.startsWith("Add")) assert.equal(current.id, firstTopicSession.id);
+    else assert.notEqual(current.id, firstTopicSession.id);
+  }
+  const publicThreadId = store.get(longChat.id)?.threadId;
+  assert.ok(publicThreadId);
+  const currentTopic = database.readAgentHistory(longChat.id, publicThreadId, { limit: 10 });
+  assert.ok(currentTopic.resetMessageId);
+  assert.ok(currentTopic.messages.some(({ message }) => message.text === "Plan a trip to Chiang Mai."));
+  assert.ok(!currentTopic.messages.some(({ message }) => message.text === "Add a rollback step."));
+  assert.ok(
+    database
+      .readAgentHistory(longChat.id, publicThreadId, { limit: 10, acrossResets: true })
+      .messages.some(({ message }) => message.text === "Add a rollback step."),
+  );
+  Object.assign(report, { longChat: "same-topic session retained; new topic started; history retained" });
 
   await writeFile(controlPath, JSON.stringify({ compactionMs: 200, ignoreInterrupt: false, usageOnStop: true }));
   const lateErrors: string[] = [];

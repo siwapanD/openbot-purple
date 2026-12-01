@@ -15,6 +15,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.claudeWriteOutside":
     "Write {path}, outside the agent's workspace, the shared folder and the temporary folders.",
   "status.agent.contextCleared": "Context cleared. A new chat starts here.",
+  "status.agent.longChatTitle": "Long conversations",
+  "status.agent.longChatDescription":
+    "Keep the context when you stay on the same topic and compact it when it gets long if the provider supports it. Start a new chat on a clear topic change. Checking the topic uses the agent's model and takes time.",
   "status.agent.instructionsChanged": "Updated its instructions",
   "status.agent.modelSwitchedForLimit": "Usage limit reached. Switched to {model}.",
   "status.agent.modelReturnedAfterLimit": "Usage limit ended. Switched back to {model}.",
