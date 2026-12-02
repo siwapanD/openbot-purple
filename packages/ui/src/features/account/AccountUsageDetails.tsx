@@ -173,7 +173,8 @@ function ResetCardList(props: {
     [...props.cards.cards].sort(
       (a, b) => (a.expiresAt ?? Number.POSITIVE_INFINITY) - (b.expiresAt ?? Number.POSITIVE_INFINITY),
     );
-  const expiresSoon = (expiresAt: number | null) => expiresAt !== null && expiresAt * 1_000 > props.now && expiresAt * 1_000 - props.now <= 86_400_000;
+  const expiresSoon = (expiresAt: number | null) =>
+    expiresAt !== null && expiresAt * 1_000 > props.now && expiresAt * 1_000 - props.now <= 86_400_000;
   const urgent = () => cards().some((card) => expiresSoon(card.expiresAt));
   return (
     <span class="account-usage-reset-cards" data-urgent={urgent() ? "true" : undefined}>
@@ -191,25 +192,27 @@ function ResetCardList(props: {
         <span aria-hidden="true">{expanded() ? "−" : "+"}</span>
       </Button>
       <span class="reset-card-status" data-recommended={props.cards.recommended ? "true" : undefined}>
-          {t(props.cards.recommended ? "account.usage.resetCards.recommended" : "account.usage.resetCards.wait")}
+        {t(props.cards.recommended ? "account.usage.resetCards.recommended" : "account.usage.resetCards.wait")}
       </span>
-        <Show when={props.cards.available !== null} fallback={<span>{t("account.usage.resetCards.unknown")}</span>}>
-          <Show when={cards().length > 0} fallback={<span>{t("account.usage.resetCards.empty")}</span>}>
-            <For each={expanded() ? cards() : cards().slice(0, 1)}>
-              {(card, index) => (
-                <span class="reset-card-expiry" data-soon={expiresSoon(card.expiresAt) ? "true" : undefined}>
-                  <span class="reset-card-expiry-label">{t(index() === 0 ? "account.usage.resetCards.nextExpiry" : "account.usage.resetCards.expiryLabel")}</span>
-                  <strong class="reset-card-time">{formatUsageResetIn(card.expiresAt, props.now, text) || "—"}</strong>
-                  <span class="reset-card-expiry-date">
+      <Show when={props.cards.available !== null} fallback={<span>{t("account.usage.resetCards.unknown")}</span>}>
+        <Show when={cards().length > 0} fallback={<span>{t("account.usage.resetCards.empty")}</span>}>
+          <For each={expanded() ? cards() : cards().slice(0, 1)}>
+            {(card, index) => (
+              <span class="reset-card-expiry" data-soon={expiresSoon(card.expiresAt) ? "true" : undefined}>
+                <span class="reset-card-expiry-label">
+                  {t(index() === 0 ? "account.usage.resetCards.nextExpiry" : "account.usage.resetCards.expiryLabel")}
+                </span>
+                <strong class="reset-card-time">{formatUsageResetIn(card.expiresAt, props.now, text) || "—"}</strong>
+                <span class="reset-card-expiry-date">
                   {card.expiresAt === null
                     ? t("account.usage.resetCards.noExpiry")
                     : t("account.usage.resetCards.expires", { time: formatUsageReset(card.expiresAt, text) ?? "—" })}
-                  </span>
                 </span>
-              )}
-            </For>
-          </Show>
+              </span>
+            )}
+          </For>
         </Show>
+      </Show>
       <span class="reset-card-help">{t("account.usage.resetCards.confirm")}</span>
     </span>
   );

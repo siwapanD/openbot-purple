@@ -173,8 +173,8 @@ function usageRow(
     name: limit?.routerAccount
       ? `${agentProviderName(provider)} · ${limit.routerAccount.label}`
       : accounts.length
-      ? `${agentProviderName(provider)} · ${providerAccountName(text.t, accounts, accountId ?? DEFAULT_PROVIDER_ACCOUNT_ID)}`
-      : agentProviderName(provider),
+        ? `${agentProviderName(provider)} · ${providerAccountName(text.t, accounts, accountId ?? DEFAULT_PROVIDER_ACCOUNT_ID)}`
+        : agentProviderName(provider),
     remainingPercent,
     tone: usageTone(remainingPercent),
     windows,

@@ -3232,7 +3232,9 @@ textarea {
   margin-block-end: var(--openbot-space-4);
 }
 
-.reset-card-advice p { margin: 0; }
+.reset-card-advice p {
+  margin: 0;
+}
 
 .reset-card-overview .reset-card-expiry {
   grid-template-columns: 28px minmax(0, 1fr) auto;
@@ -3268,7 +3270,9 @@ textarea {
   fill: var(--openbot-provider-current);
 }
 
-.reset-card-overview .reset-card-expiry-date { grid-column: 2; }
+.reset-card-overview .reset-card-expiry-date {
+  grid-column: 2;
+}
 .reset-card-overview .reset-card-time {
   grid-column: 3;
   grid-row: 1 / 3;
