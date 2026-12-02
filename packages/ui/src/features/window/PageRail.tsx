@@ -20,6 +20,7 @@ import {
   Pin,
   PinOff,
   Plug,
+  Popover,
   Settings,
   Sparkles,
   Store,
@@ -164,6 +165,47 @@ function UsageCard(props: { rows: AccountUsageProviderRow[]; pace: AccountUsageP
   );
 }
 
+function UsageRingButton(props: {
+  label: string;
+  class: string;
+  rows: AccountUsageProviderRow[];
+  pace: AccountUsagePaceChoice | undefined;
+  onOpen: (button: HTMLElement) => void;
+  children: JSX.Element;
+}) {
+  const { t } = useText();
+  return (
+    <Show
+      when={props.rows.some((row) => row.routerAccount?.resetCards)}
+      fallback={
+        <RailButton
+          label={props.label}
+          card={() => <UsageCard rows={props.rows} pace={props.pace} />}
+          class={props.class}
+          onClick={props.onOpen}
+        >
+          {props.children}
+        </RailButton>
+      }
+    >
+      <Popover.Root placement="right-end" gutter={10}>
+        <Popover.Trigger
+          class={`window-rail-button ${buttonVariants({ variant: "ghost" })} ${props.class}`}
+          aria-label={props.label}
+        >
+          {props.children}
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content class="ui-popover-menu-surface account-usage-popover window-rail-usage-card">
+            <Popover.Title class="sr-only">{t("account.usage.title")}</Popover.Title>
+            <UsageCard rows={props.rows} pace={props.pace} />
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    </Show>
+  );
+}
+
 const RING = { size: 34, stroke: 2.25, spacing: 4.5, paceTick: 3.75, paceClockMs: 30_000 };
 
 function paceTick(radius: number, pacePercent: number) {
@@ -206,18 +248,13 @@ function UsageRings(props: {
   const windows = () => [...ringRow().ringWindows].reverse().slice(0, 2);
   const paceShown = () =>
     [props.row, ...props.shared].some((row) => props.pace?.shown.includes(accountUsageRowKey(row)) === true);
-  const unavailable = () => props.row.readFailed && windows().length === 0;
+  const unavailable = () => windows().length === 0 && (props.row.readFailed || !!props.row.routerAccount?.resetCards);
   const outerRadius = (RING.size - RING.stroke) / 2;
   const [now, setNow] = createSignal(Date.now());
   const clock = window.setInterval(() => setNow(Date.now()), RING.paceClockMs);
   onCleanup(() => window.clearInterval(clock));
   return (
-    <RailButton
-      label={label()}
-      card={() => <UsageCard rows={rows()} pace={props.pace} />}
-      class="window-rail-usage"
-      onClick={props.onOpen}
-    >
+    <UsageRingButton label={label()} rows={rows()} pace={props.pace} class="window-rail-usage" onOpen={props.onOpen}>
       <svg class="window-rail-usage-ring" viewBox={`0 0 ${RING.size} ${RING.size}`} fill="none" aria-hidden="true">
         <For each={windows()} keyed={false}>
           {(window, index) => (
@@ -233,6 +270,7 @@ function UsageRings(props: {
                 <circle
                   class="window-rail-usage-arc"
                   data-usage-tone={window().tone}
+                  data-weekly={window().durationMins === 10_080 ? "true" : undefined}
                   cx={RING.size / 2}
                   cy={RING.size / 2}
                   r={outerRadius - index * RING.spacing}
@@ -276,7 +314,7 @@ function UsageRings(props: {
         </Show>
       </svg>
       <ProviderLogo provider={props.row.provider} class="window-rail-usage-logo" />
-    </RailButton>
+    </UsageRingButton>
   );
 }
 
@@ -296,8 +334,11 @@ function mostLeftRing(rings: readonly UsageRing[]): UsageRing {
 }
 
 function providerRings(rings: readonly UsageRing[]): UsageRing[] {
-  const byProvider = new Map<AccountUsageProviderRow["provider"], UsageRing[]>();
-  for (const ring of rings) byProvider.set(ring.row.provider, [...(byProvider.get(ring.row.provider) ?? []), ring]);
+  const byProvider = new Map<string, UsageRing[]>();
+  for (const ring of rings) {
+    const key = ring.row.routerAccount ? accountUsageRowKey(ring.row) : ring.row.provider;
+    byProvider.set(key, [...(byProvider.get(key) ?? []), ring]);
+  }
   return [...byProvider.values()].map((group) => {
     const best = mostLeftRing(group);
     const others = group.filter((ring) => ring !== best);
@@ -313,11 +354,12 @@ function MoreUsageRings(props: {
   const { t } = useText();
   const rows = () => props.rings.flatMap((ring) => [ring.row, ...ring.shared, ...ring.accounts]);
   return (
-    <RailButton
+    <UsageRingButton
       label={t("app.rail.moreUsage", { count: rows().length })}
-      card={() => <UsageCard rows={rows()} pace={props.pace} />}
+      rows={rows()}
+      pace={props.pace}
       class="window-rail-usage window-rail-usage-more"
-      onClick={props.onOpen}
+      onOpen={props.onOpen}
     >
       <svg class="window-rail-usage-ring" viewBox={`0 0 ${RING.size} ${RING.size}`} fill="none" aria-hidden="true">
         <circle
@@ -331,7 +373,7 @@ function MoreUsageRings(props: {
       <span class="window-rail-usage-count" aria-hidden="true">
         {t("app.rail.moreUsageCount", { count: rows().length })}
       </span>
-    </RailButton>
+    </UsageRingButton>
   );
 }
 
@@ -705,7 +747,9 @@ function RailLogo(props: { variant: AppLogoVariant; href: string | undefined }) 
 export function PageRail(props: PageRailProps) {
   const { t } = useText();
   const rings = createMemo((): UsageRing[] => {
-    const rows = props.usageRows.filter((row) => row.reportsUsage && (row.windows.length > 0 || row.readFailed));
+    const rows = props.usageRows.filter(
+      (row) => row.routerAccount?.resetCards || (row.reportsUsage && (row.windows.length > 0 || row.readFailed)),
+    );
     const owner = (row: AccountUsageProviderRow) =>
       rows.find((other) => other.accountId === null && other.provider === row.sharedQuotaWith);
     return rows

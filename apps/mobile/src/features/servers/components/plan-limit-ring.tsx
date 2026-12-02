@@ -75,6 +75,7 @@ export function PlanLimitRing({
 }) {
   const maskId = `plan-limit-cutout-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const tones = useToneColors();
+  const [weekly] = useCSSVariable(["--openbot-accent"]);
   const track = String(useThemeColor("foreground"));
   const stroke = size * STROKE_RATIO;
   const spacing = size * SPACING_RATIO;
@@ -111,7 +112,7 @@ export function PlanLimitRing({
                     center={center}
                     radius={radius}
                     stroke={stroke}
-                    color={tones[window.tone]}
+                    color={window.durationMins === 10_080 ? String(weekly) : tones[window.tone]}
                     percent={window.remainingPercent}
                   />
                 </G>

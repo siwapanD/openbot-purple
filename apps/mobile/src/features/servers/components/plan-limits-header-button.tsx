@@ -4,7 +4,6 @@ import { Typography } from "heroui-native";
 import { Pressable, View, type ViewStyle } from "react-native";
 import {
   lowestPlanLimitsFirst,
-  mostLeftAccountPerProvider,
   planLimitListedWindowLabel,
   planLimitName,
   planLimitWindowLabel,
@@ -42,11 +41,12 @@ export function PlanLimitsHeaderButton({
 }) {
   const { t } = useText();
   const lowest = lowestPlanLimitsFirst(rows);
-  const shown = mostLeftAccountPerProvider(rows).slice(0, 2);
+  const shown = lowest.slice(0, 2);
   const more = rows.length - shown.length;
   const summary = lowest
     .map((row) => {
       const window = lowestListedWindow(row);
+      if (!window) return `${planLimitName(row, accounts, t)} ${t("mobile.server.planLimits.notReported")}`;
       return `${planLimitName(row, accounts, t)} ${t("mobile.server.planLimits.windowLeft", {
         window: window ? planLimitListedWindowLabel(window, t) : planLimitWindowLabel(null, t),
         percent: window?.remainingPercent ?? row.remainingPercent,
@@ -65,7 +65,10 @@ export function PlanLimitsHeaderButton({
       }
     >
       {shown.map((row, index) => (
-        <View key={`${row.provider}-${row.accountId ?? ""}`} style={index > 0 ? { marginLeft: -OVERLAP } : undefined}>
+        <View
+          key={`${row.provider}-${row.routerAccount?.connectionId ?? row.accountId ?? ""}`}
+          style={index > 0 ? { marginLeft: -OVERLAP } : undefined}
+        >
           <PlanLimitRing
             row={row}
             size={RING_SIZE}

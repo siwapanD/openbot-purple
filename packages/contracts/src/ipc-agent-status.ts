@@ -241,9 +241,31 @@ export interface AccountUsageGroup {
   secondary: AccountUsageWindow | null;
 }
 
+export interface RouterResetCards {
+  available: number | null;
+  cards: Array<{ grantedAt: number | null; expiresAt: number | null }>;
+  recommended: boolean;
+  blockedUntil: number | null;
+}
+
+function isRouterResetCards(value: unknown): value is RouterResetCards {
+  const time = (entry: unknown) => entry === null || (isFiniteNumber(entry) && entry >= 0);
+  return (
+    isDynamicRecord(value) &&
+    (value.available === null ||
+      (isFiniteNumber(value.available) && Number.isSafeInteger(value.available) && value.available >= 0)) &&
+    typeof value.recommended === "boolean" &&
+    time(value.blockedUntil) &&
+    Array.isArray(value.cards) &&
+    value.cards.length <= 100 &&
+    value.cards.every((card) => isDynamicRecord(card) && time(card.grantedAt) && time(card.expiresAt))
+  );
+}
+
 export interface AccountUsageLimit {
   id: string;
   accountId?: string;
+  routerAccount?: { connectionId: string; label: string; resetCards?: RouterResetCards };
   primary: AccountUsageWindow | null;
   secondary: AccountUsageWindow | null;
   tertiary?: AccountUsageWindow;
@@ -266,6 +288,14 @@ export function isAccountUsage(value: unknown): value is AccountUsage {
         isDynamicRecord(limit) &&
         isBoundedString(limit.id, INPUT_LIMITS.identifier) &&
         (limit.accountId === undefined || isProviderAccountId(limit.accountId)) &&
+        (limit.routerAccount === undefined ||
+          (limit.accountId === undefined &&
+            isDynamicRecord(limit.routerAccount) &&
+            typeof limit.routerAccount.connectionId === "string" &&
+            /^[a-zA-Z0-9_-]{1,128}$/u.test(limit.routerAccount.connectionId) &&
+            isBoundedString(limit.routerAccount.label, INPUT_LIMITS.identifier) &&
+            limit.routerAccount.label.trim().length > 0 &&
+            (limit.routerAccount.resetCards === undefined || isRouterResetCards(limit.routerAccount.resetCards)))) &&
         (limit.primary === null || isAccountUsageWindow(limit.primary)) &&
         (limit.secondary === null || isAccountUsageWindow(limit.secondary)) &&
         (limit.tertiary === undefined || isAccountUsageWindow(limit.tertiary)) &&

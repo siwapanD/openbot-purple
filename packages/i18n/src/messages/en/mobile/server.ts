@@ -1795,6 +1795,16 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.machine.unknown": "Not available",
   "mobile.server.machine.unsupported": "This host does not report its machine use. Update the host to see it.",
   "mobile.server.planLimits.title": "Plan limits",
+  "mobile.server.planLimits.resetCards.title": "Reset cards",
+  "mobile.server.planLimits.resetCards.unknown": "Could not read reset cards.",
+  "mobile.server.planLimits.resetCards.empty": "No reset cards available.",
+  "mobile.server.planLimits.resetCards.recommended":
+    "Recommended: this account has no quota left and has the earliest expiring card.",
+  "mobile.server.planLimits.resetCards.wait": "No reset recommended for this account now.",
+  "mobile.server.planLimits.resetCards.expires": "Card expires {time}",
+  "mobile.server.planLimits.resetCards.noExpiry": "Card expiry not reported",
+  "mobile.server.planLimits.resetCards.confirm":
+    "Ask your agent to use a reset card. You confirm before use. 9Router chooses the card.",
   "mobile.server.planLimits.button": "Plan limits: {summary}",
   "mobile.server.planLimits.left": "{percent}% left",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% left",

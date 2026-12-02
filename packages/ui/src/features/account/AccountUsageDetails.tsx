@@ -11,6 +11,7 @@ import {
   type AccountUsageWindowRow,
   accountUsageRowKey,
   accountUsageRowLabel,
+  formatUsageReset,
   formatUsageResetIn,
 } from "./account-usage-view";
 
@@ -108,6 +109,9 @@ export function AccountUsageDetails(props: {
                             ? t("account.usage.value.loading")
                             : t("account.usage.value.unavailable")}
                       </strong>
+                      <Show when={row().routerAccount?.resetCards}>
+                        {(cards) => <ResetCardList cards={cards()} now={now()} />}
+                      </Show>
                     </>
                   }
                 >
@@ -154,7 +158,61 @@ export function AccountUsageProviderPace(props: {
         now={props.now}
         paceShown={props.pace?.shown.includes(key()) === true}
       />
+      <Show when={props.row.routerAccount?.resetCards}>
+        {(cards) => <ResetCardList cards={cards()} now={props.now} />}
+      </Show>
     </>
+  );
+}
+
+function ResetCardList(props: {
+  cards: NonNullable<NonNullable<AccountUsageProviderRow["routerAccount"]>["resetCards"]>;
+  now: number;
+}) {
+  const text = useText();
+  const { t } = text;
+  const [expanded, setExpanded] = createSignal(false);
+  const cards = () =>
+    [...props.cards.cards].sort(
+      (a, b) => (a.expiresAt ?? Number.POSITIVE_INFINITY) - (b.expiresAt ?? Number.POSITIVE_INFINITY),
+    );
+  return (
+    <span class="account-usage-reset-cards">
+      <Button
+        variant="ghost"
+        type="button"
+        aria-expanded={expanded() ? "true" : "false"}
+        onClick={() => {
+          setExpanded(!expanded());
+        }}
+      >
+        {t("account.usage.resetCards.title")} ({props.cards.available ?? "—"})
+      </Button>
+      <Show when={expanded()}>
+        <Show when={props.cards.available !== null} fallback={<span>{t("account.usage.resetCards.unknown")}</span>}>
+          <span>
+            {t(props.cards.recommended ? "account.usage.resetCards.recommended" : "account.usage.resetCards.wait")}
+          </span>
+          <Show when={cards().length > 0} fallback={<span>{t("account.usage.resetCards.empty")}</span>}>
+            <For each={cards()}>
+              {(card) => (
+                <span>
+                  {card.expiresAt === null
+                    ? t("account.usage.resetCards.noExpiry")
+                    : t("account.usage.resetCards.expires", { time: formatUsageReset(card.expiresAt, text) ?? "—" })}
+                  <Show when={formatUsageResetIn(card.expiresAt, props.now, text)}>
+                    {(remaining) => <span> · {remaining()}</span>}
+                  </Show>
+                </span>
+              )}
+            </For>
+          </Show>
+        </Show>
+        <Show when={(props.cards.available ?? 0) > 0}>
+          <span>{t("account.usage.resetCards.confirm")}</span>
+        </Show>
+      </Show>
+    </span>
   );
 }
 
@@ -179,7 +237,11 @@ export function AccountUsageWindowList(props: {
             >
               {(groupName) => <span class="account-usage-window-group">{groupName()}</span>}
             </Show>
-            <span class="account-usage-window" data-usage-tone={usageWindow.tone}>
+            <span
+              class="account-usage-window"
+              data-usage-tone={usageWindow.tone}
+              data-weekly={usageWindow.durationMins === 10_080 ? "true" : undefined}
+            >
               <span class="account-usage-window-label" title={usageWindow.label}>
                 {usageWindow.group?.window ?? usageWindow.label}
               </span>

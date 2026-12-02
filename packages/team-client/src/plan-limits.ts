@@ -46,6 +46,7 @@ export interface PlanLimitListedWindow extends PlanLimitWindow {
 export interface PlanLimitRow {
   provider: AgentProviderId;
   accountId: string | null;
+  routerAccount?: AccountUsageLimit["routerAccount"];
   windows: readonly PlanLimitWindow[];
   listedWindows: readonly PlanLimitListedWindow[];
   remainingPercent: number;
@@ -138,8 +139,8 @@ export function planLimitRows(usage: AccountUsage | null | undefined): PlanLimit
   for (const limit of usage?.limits ?? []) {
     if (!isAgentProvider(limit.id)) continue;
     const windows = limitWindows(limit);
-    if (windows.length === 0) continue;
-    const remainingPercent = Math.min(...windows.map((window) => window.remainingPercent));
+    if (windows.length === 0 && !limit.routerAccount?.resetCards) continue;
+    const remainingPercent = windows.length ? Math.min(...windows.map((window) => window.remainingPercent)) : 0;
     const groupWindows = (limit.groups ?? []).flatMap((group) => {
       const reported = reportedUsageWindows(group);
       return reported.map(
@@ -152,6 +153,7 @@ export function planLimitRows(usage: AccountUsage | null | undefined): PlanLimit
     rows.push({
       provider: limit.id,
       accountId: limit.accountId ?? null,
+      ...(limit.routerAccount ? { routerAccount: limit.routerAccount } : {}),
       windows,
       listedWindows: groupWindows.length > 0 ? groupWindows : windows.map((window) => ({ ...window, group: null })),
       remainingPercent,
@@ -175,7 +177,7 @@ export function withSignInUsage(current: AccountUsage | null | undefined, signIn
 }
 
 function usageLimitKey(limit: AccountUsageLimit): string {
-  return JSON.stringify([limit.id, limit.accountId ?? null]);
+  return JSON.stringify([limit.id, limit.accountId ?? null, limit.routerAccount?.connectionId ?? null]);
 }
 
 export function withUsageEvent(current: AccountUsage | null | undefined, event: AccountUsage): AccountUsage {

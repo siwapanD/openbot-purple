@@ -265,6 +265,7 @@ import type { ImageFitter } from "./agent/image-reader";
 import { InstructionsChanges } from "./agent/instructions-changes";
 import type { AgentLibraryFolders } from "./agent/library-folder-tools";
 import { LiveVoice, type LiveVoiceOwner, type LiveVoiceRelayed, type LiveVoiceReply } from "./agent/live-voice";
+import { acceptsNewTopic, longChatBoundary, longChatPrompt } from "./agent/long-chat";
 import { MailboxSync } from "./agent/mailbox-sync";
 import { type GitHubConnectorSource, McpGateway, type TestMcpServerOptions } from "./agent/mcp-gateway";
 import { agentFallbackMcpServers, type MarketplaceAppServer, mcpServersFromGateway } from "./agent/mcp-tools";
@@ -285,6 +286,7 @@ import {
   startingModel,
   workflowProvider,
 } from "./agent/model-choice";
+import { NineRouterUsage } from "./agent/nine-router-usage";
 import {
   type AgentFeedback,
   type AgentMessageSteer,
@@ -322,7 +324,7 @@ import { type RoutineMutationOptions, RoutineScheduler, toRoutineOperationFailed
 import { localTimezone } from "./agent/routine-tools";
 import { buildRuntimeSnapshot } from "./agent/runtime-snapshot";
 import type { ScreenCaptureHost } from "./agent/screen-capture";
-import { SessionSettings } from "./agent/session-settings";
+import { longChatEnabled, SessionSettings } from "./agent/session-settings";
 import { SIDE_QUESTION_CHAT_MESSAGES, sideQuestionPrompt } from "./agent/side-question";
 import type { AgentSidebar } from "./agent/sidebar-tools";
 import type { SkillLearner } from "./agent/skill-learning";
@@ -379,7 +381,7 @@ import { reportOriginalFailure } from "./effect-boundary";
 import type { HostMemory } from "./host-memory";
 import type { SignInRegion } from "./kimi-region";
 import type { LinkWallet } from "./link-wallet";
-import { type MailboxStore, MESSAGING_LANE } from "./mailbox-store";
+import { type DeliveryContext, type MailboxStore, MESSAGING_LANE } from "./mailbox-store";
 import { toMcpOperationError } from "./mcp-effects";
 import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp-oauth-provider";
 import { McpServerStore } from "./mcp-server-store";
@@ -629,6 +631,9 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #hiddenModels: AgentServiceOptions["hiddenModels"];
   readonly #clearPictureBackground: AgentServiceOptions["clearPictureBackground"];
   readonly #providers: ProviderRuntime;
+  readonly #nineRouterUsage = process.env.OPENBOT_9ROUTER_URL
+    ? new NineRouterUsage(process.env.OPENBOT_9ROUTER_URL, process.env.OPENBOT_9ROUTER_PASSWORD_FILE)
+    : undefined;
   readonly #providerUseChanges = Semaphore.makeUnsafe(1);
   readonly #endpoints: CustomEndpoints;
   readonly #prepareAgentWorkspace: (agent: AgentSummary) => Effect.Effect<void, AgentLifecycleFailed>;
@@ -1963,6 +1968,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         clearStopNote: (threadId, sent) => this.#turn.clearStopNote(threadId, sent),
         deliveriesStarting: (deliveryIds, start) => this.#turn.deliveriesStarting(deliveryIds, start),
         startRequestedNewChat: (agentId, queuedRuns) => this.#startRequestedNewChat(agentId, queuedRuns),
+        startChatOnTopicChange: (agent, context) => this.#startChatOnTopicChange(agent, context),
         dropRequestedNewChat: (agentId) => {
           if (this.#requestedNewChats.delete(agentId))
             logger.info(`Agent ${agentId} dropped its new chat request: a turn in its chat started first.`);
@@ -2318,6 +2324,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       hooks: {
         listAgents: () => this.listAgents(),
         listModels: () => this.listModels(),
+        ...(this.#nineRouterUsage ? { codexResetCredits: this.#nineRouterUsage } : {}),
         hiddenModels: (provider) => this.#hiddenModels?.(provider),
         agentModels: (choice) => this.#agentModels(choice),
         poolModel: (provider, model) => {
@@ -2442,13 +2449,29 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#turn.takeTurnTiming(turnId);
   }
 
-  readonly getUsage = Effect.fn("AgentService.getUsage")(function* (this: AgentService, agentId?: string) {
+  readonly getUsage = Effect.fn("AgentService.getUsage")(function* (
+    this: AgentService,
+    agentId?: string,
+    showRouterAccountNames = false,
+  ) {
     const agent = yield* lifecycleStep("find usage agent", () => {
       if (!agentId) return null;
       const found = this.listAgents().find((candidate) => candidate.id === agentId);
       if (!found) throw new Error(sourceText("error.team.agentNotFound"));
       return found;
     });
+    if (this.#nineRouterUsage) {
+      if (agent) return { limits: [] };
+      return yield* this.#nineRouterUsage.read(showRouterAccountNames).pipe(
+        Effect.mapError(
+          () =>
+            new AgentLifecycleFailed({
+              operation: "get usage",
+              cause: new Error(sourceText("error.team.requestFailed")),
+            }),
+        ),
+      );
+    }
     return yield* this.#providers
       .usage(
         agent
@@ -2463,7 +2486,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   }).bind(this);
 
   getProviderAccountUsage() {
-    return this.#providers.accountUsage();
+    return this.#nineRouterUsage ? Effect.succeed({ limits: [] }) : this.#providers.accountUsage();
   }
 
   listAgents(): AgentSummary[] {
@@ -5091,10 +5114,65 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#threads.refreshAgentRuntime(agentId);
   }
 
+  readonly #startChatOnTopicChange = Effect.fn("AgentService.startChatOnTopicChange")(
+    function* (this: AgentService, agent: AgentSummary, context: DeliveryContext) {
+      if (!agent.threadId || !longChatEnabled(agent) || !this.#profileClients.hasSpare() || this.#stopping) return;
+      const { delivery } = context;
+      if (
+        context.resumeAfterUsageLimit ||
+        context.restartedResult ||
+        delivery.steerFallback ||
+        this.#mailbox.isWelcomeDelivery(delivery.id)
+      )
+        return;
+      if (this.#mailbox.laneQueuedIds(agent.id, null).length !== 1 || this.#threads.mainContextBusy(agent)) return;
+      const history = this.#store.database
+        .readAgentHistory(agent.id, agent.threadId, { limit: 8 })
+        .messages.map(({ message }) => message)
+        .reverse();
+      const boundary = longChatBoundary(delivery, history);
+      if (!boundary) return;
+      const model = backgroundModel(agent, this.#agentModels(agent));
+      if (!model) return;
+      const prompt = redactText(this.#mcp.redact(longChatPrompt(history, delivery.text)));
+      const client = this.#providers.createProfileClient(agent.provider, agent.providerAccountId);
+      const verdict = yield* this.#profileClients
+        .run(client, (cancelled) =>
+          generateTextWithoutTools(
+            client,
+            withBackgroundEffort(model),
+            prompt,
+            cancelled,
+            sideSessionUsageObserver("topic-check", this.#store.database.usage, agent.id, agent.provider, model.id),
+          ),
+        )
+        .pipe(Effect.timeoutOption("8 seconds"), Effect.interruptible);
+      if (verdict._tag !== "Some" || !acceptsNewTopic(verdict.value)) return;
+      const current = this.#store.get(agent.id);
+      const latest = this.#mailbox.nextQueued(agent.id, null)?.delivery;
+      if (
+        !current ||
+        !longChatEnabled(current) ||
+        current.threadId !== agent.threadId ||
+        this.#stopping ||
+        latest?.id !== delivery.id ||
+        latest.text !== delivery.text ||
+        latest.replyToMessageId !== delivery.replyToMessageId ||
+        latest.editing ||
+        latest.attachments.length ||
+        this.#mailbox.laneQueuedIds(agent.id, null).length !== 1
+      )
+        return;
+      yield* this.clearAgentContext(agent.id, [delivery.id], boundary);
+    },
+    Effect.catchCause(() => Effect.void),
+  ).bind(this);
+
   readonly clearAgentContext = Effect.fn("AgentService.clearAgentContext")(function* (
     this: AgentService,
     agentId: string,
     queuedRuns: readonly string[] = [],
+    boundary?: string,
   ) {
     yield* this.#drain.endPlanContinuation(agentId, null);
     const threadId = yield* lifecycleStep("clear agent context", () => {
@@ -5118,7 +5196,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
           author: "system",
           source: "system",
           text: sourceText("status.agent.contextCleared"),
-          createdAt: new Date().toISOString(),
+          createdAt: boundary ?? new Date().toISOString(),
           status: "completed",
           itemType: CONTEXT_RESET_ITEM_TYPE,
         };
@@ -8096,7 +8174,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   #emit(event: AgentEvent, memberId?: string): void {
     recordAgentRestartActivity(event);
-    if (event.type === "usage-changed") for (const provider of AGENT_PROVIDERS) this.#refreshPoolInUse(provider);
+    if (event.type === "usage-changed") {
+      for (const provider of AGENT_PROVIDERS) this.#refreshPoolInUse(provider);
+      if (this.#nineRouterUsage) return;
+    }
     this.#liveVoice?.observe(event);
     if (event.type === "turn-started") this.#steerAfterTurnStart(event.agentId, event.threadId);
     if (this.channels?.event(event) || this.messaging?.event(event, this.#scope) || this.#tasks?.event(event)) return;

@@ -305,7 +305,9 @@ export function createMainWindowController({
       title:
         developmentProfile === "test-client"
           ? getTranslate()("window.localClientTitle")
-          : getTranslate()("window.localHostTitle"),
+          : app.isPackaged
+            ? getTranslate()("window.localHostTitle")
+            : app.getName(),
       icon: appIconPath,
       ...(process.platform === "darwin"
         ? { titleBarStyle: "hidden" as const, trafficLightPosition: WINDOW_BUTTON_INSET }
@@ -320,6 +322,9 @@ export function createMainWindowController({
         backgroundThrottling: !backgroundWindows,
       },
     });
+    if (!app.isPackaged && developmentProfile !== "test-client") {
+      window.on("page-title-updated", (event) => event.preventDefault());
+    }
     hideMenuBar(window);
     followWindowGlass(window, MAIN_WINDOW_DARK_BACKGROUND);
 

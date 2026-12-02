@@ -500,7 +500,7 @@ export function agentIpcHandlers({
             : null,
       }),
       getUsage: scopedHandler(parseOptionalAgentId, {
-        local: (agentId) => runCauseEffect(service.getUsage(agentId)),
+        local: (agentId) => runCauseEffect(service.getUsage(agentId, true)),
         remote: (agentId, serverId) => {
           if (agentId && !remoteServers.supportsCapability(serverId, "model-scoped-usage")) return { limits: [] };
           const usage = remoteServers.request(

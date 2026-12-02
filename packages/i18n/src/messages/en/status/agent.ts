@@ -15,6 +15,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.claudeWriteOutside":
     "Write {path}, outside the agent's workspace, the shared folder and the temporary folders.",
   "status.agent.contextCleared": "Context cleared. A new chat starts here.",
+  "status.agent.longChatTitle": "Long conversations",
+  "status.agent.longChatDescription":
+    "Keep the context when you stay on the same topic and compact it when it gets long if the provider supports it. Start a new chat on a clear topic change. Checking the topic uses the agent's model and takes time.",
   "status.agent.instructionsChanged": "Updated its instructions",
   "status.agent.modelSwitchedForLimit": "Usage limit reached. Switched to {model}.",
   "status.agent.modelReturnedAfterLimit": "Usage limit ended. Switched back to {model}.",
@@ -57,6 +60,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.reportPhoneProblem":
     "This becomes a public GitHub issue, with the app version, your system, and the version, system and support log of your phone. Your name is not shown.",
   "status.agent.sendIdea": "This becomes a public GitHub issue. Your name is not shown.",
+  "status.agent.codexResetCredit":
+    "Use one Codex reset credit for {name} (9Router account {accountId}). You cannot undo this action.",
   "status.agent.feedbackRecentErrors": "Recent errors in the chat:",
   "status.agent.feedbackSameAs": "Adds to issue #{issue}",
   "status.agent.feedbackSent": "Sent to the OpenBot team: {title}",

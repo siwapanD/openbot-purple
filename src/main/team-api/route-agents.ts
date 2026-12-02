@@ -208,7 +208,7 @@ export async function routeAgents(
     return json(200, layout);
   }
   if (method === "GET" && url.pathname === TEAM_API_ROUTES.agents.usage) {
-    const usage = await runCauseEffect(agents.getUsage());
+    const usage = await runCauseEffect(agents.getUsage(undefined, canAdministerServer(member.role)));
     const signIns = { ...usage, limits: usage.limits.filter((limit) => limit.accountId === undefined) };
     return json(200, capabilities.has(TEAM_USAGE_READ_FAILED_CAPABILITY) ? signIns : usageWithoutReadFailed(signIns));
   }

@@ -365,6 +365,28 @@ Use `bun run dev:seed --dry-run` to inspect the target and fixture counts withou
 `dev:seed`, `dev:reset`, `dev:verify`, `dev:bench`, and `dev:automation` print their usage for
 `--help` and change nothing. They stop with exit code 2 on an option that they do not know.
 
+### 9Router plan limits
+
+Set `OPENBOT_9ROUTER_URL` on the OpenBot host to read plan limits from the 9Router dashboard API.
+Use the dashboard origin without a path such as `/v1`, for example `http://127.0.0.1:20128` for a local 9Router. For a remote
+9Router, use HTTPS. If the dashboard requires a password, set `OPENBOT_9ROUTER_PASSWORD_FILE` to
+the path of a private file that contains the dashboard password. Restart the OpenBot host after
+you change these settings.
+
+OpenBot shows the quota windows for active Codex, Claude, Antigravity, GitHub Copilot, Grok CLI,
+and Kimi connections that report limits. The provider's existing quota row shows separate windows
+with numbered 9Router accounts when there are several connections. Its summary shows the lowest
+remaining percentage. The 9Router limits do not select models, match OpenBot accounts, or schedule retries.
+The quota display does not call provider CLIs. Remove `OPENBOT_9ROUTER_URL` to use the original
+quota display again.
+
+In a private OpenBot chat, ask the agent for each Codex reset credit's expiry and time left. You can
+also ask which credit to use. It recommends a blocked account with the earliest known credit
+expiry. If the expiry is equal or unknown, it prefers the account with the longer wait for a quota
+reset. The host owner can approve spending one
+credit on the named 9Router account in the chat. 9Router selects the credit. If the result is
+uncertain, check the balance in 9Router before trying again.
+
 ### Marketplace launch catalog
 
 Seed the approved OpenBot team catalog locally with `bun run marketplace:seed:local`, then start or reuse `bun run dev`. Search **OpenBot** in Marketplace to review its Skills and Agents. This seed adds catalog records without resetting app data.
