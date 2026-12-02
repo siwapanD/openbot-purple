@@ -49,8 +49,7 @@ it("opens and closes reset card details when the quota windows are unavailable",
   expect(button).toHaveAttribute("aria-expanded", "false");
   expect(screen.getByText("First card expires in")).toBeVisible();
   fireEvent.click(button);
-  const [, undatedCard] = await screen.findAllByText(/^(Expires |Expiry not reported$)/u);
-  expect(undatedCard).toHaveTextContent("Expiry not reported");
+  expect(await screen.findByText("Expiry not reported")).toBeVisible();
   expect(button).toHaveAttribute("aria-expanded", "true");
   fireEvent.click(button);
   flush();
