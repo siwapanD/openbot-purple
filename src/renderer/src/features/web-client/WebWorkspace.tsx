@@ -3048,7 +3048,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     const current = page();
     if (current === "agents") return "agents";
     if (current === "server-settings") return serverSettingsShownSection() === "providers" ? "providers" : null;
-    return current === "pricing" ? null : current;
+    return current === "pricing" || current === "reset-cards" ? null : current;
   };
   const settingsKind = (): SettingsKind | null =>
     page() === "settings" ? "personal" : page() === "server-settings" ? "server" : null;

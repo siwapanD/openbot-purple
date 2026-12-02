@@ -19,6 +19,7 @@ import {
   Pin,
   PinOff,
   Plug,
+  Popover,
   Settings,
   Sparkles,
   Store,
@@ -163,6 +164,47 @@ function UsageCard(props: { rows: AccountUsageProviderRow[]; pace: AccountUsageP
   );
 }
 
+function UsageRingButton(props: {
+  label: string;
+  class: string;
+  rows: AccountUsageProviderRow[];
+  pace: AccountUsagePaceChoice | undefined;
+  onOpen: (button: HTMLElement) => void;
+  children: JSX.Element;
+}) {
+  const { t } = useText();
+  return (
+    <Show
+      when={props.rows.some((row) => row.routerAccount?.resetCards)}
+      fallback={
+        <RailButton
+          label={props.label}
+          card={() => <UsageCard rows={props.rows} pace={props.pace} />}
+          class={props.class}
+          onClick={props.onOpen}
+        >
+          {props.children}
+        </RailButton>
+      }
+    >
+      <Popover.Root placement="right-end" gutter={10}>
+        <Popover.Trigger
+          class={`window-rail-button ${buttonVariants({ variant: "ghost" })} ${props.class}`}
+          aria-label={props.label}
+        >
+          {props.children}
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content class="ui-popover-menu-surface account-usage-popover window-rail-usage-card">
+            <Popover.Title class="sr-only">{t("account.usage.title")}</Popover.Title>
+            <UsageCard rows={props.rows} pace={props.pace} />
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    </Show>
+  );
+}
+
 const RING = { size: 34, stroke: 2.25, spacing: 4.5, paceTick: 3.75, paceClockMs: 30_000 };
 
 function paceTick(radius: number, pacePercent: number) {
@@ -211,12 +253,7 @@ function UsageRings(props: {
   const clock = window.setInterval(() => setNow(Date.now()), RING.paceClockMs);
   onCleanup(() => window.clearInterval(clock));
   return (
-    <RailButton
-      label={label()}
-      card={() => <UsageCard rows={rows()} pace={props.pace} />}
-      class="window-rail-usage"
-      onClick={props.onOpen}
-    >
+    <UsageRingButton label={label()} rows={rows()} pace={props.pace} class="window-rail-usage" onOpen={props.onOpen}>
       <svg class="window-rail-usage-ring" viewBox={`0 0 ${RING.size} ${RING.size}`} fill="none" aria-hidden="true">
         <For each={windows()} keyed={false}>
           {(window, index) => (
@@ -232,6 +269,7 @@ function UsageRings(props: {
                 <circle
                   class="window-rail-usage-arc"
                   data-usage-tone={window().tone}
+                  data-weekly={window().durationMins === 10_080 ? "true" : undefined}
                   cx={RING.size / 2}
                   cy={RING.size / 2}
                   r={outerRadius - index * RING.spacing}
@@ -275,7 +313,7 @@ function UsageRings(props: {
         </Show>
       </svg>
       <ProviderLogo provider={props.row.provider} class="window-rail-usage-logo" />
-    </RailButton>
+    </UsageRingButton>
   );
 }
 
@@ -295,8 +333,11 @@ function mostLeftRing(rings: readonly UsageRing[]): UsageRing {
 }
 
 function providerRings(rings: readonly UsageRing[]): UsageRing[] {
-  const byProvider = new Map<AccountUsageProviderRow["provider"], UsageRing[]>();
-  for (const ring of rings) byProvider.set(ring.row.provider, [...(byProvider.get(ring.row.provider) ?? []), ring]);
+  const byProvider = new Map<string, UsageRing[]>();
+  for (const ring of rings) {
+    const key = ring.row.routerAccount ? accountUsageRowKey(ring.row) : ring.row.provider;
+    byProvider.set(key, [...(byProvider.get(key) ?? []), ring]);
+  }
   return [...byProvider.values()].map((group) => {
     const best = mostLeftRing(group);
     const others = group.filter((ring) => ring !== best);
@@ -312,11 +353,12 @@ function MoreUsageRings(props: {
   const { t } = useText();
   const rows = () => props.rings.flatMap((ring) => [ring.row, ...ring.shared, ...ring.accounts]);
   return (
-    <RailButton
+    <UsageRingButton
       label={t("app.rail.moreUsage", { count: rows().length })}
-      card={() => <UsageCard rows={rows()} pace={props.pace} />}
+      rows={rows()}
+      pace={props.pace}
       class="window-rail-usage window-rail-usage-more"
-      onClick={props.onOpen}
+      onOpen={props.onOpen}
     >
       <svg class="window-rail-usage-ring" viewBox={`0 0 ${RING.size} ${RING.size}`} fill="none" aria-hidden="true">
         <circle
@@ -330,7 +372,7 @@ function MoreUsageRings(props: {
       <span class="window-rail-usage-count" aria-hidden="true">
         {t("app.rail.moreUsageCount", { count: rows().length })}
       </span>
-    </RailButton>
+    </UsageRingButton>
   );
 }
 
@@ -536,6 +578,7 @@ export interface PageRailProps {
   onTasks?: ((button: HTMLElement) => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
+  onResetCards?: ((button: HTMLElement) => void) | undefined;
   onLibrary?: ((button: HTMLElement) => void) | undefined;
   onProviders?: ((button: HTMLElement) => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
@@ -571,6 +614,7 @@ interface RailPage {
 }
 
 function RailMoreMenu(props: {
+  onResetCards?: ((button: HTMLElement) => void) | undefined;
   pages: readonly RailPage[];
   current: PageRailPage | null;
   pinned: readonly PageRailPinnablePage[];
@@ -587,52 +631,60 @@ function RailMoreMenu(props: {
   const pinned = (page: PageRailPinnablePage) => props.pinned.includes(page);
   const currentInMenu = () => props.pages.some((page) => page.id === props.current && !pinned(page.id));
   return (
-    <DropdownMenu.Root
-      placement="right-start"
-      gutter={10}
-      onOpenChange={changeOpen}
-      getAnchorRect={(element?: HTMLElement) => anchor ?? element?.getBoundingClientRect()}
-    >
-      <MotionTooltip content={t("app.rail.more")} suppressed={open()}>
-        <DropdownMenu.Trigger
-          ref={(element: HTMLElement) => {
-            trigger = element;
-          }}
-          class="window-rail-button"
-          aria-label={t("app.rail.more")}
-          aria-current={currentInMenu() ? "page" : undefined}
-        >
-          <Ellipsis aria-hidden="true" />
-        </DropdownMenu.Trigger>
-      </MotionTooltip>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
-          <For each={props.pages} keyed={(page) => page.id}>
-            {(page) => (
-              <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
-                <DropdownMenu.Item
-                  onPointerEnter={() => page().preload?.()}
-                  onFocus={() => page().preload?.()}
-                  onSelectAfterClose={() => trigger && page().open(trigger)}
-                >
-                  <Dynamic component={page().icon} class="agent-context-icon size-4" aria-hidden="true" />
-                  <span>{page().label}</span>
-                </DropdownMenu.Item>
-                <DropdownMenu.CheckboxItem
-                  class="window-rail-more-pin"
-                  closeOnSelect={false}
-                  checked={pinned(page().id)}
-                  onChange={(checked: boolean) => props.onPinChange(page().id, checked)}
-                  aria-label={t("app.rail.pinPage", { name: page().label })}
-                >
-                  <Pin class="agent-context-icon size-4" aria-hidden="true" />
-                </DropdownMenu.CheckboxItem>
-              </div>
-            )}
-          </For>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+    <>
+      <DropdownMenu.Root
+        placement="right-start"
+        gutter={10}
+        onOpenChange={changeOpen}
+        getAnchorRect={(element?: HTMLElement) => anchor ?? element?.getBoundingClientRect()}
+      >
+        <MotionTooltip content={t("app.rail.more")} suppressed={open()}>
+          <DropdownMenu.Trigger
+            ref={(element: HTMLElement) => {
+              trigger = element;
+            }}
+            class="window-rail-button"
+            aria-label={t("app.rail.more")}
+            aria-current={currentInMenu() ? "page" : undefined}
+          >
+            <Ellipsis aria-hidden="true" />
+          </DropdownMenu.Trigger>
+        </MotionTooltip>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
+            <Show when={props.onResetCards}>
+              <DropdownMenu.Item onSelectAfterClose={() => trigger && props.onResetCards?.(trigger)}>
+                <CalendarClock class="agent-context-icon size-4" aria-hidden="true" />
+                <span>{t("account.usage.resetCards.all")}</span>
+              </DropdownMenu.Item>
+            </Show>
+            <For each={props.pages} keyed={(page) => page.id}>
+              {(page) => (
+                <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
+                  <DropdownMenu.Item
+                    onPointerEnter={() => page().preload?.()}
+                    onFocus={() => page().preload?.()}
+                    onSelectAfterClose={() => trigger && page().open(trigger)}
+                  >
+                    <Dynamic component={page().icon} class="agent-context-icon size-4" aria-hidden="true" />
+                    <span>{page().label}</span>
+                  </DropdownMenu.Item>
+                  <DropdownMenu.CheckboxItem
+                    class="window-rail-more-pin"
+                    closeOnSelect={false}
+                    checked={pinned(page().id)}
+                    onChange={(checked: boolean) => props.onPinChange(page().id, checked)}
+                    aria-label={t("app.rail.pinPage", { name: page().label })}
+                  >
+                    <Pin class="agent-context-icon size-4" aria-hidden="true" />
+                  </DropdownMenu.CheckboxItem>
+                </div>
+              )}
+            </For>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+    </>
   );
 }
 
@@ -837,7 +889,13 @@ export function PageRail(props: PageRailProps) {
               </RailButton>
             )}
           </For>
-          <RailMoreMenu pages={pages()} current={props.current} pinned={props.pinned} onPinChange={props.onPinChange} />
+          <RailMoreMenu
+            onResetCards={props.onResetCards}
+            pages={pages()}
+            current={props.current}
+            pinned={props.pinned}
+            onPinChange={props.onPinChange}
+          />
         </div>
         <div
           class="window-rail-end"

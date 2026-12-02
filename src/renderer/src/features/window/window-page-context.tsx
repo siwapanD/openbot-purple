@@ -15,6 +15,7 @@ export type WindowPage =
   | "schedule"
   | "workflows"
   | "usage"
+  | "reset-cards"
   | "library"
   | "crm"
   | "marketplace"

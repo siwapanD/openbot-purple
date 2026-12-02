@@ -213,6 +213,10 @@
   stroke: var(--openbot-danger);
 }
 
+.window-rail-usage-arc[data-weekly="true"] {
+  stroke: var(--openbot-credit-plus);
+}
+
 .window-rail-usage-pace {
   stroke: var(--openbot-text-primary);
 }

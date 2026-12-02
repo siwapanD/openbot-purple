@@ -36,6 +36,7 @@ export interface AccountUsageWindowRow {
 export interface AccountUsageProviderRow {
   provider: AgentProviderId;
   accountId: string | null;
+  routerAccount?: AccountUsageLimit["routerAccount"];
   name: string;
   remainingPercent: number | null;
   tone: AccountUsageTone;
@@ -59,10 +60,12 @@ export function accountUsageProviderRows(
   for (const limit of usage?.limits ?? []) {
     if (!isAgentProvider(limit.id)) continue;
     const accountId = limit.accountId ?? null;
-    rows.set(usageRowKey(limit.id, accountId), usageRow(limit.id, accountId, accountsOf(limit.id), limit, text));
+    const row = usageRow(limit.id, accountId, accountsOf(limit.id), limit, text);
+    rows.set(accountUsageRowKey(row), row);
   }
   for (const provider of providers ?? []) {
     if (!isAgentProvider(provider.id) || provider.state !== "available" || provider.id === "opencode") continue;
+    if ([...rows.values()].some((row) => row.provider === provider.id && row.routerAccount)) continue;
     const accounts = accountsOf(provider.id);
     const ids = accounts.length
       ? accounts.flatMap((account) =>
@@ -92,6 +95,7 @@ function usageRowKey(provider: AgentProviderId, accountId: string | null): strin
 }
 
 export function accountUsageRowKey(row: AccountUsageProviderRow): string {
+  if (row.routerAccount) return `${row.provider}\u0000router\u0000${row.routerAccount.connectionId}`;
   return usageRowKey(row.provider, row.accountId);
 }
 
@@ -165,14 +169,17 @@ function usageRow(
   return {
     provider,
     accountId,
-    name: accounts.length
+    ...(limit?.routerAccount ? { routerAccount: limit.routerAccount } : {}),
+    name: limit?.routerAccount
+      ? `${agentProviderName(provider)} · ${limit.routerAccount.label}`
+      : accounts.length
       ? `${agentProviderName(provider)} · ${providerAccountName(text.t, accounts, accountId ?? DEFAULT_PROVIDER_ACCOUNT_ID)}`
       : agentProviderName(provider),
     remainingPercent,
     tone: usageTone(remainingPercent),
     windows,
     ringWindows,
-    reportsUsage: agentProviderDescriptor(provider).reportsUsage,
+    reportsUsage: windows.length > 0 || agentProviderDescriptor(provider).reportsUsage,
     sharedQuotaWith: limit?.sharedQuotaWith ?? null,
     readFailed: limit?.readFailed === true && windows.length === 0,
   };
