@@ -2,6 +2,21 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
+  "account.usage.resetCards.all": "บัตรรีเซ็ตทั้งหมด",
+  "account.usage.resetCards.listed": "ใบในรายการ",
+  "account.usage.resetCards.orderHint": "เรียงตามวันหมดอายุของทุกบัญชี บัตรที่ไม่ทราบวันหมดอายุอยู่ท้ายรายการ ควรรีเซ็ตเมื่อโควตาหมดเท่านั้น",
+  "account.usage.resetCards.useAccount": "บัญชีที่แนะนำให้รีเซ็ต: {name}",
+  "account.usage.resetCards.title": "บัตรรีเซ็ต",
+  "account.usage.resetCards.unknown": "อ่านข้อมูลบัตรรีเซ็ตไม่สำเร็จ",
+  "account.usage.resetCards.empty": "ไม่มีบัตรรีเซ็ตที่ใช้ได้",
+  "account.usage.resetCards.recommended": "แนะนำให้รีเซ็ต · โควตาหมดและมีบัตรที่ใกล้หมดอายุที่สุด",
+  "account.usage.resetCards.wait": "เก็บไว้ก่อน · ยังไม่ต้องรีเซ็ต",
+  "account.usage.resetCards.nextExpiry": "ใบที่ใกล้หมดอายุที่สุด เหลืออีก",
+  "account.usage.resetCards.expiryLabel": "บัตรจะหมดอายุในอีก",
+  "account.usage.resetCards.expires": "หมดอายุ {time}",
+  "account.usage.resetCards.noExpiry": "ไม่ทราบวันหมดอายุ",
+  "account.usage.resetCards.confirm":
+    "วันหมดอายุไม่ใช่เวลารีเซ็ตอัตโนมัติ ให้เอเจนต์ช่วยใช้บัตรได้หลังจากคุณยืนยัน โดย 9Router เป็นผู้เลือกใบที่จะใช้",
   "account.menu.billing": "การชำระเงิน",
   "account.menu.sendFeedback": "ส่งความคิดเห็น",
   "account.menu.signOut": "ออกจากระบบ",

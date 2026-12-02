@@ -1,16 +1,22 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("account", {
+  "account.usage.resetCards.all": "All reset cards",
+  "account.usage.resetCards.listed": "cards listed",
+  "account.usage.resetCards.orderHint":
+    "Use order: earliest expiry first across all accounts. Unknown expiry comes last. Only reset when quota is exhausted.",
+  "account.usage.resetCards.useAccount": "Reset recommended: {name}",
   "account.usage.resetCards.title": "Reset cards",
   "account.usage.resetCards.unknown": "Could not read reset cards.",
   "account.usage.resetCards.empty": "No reset cards available.",
-  "account.usage.resetCards.recommended":
-    "Recommended: this account has no quota left and has the earliest expiring card.",
-  "account.usage.resetCards.wait": "No reset recommended for this account now.",
+  "account.usage.resetCards.recommended": "Reset recommended · quota exhausted, earliest expiry first",
+  "account.usage.resetCards.wait": "Keep for later · no reset needed now",
+  "account.usage.resetCards.nextExpiry": "First card expires in",
+  "account.usage.resetCards.expiryLabel": "Card expires in",
   "account.usage.resetCards.expires": "Expires {time}",
   "account.usage.resetCards.noExpiry": "Expiry not reported",
   "account.usage.resetCards.confirm":
-    "Ask your agent to use a reset card. You confirm before use. 9Router chooses the card.",
+    "Expiry is not an automatic reset. Ask your agent to use a card; your confirmation is required. 9Router selects the card.",
   "account.menu.billing": "Billing",
   "account.menu.sendFeedback": "Send feedback",
   "account.menu.signOut": "Sign out",

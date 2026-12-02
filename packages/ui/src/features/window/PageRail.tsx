@@ -581,6 +581,7 @@ export interface PageRailProps {
   onTasks?: ((button: HTMLElement) => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
+  onResetCards?: ((button: HTMLElement) => void) | undefined;
   onLibrary?: ((button: HTMLElement) => void) | undefined;
   onProviders?: ((button: HTMLElement) => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
@@ -617,6 +618,7 @@ interface RailPage {
 }
 
 function RailMoreMenu(props: {
+  onResetCards?: ((button: HTMLElement) => void) | undefined;
   pages: readonly RailPage[];
   current: PageRailPage | null;
   pinned: readonly PageRailPinnablePage[];
@@ -653,6 +655,12 @@ function RailMoreMenu(props: {
       </MotionTooltip>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
+          <Show when={props.onResetCards}>
+            <DropdownMenu.Item onSelectAfterClose={() => trigger && props.onResetCards?.(trigger)}>
+              <CalendarClock class="agent-context-icon size-4" aria-hidden="true" />
+              <span>{t("account.usage.resetCards.all")}</span>
+            </DropdownMenu.Item>
+          </Show>
           <For each={props.pages} keyed={(page) => page.id}>
             {(page) => (
               <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
@@ -889,7 +897,13 @@ export function PageRail(props: PageRailProps) {
               </RailButton>
             )}
           </For>
-          <RailMoreMenu pages={pages()} current={props.current} pinned={props.pinned} onPinChange={props.onPinChange} />
+          <RailMoreMenu
+            onResetCards={props.onResetCards}
+            pages={pages()}
+            current={props.current}
+            pinned={props.pinned}
+            onPinChange={props.onPinChange}
+          />
         </div>
         <div
           class="window-rail-end"

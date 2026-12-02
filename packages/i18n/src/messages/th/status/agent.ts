@@ -15,6 +15,9 @@ export const messages = {
   "status.agent.planStopDetail": "โหมดวางแผนจะปิด และเอเจนต์จะรอข้อความถัดไปของคุณ",
   "status.agent.claudeWriteOutside": "เขียน {path} ซึ่งอยู่นอกเวิร์กสเปซของเอเจนต์ โฟลเดอร์ที่แชร์ และโฟลเดอร์ชั่วคราว",
   "status.agent.contextCleared": "ล้างบริบทแล้ว แชทใหม่เริ่มต้นที่นี่",
+  "status.agent.longChatTitle": "คุยยาว",
+  "status.agent.longChatDescription":
+    "เก็บบริบทเมื่อคุยเรื่องเดิมและย่อเมื่อบทสนทนายาว หากผู้ให้บริการรองรับ เริ่มแชทใหม่เมื่อเปลี่ยนเรื่องชัดเจน การตรวจหัวข้อใช้โมเดลของเอเจนต์และใช้เวลาเพิ่ม",
   "status.agent.instructionsChanged": "อัปเดตคำสั่งของตัวเองแล้ว",
   "status.agent.modelSwitchedForLimit": "ถึงขีดจำกัดการใช้งานแล้ว สลับไปใช้ {model}",
   "status.agent.modelReturnedAfterLimit": "ขีดจำกัดการใช้งานสิ้นสุดแล้ว สลับกลับไปใช้ {model}",
@@ -53,6 +56,7 @@ export const messages = {
   "status.agent.reportPhoneProblem":
     "รายงานนี้จะกลายเป็น GitHub issue สาธารณะ พร้อมเวอร์ชันแอป ข้อมูลระบบของคุณ รวมถึงเวอร์ชัน ระบบ และบันทึกการสนับสนุนของโทรศัพท์ โดยไม่แสดงชื่อของคุณ",
   "status.agent.sendIdea": "ไอเดียนี้จะกลายเป็น GitHub issue สาธารณะ โดยไม่แสดงชื่อของคุณ",
+  "status.agent.codexResetCredit": "ใช้บัตรรีเซ็ต Codex หนึ่งใบสำหรับ {name} (บัญชี 9Router {accountId}) ย้อนกลับไม่ได้",
   "status.agent.feedbackRecentErrors": "ข้อผิดพลาดล่าสุดในแชท:",
   "status.agent.feedbackSameAs": "เพิ่มลงใน issue #{issue}",
   "status.agent.feedbackSent": "ส่งถึงทีม OpenBot แล้ว: {title}",

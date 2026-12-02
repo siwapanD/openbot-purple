@@ -2937,7 +2937,7 @@ textarea {
   z-index: var(--openbot-layer-tooltip);
   display: grid;
   width: min(340px, calc(100vw - var(--openbot-space-4)));
-  max-height: min(60vh, 420px);
+  max-height: min(80vh, 620px);
   overflow: auto;
   padding: var(--openbot-space-2);
   gap: var(--openbot-space-2);
@@ -3089,6 +3089,21 @@ textarea {
   white-space: nowrap;
 }
 
+.account-usage-reset-cards {
+  display: grid;
+  min-width: 0;
+  grid-column: 2 / -1;
+  font-size: var(--openbot-text-sm);
+  line-height: var(--openbot-leading-sm);
+  overflow-wrap: anywhere;
+  justify-items: stretch;
+  width: 100%;
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--openbot-border);
+  gap: 10px;
+}
+
 .account-usage-windows,
 .account-usage-window {
   display: grid;
@@ -3096,24 +3111,193 @@ textarea {
   grid-template-columns: subgrid;
 }
 
+.reset-card-summary {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  text-align: start;
+}
+
+.reset-card-count {
+  margin-inline-start: auto;
+  margin-inline-end: 12px;
+  font-size: var(--openbot-text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset-card-status {
+  color: var(--openbot-text-secondary);
+}
+
+.reset-card-status[data-recommended="true"] {
+  color: var(--openbot-success);
+  font-weight: 600;
+}
+
+.reset-card-expiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--openbot-border);
+  background: var(--openbot-border);
+  border-radius: var(--openbot-radius-md);
+}
+
+.reset-card-expiry[data-soon="true"] {
+  border-inline-start-color: var(--openbot-warning);
+  background: color-mix(in srgb, var(--openbot-warning) 9%, transparent);
+}
+
+.reset-card-expiry[data-soon="true"] .reset-card-time {
+  color: var(--openbot-warning);
+}
+
+.reset-card-time {
+  font-size: var(--openbot-text-lg);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.reset-card-expiry-date {
+  grid-column: 1 / -1;
+  color: var(--openbot-text-secondary);
+}
+
+.reset-card-help {
+  color: var(--openbot-text-muted);
+  font-size: var(--openbot-text-xs);
+  line-height: 1.5;
+}
+
+.reset-cards-page {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.reset-cards-page > .reset-card-overview {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: var(--openbot-space-6);
+}
+
+.reset-card-overview-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--openbot-space-6);
+  padding-block: var(--openbot-space-4);
+}
+
+.reset-card-overview-heading h2 {
+  font-size: var(--openbot-text-xl);
+  font-weight: var(--openbot-weight-semibold);
+  margin: 0 0 var(--openbot-space-2);
+}
+
+.reset-card-overview-heading p {
+  color: var(--openbot-text-muted);
+  max-width: 62ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.reset-card-total {
+  display: grid;
+  text-align: end;
+  white-space: nowrap;
+  color: var(--openbot-text-muted);
+  font-size: var(--openbot-text-sm);
+}
+
+.reset-card-total strong {
+  font-size: var(--openbot-text-xl);
+  color: var(--openbot-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset-card-advice {
+  border: 1px solid var(--openbot-border);
+  border-radius: var(--openbot-radius-md);
+  padding: var(--openbot-space-3) var(--openbot-space-4);
+  margin-block-end: var(--openbot-space-4);
+}
+
+.reset-card-advice p {
+  margin: 0;
+}
+
+.reset-card-overview .reset-card-expiry {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  border: 0;
+  border-block-end: 1px solid var(--openbot-border);
+  border-radius: 0;
+  padding: var(--openbot-space-4);
+  background: transparent;
+}
+
+.reset-card-overview .reset-card-expiry[data-soon="true"] {
+  background: color-mix(in srgb, var(--openbot-warning) 5%, transparent);
+}
+
+.reset-card-rank {
+  grid-row: 1 / 3;
+  color: var(--openbot-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset-card-account {
+  display: flex;
+  align-items: center;
+  gap: var(--openbot-space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reset-card-account-logo {
+  width: var(--openbot-icon-md);
+  height: var(--openbot-icon-md);
+  flex-shrink: 0;
+  fill: var(--openbot-provider-current);
+}
+
+.reset-card-overview .reset-card-expiry-date {
+  grid-column: 2;
+}
+.reset-card-overview .reset-card-time {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  font-size: var(--openbot-text-md);
+}
+
+.reset-card-overview {
+  display: grid;
+  gap: var(--openbot-space-3);
+  padding: var(--openbot-space-2);
+}
+
+.reset-card-overview-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--openbot-border);
+  border-radius: var(--openbot-radius-md);
+  overflow: hidden;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 .account-usage-windows {
   grid-column: 2 / -1;
   row-gap: var(--openbot-space-1);
 }
 
-.account-usage-reset-cards {
-  display: grid;
-  min-width: 0;
-  justify-items: start;
-  grid-column: 2 / -1;
-  gap: var(--openbot-space-1);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
-  overflow-wrap: anywhere;
-}
-
 .account-usage-window {
-  --account-usage-window-tone: var(--openbot-text-secondary);
+  --account-usage-window-tone: var(--openbot-success);
 
   align-items: center;
   grid-column: 1 / -1;

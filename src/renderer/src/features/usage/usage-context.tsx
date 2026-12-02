@@ -9,7 +9,7 @@ import { desktopEmailHost } from "../email/email-port";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 
-type HostPaneView = "usage" | "schedule" | "tasks" | "workflows" | "library" | "crm" | "email";
+type HostPaneView = "usage" | "reset-cards" | "schedule" | "tasks" | "workflows" | "library" | "crm" | "email";
 
 const context = createSimpleContext({
   name: "UsageProvider",
@@ -110,6 +110,9 @@ const context = createSimpleContext({
     return {
       state,
       openUsage,
+      openResetCards(serverId: string, source: HTMLElement | null) {
+        open("reset-cards", serverId, source);
+      },
       openSchedule,
       openTasks,
       openWorkflows,

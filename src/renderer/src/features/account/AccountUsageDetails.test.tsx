@@ -45,8 +45,9 @@ it("opens and closes reset card details when the quota windows are unavailable",
     />
   ));
 
-  const button = await screen.findByRole("button", { name: "Reset cards (2)" });
+  const button = await screen.findByRole("button", { name: /^Reset cards\s*2$/u });
   expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getByText("First card expires in")).toBeVisible();
   fireEvent.click(button);
   const [, undatedCard] = await screen.findAllByText(/^(Expires |Expiry not reported$)/u);
   expect(undatedCard).toHaveTextContent("Expiry not reported");
@@ -54,7 +55,7 @@ it("opens and closes reset card details when the quota windows are unavailable",
   fireEvent.click(button);
   flush();
   expect(button).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByText(/^Expires /u)).not.toBeInTheDocument();
+  expect(screen.queryByText("Expiry not reported")).not.toBeInTheDocument();
 });
 
 it.each([false, true])(
@@ -87,7 +88,7 @@ it.each([false, true])(
     ));
 
     fireEvent.click(await screen.findByRole("button", { name: overflow ? /more.*usage/u : /Test account/u }));
-    const [cards] = await screen.findAllByRole("button", { name: "Reset cards (2)" });
+    const [cards] = await screen.findAllByRole("button", { name: /^Reset cards\s*2$/u });
     if (!cards) throw new Error("Missing reset cards button");
     fireEvent.click(cards);
     expect(await screen.findByText("Expiry not reported")).toBeVisible();
@@ -115,9 +116,9 @@ it.each([
       title="Quota"
     />
   ));
-  fireEvent.click(await screen.findByRole("button", { name: `Reset cards (${available ?? "—"})` }));
+  fireEvent.click(await screen.findByRole("button", { name: /^Reset cards/u }));
   expect(await screen.findByText(message)).toBeVisible();
-  expect(screen.queryByText(/Ask your agent to use a reset card/u)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Ask your agent to use a card/u)).not.toBeInTheDocument();
 });
 
 it("shows the recommended account and sorts dated cards before unknown expiry", async () => {
@@ -138,10 +139,10 @@ it("shows the recommended account and sorts dated cards before unknown expiry", 
       title="Quota"
     />
   ));
-  fireEvent.click(await screen.findByRole("button", { name: "Reset cards (3)" }));
-  expect(await screen.findByText(/Recommended: this account/u)).toBeVisible();
+  fireEvent.click(await screen.findByRole("button", { name: /^Reset cards\s*3$/u }));
+  expect(await screen.findByText(/Reset recommended/u)).toBeVisible();
   const entries = await screen.findAllByText(/^(Expires |Expiry not reported$)/u);
   expect(entries).toHaveLength(3);
   expect(entries[2]).toHaveTextContent("Expiry not reported");
-  expect(screen.getByText(/9Router chooses the card/u)).toBeVisible();
+  expect(screen.getByText(/9Router selects the card/u)).toBeVisible();
 });

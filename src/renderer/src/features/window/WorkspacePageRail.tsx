@@ -112,7 +112,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         serverSettingsShownSection() === "providers" && serverSettingsTarget()?.id === activeServer()?.id;
       return providers ? "providers" : null;
     }
-    return page === "pricing" ? null : page;
+    return page === "pricing" || page === "reset-cards" ? null : page;
   };
   return (
     <PageRail
@@ -137,6 +137,11 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onSchedule={windowPage.openSchedule}
       onTasks={tasksAvailable() ? windowPage.openTasks : undefined}
       onUsage={windowPage.openUsage}
+      onResetCards={(button) => {
+        windowPage.showAgents();
+        const server = activeServer();
+        if (server) usage.openResetCards(server.id, button);
+      }}
       onLibrary={serverHasStorage(activeServer()) ? windowPage.openLibrary : undefined}
       onProviders={openProviders()}
       onCrm={crmRailAction()}

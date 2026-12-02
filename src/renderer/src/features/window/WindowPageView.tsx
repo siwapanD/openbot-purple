@@ -1,12 +1,16 @@
+import { ResetCardOverview } from "@openbot/ui/features/account/ResetCardOverview";
+import { PageHeader } from "@openbot/ui/features/window/PageHeader";
 import { useText } from "@openbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
 import { AgentUsagePanel, CrmPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
+import { usePlanLimitRows } from "../usage/plan-limit-rows";
 import { UsageMachine } from "../usage/UsageMachine";
 import { useUsage } from "../usage/usage-context";
 import { CreditsPage } from "./CreditsPage";
+import { createPageHeaderFrame } from "./page-header-frame";
 import { SettingsPage } from "./SettingsPage";
 import { type SettingsKind, useWindowPage } from "./window-page-context";
 
@@ -14,6 +18,8 @@ export function WindowPageView() {
   const { t } = useText();
   const windowPage = useWindowPage();
   const usage = useUsage();
+  const resetCardRows = usePlanLimitRows();
+  const headerFrame = createPageHeaderFrame();
   const { servers } = useServers();
   const settingsKind = (): SettingsKind | null => {
     const page = windowPage.page();
@@ -50,6 +56,17 @@ export function WindowPageView() {
                 </Loading>
               }
             >
+              <Match when={usage.state.view === "reset-cards"}>
+                <main class="reset-cards-page">
+                  <PageHeader
+                    title={t("account.usage.resetCards.all")}
+                    hostName={hostName(serverId())}
+                    onBack={usage.closeUsage}
+                    frame={headerFrame()}
+                  />
+                  <ResetCardOverview rows={resetCardRows()} />
+                </main>
+              </Match>
               <Match when={usage.state.view === "schedule"}>
                 <SchedulePanel serverId={serverId()} hostName={hostName(serverId())} onBack={usage.closeUsage} />
               </Match>
