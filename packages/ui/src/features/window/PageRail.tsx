@@ -631,60 +631,58 @@ function RailMoreMenu(props: {
   const pinned = (page: PageRailPinnablePage) => props.pinned.includes(page);
   const currentInMenu = () => props.pages.some((page) => page.id === props.current && !pinned(page.id));
   return (
-    <>
-      <DropdownMenu.Root
-        placement="right-start"
-        gutter={10}
-        onOpenChange={changeOpen}
-        getAnchorRect={(element?: HTMLElement) => anchor ?? element?.getBoundingClientRect()}
-      >
-        <MotionTooltip content={t("app.rail.more")} suppressed={open()}>
-          <DropdownMenu.Trigger
-            ref={(element: HTMLElement) => {
-              trigger = element;
-            }}
-            class="window-rail-button"
-            aria-label={t("app.rail.more")}
-            aria-current={currentInMenu() ? "page" : undefined}
-          >
-            <Ellipsis aria-hidden="true" />
-          </DropdownMenu.Trigger>
-        </MotionTooltip>
-        <DropdownMenu.Portal>
-          <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
-            <Show when={props.onResetCards}>
-              <DropdownMenu.Item onSelectAfterClose={() => trigger && props.onResetCards?.(trigger)}>
-                <CalendarClock class="agent-context-icon size-4" aria-hidden="true" />
-                <span>{t("account.usage.resetCards.all")}</span>
-              </DropdownMenu.Item>
-            </Show>
-            <For each={props.pages} keyed={(page) => page.id}>
-              {(page) => (
-                <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
-                  <DropdownMenu.Item
-                    onPointerEnter={() => page().preload?.()}
-                    onFocus={() => page().preload?.()}
-                    onSelectAfterClose={() => trigger && page().open(trigger)}
-                  >
-                    <Dynamic component={page().icon} class="agent-context-icon size-4" aria-hidden="true" />
-                    <span>{page().label}</span>
-                  </DropdownMenu.Item>
-                  <DropdownMenu.CheckboxItem
-                    class="window-rail-more-pin"
-                    closeOnSelect={false}
-                    checked={pinned(page().id)}
-                    onChange={(checked: boolean) => props.onPinChange(page().id, checked)}
-                    aria-label={t("app.rail.pinPage", { name: page().label })}
-                  >
-                    <Pin class="agent-context-icon size-4" aria-hidden="true" />
-                  </DropdownMenu.CheckboxItem>
-                </div>
-              )}
-            </For>
-          </DropdownMenu.Content>
-        </DropdownMenu.Portal>
-      </DropdownMenu.Root>
-    </>
+    <DropdownMenu.Root
+      placement="right-start"
+      gutter={10}
+      onOpenChange={changeOpen}
+      getAnchorRect={(element?: HTMLElement) => anchor ?? element?.getBoundingClientRect()}
+    >
+      <MotionTooltip content={t("app.rail.more")} suppressed={open()}>
+        <DropdownMenu.Trigger
+          ref={(element: HTMLElement) => {
+            trigger = element;
+          }}
+          class="window-rail-button"
+          aria-label={t("app.rail.more")}
+          aria-current={currentInMenu() ? "page" : undefined}
+        >
+          <Ellipsis aria-hidden="true" />
+        </DropdownMenu.Trigger>
+      </MotionTooltip>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
+          <Show when={props.onResetCards}>
+            <DropdownMenu.Item onSelectAfterClose={() => trigger && props.onResetCards?.(trigger)}>
+              <CalendarClock class="agent-context-icon size-4" aria-hidden="true" />
+              <span>{t("account.usage.resetCards.all")}</span>
+            </DropdownMenu.Item>
+          </Show>
+          <For each={props.pages} keyed={(page) => page.id}>
+            {(page) => (
+              <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
+                <DropdownMenu.Item
+                  onPointerEnter={() => page().preload?.()}
+                  onFocus={() => page().preload?.()}
+                  onSelectAfterClose={() => trigger && page().open(trigger)}
+                >
+                  <Dynamic component={page().icon} class="agent-context-icon size-4" aria-hidden="true" />
+                  <span>{page().label}</span>
+                </DropdownMenu.Item>
+                <DropdownMenu.CheckboxItem
+                  class="window-rail-more-pin"
+                  closeOnSelect={false}
+                  checked={pinned(page().id)}
+                  onChange={(checked: boolean) => props.onPinChange(page().id, checked)}
+                  aria-label={t("app.rail.pinPage", { name: page().label })}
+                >
+                  <Pin class="agent-context-icon size-4" aria-hidden="true" />
+                </DropdownMenu.CheckboxItem>
+              </div>
+            )}
+          </For>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }
 
