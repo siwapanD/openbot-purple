@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "הדואר נשאר בשרת הדואר.",
   "email.scope.removeTitle": "להסיר את {address}?",
   "email.scope.removeBody":
-    "OpenBot מפסיק לקרוא את תיבת הדואר הזו. הסוכנים והחברים בשרת הזה מאבדים אליה גישה. הדואר נשאר בשרת הדואר.",
+    "Friday מפסיק לקרוא את תיבת הדואר הזו. הסוכנים והחברים בשרת הזה מאבדים אליה גישה. הדואר נשאר בשרת הדואר.",
   "email.scope.removeConfirm": "הסרת תיבת הדואר",
   "email.aliases.menu": "כינויים",
   "email.aliases.title": "כינויים של {address}",
@@ -162,7 +162,7 @@ export const messages = {
   "email.connect.appPassword": "סיסמת אפליקציה",
   "email.connect.found": "נמצאו הגדרות עבור {provider}.",
   "email.connect.foundServer": "נמצאו הגדרות שרת.",
-  "email.connect.notFound": "OpenBot לא מצא את הגדרות השרת. יש להזין אותן למטה.",
+  "email.connect.notFound": "Friday לא מצא את הגדרות השרת. יש להזין אותן למטה.",
   "email.connect.appPasswordNeeded": "החשבון הזה צריך סיסמת אפליקציה.",
   "email.connect.appPasswordLink": "יצירת סיסמת אפליקציה",
   "email.connect.servers": "הגדרות שרת",

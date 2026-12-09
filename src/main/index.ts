@@ -334,8 +334,10 @@ if (commandLineUserDataDirectory) {
       ),
     ),
   );
+} else {
+  app.setPath("userData", join(app.getPath("appData"), "Friday"));
 }
-app.setName(app.isPackaged ? "OpenBot" : "Friday");
+app.setName("Friday");
 const systemTimezone =
   serverMode || hostedServer || localServerChild
     ? applyServerTimezone(join(app.getPath("userData"), SERVER_TIMEZONE_PREFERENCE_FILE), process.env)
@@ -440,13 +442,17 @@ configureLinuxGpu({
 });
 const windowsGpu = configureWindowsGpu({ ownsInstance: hasSingleInstanceLock });
 const appVariant = readAppVariant(process.env.OPENBOT_APP_VARIANT, app.isPackaged);
-const appIconPath = resolveAppIconPath({
-  variant: appVariant,
-  platform: process.platform,
-  isPackaged: app.isPackaged,
-  resourcesPath: process.resourcesPath,
-  sourceRoot: resolve(__dirname, "../.."),
-});
+const fridayDevelopmentApp =
+  process.platform === "darwin" && !app.isPackaged && app.getPath("exe").includes("/Friday.app/");
+const appIconPath = fridayDevelopmentApp
+  ? resolve(__dirname, "../../build/friday-icon.png")
+  : resolveAppIconPath({
+      variant: appVariant,
+      platform: process.platform,
+      isPackaged: app.isPackaged,
+      resourcesPath: process.resourcesPath,
+      sourceRoot: resolve(__dirname, "../.."),
+    });
 protocol.registerSchemesAsPrivileged([
   {
     scheme: "openbot-app",
@@ -663,7 +669,11 @@ function developmentWorktreeIcon(): NativeImage | null {
   if (developmentIcon !== undefined) return developmentIcon;
   const icon = appVariant === "dev" && !app.isPackaged ? nativeImage.createFromPath(appIconPath) : null;
   developmentIcon =
-    icon && !icon.isEmpty() ? tintDevelopmentIcon(icon, developmentWorktreeColor(resolve(__dirname, "../.."))) : null;
+    icon && !icon.isEmpty()
+      ? fridayDevelopmentApp
+        ? icon
+        : tintDevelopmentIcon(icon, developmentWorktreeColor(resolve(__dirname, "../..")))
+      : null;
   return developmentIcon;
 }
 
@@ -1192,7 +1202,7 @@ function requestDesktopNotificationPermission(
       preference,
       showWelcome: () => {
         if (!Notification.isSupported()) return;
-        showRetainedNotification(new Notification({ title: "OpenBot", body: translate("notification.welcome") }));
+        showRetainedNotification(new Notification({ title: "Friday", body: translate("notification.welcome") }));
       },
     }),
   );

@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "메일은 메일 서버에 그대로 남아 있어요.",
   "email.scope.removeTitle": "{address}을(를) 삭제할까요?",
   "email.scope.removeBody":
-    "OpenBot이 이 메일함을 더 이상 읽지 않아요. 이 서버의 에이전트와 멤버는 접근할 수 없게 돼요. 메일은 메일 서버에 그대로 남아 있어요.",
+    "Friday이 이 메일함을 더 이상 읽지 않아요. 이 서버의 에이전트와 멤버는 접근할 수 없게 돼요. 메일은 메일 서버에 그대로 남아 있어요.",
   "email.scope.removeConfirm": "메일함 삭제",
   "email.aliases.menu": "별칭",
   "email.aliases.title": "{address}의 별칭",
@@ -160,7 +160,7 @@ export const messages = {
   "email.connect.appPassword": "앱 비밀번호",
   "email.connect.found": "{provider} 설정을 찾았어요.",
   "email.connect.foundServer": "서버 설정을 찾았어요.",
-  "email.connect.notFound": "OpenBot이 서버 설정을 찾지 못했어요. 아래에 입력하세요.",
+  "email.connect.notFound": "Friday이 서버 설정을 찾지 못했어요. 아래에 입력하세요.",
   "email.connect.appPasswordNeeded": "이 계정에는 앱 비밀번호가 필요해요.",
   "email.connect.appPasswordLink": "앱 비밀번호 만들기",
   "email.connect.servers": "서버 설정",

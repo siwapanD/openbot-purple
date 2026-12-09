@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "Os e-mails continuam no servidor de e-mail.",
   "email.scope.removeTitle": "Remover {address}?",
   "email.scope.removeBody":
-    "O OpenBot deixa de ler esta caixa de correio. Os agentes e membros deste servidor perdem o acesso. Os e-mails continuam no servidor de e-mail.",
+    "O Friday deixa de ler esta caixa de correio. Os agentes e membros deste servidor perdem o acesso. Os e-mails continuam no servidor de e-mail.",
   "email.scope.removeConfirm": "Remover caixa de correio",
   "email.aliases.menu": "Aliases",
   "email.aliases.title": "Aliases de {address}",
@@ -161,7 +161,7 @@ export const messages = {
   "email.connect.appPassword": "Senha de app",
   "email.connect.found": "Configurações de {provider} encontradas.",
   "email.connect.foundServer": "Configurações do servidor encontradas.",
-  "email.connect.notFound": "O OpenBot não encontrou as configurações do servidor. Digite-as abaixo.",
+  "email.connect.notFound": "O Friday não encontrou as configurações do servidor. Digite-as abaixo.",
   "email.connect.appPasswordNeeded": "Esta conta precisa de uma senha de app.",
   "email.connect.appPasswordLink": "Criar uma senha de app",
   "email.connect.servers": "Configurações do servidor",

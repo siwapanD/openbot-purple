@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "E-postalar posta sunucusunda kalır.",
   "email.scope.removeTitle": "{address} kaldırılsın mı?",
   "email.scope.removeBody":
-    "OpenBot bu posta kutusunu okumayı bırakır. Bu sunucudaki ajanlar ve üyeler erişimi kaybeder. E-postalar posta sunucusunda kalır.",
+    "Friday bu posta kutusunu okumayı bırakır. Bu sunucudaki ajanlar ve üyeler erişimi kaybeder. E-postalar posta sunucusunda kalır.",
   "email.scope.removeConfirm": "Posta kutusunu kaldır",
   "email.aliases.menu": "Takma adlar",
   "email.aliases.title": "{address} takma adları",
@@ -161,7 +161,7 @@ export const messages = {
   "email.connect.appPassword": "Uygulama şifresi",
   "email.connect.found": "{provider} ayarları bulundu.",
   "email.connect.foundServer": "Sunucu ayarları bulundu.",
-  "email.connect.notFound": "OpenBot sunucu ayarlarını bulamadı. Ayarları aşağıya girin.",
+  "email.connect.notFound": "Friday sunucu ayarlarını bulamadı. Ayarları aşağıya girin.",
   "email.connect.appPasswordNeeded": "Bu hesap bir uygulama şifresi gerektiriyor.",
   "email.connect.appPasswordLink": "Uygulama şifresi oluştur",
   "email.connect.servers": "Sunucu ayarları",

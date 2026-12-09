@@ -2,15 +2,15 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld": "Ten serwer nie obsługuje poczty. Zaktualizuj OpenBot na komputerze, na którym działa.",
+  "error.email.serverTooOld": "Ten serwer nie obsługuje poczty. Zaktualizuj Friday na komputerze, na którym działa.",
   "error.email.tooLargeToSend": "Ten e-mail jest za duży, aby wysłać go do tego klienta.",
   "error.email.auth": "Serwer poczty nie akceptuje tej nazwy użytkownika i hasła.",
   "error.email.appPassword":
     "Ten dostawca wymaga hasła aplikacji, a nie zwykłego hasła. Utwórz hasło aplikacji w ustawieniach konta i użyj go tutaj.",
   "error.email.oauthOnly":
-    "Ten dostawca akceptuje tylko własne logowanie, a nie hasło. OpenBot nie może się z nim jeszcze połączyć.",
+    "Ten dostawca akceptuje tylko własne logowanie, a nie hasło. Friday nie może się z nim jeszcze połączyć.",
   "error.email.network":
-    "OpenBot nie może połączyć się z serwerem poczty. Sprawdź nazwę serwera, port i połączenie z internetem.",
+    "Friday nie może połączyć się z serwerem poczty. Sprawdź nazwę serwera, port i połączenie z internetem.",
   "error.email.tls":
     "Serwer poczty nie zapewnił prawidłowego bezpiecznego połączenia. Sprawdź nazwę serwera i ustawienie zabezpieczeń.",
   "error.email.timeout": "Serwer poczty nie odpowiedział na czas. Spróbuj ponownie.",
@@ -18,6 +18,6 @@ export const messages = {
   "error.email.keywords": "Ten serwer poczty nie może przechowywać tagów wiadomości.",
   "error.email.duplicate": "To już istnieje.",
   "error.email.missing": "To już nie istnieje. Wczytaj pocztę ponownie.",
-  "error.email.secretStorage": "OpenBot nie może zapisać hasła poczty na tym komputerze.",
-  "error.email.saveFailed": "OpenBot nie może zapisać ustawień poczty na tym komputerze.",
+  "error.email.secretStorage": "Friday nie może zapisać hasła poczty na tym komputerze.",
+  "error.email.saveFailed": "Friday nie może zapisać ustawień poczty na tym komputerze.",
 } as const satisfies PartialTranslation<typeof source>;

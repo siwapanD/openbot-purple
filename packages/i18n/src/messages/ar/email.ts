@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "يبقى البريد على خادم البريد.",
   "email.scope.removeTitle": "هل تريد إزالة {address}؟",
   "email.scope.removeBody":
-    "يتوقف OpenBot عن قراءة صندوق البريد هذا. يفقد الوكلاء والأعضاء على هذا الخادم الوصول إليه. يبقى البريد على خادم البريد.",
+    "يتوقف Friday عن قراءة صندوق البريد هذا. يفقد الوكلاء والأعضاء على هذا الخادم الوصول إليه. يبقى البريد على خادم البريد.",
   "email.scope.removeConfirm": "إزالة صندوق البريد",
   "email.aliases.menu": "الأسماء البديلة",
   "email.aliases.title": "الأسماء البديلة لـ {address}",
@@ -179,7 +179,7 @@ export const messages = {
   "email.connect.appPassword": "كلمة مرور التطبيق",
   "email.connect.found": "تم العثور على إعدادات {provider}.",
   "email.connect.foundServer": "تم العثور على إعدادات الخادم.",
-  "email.connect.notFound": "لم يعثر OpenBot على إعدادات الخادم. أدخلها أدناه.",
+  "email.connect.notFound": "لم يعثر Friday على إعدادات الخادم. أدخلها أدناه.",
   "email.connect.appPasswordNeeded": "يحتاج هذا الحساب إلى كلمة مرور للتطبيق.",
   "email.connect.appPasswordLink": "إنشاء كلمة مرور للتطبيق",
   "email.connect.servers": "إعدادات الخادم",

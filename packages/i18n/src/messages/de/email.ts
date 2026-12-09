@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "Die E-Mails bleiben auf dem Mailserver.",
   "email.scope.removeTitle": "{address} entfernen?",
   "email.scope.removeBody":
-    "OpenBot liest dieses Postfach nicht mehr. Agenten und Mitglieder auf diesem Server verlieren den Zugriff. Die E-Mails bleiben auf dem Mailserver.",
+    "Friday liest dieses Postfach nicht mehr. Agenten und Mitglieder auf diesem Server verlieren den Zugriff. Die E-Mails bleiben auf dem Mailserver.",
   "email.scope.removeConfirm": "Postfach entfernen",
   "email.aliases.menu": "Aliasse",
   "email.aliases.title": "Aliasse von {address}",
@@ -161,7 +161,7 @@ export const messages = {
   "email.connect.appPassword": "App-Passwort",
   "email.connect.found": "Einstellungen für {provider} gefunden.",
   "email.connect.foundServer": "Servereinstellungen gefunden.",
-  "email.connect.notFound": "OpenBot hat die Servereinstellungen nicht gefunden. Gib sie unten ein.",
+  "email.connect.notFound": "Friday hat die Servereinstellungen nicht gefunden. Gib sie unten ein.",
   "email.connect.appPasswordNeeded": "Dieses Konto braucht ein App-Passwort.",
   "email.connect.appPasswordLink": "App-Passwort erstellen",
   "email.connect.servers": "Servereinstellungen",

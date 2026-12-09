@@ -30,7 +30,7 @@ export const messages = {
   "email.scope.removedHint": "郵件仍保留在郵件伺服器上。",
   "email.scope.removeTitle": "要移除 {address} 嗎？",
   "email.scope.removeBody":
-    "OpenBot 將停止讀取此電子郵件。此伺服器上的智慧體和成員將無法再訪問它。郵件仍保留在郵件伺服器上。",
+    "Friday 將停止讀取此電子郵件。此伺服器上的智慧體和成員將無法再訪問它。郵件仍保留在郵件伺服器上。",
   "email.scope.removeConfirm": "移除電子郵件",
   "email.aliases.menu": "別名",
   "email.aliases.title": "{address} 的別名",
@@ -161,7 +161,7 @@ export const messages = {
   "email.connect.appPassword": "應用專用密碼",
   "email.connect.found": "已找到 {provider} 的設定。",
   "email.connect.foundServer": "已找到伺服器設定。",
-  "email.connect.notFound": "OpenBot 未找到伺服器設定，請在下方輸入。",
+  "email.connect.notFound": "Friday 未找到伺服器設定，請在下方輸入。",
   "email.connect.appPasswordNeeded": "此帳戶需要應用專用密碼。",
   "email.connect.appPasswordLink": "建立應用專用密碼",
   "email.connect.servers": "伺服器設定",

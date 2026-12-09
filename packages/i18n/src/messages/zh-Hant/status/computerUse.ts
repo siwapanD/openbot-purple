@@ -8,9 +8,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "Computer Use 驅動沒有響應。{reason}",
   "status.computerUse.driverStopped": "Computer Use 驅動已停止。",
   "status.computerUse.unsupported": "Computer Use 可在 macOS、Windows 和 Linux 上使用。",
-  "status.computerUse.driverMissing": "該版本的 OpenBot 不包含 Computer Use 驅動。",
+  "status.computerUse.driverMissing": "該版本的 Friday 不包含 Computer Use 驅動。",
   "status.computerUse.inputRefused":
-    "在此桌面上，OpenBot 無法在其他應用中輸入或點選。對於網站上的任務，請讓智慧體使用 OpenBot 瀏覽器。",
+    "在此桌面上，Friday 無法在其他應用中輸入或點選。對於網站上的任務，請讓智慧體使用 Friday 瀏覽器。",
   "status.computerUse.progressActing": "正在操作這台電腦上的應用…",
   "status.computerUse.progressDeciding": "正在決定應用中的下一步…",
 } as const satisfies PartialTranslation<typeof source>;

@@ -4,25 +4,24 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot 無法在 Codex 配置中註冊 MCP 伺服器。請確認 Codex 的 config.toml 有效且可寫，然後重新啟動 OpenBot。",
+    "Friday 無法在 Codex 配置中註冊 MCP 伺服器。請確認 Codex 的 config.toml 有效且可寫，然後重新啟動 Friday。",
   "error.provider.computerUseConfig":
-    "OpenBot 無法在 Codex 配置中註冊 Computer Use。請確認 Codex 的 config.toml 有效且可寫，然後重新啟動 OpenBot。你可以在助手設定中關閉 Computer Use 以便繼續。",
-  "error.provider.codexUnresponsive": "Codex 停止響應，OpenBot 已結束其程序。",
-  "error.provider.acpUnresponsive": "{provider} 未及時響應，OpenBot 已結束其程序。",
-  "error.provider.acpSignInLost": "{provider} 的登入已失效，OpenBot 已結束其程序。請重新發送訊息。",
-  "error.provider.acpRefusedUntilRestart": "{provider} 拒絕了一條訊息，OpenBot 已結束其程序。請重新發送訊息。",
+    "Friday 無法在 Codex 配置中註冊 Computer Use。請確認 Codex 的 config.toml 有效且可寫，然後重新啟動 Friday。你可以在助手設定中關閉 Computer Use 以便繼續。",
+  "error.provider.codexUnresponsive": "Codex 停止響應，Friday 已結束其程序。",
+  "error.provider.acpUnresponsive": "{provider} 未及時響應，Friday 已結束其程序。",
+  "error.provider.acpSignInLost": "{provider} 的登入已失效，Friday 已結束其程序。請重新發送訊息。",
+  "error.provider.acpRefusedUntilRestart": "{provider} 拒絕了一條訊息，Friday 已結束其程序。請重新發送訊息。",
   "error.provider.acpServerLost": "{provider} 的連線已斷開。請重新發送訊息。",
-  "error.provider.acpServerLostEnded": "{provider} 的連線已斷開，OpenBot 已結束其程序。",
+  "error.provider.acpServerLostEnded": "{provider} 的連線已斷開，Friday 已結束其程序。",
   "error.provider.acpSettingsTimedOut": "{provider} 未及時響應。請稍後重試。",
   "error.provider.acpPlanUsedUp": "{provider} 提示你的方案額度已用完。請選擇其他模型，或升級你的 {provider} 方案。",
   "error.provider.acpMcpNotLoaded":
-    "{provider} 沒有載入 OpenBot 的工具，因此此智慧體無法使用這些工具，也無法聯絡隊友。{provider} 的團隊策略可能會阻止本機 MCP 伺服器。請讓團隊管理員允許它們，然後重試。",
+    "{provider} 沒有載入 Friday 的工具，因此此智慧體無法使用這些工具，也無法聯絡隊友。{provider} 的團隊策略可能會阻止本機 MCP 伺服器。請讓團隊管理員允許它們，然後重試。",
   "error.provider.acpToolsNotLoaded":
-    "{provider} 在沒有 OpenBot 工具的情況下處理了這條訊息，因此智慧體無法聯絡隊友、使用瀏覽器或附加檔案。請重試。",
+    "{provider} 在沒有 Friday 工具的情況下處理了這條訊息，因此智慧體無法聯絡隊友、使用瀏覽器或附加檔案。請重試。",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} 無法啟動 MCP 伺服器 {name}，因此回覆已停止。此伺服器位於你自己的 {provider} 設定中，而不在 OpenBot 中。請在那裡移除或修復該伺服器，然後開始新的聊天。",
-  "error.provider.endpointsReadOnly":
-    "已儲存的端點由更新版本的 OpenBot 寫入，或檔案無法讀取。請更新 OpenBot 後再修改。",
+    "{provider} 無法啟動 MCP 伺服器 {name}，因此回覆已停止。此伺服器位於你自己的 {provider} 設定中，而不在 Friday 中。請在那裡移除或修復該伺服器，然後開始新的聊天。",
+  "error.provider.endpointsReadOnly": "已儲存的端點由更新版本的 Friday 寫入，或檔案無法讀取。請更新 Friday 後再修改。",
   "error.provider.endpointNoSecureStorage":
     "該電腦沒有安全儲存，無法儲存 API 金鑰或請求標頭。請移除它們，或改用無需憑據的端點。",
   "error.provider.endpointDuplicate": "已存在使用該供應商 ID 的端點。請先移除它，或改用其他 ID。",
@@ -31,20 +30,20 @@ export const messages = {
     "地址的主機或埠已變更。請重新填寫 API 金鑰與請求標頭，以免把已儲存的憑據傳送到新地址。",
   "error.provider.endpointSecretUnreadable": "該電腦無法讀取已儲存的 API 金鑰與請求標頭。請重新填寫，以免丟失。",
   "error.provider.discoveryTimeout": "{host} 未及時響應。",
-  "error.provider.discoveryUnreachable": "OpenBot 無法連線 {host}。",
+  "error.provider.discoveryUnreachable": "Friday 無法連線 {host}。",
   "error.provider.discoveryRedirect": "{host} 返回了重定向。請填寫伺服器的最終地址。",
   "error.provider.discoveryRefused": "{host} 拒絕了該請求。請檢查 API 金鑰與請求標頭。",
   "error.provider.discoveryHttp": "{host} 返回了 HTTP {status}。",
   "error.provider.discoveryTooLarge": "{host} 的模型清單過大。",
   "error.provider.discoveryInvalid": "{host} 未返回相容 OpenAI 的模型清單。",
   "error.provider.detectionSettingsReadOnly":
-    "檢測設定由更新版本的 OpenBot 寫入，或檔案無法讀取。請更新 OpenBot 後再修改。",
+    "檢測設定由更新版本的 Friday 寫入，或檔案無法讀取。請更新 Friday 後再修改。",
   "error.provider.detectionEntryInvalid": "地址必須是 http:// 或 https:// 開頭且不含密碼的 URL，資料夾必須是絕對路徑。",
   "error.provider.detectionEntriesTooMany": "地址或資料夾數量過多。",
   "error.provider.credentialFileUnreadable": "供應商憑據檔案無法讀取。",
   "error.provider.credentialFileTooLarge": "供應商憑據檔案過大。",
   "error.provider.environmentNameInvalid": "{name} 不是有效的變數名。請使用字母、數字和 _，且不要以數字開頭。",
-  "error.provider.environmentNameReserved": "OpenBot 會為此提供方設定 {name}。請移除此變數。",
+  "error.provider.environmentNameReserved": "Friday 會為此提供方設定 {name}。請移除此變數。",
   "error.provider.environmentNameDuplicate": "{name} 在清單中出現了多次。",
   "error.provider.environmentValueTooLong": "{name} 的值太長。",
   "error.provider.environmentTooMany": "一個提供方最多可以有 {limit} 個變數。",
@@ -70,33 +69,33 @@ export const messages = {
   "error.provider.bunChecksum": "Bun 執行環境校驗和不匹配。",
   "error.provider.bunLicenseChecksum": "Bun 許可證校驗和不匹配。",
   "error.provider.bunxDamaged": "Bun 包管理器啟動器缺失或已損壞。",
-  "error.provider.releaseSourcesUnreachable": "OpenBot 無法連線供應商的發布源。請檢查網路連線後重試。",
+  "error.provider.releaseSourcesUnreachable": "Friday 無法連線供應商的發布源。請檢查網路連線後重試。",
   "error.provider.runtimesUnsupported": "該平台不支援供應商執行環境。",
-  "error.provider.closing": "OpenBot 正在關閉。",
+  "error.provider.closing": "Friday 正在關閉。",
   "error.provider.removeWhileOn": "請先關閉供應商，再移除其下載。",
   "error.provider.removeWhileDownloading": "請等待下載完成，然後再移除。",
   "error.provider.removeIncomplete": "有程式正在使用此 CLI 的檔案。請關閉該程式，然後重試。",
   "error.provider.removeDownloadsFailed": "無法移除 {providers} 的 CLI 下載。",
-  "error.provider.cliOverride": "請在 OpenBot 中更新之前，先移除顯式指定的 CLI 路徑。",
+  "error.provider.cliOverride": "請在 Friday 中更新之前，先移除顯式指定的 CLI 路徑。",
   "error.provider.runtimeUpdateIncomplete": "執行環境更新未完成。",
   "error.provider.downloadHttp": "執行環境下載失敗，HTTP {status}。",
   "error.provider.downloadNoData": "執行環境下載未返回任何資料。",
   "error.provider.downloadStalled": "由於一分鐘內沒有收到資料，下載已停止。請檢查網路連線，然後重試。",
-  "error.provider.downloadUnreachable": "OpenBot 無法下載執行環境檔案。請檢查網路連線，然後重試。",
+  "error.provider.downloadUnreachable": "Friday 無法下載執行環境檔案。請檢查網路連線，然後重試。",
   "error.provider.downloadSize": "執行環境下載的大小異常。",
   "error.provider.downloadIntegrity": "執行環境下載未通過完整性校驗。",
   "error.provider.runtimeReplacing": "另一個實例正在替換該執行環境，無法安裝。",
   "error.provider.runtimeFilesInUse": "有其他程式正在佔用該執行環境的檔案，無法安裝。請關閉它後重試。",
   "error.provider.runtimeInstallFailed":
-    "下載已完成，但 OpenBot 無法安裝這些檔案。防毒軟體或其他程式可能阻止了它們。請重試。",
-  "error.provider.runtimeSetupFailed": "OpenBot 無法完成設定。請重試。",
+    "下載已完成，但 Friday 無法安裝這些檔案。防毒軟體或其他程式可能阻止了它們。請重試。",
+  "error.provider.runtimeSetupFailed": "Friday 無法完成設定。請重試。",
   "error.provider.metadataHttp": "執行環境後設資料下載失敗，HTTP {status}。",
   "error.provider.metadataIntegrity": "執行環境後設資料未通過完整性校驗。",
   "error.provider.diskSpace": "磁碟可用空間不足，無法安裝該供應商。",
   "error.provider.unexpectedVersion": "供應商執行環境返回了異常的版本。",
   "error.provider.metadataNoData": "執行環境後設資料下載未返回任何資料。",
   "error.provider.metadataTooLarge": "執行環境後設資料過大。",
-  "error.provider.requestFailed": "OpenBot 無法下載 {url}。{reason}",
+  "error.provider.requestFailed": "Friday 無法下載 {url}。{reason}",
   "error.provider.installRecordMismatch": "執行環境安裝記錄不匹配。",
   "error.provider.runtimeChecksum": "供應商執行環境校驗和不匹配。",
   "error.provider.codexReleaseShape": "Codex 發布包的結構異常。",
@@ -135,24 +134,24 @@ export const messages = {
   "error.provider.noModel": "所選供應商沒有可用模型。",
   "error.provider.noModelNamed": "{provider} 沒有可用模型。",
   "error.provider.acpModelsNotLoaded": "{provider} 無法載入其模型。請重新發送訊息。",
-  "error.provider.acpNoModels": "ACP CLI 未公佈任何 ACP 模型。OpenBot 不會猜測備用模型。",
+  "error.provider.acpNoModels": "ACP CLI 未公佈任何 ACP 模型。Friday 不會猜測備用模型。",
   "error.provider.endpointRemoveBusy": "請等待目前對話與佇列結束，再移除該端點。",
-  "error.provider.codexOutdated": "Codex CLI {version} 版本過低。OpenBot 需要 0.156.0 或更高版本。",
+  "error.provider.codexOutdated": "Codex CLI {version} 版本過低。Friday 需要 0.156.0 或更高版本。",
   "error.provider.codexNotStarted": "找到了 Codex CLI，但無法啟動。",
   "error.provider.codexNotStartedHint": "找到了 Codex CLI，但無法啟動。請在新終端中執行 `codex --version`。",
-  "error.provider.codexManagedNotStarted": "ChatGPT 已下載，但無法啟動。請在 OpenBot 中重新下載。",
-  "error.provider.codexMissing": "ChatGPT 尚未下載。請在 OpenBot 中下載後繼續。",
-  "error.provider.claudeOutdated": "Claude Code {version} 版本過低。OpenBot 需要 2.1.232 或更高版本。",
+  "error.provider.codexManagedNotStarted": "ChatGPT 已下載，但無法啟動。請在 Friday 中重新下載。",
+  "error.provider.codexMissing": "ChatGPT 尚未下載。請在 Friday 中下載後繼續。",
+  "error.provider.claudeOutdated": "Claude Code {version} 版本過低。Friday 需要 2.1.232 或更高版本。",
   "error.provider.claudeNotStarted": "找到了 Claude CLI，但無法啟動。",
   "error.provider.claudeNotStartedHint": "找到了 Claude CLI，但無法啟動。請在新終端中執行 `claude --version`。",
-  "error.provider.claudeManagedNotStarted": "Claude 已下載，但無法啟動。請在 OpenBot 中重新下載。",
-  "error.provider.claudeMissing": "Claude 尚未下載。請在 OpenBot 中下載後繼續。",
-  "error.provider.grokOutdated": "Grok CLI {version} 版本過低。OpenBot 需要 1.0.5 或更高版本。",
+  "error.provider.claudeManagedNotStarted": "Claude 已下載，但無法啟動。請在 Friday 中重新下載。",
+  "error.provider.claudeMissing": "Claude 尚未下載。請在 Friday 中下載後繼續。",
+  "error.provider.grokOutdated": "Grok CLI {version} 版本過低。Friday 需要 1.0.5 或更高版本。",
   "error.provider.grokNotStarted": "找到了 Grok CLI，但無法啟動。",
   "error.provider.grokNotStartedHint": "找到了 Grok CLI，但無法啟動。請在新終端中執行 `grok --version`。",
-  "error.provider.grokMissing": "Grok 尚未下載。請在 OpenBot 中下載後繼續。",
+  "error.provider.grokMissing": "Grok 尚未下載。請在 Friday 中下載後繼續。",
   "error.provider.opencodeNotStarted": "OpenCode 無法啟動。請在終端中執行 `opencode --version`。",
-  "error.provider.opencodeMissing": "OpenCode 尚未下載。請在 OpenBot 中下載後繼續。",
+  "error.provider.opencodeMissing": "OpenCode 尚未下載。請在 Friday 中下載後繼續。",
   "error.provider.codexVersionUnreadable": "無法讀取 Codex CLI 版本。",
   "error.provider.claudeVersionUnreadable": "無法讀取 Claude CLI 版本。",
   "error.provider.grokVersionUnreadable": "無法讀取 Grok CLI 版本。",
@@ -160,21 +159,21 @@ export const messages = {
   "error.provider.bunVersionUnreadable": "無法讀取 Bun 執行環境版本。",
   "error.provider.connectBeforeProfile": "生成資料前請先連線所選供應商。",
   "error.provider.cliNotReady": "{provider} CLI 尚未就緒或未登入。",
-  "error.provider.cliTimedOut": "{provider} 未及時響應，電腦可能正忙。OpenBot 將重試。",
+  "error.provider.cliTimedOut": "{provider} 未及時響應，電腦可能正忙。Friday 將重試。",
   "error.provider.cliTimedOutRefresh": "{provider} 未及時響應，電腦可能正忙。請重新整理供應商以重試。",
   "error.provider.stoppedBeforeStart": "{provider} 在此訊息開始前停止了。請重新發送此訊息。",
   "error.provider.sessionStartTimedOut":
-    "{provider} 未能及時開啟新對話，因此此訊息沒有開始。請在執行 OpenBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
+    "{provider} 未能及時開啟新對話，因此此訊息沒有開始。請在執行 Friday 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
   "error.provider.sessionResumeTimedOut":
-    "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請在執行 OpenBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
+    "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請在執行 Friday 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
   "error.provider.acpSessionOpenTimedOut": "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請重新發送此訊息。",
-  "error.provider.serviceUnreachable": "{provider} 無法連線到其服務。請檢查網路連線。OpenBot 將重試。",
+  "error.provider.serviceUnreachable": "{provider} 無法連線到其服務。請檢查網路連線。Friday 將重試。",
   "error.provider.serviceUnreachableRefresh": "{provider} 無法連線到其服務。請檢查網路連線，然後重新整理供應商。",
   "error.provider.acpStartTimedOut": "{provider} 未在 {seconds} 秒內完成啟動，電腦可能正忙。",
   "error.provider.acpModelsTimedOut": "{provider} 未在 {seconds} 秒內列出模型，電腦可能正忙。",
-  "error.provider.startStopped": "{provider} 連續多次啟動失敗，OpenBot 已停止嘗試。請重新整理供應商以重試。",
+  "error.provider.startStopped": "{provider} 連續多次啟動失敗，Friday 已停止嘗試。請重新整理供應商以重試。",
   "error.provider.startPaused":
-    "{provider} 連續多次啟動失敗。OpenBot 會在下一條訊息或自動化任務時再試。要立即重試，請重新整理供應商。",
+    "{provider} 連續多次啟動失敗。Friday 會在下一條訊息或自動化任務時再試。要立即重試，請重新整理供應商。",
   "error.provider.tempDiskSpace": "{provider} 啟動至少需要 1 GB 可用磁碟空間。請清理空間後重新整理供應商。",
   "error.provider.noCodeSignIn": "{provider} 不支援用驗證碼登入。",
   "error.provider.codeLoginNoLink": "供應商沒有顯示登入連結，請重試。",
@@ -184,16 +183,16 @@ export const messages = {
   "error.provider.codeLoginRefused": "供應商未接受該驗證碼，請重新開始登入。",
   "error.provider.codeLoginUnsupported": "該伺服器不支援用貼上驗證碼的方式登入。請在伺服器電腦的瀏覽器中登入。",
   "error.provider.claudeLoginNotSaved":
-    "Claude 無法在 Mac 上儲存登入資訊。請重新啟動執行 OpenBot 的 Mac，然後重新連線 Claude。",
+    "Claude 無法在 Mac 上儲存登入資訊。請重新啟動執行 Friday 的 Mac，然後重新連線 Claude。",
   "error.provider.cliBusyRetry": "{provider} CLI 正在處理對話，請等它結束後重試。",
   "error.provider.cliSigningIn": "{provider} CLI 正在登入，請完成或取消登入後再更新。",
   "error.provider.cliBusyUpdate": "{provider} CLI 正在處理對話，請等它結束後再更新。",
-  "error.provider.cliSelectFailed": "OpenBot 無法選擇已安裝的託管 CLI。",
+  "error.provider.cliSelectFailed": "Friday 無法選擇已安裝的託管 CLI。",
   "error.provider.noAuthenticatedAccount": "{provider} 未返回已驗證的帳號。",
   "error.provider.codexModelProvider":
     "此電腦上的 Codex 使用其他模型提供方，該提供方不使用 ChatGPT 登入或 OpenAI API 金鑰。ChatGPT 智慧體現在可以使用該提供方。要使用你的 ChatGPT 帳號，請將 Codex 的模型提供方改回 OpenAI。",
   "error.provider.signInExpired": "你的 {provider} 登入已過期，請重新登入以繼續。",
-  "error.provider.cliActivateFailed": "OpenBot 無法啟用託管的 CLI。",
+  "error.provider.cliActivateFailed": "Friday 無法啟用託管的 CLI。",
   "error.provider.noMainlandChinaSignIn": "{provider} 沒有中國大陸的登入方式。",
   "error.provider.cliNewVersionNotStarted": "新版本未能啟動。",
   "error.provider.cliBusyReconnect": "{provider} CLI 正在處理對話，請等它結束後再重新連線。",
@@ -221,12 +220,12 @@ export const messages = {
   "error.provider.opencodeKeyRefused":
     "OpenCode Go 拒絕了你儲存的 API 金鑰。金鑰可能已過期。請在 OpenCode Console 中建立新金鑰，貼上到 OpenCode 設定中，然後重試。",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode 沒有使用你在 OpenBot 中儲存的金鑰，而是使用了 OpenCode 自己儲存的另一個 OpenCode Go 金鑰，OpenCode Go 拒絕了該金鑰。要刪除該金鑰，請在執行該代理的電腦上的終端中執行 `opencode auth logout opencode-go`，然後選擇該金鑰。之後再試一次。",
+    "OpenCode 沒有使用你在 Friday 中儲存的金鑰，而是使用了 OpenCode 自己儲存的另一個 OpenCode Go 金鑰，OpenCode Go 拒絕了該金鑰。要刪除該金鑰，請在執行該代理的電腦上的終端中執行 `opencode auth logout opencode-go`，然後選擇該金鑰。之後再試一次。",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go 拒絕了該請求。新的 API 金鑰無法解決此問題。你的 OpenCode Go 方案可能未啟用，或者 OpenCode Go 可能遮蔽了你的網路：某些服務會遮蔽 VPN、代理或某些國家/地區。請在 OpenCode Console 中確認方案已啟用，或關閉 VPN，然後重試。你也可以選擇其他模型。",
   "error.provider.opencodeServiceFailure":
     "由於本機服務故障，OpenCode 無法完成本輪對話。請重試；若錯誤持續，請在設定中重新連線 OpenCode。",
-  "error.provider.opencodeStillStarting": "OpenCode 未能及時完成載入。OpenBot 會再試一次。",
+  "error.provider.opencodeStillStarting": "OpenCode 未能及時完成載入。Friday 會再試一次。",
   "error.provider.opencodeRateLimited":
     "由於觸發速率限制，模型供應商拒絕了該請求。請等待幾分鐘或改用其他模型後重試。\n{detail}",
   "error.provider.opencodeBilling":
@@ -234,11 +233,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "OpenCode 的模型供應商報告上傳請求無效。請改用其他模型繼續；重新建立自動化任務前請先檢查已儲存的自動化任務。\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "該模型無法讀取該對話中的檔案或圖片。OpenBot 已使用聊天記錄開始新的 OpenCode 會話。請去掉檔案後重新發送訊息，或選擇能讀取檔案的模型。如果你將此模型新增到了自定義供應商，請在其設定的「接受」中取消勾選「圖片」。",
+    "該模型無法讀取該對話中的檔案或圖片。Friday 已使用聊天記錄開始新的 OpenCode 會話。請去掉檔案後重新發送訊息，或選擇能讀取檔案的模型。如果你將此模型新增到了自定義供應商，請在其設定的「接受」中取消勾選「圖片」。",
   "error.provider.opencodeOutOfMemory":
-    "模型伺服器的記憶體不足以處理此聊天。請開始新的聊天，或以更小的上下文長度載入模型，並在 OpenBot 中該模型提供方的設定裡填寫相同的視窗。",
+    "模型伺服器的記憶體不足以處理此聊天。請開始新的聊天，或以更小的上下文長度載入模型，並在 Friday 中該模型提供方的設定裡填寫相同的視窗。",
   "error.provider.opencodeContextTooSmall":
-    "此聊天超出了模型的上下文視窗。請在 Ollama 或 LM Studio 中以更大的上下文長度載入模型，並在 OpenBot 中該模型提供方的設定裡填寫相同的視窗。或者選擇更大的模型。",
+    "此聊天超出了模型的上下文視窗。請在 Ollama 或 LM Studio 中以更大的上下文長度載入模型，並在 Friday 中該模型提供方的設定裡填寫相同的視窗。或者選擇更大的模型。",
   "error.provider.opencodeFreeLimit":
     "OpenCode 免費模型已達到使用上限。所有免費模型共用這一上限。要繼續，請在 OpenCode 設定中貼上 OpenCode Go 金鑰，或選擇其他供應商的模型。",
   "error.provider.opencodeProviderFailed":
@@ -254,15 +253,14 @@ export const messages = {
   "error.provider.opencodeModelNotServed": "模型供應商目前不向你的帳號提供此模型。請選擇其他模型，然後重新發送訊息。",
   "error.provider.opencodeSafetyBlocked":
     "模型供應商因其安全規則攔截了此訊息。請換一種說法重新發送你的請求。如果後續訊息也被攔截，請開始新的聊天或選擇其他模型。",
-  "error.provider.opencodeNetwork":
-    "OpenCode 無法連線模型供應商。請檢查執行 OpenBot 的電腦的網路連線後重試。\n{detail}",
+  "error.provider.opencodeNetwork": "OpenCode 無法連線模型供應商。請檢查執行 Friday 的電腦的網路連線後重試。\n{detail}",
   "error.provider.codexStateBusy": "ChatGPT 仍在為上一次啟動準備本機歷史記錄。請等幾分鐘，然後重試。",
   "error.provider.codexWorkspaceMissing":
     "{provider} 不接受你選擇的工作區。請重新登入，並選擇你的個人帳戶或其他工作區。",
   "error.provider.codexThreadInUse":
     "另一個 Codex 應用（例如 Codex 桌面應用、Codex CLI 或 IDE 擴充功能）開啟了此聊天。同一時間只有一個應用可以寫入 Codex 聊天。請在該應用中關閉此聊天，然後重新發送訊息。",
   "error.provider.realtimeLimitZero":
-    "由於 OpenBot 的即時 CPU 限制為 0，Linux 停止了該提供方。此限制來自你的系統。請安裝並啟動 rtkit（`rtkit-daemon`），執行 `systemctl --user restart xdg-desktop-portal`，然後重新啟動 OpenBot。缺少 rtkit 時，僅重新啟動 xdg-desktop-portal 沒有作用。",
+    "由於 Friday 的即時 CPU 限制為 0，Linux 停止了該提供方。此限制來自你的系統。請安裝並啟動 rtkit（`rtkit-daemon`），執行 `systemctl --user restart xdg-desktop-portal`，然後重新啟動 Friday。缺少 rtkit 時，僅重新啟動 xdg-desktop-portal 沒有作用。",
   "error.provider.cpuUnsupported": "這台電腦的處理器無法執行此供應商。請使用其他供應商。",
   "error.provider.largeMemoryPages":
     "此供應商無法在這個 Linux 核心上執行，因為該核心使用大於 4 KiB 的記憶體頁（例如 Raspberry Pi 5 或 Asahi Linux）。請使用 4 KiB 頁的核心，或使用其他供應商。",
@@ -287,19 +285,19 @@ export const messages = {
   "error.provider.channelNoAnswer":
     "{provider} 結束本輪對話時沒有給出回答。請在頻道中點選「繼續」再次執行任務，或點選「重新分配」將它交給其他成員。",
   "error.provider.acpProcessStopped": "{provider} 在回答前停止了。請重新發送訊息。",
-  "error.provider.chatgptPageFailed": "OpenBot 無法開啟 ChatGPT 連線頁面。",
+  "error.provider.chatgptPageFailed": "Friday 無法開啟 ChatGPT 連線頁面。",
   "error.provider.noneReady": "沒有可用的助手供應商。",
   "error.provider.claudeTurnActive": "請等待目前 Claude 對話結束，再重新整理其上下文。",
   "error.provider.codexLoginRequired": "Codex 需要 ChatGPT 訂閱登入。請執行 `codex login`。",
-  "error.provider.cliUpdateFailed": "OpenBot 無法更新 {provider} CLI。{reason}",
+  "error.provider.cliUpdateFailed": "Friday 無法更新 {provider} CLI。{reason}",
   "error.provider.tryAgain": "請重試。",
   "error.provider.noAgentProcess": "{provider} 沒有為該助手執行程序。",
   "error.provider.stoppedBeforeAgentProcess": "{provider} 在助手程序啟動前就已停止。",
   "error.provider.archiveUnreadable": "執行環境壓縮檔無法讀取，或使用了不支援的格式。",
-  "error.provider.antigravityMissing": "Gemini 尚未下載。請在 OpenBot 中下載後繼續。",
+  "error.provider.antigravityMissing": "Gemini 尚未下載。請在 Friday 中下載後繼續。",
   "error.provider.antigravityNotStarted": "找到了 Gemini 伺服器，但無法讀取其版本。",
   "error.provider.antigravityOverrideInvalid":
-    "OPENBOT_ANTIGRAVITY_PATH 中的 Gemini 伺服器不存在或不可執行。請更正路徑或刪除該變數，然後重新啟動 OpenBot。",
+    "OPENBOT_ANTIGRAVITY_PATH 中的 Gemini 伺服器不存在或不可執行。請更正路徑或刪除該變數，然後重新啟動 Friday。",
   "error.provider.antigravityVersionUnreadable": "無法讀取 Gemini 伺服器版本。",
   "error.provider.antigravitySignIn": "請使用 Google 帳號登入以使用 Gemini。",
   "error.provider.antigravityModelAtCapacity":
@@ -320,11 +318,11 @@ export const messages = {
     "Gemini 拒絕了此請求。請改用其他模型，然後重新發送訊息。如果仍然失敗，請開始新對話。\n{detail}",
   "error.provider.antigravityNetwork": "Gemini 與 Google 的連線已斷開。請重新發送訊息。({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini 拒絕了此請求，但沒有給出原因。聊天記錄中的某一項可能導致這種情況，例如智慧體開啟的圖片。OpenBot 已帶著聊天記錄開啟新的 Gemini 會話，請重試。如果仍然報錯，請換一個模型。",
+    "Gemini 拒絕了此請求，但沒有給出原因。聊天記錄中的某一項可能導致這種情況，例如智慧體開啟的圖片。Friday 已帶著聊天記錄開啟新的 Gemini 會話，請重試。如果仍然報錯，請換一個模型。",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini 無法讀取此聊天的已儲存記錄。OpenBot 已帶著聊天記錄開啟新的 Gemini 會話。請重新發送你的訊息。",
+    "Gemini 無法讀取此聊天的已儲存記錄。Friday 已帶著聊天記錄開啟新的 Gemini 會話。請重新發送你的訊息。",
   "error.provider.acpTurnStuck":
-    "{provider} 沒有結束上一輪，因此沒有接受這條訊息。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話。請重新發送你的訊息。",
+    "{provider} 沒有結束上一輪，因此沒有接受這條訊息。Friday 已帶著聊天記錄開啟新的 {provider} 會話。請重新發送你的訊息。",
   "error.provider.antigravityLicenseRefused":
     "Google 表示你的帳戶沒有使用該模型的許可。請改用其他模型，然後重新發送訊息。\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -339,7 +337,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Cursor 壓縮檔中包含異常檔案。",
   "error.provider.cursorChecksum": "Cursor 執行環境校驗和不匹配。",
   "error.provider.cursorReleaseShape": "Cursor 發布包的結構異常。",
-  "error.provider.cursorMissing": "Cursor 尚未下載。請在 OpenBot 中下載後繼續。",
+  "error.provider.cursorMissing": "Cursor 尚未下載。請在 Friday 中下載後繼續。",
   "error.provider.cursorNotStarted": "找到了 Cursor 助手，但無法讀取其版本。",
   "error.provider.cursorVersionUnreadable": "無法讀取 Cursor 助手版本。",
   "error.provider.cursorSignIn": "請使用 Cursor 登入，或設定 CURSOR_API_KEY 以使用 Cursor。",
@@ -353,16 +351,16 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Cline 包與執行環境目錄不匹配。",
   "error.provider.clineChecksum": "Cline 執行環境校驗和不匹配。",
   "error.provider.clineLicenseChecksum": "Cline 許可證校驗和不匹配。",
-  "error.provider.clineMissing": "Cline 尚未下載。請在 OpenBot 中下載後繼續。",
-  "error.provider.clineOutdated": "Cline CLI {version} 版本過低。OpenBot 需要 3.0.68 或更高版本。",
+  "error.provider.clineMissing": "Cline 尚未下載。請在 Friday 中下載後繼續。",
+  "error.provider.clineOutdated": "Cline CLI {version} 版本過低。Friday 需要 3.0.68 或更高版本。",
   "error.provider.clineNotStarted": "Cline 無法啟動。請在終端中執行 `cline --version`。",
   "error.provider.clineVersionUnreadable": "無法讀取 Cline CLI 版本。",
   "error.provider.clineSignIn": "請使用 Cline 登入，或設定 CLINE_API_KEY 以使用 Cline。",
   "error.provider.kimiArchivePath": "Kimi 壓縮檔中包含異常的路徑。",
   "error.provider.kimiChecksum": "Kimi 執行環境校驗和不匹配。",
   "error.provider.kimiLicenseChecksum": "Kimi 許可證校驗和不匹配。",
-  "error.provider.kimiMissing": "Kimi 尚未下載。請在 OpenBot 中下載後繼續。",
-  "error.provider.kimiOutdated": "Kimi CLI {version} 版本過低。OpenBot 需要 1.52.0 或更高版本。",
+  "error.provider.kimiMissing": "Kimi 尚未下載。請在 Friday 中下載後繼續。",
+  "error.provider.kimiOutdated": "Kimi CLI {version} 版本過低。Friday 需要 1.52.0 或更高版本。",
   "error.provider.kimiNotStarted": "Kimi 無法啟動。請在終端中執行 `kimi --version`。",
   "error.provider.kimiVersionUnreadable": "無法讀取 Kimi CLI 版本。",
   "error.provider.kimiSignIn": "請使用 Kimi Code 登入以使用 Kimi。",
@@ -378,7 +376,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "模型供應商返回了錯誤，因此 Hermes 未能完成本輪。請按下方供應商的訊息操作，或為此智慧體改用其他模型，然後重新發送訊息。\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes 在開始前拒絕了這條訊息。請重新發送。如果 Hermes 拒絕每條訊息，請在執行此智慧體的電腦上重新啟動 OpenBot。",
+    "Hermes 在開始前拒絕了這條訊息。請重新發送。如果 Hermes 拒絕每條訊息，請在執行此智慧體的電腦上重新啟動 Friday。",
   "error.provider.hermesConnectionLost":
     "Hermes 在處理這條訊息時連線斷開，因此不知道工作是否已完成。重新發送訊息前，請先檢查智慧體做了什麼。",
   "error.provider.copilotThinkingRejected":
@@ -386,7 +384,7 @@ export const messages = {
   "error.provider.copilotAnswerIncomplete": "模型在完成回答前停止了。請重新發送訊息，或為此 Agent 選擇其他模型。",
   "error.provider.usageLimitReached": "該帳號已達到用量上限。",
   "error.provider.claudeContextFull":
-    "此聊天對 Claude 來說已經太長。OpenBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
+    "此聊天對 Claude 來說已經太長。Friday 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
   "error.provider.claudeApiKeyNoCredit":
     "該 Anthropic API 金鑰沒有 API 額度。Claude 方案不支付使用 API 金鑰的請求。請在 Anthropic Console 中儲值，或在設定中登入 Claude，並在智慧體的模型選單中選擇 Claude 帳號。",
   "error.provider.claudeAccountNoCredit":
@@ -396,13 +394,13 @@ export const messages = {
   "error.provider.claudeServiceBlocked":
     "Claude 服務攔截了這個請求。這通常是 Claude 方面的短暫問題，不是你的帳號問題。請過幾分鐘再發送一次訊息。",
   "error.provider.foreignReasoning":
-    "此前的推理內容由另一個帳號或 API 金鑰接收，因此 {provider} 未接受它。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "此前的推理內容由另一個帳號或 API 金鑰接收，因此 {provider} 未接受它。Friday 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.blankHistoryText":
-    "已儲存的歷史記錄中有一條空訊息，因此模型未接受此聊天。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "已儲存的歷史記錄中有一條空訊息，因此模型未接受此聊天。Friday 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.codexHistoryItemMissing":
-    "Codex 儲存的歷史記錄中缺少一項內容，因此無法繼續此聊天。OpenBot 已帶著聊天記錄開啟新的 Codex 會話，請重試。",
+    "Codex 儲存的歷史記錄中缺少一項內容，因此無法繼續此聊天。Friday 已帶著聊天記錄開啟新的 Codex 會話，請重試。",
   "error.provider.codexRequestRefused":
-    "{provider} 拒絕了此聊天的請求，但沒有給出原因。在包含大量圖片的長聊天中可能出現這種情況。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "{provider} 拒絕了此聊天的請求，但沒有給出原因。在包含大量圖片的長聊天中可能出現這種情況。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.codexSafetyBlocked":
     "{provider} 因其安全規則攔截了此訊息：{reason} 智慧體現在看不到此訊息，因此它不會阻止你後續的訊息。請換一種說法重新發送你的請求。",
   "error.provider.codexSafetyBlockedKept":
@@ -412,37 +410,37 @@ export const messages = {
   "error.provider.claudeSafetyBlockedKept":
     "{provider} 因其安全規則攔截了此訊息。如果 {provider} 也攔截你後續的訊息，請開始新對話。",
   "error.provider.codexAudioRefused":
-    "此模型無法收聽音訊，因此未接受此聊天中的聲音。OpenBot 已使用聊天記錄開始新的 Codex 會話。要繼續，請重新發送你的請求，並讓智慧體在不使用聲音的情況下工作。要檢查聲音，請在智慧體的模型選單中選擇一個可以收聽音訊的模型。",
+    "此模型無法收聽音訊，因此未接受此聊天中的聲音。Friday 已使用聊天記錄開始新的 Codex 會話。要繼續，請重新發送你的請求，並讓智慧體在不使用聲音的情況下工作。要檢查聲音，請在智慧體的模型選單中選擇一個可以收聽音訊的模型。",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex 無法載入你的 ChatGPT 帳戶設定，因此助手已停止。請重試。如果它再次停止，請在「伺服器設定 → 供應商」中為 ChatGPT 選擇「重新連線」。",
   "error.provider.imageTooSmall":
-    "圖片太小，模型未接受此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "圖片太小，模型未接受此聊天中的一張圖片。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageTooLarge":
-    "圖片太大，模型未接受此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "圖片太大，模型未接受此聊天中的一張圖片。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageCountLimit":
-    "此聊天中的圖片太多，模型未接受此聊天。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "此聊天中的圖片太多，模型未接受此聊天。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageCountLimitRepeated":
     "此聊天中的圖片太多，模型再次未接受此聊天。一個任務開啟的圖片超過此模型接受的數量，因此新會話也無法解決。請選擇「新對話」，並讓智慧體在每一步開啟更少的圖片，或者選擇一個可以接受更多圖片的模型。",
   "error.provider.imageUnreadable":
-    "模型無法讀取此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。如果你傳送了圖片，請換一張圖片。",
+    "模型無法讀取此聊天中的一張圖片。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。如果你傳送了圖片，請換一張圖片。",
   "error.provider.requestTooLarge":
-    "此聊天太大，無法傳送給模型。這通常是聊天中的圖片導致的。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "此聊天太大，無法傳送給模型。這通常是聊天中的圖片導致的。Friday 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.opencodeSessionRejected":
-    "OpenCode 拒絕了這次請求，但沒有給出原因。長對話或更換模型之後可能出現這種情況。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請換一個模型或調低推理強度。",
+    "OpenCode 拒絕了這次請求，但沒有給出原因。長對話或更換模型之後可能出現這種情況。Friday 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請換一個模型或調低推理強度。",
   "error.provider.opencodeInputRefused":
-    "模型拒絕了這個聊天的內容，但沒有給出原因。聊天中的檔案（例如 PDF 或圖片）可能導致這種情況。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話。請去掉該檔案後重新發送訊息，或換一個模型。",
+    "模型拒絕了這個聊天的內容，但沒有給出原因。聊天中的檔案（例如 PDF 或圖片）可能導致這種情況。Friday 已帶著聊天記錄開啟新的 OpenCode 會話。請去掉該檔案後重新發送訊息，或換一個模型。",
   "error.provider.opencodeCompactionFailed":
-    "模型無法總結這段長對話，因此無法在上下文視窗中騰出空間。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請選擇更強的模型。",
+    "模型無法總結這段長對話，因此無法在上下文視窗中騰出空間。Friday 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請選擇更強的模型。",
   "error.provider.museMcpStartupFault":
-    "Muse 無法啟動某個 MCP 伺服器，並在本次會話中停用了 MCP。OpenBot 已帶著聊天記錄開啟新的 Muse 會話，請重試。如果仍然報錯，請關閉 Computer Use，或對該助手關閉啟動失敗的 MCP 伺服器。",
+    "Muse 無法啟動某個 MCP 伺服器，並在本次會話中停用了 MCP。Friday 已帶著聊天記錄開啟新的 Muse 會話，請重試。如果仍然報錯，請關閉 Computer Use，或對該助手關閉啟動失敗的 MCP 伺服器。",
   "error.provider.claudeSessionMissing":
-    "Claude Code 找不到此聊天已儲存的會話。OpenBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
+    "Claude Code 找不到此聊天已儲存的會話。Friday 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
   "error.provider.opencodeSessionMissing":
-    "OpenCode 找不到此聊天已儲存的會話。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。",
+    "OpenCode 找不到此聊天已儲存的會話。Friday 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。",
   "error.provider.sessionTurnLimit":
-    "模型服務在一個會話中只允許固定的輪數，此聊天已達到上限。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "模型服務在一個會話中只允許固定的輪數，此聊天已達到上限。Friday 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.grokSignIn": "請執行 `grok login`，或設定 XAI_API_KEY 以使用 Grok。",
-  "error.provider.acpSignInNoStart": "供應商沒有啟動，所以無法開始登入。請重試，或重新啟動 OpenBot。",
+  "error.provider.acpSignInNoStart": "供應商沒有啟動，所以無法開始登入。請重試，或重新啟動 Friday。",
   "error.provider.acpSignInTimedOut": "登入超時。",
   "error.provider.acpSignInStopped": "登入在完成之前就停止了。",
   "error.provider.geminiNoBrowserUseCode":
@@ -453,7 +451,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "登入未完成。",
   "error.provider.acpSignInFailedReason": "登入未完成：{reason}",
   "error.provider.acpSignInNetwork":
-    "登入時無法連線到提供方的伺服器。請檢查執行 OpenBot 的電腦的網路連線和 DNS 設定，然後重試。",
+    "登入時無法連線到提供方的伺服器。請檢查執行 Friday 的電腦的網路連線和 DNS 設定，然後重試。",
   "error.provider.acpSignOutFailed": "登出未完成。",
   "error.provider.acpSignOutFailedReason": "登出未完成：{reason}",
   "error.provider.acpSignInMethodMissing": "該供應商在這台電腦上不提供該登入方式。請更新供應商後重試。",
@@ -466,7 +464,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini 無法開啟此帳號的設定檔案，因此無法登入。請移除此帳號，然後重新新增。",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini 無法開啟此電腦上的設定檔案，因此無法登入。請退出其他使用 Gemini 的應用，然後退出並重新開啟 OpenBot。",
+    "Gemini 無法開啟此電腦上的設定檔案，因此無法登入。請退出其他使用 Gemini 的應用，然後退出並重新開啟 Friday。",
   "error.provider.geminiVerificationRequired":
     "Gemini 回答前，Google 需要驗證你的帳號。在瀏覽器中驗證你的 Google 帳號，然後重新發送訊息。",
   "error.provider.keyProviderRefused": "{provider} 拒絕了已儲存的 API 金鑰。請在設定中更換或移除該金鑰，然後重試。",
@@ -476,7 +474,7 @@ export const messages = {
   "error.provider.modelServiceRefused": "模型服務拒絕了該請求。請選擇其他模型，或在該服務中檢查你對此模型的存取權限。",
   "error.provider.modelServiceRefusedReason":
     "模型服務拒絕了該請求：{reason}。請選擇其他模型，或在該服務中檢查你對此模型的存取權限。",
-  "error.provider.messageTooLarge": "由於 {provider} 傳送了大於 {limit} MB 的訊息，OpenBot 已將其停止。",
+  "error.provider.messageTooLarge": "由於 {provider} 傳送了大於 {limit} MB 的訊息，Friday 已將其停止。",
   "error.provider.customAgentIdInvalid": "助手 ID 只能包含小寫字母、數字或 `-`，且不能與內建供應商的 ID 相同。",
   "error.provider.customAgentEnvInvalid":
     "變數名只能包含字母、數字或 `_`，且不能以數字開頭。每個名稱只用一次，最多 16 個。",
@@ -484,32 +482,32 @@ export const messages = {
   "error.provider.customAgentCommandInvalid": "命令必須是完整路徑、以 ~/ 開頭的路徑，或不含空格的命令名。",
   "error.provider.customAgentArgsInvalid": "引數中不能包含換行。最多使用 32 個引數。",
   "error.provider.customAgentWindowsScript": ".cmd 或 .bat 命令的引數只能包含字母、數字以及 - _ . , : = @ + / \\。",
-  "error.provider.customAgentNotFound": "OpenBot 找不到 {command}。請填寫命令的完整路徑。",
+  "error.provider.customAgentNotFound": "Friday 找不到 {command}。請填寫命令的完整路徑。",
   "error.provider.customAgentCheckTimedOut": "助手在 20 秒內沒有響應。",
   "error.provider.customAgentCheckStopped": "助手在響應之前就停止了。",
-  "error.provider.customAgentProtocolVersion": "該助手使用 ACP 版本 {version}，而 OpenBot 使用版本 1。",
+  "error.provider.customAgentProtocolVersion": "該助手使用 ACP 版本 {version}，而 Friday 使用版本 1。",
   "error.provider.customAgentCheckFailed": "該助手未以 ACP 助手的方式響應。",
   "error.provider.customAgentRemoveBusy": "請等待目前對話與佇列結束，再移除該自定義助手。",
   "error.provider.customAgentNone": "尚未儲存任何自定義助手。",
   "error.provider.customAgentMissing": "該自定義助手目前未儲存。請改用其他模型。",
   "error.provider.customAgentSignIn": "請用該助手自帶的命令登入後重試。",
   "error.provider.customAgentsReadOnly":
-    "已儲存的自定義助手由更新版本的 OpenBot 寫入，或檔案無法讀取。請更新 OpenBot 後再修改。",
+    "已儲存的自定義助手由更新版本的 Friday 寫入，或檔案無法讀取。請更新 Friday 後再修改。",
   "error.provider.customAgentNoSecureStorage": "該電腦沒有安全儲存，無法儲存環境變數值。請移除它們後重試。",
   "error.provider.customAgentNotSaved": "該自定義助手未儲存，請重新整理清單後重試。",
   "error.provider.customAgentWorkspaceOnly": "{reason}。「僅工作區」阻止了此操作。請嘗試「完全訪問」。",
   "error.provider.customAgentTooMany": "最多隻能儲存 {count} 個自定義助手。",
   "error.provider.customAgentEnvValueMissing": "請填寫 {name} 的值。",
-  "error.provider.off": "{provider} 在 OpenBot 中已關閉。請先在供應商設定中開啟它。",
+  "error.provider.off": "{provider} 在 Friday 中已關閉。請先在供應商設定中開啟它。",
   "error.provider.inUse": "有助手正在使用 {provider}。請先更改其模型，再關閉該供應商。",
   "error.provider.useBusy": "請等待供應商檢查或登入結束後重試。",
-  "error.provider.useSettingsReadOnly": "無法讀取已儲存的供應商設定。請先更新 OpenBot 再修改。",
-  "error.provider.useChangeFailed": "OpenBot 無法更改供應商設定。",
+  "error.provider.useSettingsReadOnly": "無法讀取已儲存的供應商設定。請先更新 Friday 再修改。",
+  "error.provider.useChangeFailed": "Friday 無法更改供應商設定。",
   "error.provider.accountsUnsupported": "{provider} 只能儲存一個帳號。",
   "error.provider.accountPoolUnsupported": "{provider} 不能在多個帳號之間分配智慧體。請為每個智慧體選擇帳號。",
   "error.provider.accountNeedsConnection": "請先連線 {provider}，再新增其他帳號。",
   "error.provider.usageResetUnsupported": "{provider} 無法重置用量上限。",
-  "error.provider.signOutUnsupported": "OpenBot 無法斷開 {provider} 的登入。",
+  "error.provider.signOutUnsupported": "Friday 無法斷開 {provider} 的登入。",
   "error.provider.usageResetNotConnected": "重置用量前，請先重新登入該 {provider} 帳號。",
   "error.provider.accountLimit": "{provider} 最多隻能儲存 {limit} 個帳號。",
   "error.provider.accountNotFound": "該 {provider} 帳號不在本電腦上。請重新整理後重試。",
@@ -518,12 +516,12 @@ export const messages = {
   "error.provider.accountUsesKey":
     "此 {provider} 帳號使用已儲存的 API 金鑰，沒有登入。請在伺服器設定 → 供應商中更改金鑰。",
   "error.provider.accountNeedsKey":
-    "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 OpenBot，然後重新新增該帳號。",
+    "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 Friday，然後重新新增該帳號。",
   "error.provider.accountKeyRefused": "{provider} 未接受該 API 金鑰。請檢查金鑰後重試。",
-  "error.provider.accountKeyUnreachable": "OpenBot 無法連線 {provider} 來檢查 API 金鑰。請檢查網路連線後重試。",
+  "error.provider.accountKeyUnreachable": "Friday 無法連線 {provider} 來檢查 API 金鑰。請檢查網路連線後重試。",
   "error.provider.accountKeySignedOut": "{provider} 不再接受該帳號的 API 金鑰。請為該帳號提供新金鑰。",
   "error.provider.accountInUse": "該帳號上仍有助手在工作。請等該助手停止後重試。",
-  "error.provider.accountsReadOnly": "無法讀取已儲存的供應商帳號。請先更新 OpenBot 再修改。",
+  "error.provider.accountsReadOnly": "無法讀取已儲存的供應商帳號。請先更新 Friday 再修改。",
   "error.provider.accountSignedOut": "該 {provider} 帳號已登出，請重新登入。",
   "error.provider.sessionSettingUnavailable": "目前供應商會話不支援該設定。",
   "error.provider.sessionSettingInvalid": "該值不適用於該設定。",
@@ -532,13 +530,13 @@ export const messages = {
   "error.provider.piOutdated": "Pi {version} 版本過低。請安裝 Pi 1.1.0 或更高版本以支援原生 RPC 與 MCP。",
   "error.provider.nativeMissing": "未安裝 {provider} CLI。請在設定中下載。",
   "error.provider.nativeNotStarted":
-    "OpenBot 找到了你安裝的 {provider}，但它沒有啟動。請更新或重新安裝 {provider}，然後重試。",
+    "Friday 找到了你安裝的 {provider}，但它沒有啟動。請更新或重新安裝 {provider}，然後重試。",
   "error.provider.nativeManagedNotStarted":
-    "{provider} 未能在執行該伺服器的那台電腦上啟動。請在那台電腦上重新啟動 OpenBot。如果仍然無法啟動，請選擇 幫助 > 回饋問題。",
+    "{provider} 未能在執行該伺服器的那台電腦上啟動。請在那台電腦上重新啟動 Friday。如果仍然無法啟動，請選擇 幫助 > 回饋問題。",
   "error.provider.nativeVersionUnreadable": "無法讀取 {provider} CLI 版本。",
   "error.provider.piSessionBusy": "請等待目前 Pi 對話結束。",
   "error.provider.acpSessionBusy": "{provider} 仍在結束已停止的對話。請稍後再試。",
-  "error.provider.acpSettingsConflict": "OpenBot 應用設定時，{provider} 更改了此對話。請重試。",
+  "error.provider.acpSettingsConflict": "Friday 應用設定時，{provider} 更改了此對話。請重試。",
   "error.provider.acpSessionStale": "{provider} 無法載入此對話的最新版本。請重新發送你的訊息。",
   "error.provider.acpModelNotOffered": "{provider} 目前不提供 {model}。請為此智慧體選擇其他模型，然後重試。",
   "error.provider.piStopped": "Pi 未執行。請連線 Pi 後重試。",
@@ -565,7 +563,7 @@ export const messages = {
   "error.provider.museRequestUnsupported": "不支援的 Muse 伺服器請求。",
   "error.provider.museConnectionFailed": "Muse 連線失敗。請恢復該對話以找回已儲存的歷史。",
   "error.provider.museUnknownSession": "未知的 Muse 會話。",
-  "error.provider.museInvalidToolResult": "OpenBot 工具返回的結果無效。",
+  "error.provider.museInvalidToolResult": "Friday 工具返回的結果無效。",
   "error.provider.museMcpRequired": "Muse 必須支援會話級 MCP 伺服器。",
   "error.provider.museSessionMismatch": "Muse 返回了另一個會話。",
   "error.provider.museCompactRejected": "Muse 未接受壓縮。",

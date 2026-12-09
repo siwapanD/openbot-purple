@@ -17,7 +17,7 @@ export const messages = {
   "status.remote.stageCompatibility": "正在檢查桌面相容性：{reason}",
   "status.remote.stageAgents": "正在載入助手：{reason}",
   "status.remote.stageReads": "正在載入已讀狀態：{reason}",
-  "status.remote.suspendedDetail": "連線前請先更新 OpenBot 手機版或桌面應用。\n{detail}",
+  "status.remote.suspendedDetail": "連線前請先更新 Friday 手機版或桌面應用。\n{detail}",
   "status.remote.cooldownDetail": "連續 {limit} 次連線失敗，將在 {minutes}:{seconds} 後重試。\n{detail}",
   "status.remote.cooldown": "連續 {limit} 次連線失敗，將在 {minutes}:{seconds} 後重試。",
   "status.remote.connectionLostDetail": {

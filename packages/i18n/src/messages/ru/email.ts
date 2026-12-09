@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "Письма остаются на почтовом сервере.",
   "email.scope.removeTitle": "Удалить {address}?",
   "email.scope.removeBody":
-    "OpenBot перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
+    "Friday перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
   "email.scope.removeConfirm": "Удалить ящик",
   "email.aliases.menu": "Псевдонимы",
   "email.aliases.title": "Псевдонимы {address}",
@@ -173,7 +173,7 @@ export const messages = {
   "email.connect.appPassword": "Пароль приложения",
   "email.connect.found": "Найдены настройки для {provider}.",
   "email.connect.foundServer": "Настройки сервера найдены.",
-  "email.connect.notFound": "OpenBot не нашёл настройки сервера. Введите их ниже.",
+  "email.connect.notFound": "Friday не нашёл настройки сервера. Введите их ниже.",
   "email.connect.appPasswordNeeded": "Для этого аккаунта нужен пароль приложения.",
   "email.connect.appPasswordLink": "Создать пароль приложения",
   "email.connect.servers": "Настройки сервера",

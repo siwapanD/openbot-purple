@@ -25,7 +25,7 @@ export const messages = {
   "error.billing.licenseOneUser": "該許可證只包含 1 位使用者。如需新增使用者，請改為團隊版。",
   "error.billing.licensePlanChange": "該許可證無法改為該方案。請取消它，然後購買新方案。",
   "error.billing.noLicense": "該帳號沒有許可證。",
-  "error.billing.countryRequired": "付款前請填寫帳單國家/地區。請先更新 OpenBot，然後重試。",
+  "error.billing.countryRequired": "付款前請填寫帳單國家/地區。請先更新 Friday，然後重試。",
   "error.billing.detailsInvalid": "請檢查國家/地區和增值稅號。增值稅號必須屬於所選國家/地區。",
   "error.billing.vatIdInvalid": "歐盟增值稅系統中沒有此增值稅號。請檢查號碼，或不填增值稅號繼續。",
   "error.billing.vatUnavailable": "現在無法付款，請稍後重試。",

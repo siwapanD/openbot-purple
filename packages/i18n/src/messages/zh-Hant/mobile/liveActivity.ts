@@ -3,7 +3,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "Friday",
   "mobile.liveActivity.badge.working": "處理中",
   "mobile.liveActivity.badge.message": "訊息",
   "mobile.liveActivity.badge.question": "提問",
@@ -23,7 +23,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "批准",
   "mobile.liveActivity.button.openDetails": "檢視詳情",
   "mobile.liveActivity.stale.label": "已過期",
-  "mobile.liveActivity.stale.detail": "請開啟 OpenBot 檢視目前狀態。",
+  "mobile.liveActivity.stale.detail": "請開啟 Friday 檢視目前狀態。",
   "mobile.liveActivity.confirm.title": "批准該命令？",
   "mobile.liveActivity.confirm.cancel": "取消",
   "mobile.liveActivity.confirm.approve": "批准",
@@ -38,7 +38,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "請在桌面版開啟該請求。",
   "mobile.liveActivity.island.taskWorking": "正在處理你的請求",
   "mobile.liveActivity.island.questionHeader": "你的助手有問題",
-  "mobile.liveActivity.island.questionText": "開啟 OpenBot 來回答這個問題。",
+  "mobile.liveActivity.island.questionText": "開啟 Friday 來回答這個問題。",
   "mobile.liveActivity.island.optionFallback": "選項 {number}",
   "mobile.liveActivity.island.takeoverTitle": "瀏覽器中的步驟需要你",
   "mobile.liveActivity.island.takeoverDetail": "請在瀏覽器中完成登入、驗證或授權。",

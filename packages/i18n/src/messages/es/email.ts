@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "El correo sigue en el servidor de correo.",
   "email.scope.removeTitle": "¿Quitar {address}?",
   "email.scope.removeBody":
-    "OpenBot deja de leer este buzón. Los agentes y miembros de este servidor pierden el acceso. El correo sigue en el servidor de correo.",
+    "Friday deja de leer este buzón. Los agentes y miembros de este servidor pierden el acceso. El correo sigue en el servidor de correo.",
   "email.scope.removeConfirm": "Quitar buzón",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias de {address}",
@@ -161,7 +161,7 @@ export const messages = {
   "email.connect.appPassword": "Contraseña de aplicación",
   "email.connect.found": "Se encontraron los ajustes de {provider}.",
   "email.connect.foundServer": "Se encontraron los ajustes del servidor.",
-  "email.connect.notFound": "OpenBot no encontró los ajustes del servidor. Introdúcelos abajo.",
+  "email.connect.notFound": "Friday no encontró los ajustes del servidor. Introdúcelos abajo.",
   "email.connect.appPasswordNeeded": "Esta cuenta necesita una contraseña de aplicación.",
   "email.connect.appPasswordLink": "Crear una contraseña de aplicación",
   "email.connect.servers": "Ajustes del servidor",

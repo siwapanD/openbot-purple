@@ -8,7 +8,28 @@ const { join } = require("node:path");
 const GOOGLE_SERVICES_FILE = "./google-services.json";
 
 /** @param {{ config: import('expo/config').ExpoConfig }} context */
-module.exports = ({ config }) =>
-  existsSync(join(__dirname, GOOGLE_SERVICES_FILE))
+module.exports = ({ config }) => {
+  if (process.env.FRIDAY_REMASTER_APK === "1") {
+    return {
+      ...config,
+      name: "Friday",
+      icon: "./assets/icons/friday.png",
+      android: {
+        ...config.android,
+        package: "run.friday.remaster",
+        versionCode: 3,
+        googleServicesFile: undefined,
+        icon: "./assets/icons/friday.png",
+        adaptiveIcon: {
+          foregroundImage: "./assets/icons/friday-adaptive.png",
+          monochromeImage: "./assets/icons/friday-monochrome.png",
+          backgroundColor: "#601529",
+        },
+      },
+      updates: { ...config.updates, enabled: false },
+    };
+  }
+  return existsSync(join(__dirname, GOOGLE_SERVICES_FILE))
     ? { ...config, android: { ...config.android, googleServicesFile: GOOGLE_SERVICES_FILE } }
     : config;
+};

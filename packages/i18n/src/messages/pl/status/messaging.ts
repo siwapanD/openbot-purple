@@ -5,9 +5,9 @@ export const messages = {
   "status.messaging.working": "Pracuję nad tym…",
   "status.messaging.queued": "Oczekiwanie na zakończenie wcześniejszego żądania. Odpowiedź pojawi się tutaj.",
   "status.messaging.busy": "Czeka zbyt wiele żądań. Spróbuj ponownie później.",
-  "status.messaging.failed": "OpenBot nie mógł dokończyć tego żądania. Szczegóły są na hoście OpenBot.",
-  "status.messaging.noAnswer": "OpenBot zakończył pracę bez odpowiedzi tekstowej.",
-  "status.messaging.noAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Slack Orchestrator w OpenBot.",
+  "status.messaging.failed": "Friday nie mógł dokończyć tego żądania. Szczegóły są na hoście Friday.",
+  "status.messaging.noAnswer": "Friday zakończył pracę bez odpowiedzi tekstowej.",
+  "status.messaging.noAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Slack Orchestrator w Friday.",
   "status.messaging.delegated": "Członek zespołu nad tym pracuje. Odpowiedź pojawi się tutaj.",
   "status.messaging.delegatedBehindOtherWork":
     "Członek zespołu zajmie się tym po zakończeniu bieżącej pracy. Odpowiedź pojawi się tutaj.",
@@ -16,7 +16,7 @@ export const messages = {
     "Członek zespołu {agent} zajmie się tym po zakończeniu bieżącej pracy. Odpowiedź pojawi się tutaj.",
   "status.messaging.stopped": "Zatrzymano.",
   "status.messaging.stop": "Zatrzymaj",
-  "status.messaging.approvalTitle": "OpenBot prosi o zatwierdzenie, aby kontynuować.",
+  "status.messaging.approvalTitle": "Friday prosi o zatwierdzenie, aby kontynuować.",
   "status.messaging.approvalTitleTeammate": "Członek zespołu {agent} prosi o zatwierdzenie, aby kontynuować.",
   "status.messaging.approvalCommand": "Uruchomienie polecenia",
   "status.messaging.approvalFileChange": "Zmiana plików",
@@ -25,40 +25,39 @@ export const messages = {
   "status.messaging.deny": "Odrzuć",
   "status.messaging.approvedBy": "Zatwierdzone przez: {user}.",
   "status.messaging.deniedBy": "Odrzucone przez: {user}.",
-  "status.messaging.answeredOnHost": "Odpowiedziano na hoście OpenBot.",
+  "status.messaging.answeredOnHost": "Odpowiedziano na hoście Friday.",
   "status.messaging.requestInactive": "To żądanie nie jest już aktywne.",
-  "status.messaging.onlyRequester": "Tylko {user} może to zrobić. Może też odpowiedzieć host OpenBot.",
-  "status.messaging.hostOnly": "Na to żądanie może odpowiedzieć tylko host OpenBot.",
+  "status.messaging.onlyRequester": "Tylko {user} może to zrobić. Może też odpowiedzieć host Friday.",
+  "status.messaging.hostOnly": "Na to żądanie może odpowiedzieć tylko host Friday.",
   "status.messaging.filesSkipped": "Niektóre pliki nie zostały wysłane: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Odpowiada w Slacku i pyta zespół",
-  "status.messaging.discordNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w OpenBot.",
+  "status.messaging.discordNoAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w Friday.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Odpowiada na Discordzie i pyta zespół",
   "status.messaging.integrationsSection": "Integracje",
-  "status.messaging.signInReceived": "OpenBot otrzymał instalację Slack. Możesz zamknąć tę kartę.",
-  "status.messaging.signInUnknown": "OpenBot nie rozpoczął tej instalacji Slack. Rozpocznij ją ponownie w OpenBot.",
+  "status.messaging.signInReceived": "Friday otrzymał instalację Slack. Możesz zamknąć tę kartę.",
+  "status.messaging.signInUnknown": "Friday nie rozpoczął tej instalacji Slack. Rozpocznij ją ponownie w Friday.",
   "status.messaging.telegramNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. W OpenBot otwórz Marketplace > Aplikacje > Telegram i kliknij Dodaj agenta.",
+    "Żaden agent nie może tu jeszcze odpowiadać. W Friday otwórz Marketplace > Aplikacje > Telegram i kliknij Dodaj agenta.",
   "status.messaging.telegramLinked":
-    "OpenBot jest połączony z tym czatem. Oznacz {bot} lub odpowiedz na wiadomość OpenBot, aby zapytać agentów.",
+    "Friday jest połączony z tym czatem. Oznacz {bot} lub odpowiedz na wiadomość Friday, aby zapytać agentów.",
   "status.messaging.telegramNotLinked":
-    "OpenBot nie jest połączony z tym czatem. Aby go połączyć, otwórz aplikację OpenBot, przejdź do Marketplace → Aplikacje → Telegram i wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
+    "Friday nie jest połączony z tym czatem. Aby go połączyć, otwórz aplikację Friday, przejdź do Marketplace → Aplikacje → Telegram i wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
   "status.messaging.telegramLinkTaken":
-    "Inne konto OpenBot jest połączone z tym czatem. Aby połączyć go z Twoim OpenBot, najpierw odłącz go na tamtym koncie: Marketplace → Aplikacje → Telegram → „Odłącz”.",
+    "Inne konto Friday jest połączone z tym czatem. Aby połączyć go z Twoim Friday, najpierw odłącz go na tamtym koncie: Marketplace → Aplikacje → Telegram → „Odłącz”.",
   "status.messaging.telegramLinkLimit":
-    "Ten serwer OpenBot ma maksymalną liczbę czatów Telegram. Aby połączyć ten czat, odłącz inny czat w OpenBot: Marketplace → Aplikacje → Telegram.",
+    "Ten serwer Friday ma maksymalną liczbę czatów Telegram. Aby połączyć ten czat, odłącz inny czat w Friday: Marketplace → Aplikacje → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Ten link wygasł lub został już użyty. W OpenBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Otwórz czat prywatny” lub „Dodaj do grupy”.",
+    "Ten link wygasł lub został już użyty. W Friday przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Otwórz czat prywatny” lub „Dodaj do grupy”.",
   "status.messaging.telegramLinkFailed":
-    "OpenBot nie mógł połączyć tego czatu. Poczekaj kilka minut. Następnie w OpenBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
+    "Friday nie mógł połączyć tego czatu. Poczekaj kilka minut. Następnie w Friday przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot nie mógł połączyć tej grupy. Możliwe przyczyny: link wygasł, serwer OpenBot ma maksymalną liczbę czatów albo inne konto OpenBot jest połączone z tą grupą. W OpenBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy”.",
+    "Friday nie mógł połączyć tej grupy. Możliwe przyczyny: link wygasł, serwer Friday ma maksymalną liczbę czatów albo inne konto Friday jest połączone z tą grupą. W Friday przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Odpowiada w Telegramie i pyta zespół",
   "status.messaging.whatsappNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w OpenBot.",
+    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w Friday.",
   "status.messaging.whatsappApprovalMenu": "Odpowiedz 1, aby zatwierdzić, lub 2, aby odrzucić.",
   "status.messaging.whatsappStopMenu": "Odpowiedz „stop”, aby zatrzymać.",
   "status.messaging.whatsappPairingCode":
@@ -66,13 +65,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Możesz teraz wysyłać prośby na ten numer.",
   "status.messaging.whatsappOwnChat": "Wiadomość do siebie",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *OpenBot jest połączony*\n\nNapisz tutaj, aby poprosić swoich agentów. WhatsApp Orchestrator odpowiada albo przekazuje pracę właściwemu agentowi.\n\nWyślij *stop*, aby zatrzymać prośbę.",
+    "👋 *Friday jest połączony*\n\nNapisz tutaj, aby poprosić swoich agentów. WhatsApp Orchestrator odpowiada albo przekazuje pracę właściwemu agentowi.\n\nWyślij *stop*, aby zatrzymać prośbę.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *OpenBot jest połączony*\n\nOsoby, na które pozwolisz w OpenBot, mogą już pisać na ten numer. Nowa osoba dostaje kod: zatwierdź go w OpenBot w sekcji Prośby.\n\nWyślij *stop*, aby zatrzymać prośbę.",
+    "👋 *Friday jest połączony*\n\nOsoby, na które pozwolisz w Friday, mogą już pisać na ten numer. Nowa osoba dostaje kod: zatwierdź go w Friday w sekcji Prośby.\n\nWyślij *stop*, aby zatrzymać prośbę.",
   "status.messaging.whatsappOtherOpenBot":
-    "Z tym numerem WhatsApp jest połączony inny OpenBot, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj OpenBot, którego nie używasz.",
+    "Z tym numerem WhatsApp jest połączony inny Friday, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj Friday, którego nie używasz.",
   "status.messaging.whatsappPaused":
-    "OpenBot przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny OpenBot, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj OpenBot, którego nie używasz.",
+    "Friday przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny Friday, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj Friday, którego nie używasz.",
   "status.messaging.whatsappNotDelivered": "WhatsApp nie przyjął tej odpowiedzi, więc ta osoba jej nie dostała.",
   "status.messaging.whatsappPartlyDelivered":
     "WhatsApp nie przyjął całej tej odpowiedzi, więc ta osoba dostała tylko jej część.",

@@ -4,8 +4,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} 不是有效的 JSON。",
-  "error.import.notAgentExport": "{manifest} 不是 OpenBot 助手匯出檔案。",
-  "error.import.newerExportSkill": "該匯出由更新版本的匯出技能生成，請更新 OpenBot 後重試。",
+  "error.import.notAgentExport": "{manifest} 不是 Friday 助手匯出檔案。",
+  "error.import.newerExportSkill": "該匯出由更新版本的匯出技能生成，請更新 Friday 後重試。",
   "error.import.noAgents": "該匯出中沒有任何助手。",
   "error.import.tooManyAgents": "該匯出中的助手超過 {limit} 個。",
   "error.import.tooManyChannels": "該匯出中的頻道超過 {limit} 個。",
@@ -44,7 +44,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "該匯出需要伺服器上有 {size} GB 可用磁碟空間，目前只有 {free} GB 可用。請先釋放伺服器空間，然後重新選擇匯出檔案。",
   "error.import.remoteZipTooLargeOldHost":
-    "此伺服器只接受不超過 100 MB 的匯出檔案。請更新伺服器上的 OpenBot，以匯入更大的匯出檔案。",
+    "此伺服器只接受不超過 100 MB 的匯出檔案。請更新伺服器上的 Friday，以匯入更大的匯出檔案。",
   "error.import.skillKept": "{name}：伺服器已有技能「{skill}」，因該助手會使用該技能。請聯絡管理員更新它。",
   "error.import.skillRenamed": "{name}：技能「{skill}」的名稱與另一個技能的名稱過於相似，因此儲存為「{renamed}」。",
   "error.import.hermesNoProfiles": "該資料夾中沒有 Hermes 配置。請選擇包含 config.yaml 或 SOUL.md 的 Hermes 資料夾。",
@@ -54,11 +54,11 @@ export const messages = {
     "{name}：SOUL.md 超過 {limit} 個字元，因此指令只保留開頭部分。完整檔案在 imported/hermes/SOUL.md。",
   "error.import.hermesSkillSkipped": "{name}：已跳過技能「{skill}」。{reason}",
   "error.import.hermesSkillCodeAdded": "它含有讀取這些配置時還沒有的程式碼。請重新讀取以允許它。",
-  "error.import.hermesLinkNotSaved": "{name}：OpenBot 無法儲存哪個助手來自該配置，因此下次匯入會把它作為新助手新增。",
+  "error.import.hermesLinkNotSaved": "{name}：Friday 無法儲存哪個助手來自該配置，因此下次匯入會把它作為新助手新增。",
   "error.import.transferRemoteTooLarge":
     "已加入伺服器的遷移檔案必須小於 100 MB。請關閉工作區檔案，或減少匯出的助手數量。",
-  "error.import.transferNotFile": "該檔案不是 OpenBot 遷移檔案。",
-  "error.import.transferNewer": "該檔案由更新版本的 OpenBot 生成，請更新 OpenBot 後重試。",
+  "error.import.transferNotFile": "該檔案不是 Friday 遷移檔案。",
+  "error.import.transferNewer": "該檔案由更新版本的 Friday 生成，請更新 Friday 後重試。",
   "error.import.transferEmpty": "該檔案既沒有助手也沒有設定。",
   "error.import.transferTooLarge":
     "遷移檔案必須小於 2 GB 且檔案數不超過 50,000。請關閉工作區檔案，或減少匯出的助手數量。",

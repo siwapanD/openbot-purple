@@ -1,6 +1,6 @@
 import { agentProviderName } from "@openbot/contracts/ipc";
 import { type PlanLimitListedWindow, usagePaceRemainingPercent } from "@openbot/team-client/plan-limits";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { View } from "react-native";
@@ -16,7 +16,12 @@ import {
   planLimitWindowKey,
   usePlanLimits,
 } from "@/features/servers/model/plan-limits";
-import { SettingsContent, SettingsNote, SettingsSection } from "@/features/settings/components/settings-content";
+import {
+  SettingsContent,
+  SettingsNote,
+  SettingsRow,
+  SettingsSection,
+} from "@/features/settings/components/settings-content";
 import { useText } from "@/shared/lib/text";
 
 const RING_SIZE = 34;
@@ -28,6 +33,11 @@ export function PlanLimitsScreen() {
   const lowest = lowestPlanLimitsFirst(rows);
   return (
     <SettingsContent>
+      <SettingsSection>
+        <SettingsRow onPress={() => router.push({ pathname: "/plan-limits/all-reset-cards", params: { serverId } })}>
+          {t("mobile.server.planLimits.resetCards.all")}
+        </SettingsRow>
+      </SettingsSection>
       {!loading && lowest.length === 0 ? <SettingsNote>{t("mobile.server.planLimits.empty")}</SettingsNote> : null}
       {lowest.map((row) => (
         <SettingsSection key={`${row.provider}-${row.routerAccount?.connectionId ?? row.accountId ?? ""}`}>

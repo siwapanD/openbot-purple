@@ -29,7 +29,7 @@ export const messages = {
   "email.scope.removedHint": "Poczta zostaje na serwerze poczty.",
   "email.scope.removeTitle": "Usunąć {address}?",
   "email.scope.removeBody":
-    "OpenBot przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
+    "Friday przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
   "email.scope.removeConfirm": "Usuń skrzynkę",
   "email.aliases.menu": "Aliasy",
   "email.aliases.title": "Aliasy {address}",
@@ -173,7 +173,7 @@ export const messages = {
   "email.connect.appPassword": "Hasło aplikacji",
   "email.connect.found": "Znaleziono ustawienia dla {provider}.",
   "email.connect.foundServer": "Znaleziono ustawienia serwera.",
-  "email.connect.notFound": "OpenBot nie znalazł ustawień serwera. Wpisz je poniżej.",
+  "email.connect.notFound": "Friday nie znalazł ustawień serwera. Wpisz je poniżej.",
   "email.connect.appPasswordNeeded": "To konto wymaga hasła aplikacji.",
   "email.connect.appPasswordLink": "Utwórz hasło aplikacji",
   "email.connect.servers": "Ustawienia serwera",

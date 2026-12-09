@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>Friday</title><defs>
+<linearGradient id="bg" x2="0.8" y2="1"><stop stop-color="#E4505C"/><stop offset="1" stop-color="#6B1A38"/></linearGradient>
+<linearGradient id="shell" x2="0.2" y2="1"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#C42A45"/></linearGradient>
+<linearGradient id="gold" x2="0.5" y2="1"><stop stop-color="#FFEBB5"/><stop offset="0.55" stop-color="#FFC857"/><stop offset="1" stop-color="#F0A23C"/></linearGradient>
+<linearGradient id="eye" x2="0" y2="1"><stop stop-color="#E6FBFF"/><stop offset="1" stop-color="#6FDDFF"/></linearGradient>
+</defs><rect width="1024" height="1024" fill="url(#bg)"/><g transform="translate(512 512) scale(1.05) translate(-512 -490)"><g>
+<circle cx="250" cy="560" r="48" fill="#8E1F3A" stroke="#3A0F20" stroke-width="14"/>
+<circle cx="774" cy="560" r="48" fill="#8E1F3A" stroke="#3A0F20" stroke-width="14"/>
+<path d="M512 190C690 190 792 300 792 480C792 660 700 790 512 790C324 790 232 660 232 480C232 300 334 190 512 190Z" fill="url(#shell)" stroke="#3A0F20" stroke-width="26" stroke-linejoin="round"/>
+<ellipse cx="400" cy="262" rx="64" ry="26" fill="#fff" fill-opacity=".35" transform="rotate(-18 400 262)"/>
+<path d="M432 252V300Q432 330 462 330H562Q592 330 592 300V252" fill="none" stroke="#8E1F3A" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 322C646 322 724 400 724 530C724 660 646 744 512 744C378 744 300 660 300 530C300 400 378 322 512 322Z" fill="url(#gold)" stroke="#B9722A" stroke-width="10"/>
+<ellipse cx="415" cy="525" rx="68" ry="78" fill="#2A1820"/><ellipse cx="609" cy="525" rx="68" ry="78" fill="#2A1820"/>
+<ellipse cx="415" cy="525" rx="54" ry="64" fill="url(#eye)"/><ellipse cx="609" cy="525" rx="54" ry="64" fill="url(#eye)"/>
+<circle cx="396" cy="500" r="20" fill="#fff"/><circle cx="590" cy="500" r="20" fill="#fff"/>
+<circle cx="434" cy="552" r="9" fill="#fff" fill-opacity=".9"/><circle cx="628" cy="552" r="9" fill="#fff" fill-opacity=".9"/>
+<ellipse cx="352" cy="636" rx="40" ry="25" fill="#FF6F86" fill-opacity=".7"/><ellipse cx="672" cy="636" rx="40" ry="25" fill="#FF6F86" fill-opacity=".7"/>
+<path d="M470 642Q512 692 554 642" fill="none" stroke="#8E4D27" stroke-width="16" stroke-linecap="round"/>
+</g></g></svg>

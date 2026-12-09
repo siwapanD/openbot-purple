@@ -20,7 +20,7 @@ export const messages = {
   "mobile.workspace.error.leaveOwnServer": "只能離開已加入的遠端伺服器。",
   "mobile.workspace.error.removeOwnedServerOnly": "只有所有者可以移除該伺服器。",
   "mobile.workspace.error.agentNotOnHost": "該助手不在這台主機上。",
-  "mobile.workspace.error.filesUnsupported": "這台主機不支援檔案管理，請更新主機上的 OpenBot。",
+  "mobile.workspace.error.filesUnsupported": "這台主機不支援檔案管理，請更新主機上的 Friday。",
   "mobile.workspace.error.agentUnavailableOnHost": "該助手在這台主機上不可用。",
   "mobile.workspace.error.agentUnavailable": "該助手不可用。",
   "mobile.workspace.error.formUnavailable": "該表單已不可用。",
