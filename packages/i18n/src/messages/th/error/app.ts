@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal ยังไม่ได้ส่งเซิร์ฟเวอร์ ICE มา",
   "error.app.finishLocalTest": "ทำการทดสอบในเครื่องให้เสร็จก่อนสลับจอแสดงผล",
   "error.app.windowBlockedBySecuritySoftware":
-    "ซอฟต์แวร์ความปลอดภัยในคอมพิวเตอร์เครื่องนี้อาจหยุดหน้าต่าง Friday ไว้ ในซอฟต์แวร์ความปลอดภัย เช่น Kaspersky ให้เพิ่ม OpenBot.exe เป็นแอปพลิเคชันที่เชื่อถือได้ จากนั้นเริ่ม Friday อีกครั้ง",
+    "ซอฟต์แวร์ความปลอดภัยในคอมพิวเตอร์เครื่องนี้อาจหยุดหน้าต่าง Friday ไว้ ในซอฟต์แวร์ความปลอดภัย เช่น Kaspersky ให้เพิ่ม Friday.exe เป็นแอปพลิเคชันที่เชื่อถือได้ จากนั้นเริ่ม Friday อีกครั้ง",
 } as const satisfies PartialTranslation<typeof source>;

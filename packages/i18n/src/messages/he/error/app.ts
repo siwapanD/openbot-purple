@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal עדיין לא סיפק שרתי ICE.",
   "error.app.finishLocalTest": "יש לסיים את הבדיקה המקומית לפני החלפת תצוגות.",
   "error.app.windowBlockedBySecuritySoftware":
-    "כנראה שתוכנת אבטחה במחשב הזה עצרה את החלון של Friday. בתוכנת האבטחה, למשל Kaspersky, יש להוסיף את OpenBot.exe כאפליקציה מהימנה. לאחר מכן יש להפעיל את Friday שוב.",
+    "כנראה שתוכנת אבטחה במחשב הזה עצרה את החלון של Friday. בתוכנת האבטחה, למשל Kaspersky, יש להוסיף את Friday.exe כאפליקציה מהימנה. לאחר מכן יש להפעיל את Friday שוב.",
 } as const satisfies PartialTranslation<typeof source>;

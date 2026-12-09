@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal henüz ICE sunucularını sağlamadı.",
   "error.app.finishLocalTest": "Ekranları değiştirmeden önce yerel testi bitirin.",
   "error.app.windowBlockedBySecuritySoftware":
-    "Bu bilgisayardaki güvenlik yazılımı muhtemelen Friday penceresini durdurdu. Güvenlik yazılımınızda, örneğin Kaspersky'de, OpenBot.exe dosyasını güvenilir uygulama olarak ekleyin. Ardından Friday'u yeniden başlatın.",
+    "Bu bilgisayardaki güvenlik yazılımı muhtemelen Friday penceresini durdurdu. Güvenlik yazılımınızda, örneğin Kaspersky'de, Friday.exe dosyasını güvenilir uygulama olarak ekleyin. Ardından Friday'u yeniden başlatın.",
 } as const satisfies PartialTranslation<typeof source>;

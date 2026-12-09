@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal non ha ancora fornito i server ICE.",
   "error.app.finishLocalTest": "Termina il test locale prima di cambiare schermo.",
   "error.app.windowBlockedBySecuritySoftware":
-    "Probabilmente un software di sicurezza su questo computer ha fermato la finestra di Friday. Nel tuo software di sicurezza, ad esempio Kaspersky, aggiungi OpenBot.exe come applicazione attendibile. Poi avvia di nuovo Friday.",
+    "Probabilmente un software di sicurezza su questo computer ha fermato la finestra di Friday. Nel tuo software di sicurezza, ad esempio Kaspersky, aggiungi Friday.exe come applicazione attendibile. Poi avvia di nuovo Friday.",
 } as const satisfies PartialTranslation<typeof source>;

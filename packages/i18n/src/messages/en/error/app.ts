@@ -11,5 +11,5 @@ export const messages = defineMessages("error.app", {
   "error.app.iceServersMissing": "Remote Signal has not supplied ICE servers yet.",
   "error.app.finishLocalTest": "Finish the local test before switching displays.",
   "error.app.windowBlockedBySecuritySoftware":
-    "Security software on this computer probably stopped the Friday window. In your security software, for example Kaspersky, add OpenBot.exe as a trusted application. Then start Friday again.",
+    "Security software on this computer probably stopped the Friday window. In your security software, for example Kaspersky, add Friday.exe as a trusted application. Then start Friday again.",
 });

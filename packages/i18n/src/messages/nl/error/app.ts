@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal heeft nog geen ICE-servers gegeven.",
   "error.app.finishLocalTest": "Rond de lokale test af voordat je van beeldscherm wisselt.",
   "error.app.windowBlockedBySecuritySoftware":
-    "Beveiligingssoftware op deze computer heeft het Friday-venster waarschijnlijk gestopt. Voeg OpenBot.exe in je beveiligingssoftware, bijvoorbeeld Kaspersky, toe als vertrouwde toepassing. Start Friday daarna opnieuw.",
+    "Beveiligingssoftware op deze computer heeft het Friday-venster waarschijnlijk gestopt. Voeg Friday.exe in je beveiligingssoftware, bijvoorbeeld Kaspersky, toe als vertrouwde toepassing. Start Friday daarna opnieuw.",
 } as const satisfies PartialTranslation<typeof source>;

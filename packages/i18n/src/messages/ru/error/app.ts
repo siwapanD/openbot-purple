@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "Remote Signal ещё не передал ICE-серверы.",
   "error.app.finishLocalTest": "Завершите локальную проверку, прежде чем переключать экраны.",
   "error.app.windowBlockedBySecuritySoftware":
-    "Вероятно, защитная программа на этом компьютере остановила окно Friday. Добавьте OpenBot.exe в доверенные программы в защитной программе, например в Kaspersky. Затем снова запустите Friday.",
+    "Вероятно, защитная программа на этом компьютере остановила окно Friday. Добавьте Friday.exe в доверенные программы в защитной программе, например в Kaspersky. Затем снова запустите Friday.",
 } as const satisfies PartialTranslation<typeof source>;

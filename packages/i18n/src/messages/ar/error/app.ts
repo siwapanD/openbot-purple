@@ -12,5 +12,5 @@ export const messages = {
   "error.app.iceServersMissing": "لم يقدّم Remote Signal خوادم ICE بعد.",
   "error.app.finishLocalTest": "أكمل الاختبار المحلي قبل تبديل الشاشات.",
   "error.app.windowBlockedBySecuritySoftware":
-    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة Friday. في برنامج الحماية، مثل Kaspersky، أضف OpenBot.exe كتطبيق موثوق. ثم شغّل Friday مرة أخرى.",
+    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة Friday. في برنامج الحماية، مثل Kaspersky، أضف Friday.exe كتطبيق موثوق. ثم شغّل Friday مرة أخرى.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -68,7 +68,7 @@ export const messages = {
   "status.messaging.whatsappWelcomeOwn":
     "👋 *Friday bağlandı*\n\nAjanlarına sormak için buraya yaz. WhatsApp Orchestrator yanıtlar ya da işi doğru ajana verir.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Friday bağlandı*\n\nOpenBot'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Friday'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
+    "👋 *Friday bağlandı*\n\nFriday'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Friday'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappOtherOpenBot":
     "Bu WhatsApp numarasına başka bir Friday da bağlı, bu yüzden iki yanıt alabilirsin. Düzeltmek için telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın Friday'tan çıkış yap.",
   "status.messaging.whatsappPaused":

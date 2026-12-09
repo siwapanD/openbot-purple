@@ -2,7 +2,7 @@ appId: run.friday.desktop
 productName: Friday
 copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
-  - name: OpenBot invitations
+  - name: Friday invitations
     schemes:
       - openbot
 asar: true
