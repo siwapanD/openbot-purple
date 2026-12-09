@@ -84,10 +84,8 @@ mac:
   minimumSystemVersion: "13.0"
   notarize: true
   hardenedRuntime: true
-  icon: build/icon-production.icns
+  icon: build/friday-icon.icns
   extraResources:
-    - from: build/macos/Assets.car
-      to: Assets.car
     - from: build/icon-production-macos-safe-area.png
       to: icons/icon-production-macos-safe-area.png
     - from: build/icon-dev-macos-safe-area.png
@@ -110,7 +108,6 @@ mac:
   entitlementsInherit: build/entitlements.mac.inherit.plist
   darkModeSupport: true
   extendInfo:
-    CFBundleIconName: Icon
     ElectronTeamID: ZTRDTUL87R
     NSMicrophoneUsageDescription: Friday uses the microphone to transcribe voice prompts locally on this Mac.
     NSLocationUsageDescription: Friday shares the location of this Mac with a page in the Friday browser only when you allow it.
