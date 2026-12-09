@@ -422,4 +422,27 @@ export const messages = defineMessages("provider", {
   "provider.settings.disconnectLocalOnly":
     "Friday signs {provider} out on this computer. The {provider} CLI in your terminal keeps its own sign-in.",
   "provider.settings.updateAll": "Update all",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Connect a 9Router dashboard to show plan limits and reset cards, and to add its models as the ss provider. Use the dashboard address without a path.",
+  "provider.nineRouter.url": "Dashboard address",
+  "provider.nineRouter.password": "Dashboard password",
+  "provider.nineRouter.passwordSaved": "A password is saved. Type a new one to replace it.",
+  "provider.nineRouter.test": "Test connection",
+  "provider.nineRouter.save": "Save",
+  "provider.nineRouter.saved": "Saved. Plan limits update at the next refresh.",
+  "provider.nineRouter.loadFailed": "Could not read the 9Router settings.",
+  "provider.nineRouter.saveFailed":
+    "Could not save the 9Router settings. Use http://127.0.0.1:20128 or an https address with no path.",
+  "provider.nineRouter.testFailed": "Could not test the 9Router connection.",
+  "provider.nineRouter.modelsFailed": "Could not add the models.",
+  "provider.nineRouter.modelsAdded": "The models are saved as the ss provider.",
+  "provider.nineRouter.status.ok": "Connected. Plan limits are readable.",
+  "provider.nineRouter.status.invalidUrl":
+    "The address is not valid. Use http://127.0.0.1:20128 or an https address with no path.",
+  "provider.nineRouter.status.unreachable": "9Router did not answer at this address.",
+  "provider.nineRouter.status.signInFailed": "9Router answered, but the dashboard sign-in failed. Check the password.",
+  "provider.nineRouter.models": "Models in 9Router",
+  "provider.nineRouter.apiKey": "9Router API key (optional)",
+  "provider.nineRouter.addModels": "Add selected models as ss",
 });

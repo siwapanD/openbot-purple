@@ -737,6 +737,8 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     installedVersion: null,
     customAgentId: null,
   };
+  let nineRouterUrl = "";
+  let nineRouterHasPassword = false;
   let customProviders = clone(
     options.customProviders ?? [
       {
@@ -1931,6 +1933,15 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         customAgents.flatMap((agent) =>
           agent.usagePrompt ? [{ id: agent.id, text: `Preview answer to ${agent.usagePrompt}` }] : [],
         ),
+    },
+    nineRouter: {
+      get: async () => ({ url: nineRouterUrl, hasPassword: nineRouterHasPassword }),
+      save: async (input) => {
+        nineRouterUrl = input.url.trim();
+        if (input.password !== undefined) nineRouterHasPassword = input.password !== "";
+        return { url: nineRouterUrl, hasPassword: nineRouterHasPassword };
+      },
+      test: async () => ({ status: "ok", models: ["cc/claude-opus-5-5", "cc/claude-sonnet-5-5"] }),
     },
     providerDetection: {
       scanModelServers: async () => [],

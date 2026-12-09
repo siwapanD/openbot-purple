@@ -398,4 +398,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday이 이 컴퓨터에서 {provider} 로그아웃을 해요. 터미널의 {provider} CLI는 로그인 상태를 유지해요.",
   "provider.settings.updateAll": "모두 업데이트",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "9Router 대시보드를 연결하면 요금제 한도와 초기화 카드를 표시하고, 그 모델을 ss 공급자로 추가할 수 있습니다. 경로가 없는 대시보드 주소를 사용하세요.",
+  "provider.nineRouter.url": "대시보드 주소",
+  "provider.nineRouter.password": "대시보드 비밀번호",
+  "provider.nineRouter.passwordSaved": "저장된 비밀번호가 있습니다. 바꾸려면 새 비밀번호를 입력하세요.",
+  "provider.nineRouter.test": "연결 테스트",
+  "provider.nineRouter.save": "저장",
+  "provider.nineRouter.saved": "저장했습니다. 요금제 한도는 다음 새로고침 때 갱신됩니다.",
+  "provider.nineRouter.loadFailed": "9Router 설정을 읽지 못했습니다.",
+  "provider.nineRouter.saveFailed":
+    "9Router 설정을 저장하지 못했습니다. http://127.0.0.1:20128 또는 경로가 없는 https 주소를 사용하세요.",
+  "provider.nineRouter.testFailed": "9Router 연결을 테스트하지 못했습니다.",
+  "provider.nineRouter.modelsFailed": "모델을 추가하지 못했습니다.",
+  "provider.nineRouter.modelsAdded": "모델을 ss 공급자로 저장했습니다.",
+  "provider.nineRouter.status.ok": "연결되었습니다. 요금제 한도를 읽을 수 있습니다.",
+  "provider.nineRouter.status.invalidUrl":
+    "주소가 올바르지 않습니다. http://127.0.0.1:20128 또는 경로가 없는 https 주소를 사용하세요.",
+  "provider.nineRouter.status.unreachable": "이 주소에서 9Router가 응답하지 않았습니다.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router가 응답했지만 대시보드 로그인에 실패했습니다. 비밀번호를 확인하세요.",
+  "provider.nineRouter.models": "9Router의 모델",
+  "provider.nineRouter.apiKey": "9Router API 키 (선택)",
+  "provider.nineRouter.addModels": "선택한 모델을 ss로 추가",
 } as const satisfies PartialTranslation<typeof source>;

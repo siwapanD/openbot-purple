@@ -404,6 +404,7 @@ import { createNearIntentsGateway } from "./near-intents-gateway";
 import { NearWalletService } from "./near-wallet-service";
 import { NEAR_PASSKEY_WALLET_ORIGIN, NearOwnerSigning, nearPasskeyPageOrigin } from "./near-wallet-signing";
 import { NearWalletStore } from "./near-wallet-store";
+import { NINE_ROUTER_PREFERENCE_FILE, NineRouterSettingsService } from "./nine-router-settings";
 import { NotificationPreferenceStore } from "./notification-preference-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
@@ -840,6 +841,7 @@ export interface ApplicationServices {
   serverMode: ServerMode | null;
   customProviders: CustomProviderStore;
   customProviderChanges: CustomProviderChanges;
+  nineRouterSettings: NineRouterSettingsService;
   customAgentChanges: CustomAgentChanges;
   acpRegistry: AcpRegistry;
   providerDetection: ProviderDetection;
@@ -2481,6 +2483,12 @@ export async function createApplicationServices({
     tables,
   });
   teardown.push(TEARDOWN_ORDER.service, "the agent service", () => runCauseEffect(service.stop()));
+  const nineRouterSettings = new NineRouterSettingsService({
+    path: join(app.getPath("userData"), NINE_ROUTER_PREFERENCE_FILE),
+    cipher: secretCipher,
+    apply: (source) => service.setNineRouterSource(source),
+  });
+  await runCauseEffect(nineRouterSettings.load());
   const agentTerminals = new AgentTerminals({
     agents: () => service.listAgents(),
     platform: process.platform,
@@ -4888,6 +4896,7 @@ export async function createApplicationServices({
     serverMode,
     customProviders,
     customProviderChanges,
+    nineRouterSettings,
     customAgentChanges,
     acpRegistry,
     providerDetection,

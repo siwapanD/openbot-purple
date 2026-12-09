@@ -380,4 +380,27 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday выходит из {provider} на этом компьютере. {provider} CLI в терминале остаётся в своём аккаунте.",
   "provider.settings.updateAll": "Обновить все",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Подключите панель 9Router, чтобы показывать лимиты тарифа и карточки сброса и добавить её модели как провайдера ss. Используйте адрес панели без пути.",
+  "provider.nineRouter.url": "Адрес панели",
+  "provider.nineRouter.password": "Пароль панели",
+  "provider.nineRouter.passwordSaved": "Пароль сохранён. Введите новый, чтобы заменить его.",
+  "provider.nineRouter.test": "Проверить подключение",
+  "provider.nineRouter.save": "Сохранить",
+  "provider.nineRouter.saved": "Сохранено. Лимиты тарифа обновятся при следующем обновлении.",
+  "provider.nineRouter.loadFailed": "Не удалось прочитать настройки 9Router.",
+  "provider.nineRouter.saveFailed":
+    "Не удалось сохранить настройки 9Router. Используйте http://127.0.0.1:20128 или адрес https без пути.",
+  "provider.nineRouter.testFailed": "Не удалось проверить подключение к 9Router.",
+  "provider.nineRouter.modelsFailed": "Не удалось добавить модели.",
+  "provider.nineRouter.modelsAdded": "Модели сохранены как провайдер ss.",
+  "provider.nineRouter.status.ok": "Подключено. Лимиты тарифа читаются.",
+  "provider.nineRouter.status.invalidUrl":
+    "Адрес недействителен. Используйте http://127.0.0.1:20128 или адрес https без пути.",
+  "provider.nineRouter.status.unreachable": "9Router не ответил по этому адресу.",
+  "provider.nineRouter.status.signInFailed": "9Router ответил, но вход в панель не удался. Проверьте пароль.",
+  "provider.nineRouter.models": "Модели в 9Router",
+  "provider.nineRouter.apiKey": "API-ключ 9Router (необязательно)",
+  "provider.nineRouter.addModels": "Добавить выбранные модели как ss",
 } as const satisfies PartialTranslation<typeof source>;

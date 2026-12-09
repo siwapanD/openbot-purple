@@ -383,4 +383,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday wylogowuje {provider} na tym komputerze. CLI {provider} w terminalu pozostaje zalogowane.",
   "provider.settings.updateAll": "Aktualizuj wszystkie",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Połącz panel 9Router, aby pokazywać limity planu i karty resetu oraz dodać jego modele jako dostawcę ss. Użyj adresu panelu bez ścieżki.",
+  "provider.nineRouter.url": "Adres panelu",
+  "provider.nineRouter.password": "Hasło do panelu",
+  "provider.nineRouter.passwordSaved": "Hasło jest zapisane. Wpisz nowe, aby je zastąpić.",
+  "provider.nineRouter.test": "Przetestuj połączenie",
+  "provider.nineRouter.save": "Zapisz",
+  "provider.nineRouter.saved": "Zapisano. Limity planu zaktualizują się przy następnym odświeżeniu.",
+  "provider.nineRouter.loadFailed": "Nie można odczytać ustawień 9Router.",
+  "provider.nineRouter.saveFailed":
+    "Nie można zapisać ustawień 9Router. Użyj http://127.0.0.1:20128 lub adresu https bez ścieżki.",
+  "provider.nineRouter.testFailed": "Nie można przetestować połączenia z 9Router.",
+  "provider.nineRouter.modelsFailed": "Nie można dodać modeli.",
+  "provider.nineRouter.modelsAdded": "Modele zapisano jako dostawcę ss.",
+  "provider.nineRouter.status.ok": "Połączono. Limity planu są czytelne.",
+  "provider.nineRouter.status.invalidUrl":
+    "Adres jest nieprawidłowy. Użyj http://127.0.0.1:20128 lub adresu https bez ścieżki.",
+  "provider.nineRouter.status.unreachable": "9Router nie odpowiedział pod tym adresem.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router odpowiedział, ale logowanie do panelu nie powiodło się. Sprawdź hasło.",
+  "provider.nineRouter.models": "Modele w 9Router",
+  "provider.nineRouter.apiKey": "Klucz API 9Router (opcjonalnie)",
+  "provider.nineRouter.addModels": "Dodaj wybrane modele jako ss",
 } as const satisfies PartialTranslation<typeof source>;

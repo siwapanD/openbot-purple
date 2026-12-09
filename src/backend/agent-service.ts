@@ -631,7 +631,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #hiddenModels: AgentServiceOptions["hiddenModels"];
   readonly #clearPictureBackground: AgentServiceOptions["clearPictureBackground"];
   readonly #providers: ProviderRuntime;
-  readonly #nineRouterUsage = process.env.OPENBOT_9ROUTER_URL
+  #nineRouterUsage: NineRouterUsage | undefined = process.env.OPENBOT_9ROUTER_URL
     ? new NineRouterUsage(process.env.OPENBOT_9ROUTER_URL, process.env.OPENBOT_9ROUTER_PASSWORD_FILE)
     : undefined;
   readonly #providerUseChanges = Semaphore.makeUnsafe(1);
@@ -2484,6 +2484,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       )
       .pipe(Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "get usage", cause: failure.cause })));
   }).bind(this);
+
+  setNineRouterSource(source: { url: string; password: string | (() => string | undefined) | undefined } | null): void {
+    this.#nineRouterUsage = source ? new NineRouterUsage(source.url, source.password) : undefined;
+  }
 
   getProviderAccountUsage() {
     return this.#nineRouterUsage ? Effect.succeed({ limits: [] }) : this.#providers.accountUsage();

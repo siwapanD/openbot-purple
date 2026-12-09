@@ -408,4 +408,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday meldt {provider} af op deze computer. De {provider}-CLI in je terminal blijft aangemeld.",
   "provider.settings.updateAll": "Alles updaten",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Koppel een 9Router-dashboard om planlimieten en resetkaarten te tonen en om de modellen ervan toe te voegen als provider ss. Gebruik het dashboardadres zonder pad.",
+  "provider.nineRouter.url": "Dashboardadres",
+  "provider.nineRouter.password": "Dashboardwachtwoord",
+  "provider.nineRouter.passwordSaved": "Er is een wachtwoord opgeslagen. Typ een nieuw wachtwoord om het te vervangen.",
+  "provider.nineRouter.test": "Verbinding testen",
+  "provider.nineRouter.save": "Opslaan",
+  "provider.nineRouter.saved": "Opgeslagen. De planlimieten worden bij de volgende verversing bijgewerkt.",
+  "provider.nineRouter.loadFailed": "De 9Router-instellingen konden niet worden gelezen.",
+  "provider.nineRouter.saveFailed":
+    "De 9Router-instellingen konden niet worden opgeslagen. Gebruik http://127.0.0.1:20128 of een https-adres zonder pad.",
+  "provider.nineRouter.testFailed": "De 9Router-verbinding kon niet worden getest.",
+  "provider.nineRouter.modelsFailed": "De modellen konden niet worden toegevoegd.",
+  "provider.nineRouter.modelsAdded": "De modellen zijn opgeslagen als provider ss.",
+  "provider.nineRouter.status.ok": "Verbonden. De planlimieten zijn leesbaar.",
+  "provider.nineRouter.status.invalidUrl":
+    "Het adres is ongeldig. Gebruik http://127.0.0.1:20128 of een https-adres zonder pad.",
+  "provider.nineRouter.status.unreachable": "9Router antwoordde niet op dit adres.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router antwoordde, maar het inloggen op het dashboard is mislukt. Controleer het wachtwoord.",
+  "provider.nineRouter.models": "Modellen in 9Router",
+  "provider.nineRouter.apiKey": "9Router-API-sleutel (optioneel)",
+  "provider.nineRouter.addModels": "Geselecteerde modellen toevoegen als ss",
 } as const satisfies PartialTranslation<typeof source>;

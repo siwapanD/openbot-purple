@@ -368,4 +368,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday meldet {provider} auf diesem Computer ab. Die {provider}-CLI in deinem Terminal bleibt angemeldet.",
   "provider.settings.updateAll": "Alle aktualisieren",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Verbinde ein 9Router-Dashboard, um Tarifgrenzen und Reset-Karten anzuzeigen und seine Modelle als Anbieter ss hinzuzufügen. Nutze die Dashboard-Adresse ohne Pfad.",
+  "provider.nineRouter.url": "Dashboard-Adresse",
+  "provider.nineRouter.password": "Dashboard-Passwort",
+  "provider.nineRouter.passwordSaved": "Ein Passwort ist gespeichert. Gib ein neues ein, um es zu ersetzen.",
+  "provider.nineRouter.test": "Verbindung testen",
+  "provider.nineRouter.save": "Speichern",
+  "provider.nineRouter.saved": "Gespeichert. Die Tarifgrenzen werden bei der nächsten Aktualisierung neu geladen.",
+  "provider.nineRouter.loadFailed": "Die 9Router-Einstellungen konnten nicht gelesen werden.",
+  "provider.nineRouter.saveFailed":
+    "Die 9Router-Einstellungen konnten nicht gespeichert werden. Nutze http://127.0.0.1:20128 oder eine https-Adresse ohne Pfad.",
+  "provider.nineRouter.testFailed": "Die 9Router-Verbindung konnte nicht getestet werden.",
+  "provider.nineRouter.modelsFailed": "Die Modelle konnten nicht hinzugefügt werden.",
+  "provider.nineRouter.modelsAdded": "Die Modelle sind als Anbieter ss gespeichert.",
+  "provider.nineRouter.status.ok": "Verbunden. Die Tarifgrenzen sind lesbar.",
+  "provider.nineRouter.status.invalidUrl":
+    "Die Adresse ist ungültig. Nutze http://127.0.0.1:20128 oder eine https-Adresse ohne Pfad.",
+  "provider.nineRouter.status.unreachable": "9Router hat unter dieser Adresse nicht geantwortet.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router hat geantwortet, aber die Anmeldung am Dashboard ist fehlgeschlagen. Prüfe das Passwort.",
+  "provider.nineRouter.models": "Modelle in 9Router",
+  "provider.nineRouter.apiKey": "9Router-API-Schlüssel (optional)",
+  "provider.nineRouter.addModels": "Ausgewählte Modelle als ss hinzufügen",
 } as const satisfies PartialTranslation<typeof source>;

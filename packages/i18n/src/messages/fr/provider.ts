@@ -363,4 +363,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday déconnecte {provider} sur cet ordinateur. La CLI {provider} de votre terminal garde sa propre connexion.",
   "provider.settings.updateAll": "Tout mettre à jour",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Connectez un tableau de bord 9Router pour afficher les limites du forfait et les cartes de réinitialisation, et pour ajouter ses modèles comme fournisseur ss. Utilisez l'adresse du tableau de bord sans chemin.",
+  "provider.nineRouter.url": "Adresse du tableau de bord",
+  "provider.nineRouter.password": "Mot de passe du tableau de bord",
+  "provider.nineRouter.passwordSaved": "Un mot de passe est enregistré. Saisissez-en un nouveau pour le remplacer.",
+  "provider.nineRouter.test": "Tester la connexion",
+  "provider.nineRouter.save": "Enregistrer",
+  "provider.nineRouter.saved": "Enregistré. Les limites du forfait se mettent à jour à la prochaine actualisation.",
+  "provider.nineRouter.loadFailed": "Impossible de lire les réglages de 9Router.",
+  "provider.nineRouter.saveFailed":
+    "Impossible d'enregistrer les réglages de 9Router. Utilisez http://127.0.0.1:20128 ou une adresse https sans chemin.",
+  "provider.nineRouter.testFailed": "Impossible de tester la connexion à 9Router.",
+  "provider.nineRouter.modelsFailed": "Impossible d'ajouter les modèles.",
+  "provider.nineRouter.modelsAdded": "Les modèles sont enregistrés comme fournisseur ss.",
+  "provider.nineRouter.status.ok": "Connecté. Les limites du forfait sont lisibles.",
+  "provider.nineRouter.status.invalidUrl":
+    "L'adresse n'est pas valide. Utilisez http://127.0.0.1:20128 ou une adresse https sans chemin.",
+  "provider.nineRouter.status.unreachable": "9Router n'a pas répondu à cette adresse.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router a répondu, mais la connexion au tableau de bord a échoué. Vérifiez le mot de passe.",
+  "provider.nineRouter.models": "Modèles dans 9Router",
+  "provider.nineRouter.apiKey": "Clé API 9Router (facultative)",
+  "provider.nineRouter.addModels": "Ajouter les modèles sélectionnés comme ss",
 } as const satisfies PartialTranslation<typeof source>;

@@ -40,7 +40,7 @@ export class NineRouterUsage {
 
   constructor(
     private readonly baseUrl: string,
-    private readonly passwordFile: string | undefined,
+    private readonly passwordSource: string | (() => string | undefined) | undefined,
   ) {}
 
   readonly read = Effect.fn("NineRouterUsage.read")((local = false) =>
@@ -262,11 +262,15 @@ export class NineRouterUsage {
       this.#login.withPermit(
         Effect.tryPromise(async () => {
           const first = await get(connectionPath(1));
-          if (first.status !== 401 || !this.passwordFile || Date.now() < this.#loginAfter) return first;
+          if (first.status !== 401 || !this.passwordSource || Date.now() < this.#loginAfter) return first;
           await first.body?.cancel();
           this.#cookie = undefined;
           this.#loginAfter = Date.now() + 15 * 60_000;
-          const password = (await readFile(this.passwordFile, { encoding: "utf8", signal: deadline })).trimEnd();
+          const password = (
+            typeof this.passwordSource === "function"
+              ? (this.passwordSource() ?? "")
+              : await readFile(this.passwordSource, { encoding: "utf8", signal: deadline })
+          ).trimEnd();
           if (!password) throw new Error("9Router quota password is missing.");
           const login = await request("/api/auth/login", { "Content-Type": "application/json" }, { password }, "POST");
           const cookie = login.headers.getSetCookie().find((value) => value.startsWith("auth_token="));

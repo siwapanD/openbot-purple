@@ -358,4 +358,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday はこのコンピュータで {provider} からサインアウトします。ターミナルの {provider} CLI はサインインしたままです。",
   "provider.settings.updateAll": "すべて更新",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "9Router のダッシュボードを接続すると、プランの上限とリセットカードを表示し、そのモデルを ss プロバイダーとして追加できます。パスを含まないダッシュボードのアドレスを使ってください。",
+  "provider.nineRouter.url": "ダッシュボードのアドレス",
+  "provider.nineRouter.password": "ダッシュボードのパスワード",
+  "provider.nineRouter.passwordSaved": "パスワードは保存済みです。置き換えるには新しいパスワードを入力してください。",
+  "provider.nineRouter.test": "接続をテスト",
+  "provider.nineRouter.save": "保存",
+  "provider.nineRouter.saved": "保存しました。プランの上限は次の更新で反映されます。",
+  "provider.nineRouter.loadFailed": "9Router の設定を読み込めませんでした。",
+  "provider.nineRouter.saveFailed":
+    "9Router の設定を保存できませんでした。http://127.0.0.1:20128 か、パスのない https アドレスを使ってください。",
+  "provider.nineRouter.testFailed": "9Router の接続をテストできませんでした。",
+  "provider.nineRouter.modelsFailed": "モデルを追加できませんでした。",
+  "provider.nineRouter.modelsAdded": "モデルを ss プロバイダーとして保存しました。",
+  "provider.nineRouter.status.ok": "接続しました。プランの上限を読み取れます。",
+  "provider.nineRouter.status.invalidUrl":
+    "アドレスが正しくありません。http://127.0.0.1:20128 か、パスのない https アドレスを使ってください。",
+  "provider.nineRouter.status.unreachable": "このアドレスで 9Router から応答がありませんでした。",
+  "provider.nineRouter.status.signInFailed":
+    "9Router は応答しましたが、ダッシュボードへのサインインに失敗しました。パスワードを確認してください。",
+  "provider.nineRouter.models": "9Router のモデル",
+  "provider.nineRouter.apiKey": "9Router の API キー (任意)",
+  "provider.nineRouter.addModels": "選んだモデルを ss として追加",
 } as const satisfies PartialTranslation<typeof source>;

@@ -72,6 +72,8 @@ import {
   decodeMcpTestResult,
   decodeMediaApprovalCreditsSetting,
   decodeMediaApprovalRead,
+  decodeNineRouterSettings,
+  decodeNineRouterTestResult,
   decodeOptionalBrowserComputerSharing,
   decodeOptionalBrowserProxyList,
   decodeOptionalLibraryFoldersSnapshot,
@@ -1262,6 +1264,11 @@ const openbotApi: OpenBotDesktopApi = {
     save: decodeCustomProviderResult,
     delete: decodeCustomProviderResult,
     update: decodeCustomProviderResult,
+  }),
+  nineRouter: bridgeGroup(IPC_ENDPOINTS.nineRouter, {
+    get: decodeNineRouterSettings,
+    save: decodeNineRouterSettings,
+    test: decodeNineRouterTestResult,
   }),
   acpRegistry: bridgeGroup(IPC_ENDPOINTS.acpRegistry, {
     search: decodeRegistryEntries,

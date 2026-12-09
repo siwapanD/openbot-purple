@@ -426,4 +426,27 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday מנתק את {provider} במחשב הזה. ה-CLI של {provider} במסוף שלך נשאר מחובר.",
   "provider.settings.updateAll": "עדכון הכול",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "חברו לוח בקרה של 9Router כדי להציג מגבלות מנוי וכרטיסי איפוס, ולהוסיף את המודלים שלו כספק ss. השתמשו בכתובת הלוח בלי נתיב.",
+  "provider.nineRouter.url": "כתובת הלוח",
+  "provider.nineRouter.password": "סיסמת הלוח",
+  "provider.nineRouter.passwordSaved": "יש סיסמה שמורה. הקלידו סיסמה חדשה כדי להחליף אותה.",
+  "provider.nineRouter.test": "בדיקת חיבור",
+  "provider.nineRouter.save": "שמירה",
+  "provider.nineRouter.saved": "נשמר. מגבלות המנוי יתעדכנו ברענון הבא.",
+  "provider.nineRouter.loadFailed": "לא ניתן לקרוא את הגדרות 9Router.",
+  "provider.nineRouter.saveFailed":
+    "לא ניתן לשמור את הגדרות 9Router. השתמשו ב-http://127.0.0.1:20128 או בכתובת https בלי נתיב.",
+  "provider.nineRouter.testFailed": "לא ניתן לבדוק את החיבור ל-9Router.",
+  "provider.nineRouter.modelsFailed": "לא ניתן להוסיף את המודלים.",
+  "provider.nineRouter.modelsAdded": "המודלים נשמרו כספק ss.",
+  "provider.nineRouter.status.ok": "מחובר. אפשר לקרוא את מגבלות המנוי.",
+  "provider.nineRouter.status.invalidUrl":
+    "הכתובת אינה תקינה. השתמשו ב-http://127.0.0.1:20128 או בכתובת https בלי נתיב.",
+  "provider.nineRouter.status.unreachable": "9Router לא השיב בכתובת הזו.",
+  "provider.nineRouter.status.signInFailed": "9Router השיב, אך ההתחברות ללוח נכשלה. בדקו את הסיסמה.",
+  "provider.nineRouter.models": "מודלים ב-9Router",
+  "provider.nineRouter.apiKey": "מפתח API של 9Router (לא חובה)",
+  "provider.nineRouter.addModels": "הוספת המודלים שנבחרו כ-ss",
 } as const satisfies PartialTranslation<typeof source>;

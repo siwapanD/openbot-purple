@@ -249,6 +249,7 @@
     "./features/custom-providers/custom-provider-form": "./src/features/custom-providers/custom-provider-form.ts",
     "./features/custom-providers/CustomAcpAgentDialog": "./src/features/custom-providers/CustomAcpAgentDialog.tsx",
     "./features/custom-providers/AcpRegistrySettings": "./src/features/custom-providers/AcpRegistrySettings.tsx",
+    "./features/custom-providers/NineRouterSettings": "./src/features/custom-providers/NineRouterSettings.tsx",
     "./features/custom-providers/CustomAgentSettings": "./src/features/custom-providers/CustomAgentSettings.tsx",
     "./features/custom-providers/CustomProviderPresetDialog": "./src/features/custom-providers/CustomProviderPresetDialog.tsx",
     "./features/custom-providers/DetectedProviderSetup": "./src/features/custom-providers/DetectedProviderSetup.tsx",

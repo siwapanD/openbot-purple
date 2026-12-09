@@ -364,4 +364,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday cierra la sesión de {provider} en este ordenador. La CLI de {provider} en tu terminal mantiene su propia sesión.",
   "provider.settings.updateAll": "Actualizar todo",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Conecta un panel de 9Router para mostrar los límites del plan y las tarjetas de reinicio, y para añadir sus modelos como proveedor ss. Usa la dirección del panel sin ruta.",
+  "provider.nineRouter.url": "Dirección del panel",
+  "provider.nineRouter.password": "Contraseña del panel",
+  "provider.nineRouter.passwordSaved": "Hay una contraseña guardada. Escribe una nueva para reemplazarla.",
+  "provider.nineRouter.test": "Probar conexión",
+  "provider.nineRouter.save": "Guardar",
+  "provider.nineRouter.saved": "Guardado. Los límites del plan se actualizan en la próxima actualización.",
+  "provider.nineRouter.loadFailed": "No se pudo leer la configuración de 9Router.",
+  "provider.nineRouter.saveFailed":
+    "No se pudo guardar la configuración de 9Router. Usa http://127.0.0.1:20128 o una dirección https sin ruta.",
+  "provider.nineRouter.testFailed": "No se pudo probar la conexión con 9Router.",
+  "provider.nineRouter.modelsFailed": "No se pudieron añadir los modelos.",
+  "provider.nineRouter.modelsAdded": "Los modelos se guardaron como proveedor ss.",
+  "provider.nineRouter.status.ok": "Conectado. Se pueden leer los límites del plan.",
+  "provider.nineRouter.status.invalidUrl":
+    "La dirección no es válida. Usa http://127.0.0.1:20128 o una dirección https sin ruta.",
+  "provider.nineRouter.status.unreachable": "9Router no respondió en esta dirección.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router respondió, pero falló el inicio de sesión en el panel. Revisa la contraseña.",
+  "provider.nineRouter.models": "Modelos en 9Router",
+  "provider.nineRouter.apiKey": "Clave API de 9Router (opcional)",
+  "provider.nineRouter.addModels": "Añadir los modelos seleccionados como ss",
 } as const satisfies PartialTranslation<typeof source>;

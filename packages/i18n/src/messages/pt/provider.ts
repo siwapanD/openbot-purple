@@ -354,4 +354,27 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "O Friday desconecta o {provider} neste computador. A CLI do {provider} no seu terminal mantém o próprio login.",
   "provider.settings.updateAll": "Atualizar tudo",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Conecte um painel do 9Router para mostrar os limites do plano e os cartões de redefinição, e para adicionar os modelos dele como provedor ss. Use o endereço do painel sem caminho.",
+  "provider.nineRouter.url": "Endereço do painel",
+  "provider.nineRouter.password": "Senha do painel",
+  "provider.nineRouter.passwordSaved": "Há uma senha salva. Digite uma nova para substituí-la.",
+  "provider.nineRouter.test": "Testar conexão",
+  "provider.nineRouter.save": "Salvar",
+  "provider.nineRouter.saved": "Salvo. Os limites do plano são atualizados na próxima atualização.",
+  "provider.nineRouter.loadFailed": "Não foi possível ler as configurações do 9Router.",
+  "provider.nineRouter.saveFailed":
+    "Não foi possível salvar as configurações do 9Router. Use http://127.0.0.1:20128 ou um endereço https sem caminho.",
+  "provider.nineRouter.testFailed": "Não foi possível testar a conexão com o 9Router.",
+  "provider.nineRouter.modelsFailed": "Não foi possível adicionar os modelos.",
+  "provider.nineRouter.modelsAdded": "Os modelos foram salvos como provedor ss.",
+  "provider.nineRouter.status.ok": "Conectado. Os limites do plano podem ser lidos.",
+  "provider.nineRouter.status.invalidUrl":
+    "O endereço não é válido. Use http://127.0.0.1:20128 ou um endereço https sem caminho.",
+  "provider.nineRouter.status.unreachable": "O 9Router não respondeu neste endereço.",
+  "provider.nineRouter.status.signInFailed": "O 9Router respondeu, mas o login no painel falhou. Confira a senha.",
+  "provider.nineRouter.models": "Modelos no 9Router",
+  "provider.nineRouter.apiKey": "Chave de API do 9Router (opcional)",
+  "provider.nineRouter.addModels": "Adicionar os modelos selecionados como ss",
 } as const satisfies PartialTranslation<typeof source>;

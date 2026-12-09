@@ -46,6 +46,8 @@ export interface AppPort {
       "listOwnerTransfers" | "acceptOwnerTransfer" | "declineOwnerTransfer" | "onOwnerTransfersChanged"
     >;
   hostedServers: OpenBotDesktopApi["hostedServers"];
+  nineRouter: OpenBotDesktopApi["nineRouter"];
+  customProviders: OpenBotDesktopApi["customProviders"];
   routineFeed: OpenBotDesktopApi["routineFeed"];
   events: OpenBotDesktopApi["events"];
   plugins: Pick<OpenBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;

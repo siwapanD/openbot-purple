@@ -42,6 +42,10 @@ import type {
   ProviderDetection,
 } from "@openbot/ui/features/custom-providers/detected-providers";
 import {
+  NineRouterSettings,
+  type NineRouterSettingsApi,
+} from "@openbot/ui/features/custom-providers/NineRouterSettings";
+import {
   ProviderDetectionSettings,
   type ProviderDetectionSettingsValue,
 } from "@openbot/ui/features/custom-providers/ProviderDetectionSettings";
@@ -112,6 +116,7 @@ interface ProviderSettingsSectionProps {
   takenAgentIds?: readonly string[] | undefined;
   customAgents?: CustomAgentSettingsApi | undefined;
   acpRegistry?: AcpRegistrySettingsApi | undefined;
+  nineRouter?: NineRouterSettingsApi | undefined;
   detectionSettings?: JSX.Element;
   usage?: readonly AccountUsageProviderRow[] | undefined;
   onDetailChange?: ((detail: ProviderSettingsDetail | null) => void) | undefined;
@@ -316,6 +321,9 @@ function ProviderSettingsSection(props: ProviderSettingsSectionProps) {
             <Show when={props.acpRegistry} keyed>
               {(api) => <AcpRegistrySettings api={api} />}
             </Show>
+            <Show when={props.nineRouter} keyed>
+              {(api) => <NineRouterSettings api={api} />}
+            </Show>
             <Show when={props.customAgents}>{(api) => <CustomAgentSettings api={api()} />}</Show>
             {props.detectionSettings}
           </>
@@ -519,6 +527,7 @@ export interface HostProviderSettings {
   takenAgentIds?: readonly string[] | undefined;
   customAgents?: CustomAgentSettingsApi | undefined;
   acpRegistry?: AcpRegistrySettingsApi | undefined;
+  nineRouter?: NineRouterSettingsApi | undefined;
   detectionSettings?: ProviderDetectionSettingsValue | undefined;
   onDetectionSettingsChange?: ((value: ProviderDetectionSettingsValue) => void) | undefined;
   detectionSettingsError?: string | null | undefined;
@@ -625,6 +634,7 @@ export function HostProviderSettingsPanel(
         takenAgentIds={props.takenAgentIds}
         customAgents={props.customAgents}
         acpRegistry={props.acpRegistry}
+        nineRouter={props.nineRouter}
         onSignInProvider={props.providerKeys ? keys.openKeyDialog : undefined}
         usage={props.usage}
         onDetailChange={props.onDetailChange}

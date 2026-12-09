@@ -362,4 +362,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday disconnette {provider} su questo computer. La CLI di {provider} nel tuo terminale mantiene il proprio accesso.",
   "provider.settings.updateAll": "Aggiorna tutti",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Collega una dashboard di 9Router per mostrare i limiti del piano e le carte di ripristino, e per aggiungere i suoi modelli come provider ss. Usa l'indirizzo della dashboard senza percorso.",
+  "provider.nineRouter.url": "Indirizzo della dashboard",
+  "provider.nineRouter.password": "Password della dashboard",
+  "provider.nineRouter.passwordSaved": "Una password è salvata. Digitane una nuova per sostituirla.",
+  "provider.nineRouter.test": "Prova la connessione",
+  "provider.nineRouter.save": "Salva",
+  "provider.nineRouter.saved": "Salvato. I limiti del piano si aggiornano al prossimo aggiornamento.",
+  "provider.nineRouter.loadFailed": "Impossibile leggere le impostazioni di 9Router.",
+  "provider.nineRouter.saveFailed":
+    "Impossibile salvare le impostazioni di 9Router. Usa http://127.0.0.1:20128 o un indirizzo https senza percorso.",
+  "provider.nineRouter.testFailed": "Impossibile provare la connessione a 9Router.",
+  "provider.nineRouter.modelsFailed": "Impossibile aggiungere i modelli.",
+  "provider.nineRouter.modelsAdded": "I modelli sono salvati come provider ss.",
+  "provider.nineRouter.status.ok": "Connesso. I limiti del piano sono leggibili.",
+  "provider.nineRouter.status.invalidUrl":
+    "L'indirizzo non è valido. Usa http://127.0.0.1:20128 o un indirizzo https senza percorso.",
+  "provider.nineRouter.status.unreachable": "9Router non ha risposto a questo indirizzo.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router ha risposto, ma l'accesso alla dashboard non è riuscito. Controlla la password.",
+  "provider.nineRouter.models": "Modelli in 9Router",
+  "provider.nineRouter.apiKey": "Chiave API di 9Router (facoltativa)",
+  "provider.nineRouter.addModels": "Aggiungi i modelli selezionati come ss",
 } as const satisfies PartialTranslation<typeof source>;

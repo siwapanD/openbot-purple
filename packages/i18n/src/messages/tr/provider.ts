@@ -360,4 +360,28 @@ export const messages = {
   "provider.settings.disconnectLocalOnly":
     "Friday bu bilgisayarda {provider} oturumunu kapatır. Terminalindeki {provider} CLI kendi oturumunu korur.",
   "provider.settings.updateAll": "Tümünü güncelle",
+  "provider.nineRouter.title": "9Router",
+  "provider.nineRouter.description":
+    "Plan sınırlarını ve sıfırlama kartlarını göstermek ve modellerini ss sağlayıcısı olarak eklemek için bir 9Router panosu bağla. Pano adresini yol olmadan kullan.",
+  "provider.nineRouter.url": "Pano adresi",
+  "provider.nineRouter.password": "Pano parolası",
+  "provider.nineRouter.passwordSaved": "Bir parola kayıtlı. Değiştirmek için yenisini yaz.",
+  "provider.nineRouter.test": "Bağlantıyı sına",
+  "provider.nineRouter.save": "Kaydet",
+  "provider.nineRouter.saved": "Kaydedildi. Plan sınırları sonraki yenilemede güncellenir.",
+  "provider.nineRouter.loadFailed": "9Router ayarları okunamadı.",
+  "provider.nineRouter.saveFailed":
+    "9Router ayarları kaydedilemedi. http://127.0.0.1:20128 ya da yolsuz bir https adresi kullan.",
+  "provider.nineRouter.testFailed": "9Router bağlantısı sınanamadı.",
+  "provider.nineRouter.modelsFailed": "Modeller eklenemedi.",
+  "provider.nineRouter.modelsAdded": "Modeller ss sağlayıcısı olarak kaydedildi.",
+  "provider.nineRouter.status.ok": "Bağlandı. Plan sınırları okunabiliyor.",
+  "provider.nineRouter.status.invalidUrl":
+    "Adres geçerli değil. http://127.0.0.1:20128 ya da yolsuz bir https adresi kullan.",
+  "provider.nineRouter.status.unreachable": "9Router bu adreste yanıt vermedi.",
+  "provider.nineRouter.status.signInFailed":
+    "9Router yanıt verdi ama panoya giriş başarısız oldu. Parolayı kontrol et.",
+  "provider.nineRouter.models": "9Router'daki modeller",
+  "provider.nineRouter.apiKey": "9Router API anahtarı (isteğe bağlı)",
+  "provider.nineRouter.addModels": "Seçili modelleri ss olarak ekle",
 } as const satisfies PartialTranslation<typeof source>;

@@ -530,6 +530,12 @@ import type {
   NearWalletStatus,
 } from "./ipc-near-wallet";
 import type {
+  NineRouterSettings,
+  NineRouterTestResult,
+  SaveNineRouterInput,
+  TestNineRouterInput,
+} from "./ipc-nine-router";
+import type {
   NotificationOpenedEvent,
   NotificationPreference,
   WorkflowNotificationOpenedEvent,
@@ -1063,6 +1069,11 @@ export const IPC_ENDPOINTS = {
     save: request<SaveCustomProviderInput, CustomProviderResult>()("custom-providers:save"),
     delete: request<DeleteCustomProviderInput, CustomProviderResult>()("custom-providers:delete"),
     update: request<UpdateCustomProviderInput, CustomProviderResult>()("custom-providers:update"),
+  },
+  nineRouter: {
+    get: request<undefined, NineRouterSettings>()("nine-router:get"),
+    save: request<SaveNineRouterInput, NineRouterSettings>()("nine-router:save"),
+    test: request<TestNineRouterInput, NineRouterTestResult>()("nine-router:test"),
   },
   providerDetection: {
     scanModelServers: scopedQuery<DetectedModelServer[], "required">()("provider-detection:scan-model-servers"),
@@ -2205,6 +2216,7 @@ export const IPC_GROUP_PATHS = {
   terminal: "terminal",
   skills: "skills",
   customProviders: "customProviders",
+  nineRouter: "nineRouter",
   providerDetection: "providerDetection",
   customAgents: "customAgents",
   acpRegistry: "acpRegistry",

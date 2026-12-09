@@ -19,6 +19,7 @@ import { classifyFailure } from "@openbot/telemetry";
 import { isAgentAccount } from "@openbot/ui/components/provider-accounts";
 import type { AcpRegistrySettingsApi } from "@openbot/ui/features/custom-providers/AcpRegistrySettings";
 import type { CustomAgentSettingsApi } from "@openbot/ui/features/custom-providers/CustomAgentSettings";
+import type { NineRouterSettingsApi } from "@openbot/ui/features/custom-providers/NineRouterSettings";
 import { providerDiagnosticsText } from "@openbot/ui/features/provider-diagnostics/provider-diagnostics";
 import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
 import { RestartServerDialog } from "@openbot/ui/features/servers/RestartServerDialog";
@@ -671,6 +672,34 @@ function ServerSettings() {
     registryApis.set(server.id, api);
     return api;
   }
+  const nineRouterApi: NineRouterSettingsApi = {
+    get: () => appPort().nineRouter.get(),
+    save: (input) => appPort().nineRouter.save(input),
+    test: (input) => appPort().nineRouter.test(input),
+    addModels: async ({ models, apiKey }) => {
+      const { url } = await appPort().nineRouter.get();
+      const baseUrl = `${url}/v1`;
+      const list = models.map((id) => ({ id, name: id }));
+      const existing = (await appPort().customProviders.list()).some((provider) => provider.id === "ss");
+      if (existing)
+        await appPort().customProviders.update({
+          id: "ss",
+          name: "ss",
+          baseUrl,
+          models: list,
+          ...(apiKey ? { apiKey } : {}),
+        });
+      else
+        await appPort().customProviders.save({
+          id: "ss",
+          name: "ss",
+          baseUrl,
+          apiKey: apiKey || null,
+          models: list,
+          headers: [],
+        });
+    },
+  };
   const providerSettings = (server: ServerSummary): HostProviderSettings | undefined => {
     const local = server.kind === "local";
     if (!server.active || (!local && server.id !== providerAdminServerId())) return undefined;
@@ -784,6 +813,7 @@ function ServerSettings() {
         return server.id === customAgentsServerId() ? hostAgentSettings : undefined;
       },
       acpRegistry: serverCanAdminister(server, "acp-registry-v1") ? registryFor(server) : undefined,
+      nineRouter: local ? nineRouterApi : undefined,
       get detectionSettings() {
         return detectionOf()?.settingsValue() ?? undefined;
       },
