@@ -13,10 +13,9 @@ import type { SecretStorageCipher } from "./secret-storage-cipher";
 
 export const NINE_ROUTER_PREFERENCE_FILE = "nine-router.json";
 
-export class NineRouterSettingsInvalid extends Schema.TaggedError<NineRouterSettingsInvalid>()(
-  "NineRouterSettingsInvalid",
-  { cause: Schema.Defect() },
-) {}
+class NineRouterSettingsInvalid extends Schema.TaggedError<NineRouterSettingsInvalid>()("NineRouterSettingsInvalid", {
+  cause: Schema.Defect(),
+}) {}
 
 interface StoredNineRouter {
   url: string;
@@ -30,7 +29,7 @@ export type NineRouterSource = {
 
 const LOOPBACK_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
 
-export function parseNineRouterOrigin(value: string): string | null {
+function parseNineRouterOrigin(value: string): string | null {
   let base: URL;
   try {
     base = new URL(value.trim());
