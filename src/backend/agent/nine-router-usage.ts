@@ -25,7 +25,7 @@ const providers = new Map<string, AgentProviderId>([
 
 const quotaReadFailed = () => new NineRouterUsageFailed({ cause: new Error("Could not read 9Router quota.") });
 
-export class NineRouterUsageFailed extends Schema.TaggedError<NineRouterUsageFailed>()("NineRouterUsageFailed", {
+class NineRouterUsageFailed extends Schema.TaggedError<NineRouterUsageFailed>()("NineRouterUsageFailed", {
   cause: Schema.Defect(),
 }) {}
 
