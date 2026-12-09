@@ -1371,6 +1371,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "このホストはマシンの使用状況を報告しません。表示するにはホストを更新してください。",
   "mobile.server.planLimits.title": "プランの上限",
+  "mobile.server.planLimits.resetCards.all": "すべてのリセットカード",
+  "mobile.server.planLimits.resetCards.listed": "表示中のカード: {count} 枚",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "全アカウントで期限が近い順。期限不明は最後。クォータを使い切ったときだけリセットしてください。",
+  "mobile.server.planLimits.resetCards.remaining": "あと {hours} 時間 {minutes} 分で期限切れ",
   "mobile.server.planLimits.button": "プランの上限: {summary}",
   "mobile.server.planLimits.left": "残り {percent}%",
   "mobile.server.planLimits.windowLeft": "{window} 残り {percent}%",

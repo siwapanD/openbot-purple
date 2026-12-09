@@ -1417,6 +1417,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "Cet hôte n’indique pas l’utilisation de sa machine. Mettez l’hôte à jour pour la voir.",
   "mobile.server.planLimits.title": "Limites du forfait",
+  "mobile.server.planLimits.resetCards.all": "Toutes les cartes de réinitialisation",
+  "mobile.server.planLimits.resetCards.listed": "Cartes affichées : {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Expiration la plus proche d'abord, sur tous les comptes. Expiration inconnue en dernier. Réinitialisez seulement quand le quota est épuisé.",
+  "mobile.server.planLimits.resetCards.remaining": "Expire dans {hours} h {minutes} min",
   "mobile.server.planLimits.button": "Limites du forfait : {summary}",
   "mobile.server.planLimits.left": "{percent} % restants",
   "mobile.server.planLimits.windowLeft": "{window} {percent} % restants",

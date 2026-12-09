@@ -1394,6 +1394,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "Bu ana makine, makine kullanımını bildirmiyor. Görmek için ana makineyi güncelle.",
   "mobile.server.planLimits.title": "Plan limitleri",
+  "mobile.server.planLimits.resetCards.all": "Tüm sıfırlama kartları",
+  "mobile.server.planLimits.resetCards.listed": "Listelenen kartlar: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Tüm hesaplarda önce en yakın bitiş. Bilinmeyen bitiş en sonda. Yalnızca kota tükendiğinde sıfırlayın.",
+  "mobile.server.planLimits.resetCards.remaining": "{hours} sa {minutes} dk içinde sona erer",
   "mobile.server.planLimits.button": "Plan limitleri: {summary}",
   "mobile.server.planLimits.left": "%{percent} kaldı",
   "mobile.server.planLimits.windowLeft": "{window} %{percent} kaldı",

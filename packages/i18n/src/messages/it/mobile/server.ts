@@ -1398,6 +1398,11 @@ export const messages = {
   "mobile.server.machine.unknown": "Non disponibile",
   "mobile.server.machine.unsupported": "Questo host non indica l’uso della sua macchina. Aggiorna l’host per vederlo.",
   "mobile.server.planLimits.title": "Limiti del piano",
+  "mobile.server.planLimits.resetCards.all": "Tutte le carte di ripristino",
+  "mobile.server.planLimits.resetCards.listed": "Carte mostrate: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Prima la scadenza più vicina, su tutti gli account. Scadenza sconosciuta per ultima. Ripristina solo quando la quota è esaurita.",
+  "mobile.server.planLimits.resetCards.remaining": "Scade tra {hours} h {minutes} min",
   "mobile.server.planLimits.button": "Limiti del piano: {summary}",
   "mobile.server.planLimits.left": "{percent}% rimanente",
   "mobile.server.planLimits.windowLeft": "{window}: {percent}% rimanente",

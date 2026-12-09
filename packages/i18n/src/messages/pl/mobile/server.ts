@@ -1526,6 +1526,11 @@ export const messages = {
   "mobile.server.machine.unknown": "Niedostępne",
   "mobile.server.machine.unsupported": "Ten host nie podaje użycia swojej maszyny. Zaktualizuj hosta, aby je zobaczyć.",
   "mobile.server.planLimits.title": "Limity planu",
+  "mobile.server.planLimits.resetCards.all": "Wszystkie karty resetu",
+  "mobile.server.planLimits.resetCards.listed": "Wyświetlone karty: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Najpierw najwcześniejsze wygaśnięcie, we wszystkich kontach. Nieznane na końcu. Resetuj tylko, gdy limit się wyczerpie.",
+  "mobile.server.planLimits.resetCards.remaining": "Wygasa za {hours} godz. {minutes} min",
   "mobile.server.planLimits.button": "Limity planu: {summary}",
   "mobile.server.planLimits.left": "Pozostało {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: pozostało {percent}%",

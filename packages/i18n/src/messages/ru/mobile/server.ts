@@ -1521,6 +1521,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "Этот хост не сообщает об использовании своей машины. Обновите хост, чтобы увидеть его.",
   "mobile.server.planLimits.title": "Лимиты тарифа",
+  "mobile.server.planLimits.resetCards.all": "Все карты сброса",
+  "mobile.server.planLimits.resetCards.listed": "Показано карт: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Сначала ближайшие к истечению, по всем аккаунтам. Неизвестный срок — в конце. Сбрасывайте, только когда лимит исчерпан.",
+  "mobile.server.planLimits.resetCards.remaining": "Истекает через {hours} ч {minutes} мин",
   "mobile.server.planLimits.button": "Лимиты тарифа: {summary}",
   "mobile.server.planLimits.left": "Осталось {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: осталось {percent}%",

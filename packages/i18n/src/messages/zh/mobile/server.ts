@@ -1259,6 +1259,11 @@ export const messages = {
   "mobile.server.machine.unknown": "不可用",
   "mobile.server.machine.unsupported": "该主机不报告机器用量。请更新主机后查看。",
   "mobile.server.planLimits.title": "套餐额度",
+  "mobile.server.planLimits.resetCards.all": "全部重置卡",
+  "mobile.server.planLimits.resetCards.listed": "已列出卡片:{count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "按所有账户中最早到期优先排序,到期未知的排在最后。仅在额度用尽时重置。",
+  "mobile.server.planLimits.resetCards.remaining": "{hours} 小时 {minutes} 分钟后到期",
   "mobile.server.planLimits.button": "套餐额度：{summary}",
   "mobile.server.planLimits.left": "剩余 {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}剩余 {percent}%",

@@ -1419,6 +1419,11 @@ export const messages = {
   "mobile.server.machine.unknown": "No disponible",
   "mobile.server.machine.unsupported": "Este host no informa del uso de su máquina. Actualiza el host para verlo.",
   "mobile.server.planLimits.title": "Límites del plan",
+  "mobile.server.planLimits.resetCards.all": "Todas las tarjetas de restablecimiento",
+  "mobile.server.planLimits.resetCards.listed": "Tarjetas mostradas: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Primero las que caducan antes, en todas las cuentas. Las de caducidad desconocida van al final. Restablece solo cuando se agote la cuota.",
+  "mobile.server.planLimits.resetCards.remaining": "Caduca en {hours} h {minutes} min",
   "mobile.server.planLimits.button": "Límites del plan: {summary}",
   "mobile.server.planLimits.left": "{percent}% restante",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% restante",

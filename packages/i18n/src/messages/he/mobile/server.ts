@@ -1806,6 +1806,11 @@ export const messages = {
   "mobile.server.machine.unknown": "לא זמין",
   "mobile.server.machine.unsupported": "המארח הזה לא מדווח על השימוש במכונה שלו. יש לעדכן את המארח כדי לראות אותו.",
   "mobile.server.planLimits.title": "מגבלות המסלול",
+  "mobile.server.planLimits.resetCards.all": "כל כרטיסי האיפוס",
+  "mobile.server.planLimits.resetCards.listed": "כרטיסים מוצגים: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "התפוגה הקרובה ביותר קודם, בכל החשבונות. תפוגה לא ידועה אחרונה. אפסו רק כשהמכסה נגמרה.",
+  "mobile.server.planLimits.resetCards.remaining": "יפוג בעוד {hours} שע׳ {minutes} דק׳",
   "mobile.server.planLimits.button": "מגבלות המסלול: {summary}",
   "mobile.server.planLimits.left": "נותרו {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: נותרו {percent}%",

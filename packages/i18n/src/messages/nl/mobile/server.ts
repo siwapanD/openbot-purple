@@ -1370,6 +1370,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "Deze host meldt het gebruik van zijn machine niet. Werk de host bij om het te zien.",
   "mobile.server.planLimits.title": "Abonnementslimieten",
+  "mobile.server.planLimits.resetCards.all": "Alle resetkaarten",
+  "mobile.server.planLimits.resetCards.listed": "Getoonde kaarten: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Vroegste vervaldatum eerst, over alle accounts. Onbekende vervaldatum laatst. Reset alleen als het quotum op is.",
+  "mobile.server.planLimits.resetCards.remaining": "Verloopt over {hours} u {minutes} min",
   "mobile.server.planLimits.button": "Abonnementslimieten: {summary}",
   "mobile.server.planLimits.left": "{percent}% over",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% over",

@@ -1439,6 +1439,11 @@ export const messages = {
   "mobile.server.machine.unsupported":
     "Dieser Host meldet die Nutzung seiner Maschine nicht. Aktualisiere den Host, um sie zu sehen.",
   "mobile.server.planLimits.title": "Tariflimits",
+  "mobile.server.planLimits.resetCards.all": "Alle Reset-Karten",
+  "mobile.server.planLimits.resetCards.listed": "Angezeigte Karten: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "Früheste Ablaufzeit zuerst, über alle Konten. Unbekanntes Ablaufdatum zuletzt. Nur zurücksetzen, wenn das Kontingent aufgebraucht ist.",
+  "mobile.server.planLimits.resetCards.remaining": "Läuft ab in {hours} Std. {minutes} Min.",
   "mobile.server.planLimits.button": "Tariflimits: {summary}",
   "mobile.server.planLimits.left": "{percent}% übrig",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% übrig",

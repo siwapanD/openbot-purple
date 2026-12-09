@@ -1880,6 +1880,11 @@ export const messages = {
   "mobile.server.machine.unknown": "غير متاح",
   "mobile.server.machine.unsupported": "لا يُبلغ هذا المضيف عن استخدام جهازه. حدّث المضيف لعرضه.",
   "mobile.server.planLimits.title": "حدود الخطة",
+  "mobile.server.planLimits.resetCards.all": "كل بطاقات إعادة الضبط",
+  "mobile.server.planLimits.resetCards.listed": "البطاقات المعروضة: {count}",
+  "mobile.server.planLimits.resetCards.orderHint":
+    "الأقرب انتهاءً أولاً عبر كل الحسابات. غير المعروف آخراً. أعد الضبط فقط عند نفاد الحصة.",
+  "mobile.server.planLimits.resetCards.remaining": "تنتهي خلال {hours} س {minutes} د",
   "mobile.server.planLimits.button": "حدود الخطة: {summary}",
   "mobile.server.planLimits.left": "متبقٍّ {percent}%",
   "mobile.server.planLimits.windowLeft": "{window} متبقٍّ {percent}%",
