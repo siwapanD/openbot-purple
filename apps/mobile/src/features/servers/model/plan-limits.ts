@@ -153,7 +153,7 @@ export function lowestPlanLimitsFirst(rows: readonly PlanLimitRow[]): PlanLimitR
   return [...rows].sort((left, right) => left.remainingPercent - right.remainingPercent);
 }
 
-export function mostLeftAccountPerProvider(rows: readonly PlanLimitRow[]): PlanLimitRow[] {
+function mostLeftAccountPerProvider(rows: readonly PlanLimitRow[]): PlanLimitRow[] {
   const best = new Map<AgentProviderId, PlanLimitRow>();
   for (const row of rows) {
     const current = best.get(row.provider);
