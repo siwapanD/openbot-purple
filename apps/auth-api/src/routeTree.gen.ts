@@ -146,6 +146,9 @@ import { Route as V1AuthAccessTokenRouteImport } from './routes/v1/auth/access-t
 import { Route as V1AuthLogoutRouteImport } from './routes/v1/auth/logout'
 import { Route as V1AvatarsUserIdRouteImport } from './routes/v1/avatars/$userId'
 import { Route as V1BrowserExtensionXRulesRouteImport } from './routes/v1/browser-extension/x-rules'
+import { Route as V1ExtensionSignInPollRouteImport } from './routes/v1/extension-sign-in/poll'
+import { Route as V1ExtensionSignInSnoozeRouteImport } from './routes/v1/extension-sign-in/snooze'
+import { Route as V1ExtensionSignInStartRouteImport } from './routes/v1/extension-sign-in/start'
 import { Route as V1FeedbackSimilarRouteImport } from './routes/v1/feedback/similar'
 import { Route as V1FeedbackWithdrawRouteImport } from './routes/v1/feedback/withdraw'
 import { Route as V1GithubInstallationTokensRouteImport } from './routes/v1/github/installation-tokens'
@@ -181,6 +184,7 @@ import { Route as V1TeamHostsIceServersRouteImport } from './routes/v1/team-host
 import { Route as V1TeamInvitationsEmailRouteImport } from './routes/v1/team-invitations/email'
 import { Route as V1TeamTunnelsProvisionRouteImport } from './routes/v1/team-tunnels/provision'
 import { Route as V2AdminServerClaimsRouteImport } from './routes/v2/admin/server-claims'
+import { Route as V2AdminTruthObjectsRouteImport } from './routes/v2/admin/truth-objects'
 import { Route as V2DiscordAuthorizeRouteImport } from './routes/v2/discord/authorize'
 import { Route as V2DiscordCallbackRouteImport } from './routes/v2/discord/callback'
 import { Route as V2HostingPlansRouteImport } from './routes/v2/hosting/plans'
@@ -200,6 +204,7 @@ import { Route as V1AuthCompanyExchangeRouteImport } from './routes/v1/auth/comp
 import { Route as V1AuthCompanyStartRouteImport } from './routes/v1/auth/company/start'
 import { Route as V1AuthEmailStartRouteImport } from './routes/v1/auth/email/start'
 import { Route as V1AuthEmailVerifyRouteImport } from './routes/v1/auth/email/verify'
+import { Route as V1ExtensionSignInRequestsIndexRouteImport } from './routes/v1/extension-sign-in/requests/index'
 import { Route as V1MarketplaceAgentsIndexRouteImport } from './routes/v1/marketplace/agents/index'
 import { Route as V1MarketplaceAgentsAgentIdRouteImport } from './routes/v1/marketplace/agents/$agentId'
 import { Route as V1MarketplaceAgentsMineRouteImport } from './routes/v1/marketplace/agents/mine'
@@ -244,11 +249,14 @@ import { Route as V2RemoteResumeValidateRouteImport } from './routes/v2/remote/r
 import { Route as V2RemoteResumeValidateBatchRouteImport } from './routes/v2/remote/resume/validate-batch'
 import { Route as V2RemoteSessionsIndexRouteImport } from './routes/v2/remote/sessions/index'
 import { Route as V2RemoteSignalHostsHomedElsewhereRouteImport } from './routes/v2/remote/signal-hosts/homed-elsewhere'
+import { Route as V2RemoteSlackRouteRemovedRouteImport } from './routes/v2/remote/slack-route/removed'
 import { Route as V2RemoteSlackRouteValidateRouteImport } from './routes/v2/remote/slack-route/validate'
 import { Route as V2RemoteTelegramRouteLinkRouteImport } from './routes/v2/remote/telegram-route/link'
 import { Route as V2RemoteTelegramRouteValidateRouteImport } from './routes/v2/remote/telegram-route/validate'
 import { Route as V2RemoteWatchTicketRouteImport } from './routes/v2/remote/watch/ticket'
 import { Route as V2RemoteWebhookRouteValidateRouteImport } from './routes/v2/remote/webhook-route/validate'
+import { Route as V1ExtensionSignInRequestsIdAnswerRouteImport } from './routes/v1/extension-sign-in/requests/$id/answer'
+import { Route as V1ExtensionSignInRequestsIdDenyRouteImport } from './routes/v1/extension-sign-in/requests/$id/deny'
 import { Route as V1MarketplaceAgentsAgentIdAvatarRouteImport } from './routes/v1/marketplace/agents/$agentId/avatar'
 import { Route as V1MarketplaceAgentsAgentIdCardRouteImport } from './routes/v1/marketplace/agents/$agentId/card'
 import { Route as V1MarketplaceAgentsAgentIdInstallRouteImport } from './routes/v1/marketplace/agents/$agentId/install'
@@ -1006,6 +1014,21 @@ const V1BrowserExtensionXRulesRoute =
     path: '/v1/browser-extension/x-rules',
     getParentRoute: () => rootRouteImport,
   } as any)
+const V1ExtensionSignInPollRoute = V1ExtensionSignInPollRouteImport.update({
+  id: '/v1/extension-sign-in/poll',
+  path: '/v1/extension-sign-in/poll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V1ExtensionSignInSnoozeRoute = V1ExtensionSignInSnoozeRouteImport.update({
+  id: '/v1/extension-sign-in/snooze',
+  path: '/v1/extension-sign-in/snooze',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V1ExtensionSignInStartRoute = V1ExtensionSignInStartRouteImport.update({
+  id: '/v1/extension-sign-in/start',
+  path: '/v1/extension-sign-in/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const V1FeedbackSimilarRoute = V1FeedbackSimilarRouteImport.update({
   id: '/similar',
   path: '/similar',
@@ -1183,6 +1206,11 @@ const V2AdminServerClaimsRoute = V2AdminServerClaimsRouteImport.update({
   path: '/v2/admin/server-claims',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V2AdminTruthObjectsRoute = V2AdminTruthObjectsRouteImport.update({
+  id: '/v2/admin/truth-objects',
+  path: '/v2/admin/truth-objects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const V2DiscordAuthorizeRoute = V2DiscordAuthorizeRouteImport.update({
   id: '/v2/discord/authorize',
   path: '/v2/discord/authorize',
@@ -1280,6 +1308,12 @@ const V1AuthEmailVerifyRoute = V1AuthEmailVerifyRouteImport.update({
   path: '/v1/auth/email/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V1ExtensionSignInRequestsIndexRoute =
+  V1ExtensionSignInRequestsIndexRouteImport.update({
+    id: '/v1/extension-sign-in/requests/',
+    path: '/v1/extension-sign-in/requests/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const V1MarketplaceAgentsIndexRoute =
   V1MarketplaceAgentsIndexRouteImport.update({
     id: '/v1/marketplace/agents/',
@@ -1511,6 +1545,12 @@ const V2RemoteSignalHostsHomedElsewhereRoute =
     path: '/v2/remote/signal-hosts/homed-elsewhere',
     getParentRoute: () => rootRouteImport,
   } as any)
+const V2RemoteSlackRouteRemovedRoute =
+  V2RemoteSlackRouteRemovedRouteImport.update({
+    id: '/v2/remote/slack-route/removed',
+    path: '/v2/remote/slack-route/removed',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const V2RemoteSlackRouteValidateRoute =
   V2RemoteSlackRouteValidateRouteImport.update({
     id: '/v2/remote/slack-route/validate',
@@ -1538,6 +1578,18 @@ const V2RemoteWebhookRouteValidateRoute =
   V2RemoteWebhookRouteValidateRouteImport.update({
     id: '/v2/remote/webhook-route/validate',
     path: '/v2/remote/webhook-route/validate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const V1ExtensionSignInRequestsIdAnswerRoute =
+  V1ExtensionSignInRequestsIdAnswerRouteImport.update({
+    id: '/v1/extension-sign-in/requests/$id/answer',
+    path: '/v1/extension-sign-in/requests/$id/answer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const V1ExtensionSignInRequestsIdDenyRoute =
+  V1ExtensionSignInRequestsIdDenyRouteImport.update({
+    id: '/v1/extension-sign-in/requests/$id/deny',
+    path: '/v1/extension-sign-in/requests/$id/deny',
     getParentRoute: () => rootRouteImport,
   } as any)
 const V1MarketplaceAgentsAgentIdAvatarRoute =
@@ -2087,6 +2139,9 @@ export interface FileRoutesByFullPath {
   '/v1/auth/logout': typeof V1AuthLogoutRoute
   '/v1/avatars/$userId': typeof V1AvatarsUserIdRoute
   '/v1/browser-extension/x-rules': typeof V1BrowserExtensionXRulesRoute
+  '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
+  '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
+  '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
   '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
   '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
@@ -2120,6 +2175,7 @@ export interface FileRoutesByFullPath {
   '/v1/team-invitations/email': typeof V1TeamInvitationsEmailRoute
   '/v1/team-tunnels/provision': typeof V1TeamTunnelsProvisionRoute
   '/v2/admin/server-claims': typeof V2AdminServerClaimsRoute
+  '/v2/admin/truth-objects': typeof V2AdminTruthObjectsRoute
   '/v2/discord/authorize': typeof V2DiscordAuthorizeRoute
   '/v2/discord/callback': typeof V2DiscordCallbackRoute
   '/v2/hosting/plans': typeof V2HostingPlansRoute
@@ -2177,12 +2233,14 @@ export interface FileRoutesByFullPath {
   '/v2/remote/resume/validate': typeof V2RemoteResumeValidateRoute
   '/v2/remote/resume/validate-batch': typeof V2RemoteResumeValidateBatchRoute
   '/v2/remote/signal-hosts/homed-elsewhere': typeof V2RemoteSignalHostsHomedElsewhereRoute
+  '/v2/remote/slack-route/removed': typeof V2RemoteSlackRouteRemovedRoute
   '/v2/remote/slack-route/validate': typeof V2RemoteSlackRouteValidateRoute
   '/v2/remote/telegram-route/link': typeof V2RemoteTelegramRouteLinkRoute
   '/v2/remote/telegram-route/validate': typeof V2RemoteTelegramRouteValidateRoute
   '/v2/remote/watch/ticket': typeof V2RemoteWatchTicketRoute
   '/v2/remote/webhook-route/validate': typeof V2RemoteWebhookRouteValidateRoute
   '/scim/v2/Users/': typeof ScimV2UsersIndexRoute
+  '/v1/extension-sign-in/requests/': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents/': typeof V1MarketplaceAgentsIndexRoute
   '/v1/me/billing/': typeof V1MeBillingIndexRoute
   '/v1/me/credits/': typeof V1MeCreditsIndexRoute
@@ -2192,6 +2250,8 @@ export interface FileRoutesByFullPath {
   '/v2/remote/hosts/': typeof V2RemoteHostsIndexRoute
   '/v2/remote/owner-transfers/': typeof V2RemoteOwnerTransfersIndexRoute
   '/v2/remote/sessions/': typeof V2RemoteSessionsIndexRoute
+  '/v1/extension-sign-in/requests/$id/answer': typeof V1ExtensionSignInRequestsIdAnswerRoute
+  '/v1/extension-sign-in/requests/$id/deny': typeof V1ExtensionSignInRequestsIdDenyRoute
   '/v1/marketplace/agents/$agentId/avatar': typeof V1MarketplaceAgentsAgentIdAvatarRoute
   '/v1/marketplace/agents/$agentId/card': typeof V1MarketplaceAgentsAgentIdCardRoute
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
@@ -2395,6 +2455,9 @@ export interface FileRoutesByTo {
   '/v1/auth/logout': typeof V1AuthLogoutRoute
   '/v1/avatars/$userId': typeof V1AvatarsUserIdRoute
   '/v1/browser-extension/x-rules': typeof V1BrowserExtensionXRulesRoute
+  '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
+  '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
+  '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
   '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
   '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
@@ -2428,6 +2491,7 @@ export interface FileRoutesByTo {
   '/v1/team-invitations/email': typeof V1TeamInvitationsEmailRoute
   '/v1/team-tunnels/provision': typeof V1TeamTunnelsProvisionRoute
   '/v2/admin/server-claims': typeof V2AdminServerClaimsRoute
+  '/v2/admin/truth-objects': typeof V2AdminTruthObjectsRoute
   '/v2/discord/authorize': typeof V2DiscordAuthorizeRoute
   '/v2/discord/callback': typeof V2DiscordCallbackRoute
   '/v2/hosting/plans': typeof V2HostingPlansRoute
@@ -2485,12 +2549,14 @@ export interface FileRoutesByTo {
   '/v2/remote/resume/validate': typeof V2RemoteResumeValidateRoute
   '/v2/remote/resume/validate-batch': typeof V2RemoteResumeValidateBatchRoute
   '/v2/remote/signal-hosts/homed-elsewhere': typeof V2RemoteSignalHostsHomedElsewhereRoute
+  '/v2/remote/slack-route/removed': typeof V2RemoteSlackRouteRemovedRoute
   '/v2/remote/slack-route/validate': typeof V2RemoteSlackRouteValidateRoute
   '/v2/remote/telegram-route/link': typeof V2RemoteTelegramRouteLinkRoute
   '/v2/remote/telegram-route/validate': typeof V2RemoteTelegramRouteValidateRoute
   '/v2/remote/watch/ticket': typeof V2RemoteWatchTicketRoute
   '/v2/remote/webhook-route/validate': typeof V2RemoteWebhookRouteValidateRoute
   '/scim/v2/Users': typeof ScimV2UsersIndexRoute
+  '/v1/extension-sign-in/requests': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents': typeof V1MarketplaceAgentsIndexRoute
   '/v1/me/billing': typeof V1MeBillingIndexRoute
   '/v1/me/credits': typeof V1MeCreditsIndexRoute
@@ -2500,6 +2566,8 @@ export interface FileRoutesByTo {
   '/v2/remote/hosts': typeof V2RemoteHostsIndexRoute
   '/v2/remote/owner-transfers': typeof V2RemoteOwnerTransfersIndexRoute
   '/v2/remote/sessions': typeof V2RemoteSessionsIndexRoute
+  '/v1/extension-sign-in/requests/$id/answer': typeof V1ExtensionSignInRequestsIdAnswerRoute
+  '/v1/extension-sign-in/requests/$id/deny': typeof V1ExtensionSignInRequestsIdDenyRoute
   '/v1/marketplace/agents/$agentId/avatar': typeof V1MarketplaceAgentsAgentIdAvatarRoute
   '/v1/marketplace/agents/$agentId/card': typeof V1MarketplaceAgentsAgentIdCardRoute
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
@@ -2708,6 +2776,9 @@ export interface FileRoutesById {
   '/v1/auth/logout': typeof V1AuthLogoutRoute
   '/v1/avatars/$userId': typeof V1AvatarsUserIdRoute
   '/v1/browser-extension/x-rules': typeof V1BrowserExtensionXRulesRoute
+  '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
+  '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
+  '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
   '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
   '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
@@ -2741,6 +2812,7 @@ export interface FileRoutesById {
   '/v1/team-invitations/email': typeof V1TeamInvitationsEmailRoute
   '/v1/team-tunnels/provision': typeof V1TeamTunnelsProvisionRoute
   '/v2/admin/server-claims': typeof V2AdminServerClaimsRoute
+  '/v2/admin/truth-objects': typeof V2AdminTruthObjectsRoute
   '/v2/discord/authorize': typeof V2DiscordAuthorizeRoute
   '/v2/discord/callback': typeof V2DiscordCallbackRoute
   '/v2/hosting/plans': typeof V2HostingPlansRoute
@@ -2798,12 +2870,14 @@ export interface FileRoutesById {
   '/v2/remote/resume/validate': typeof V2RemoteResumeValidateRoute
   '/v2/remote/resume/validate-batch': typeof V2RemoteResumeValidateBatchRoute
   '/v2/remote/signal-hosts/homed-elsewhere': typeof V2RemoteSignalHostsHomedElsewhereRoute
+  '/v2/remote/slack-route/removed': typeof V2RemoteSlackRouteRemovedRoute
   '/v2/remote/slack-route/validate': typeof V2RemoteSlackRouteValidateRoute
   '/v2/remote/telegram-route/link': typeof V2RemoteTelegramRouteLinkRoute
   '/v2/remote/telegram-route/validate': typeof V2RemoteTelegramRouteValidateRoute
   '/v2/remote/watch/ticket': typeof V2RemoteWatchTicketRoute
   '/v2/remote/webhook-route/validate': typeof V2RemoteWebhookRouteValidateRoute
   '/scim/v2/Users/': typeof ScimV2UsersIndexRoute
+  '/v1/extension-sign-in/requests/': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents/': typeof V1MarketplaceAgentsIndexRoute
   '/v1/me/billing/': typeof V1MeBillingIndexRoute
   '/v1/me/credits/': typeof V1MeCreditsIndexRoute
@@ -2813,6 +2887,8 @@ export interface FileRoutesById {
   '/v2/remote/hosts/': typeof V2RemoteHostsIndexRoute
   '/v2/remote/owner-transfers/': typeof V2RemoteOwnerTransfersIndexRoute
   '/v2/remote/sessions/': typeof V2RemoteSessionsIndexRoute
+  '/v1/extension-sign-in/requests/$id/answer': typeof V1ExtensionSignInRequestsIdAnswerRoute
+  '/v1/extension-sign-in/requests/$id/deny': typeof V1ExtensionSignInRequestsIdDenyRoute
   '/v1/marketplace/agents/$agentId/avatar': typeof V1MarketplaceAgentsAgentIdAvatarRoute
   '/v1/marketplace/agents/$agentId/card': typeof V1MarketplaceAgentsAgentIdCardRoute
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
@@ -3018,6 +3094,9 @@ export interface FileRouteTypes {
     | '/v1/auth/logout'
     | '/v1/avatars/$userId'
     | '/v1/browser-extension/x-rules'
+    | '/v1/extension-sign-in/poll'
+    | '/v1/extension-sign-in/snooze'
+    | '/v1/extension-sign-in/start'
     | '/v1/feedback/similar'
     | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
@@ -3051,6 +3130,7 @@ export interface FileRouteTypes {
     | '/v1/team-invitations/email'
     | '/v1/team-tunnels/provision'
     | '/v2/admin/server-claims'
+    | '/v2/admin/truth-objects'
     | '/v2/discord/authorize'
     | '/v2/discord/callback'
     | '/v2/hosting/plans'
@@ -3108,12 +3188,14 @@ export interface FileRouteTypes {
     | '/v2/remote/resume/validate'
     | '/v2/remote/resume/validate-batch'
     | '/v2/remote/signal-hosts/homed-elsewhere'
+    | '/v2/remote/slack-route/removed'
     | '/v2/remote/slack-route/validate'
     | '/v2/remote/telegram-route/link'
     | '/v2/remote/telegram-route/validate'
     | '/v2/remote/watch/ticket'
     | '/v2/remote/webhook-route/validate'
     | '/scim/v2/Users/'
+    | '/v1/extension-sign-in/requests/'
     | '/v1/marketplace/agents/'
     | '/v1/me/billing/'
     | '/v1/me/credits/'
@@ -3123,6 +3205,8 @@ export interface FileRouteTypes {
     | '/v2/remote/hosts/'
     | '/v2/remote/owner-transfers/'
     | '/v2/remote/sessions/'
+    | '/v1/extension-sign-in/requests/$id/answer'
+    | '/v1/extension-sign-in/requests/$id/deny'
     | '/v1/marketplace/agents/$agentId/avatar'
     | '/v1/marketplace/agents/$agentId/card'
     | '/v1/marketplace/agents/$agentId/install'
@@ -3326,6 +3410,9 @@ export interface FileRouteTypes {
     | '/v1/auth/logout'
     | '/v1/avatars/$userId'
     | '/v1/browser-extension/x-rules'
+    | '/v1/extension-sign-in/poll'
+    | '/v1/extension-sign-in/snooze'
+    | '/v1/extension-sign-in/start'
     | '/v1/feedback/similar'
     | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
@@ -3359,6 +3446,7 @@ export interface FileRouteTypes {
     | '/v1/team-invitations/email'
     | '/v1/team-tunnels/provision'
     | '/v2/admin/server-claims'
+    | '/v2/admin/truth-objects'
     | '/v2/discord/authorize'
     | '/v2/discord/callback'
     | '/v2/hosting/plans'
@@ -3416,12 +3504,14 @@ export interface FileRouteTypes {
     | '/v2/remote/resume/validate'
     | '/v2/remote/resume/validate-batch'
     | '/v2/remote/signal-hosts/homed-elsewhere'
+    | '/v2/remote/slack-route/removed'
     | '/v2/remote/slack-route/validate'
     | '/v2/remote/telegram-route/link'
     | '/v2/remote/telegram-route/validate'
     | '/v2/remote/watch/ticket'
     | '/v2/remote/webhook-route/validate'
     | '/scim/v2/Users'
+    | '/v1/extension-sign-in/requests'
     | '/v1/marketplace/agents'
     | '/v1/me/billing'
     | '/v1/me/credits'
@@ -3431,6 +3521,8 @@ export interface FileRouteTypes {
     | '/v2/remote/hosts'
     | '/v2/remote/owner-transfers'
     | '/v2/remote/sessions'
+    | '/v1/extension-sign-in/requests/$id/answer'
+    | '/v1/extension-sign-in/requests/$id/deny'
     | '/v1/marketplace/agents/$agentId/avatar'
     | '/v1/marketplace/agents/$agentId/card'
     | '/v1/marketplace/agents/$agentId/install'
@@ -3638,6 +3730,9 @@ export interface FileRouteTypes {
     | '/v1/auth/logout'
     | '/v1/avatars/$userId'
     | '/v1/browser-extension/x-rules'
+    | '/v1/extension-sign-in/poll'
+    | '/v1/extension-sign-in/snooze'
+    | '/v1/extension-sign-in/start'
     | '/v1/feedback/similar'
     | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
@@ -3671,6 +3766,7 @@ export interface FileRouteTypes {
     | '/v1/team-invitations/email'
     | '/v1/team-tunnels/provision'
     | '/v2/admin/server-claims'
+    | '/v2/admin/truth-objects'
     | '/v2/discord/authorize'
     | '/v2/discord/callback'
     | '/v2/hosting/plans'
@@ -3728,12 +3824,14 @@ export interface FileRouteTypes {
     | '/v2/remote/resume/validate'
     | '/v2/remote/resume/validate-batch'
     | '/v2/remote/signal-hosts/homed-elsewhere'
+    | '/v2/remote/slack-route/removed'
     | '/v2/remote/slack-route/validate'
     | '/v2/remote/telegram-route/link'
     | '/v2/remote/telegram-route/validate'
     | '/v2/remote/watch/ticket'
     | '/v2/remote/webhook-route/validate'
     | '/scim/v2/Users/'
+    | '/v1/extension-sign-in/requests/'
     | '/v1/marketplace/agents/'
     | '/v1/me/billing/'
     | '/v1/me/credits/'
@@ -3743,6 +3841,8 @@ export interface FileRouteTypes {
     | '/v2/remote/hosts/'
     | '/v2/remote/owner-transfers/'
     | '/v2/remote/sessions/'
+    | '/v1/extension-sign-in/requests/$id/answer'
+    | '/v1/extension-sign-in/requests/$id/deny'
     | '/v1/marketplace/agents/$agentId/avatar'
     | '/v1/marketplace/agents/$agentId/card'
     | '/v1/marketplace/agents/$agentId/install'
@@ -3887,6 +3987,9 @@ export interface RootRouteChildren {
   V1AuthLogoutRoute: typeof V1AuthLogoutRoute
   V1AvatarsUserIdRoute: typeof V1AvatarsUserIdRoute
   V1BrowserExtensionXRulesRoute: typeof V1BrowserExtensionXRulesRoute
+  V1ExtensionSignInPollRoute: typeof V1ExtensionSignInPollRoute
+  V1ExtensionSignInSnoozeRoute: typeof V1ExtensionSignInSnoozeRoute
+  V1ExtensionSignInStartRoute: typeof V1ExtensionSignInStartRoute
   V1GithubInstallationTokensRoute: typeof V1GithubInstallationTokensRoute
   V1GithubPublicRepositoriesRoute: typeof V1GithubPublicRepositoriesRoute
   V1MediaBalanceRoute: typeof V1MediaBalanceRoute
@@ -3911,6 +4014,7 @@ export interface RootRouteChildren {
   V1TeamInvitationsEmailRoute: typeof V1TeamInvitationsEmailRoute
   V1TeamTunnelsProvisionRoute: typeof V1TeamTunnelsProvisionRoute
   V2AdminServerClaimsRoute: typeof V2AdminServerClaimsRoute
+  V2AdminTruthObjectsRoute: typeof V2AdminTruthObjectsRoute
   V2DiscordAuthorizeRoute: typeof V2DiscordAuthorizeRoute
   V2DiscordCallbackRoute: typeof V2DiscordCallbackRoute
   V2HostingPlansRoute: typeof V2HostingPlansRoute
@@ -3950,18 +4054,22 @@ export interface RootRouteChildren {
   V2RemoteResumeValidateRoute: typeof V2RemoteResumeValidateRoute
   V2RemoteResumeValidateBatchRoute: typeof V2RemoteResumeValidateBatchRoute
   V2RemoteSignalHostsHomedElsewhereRoute: typeof V2RemoteSignalHostsHomedElsewhereRoute
+  V2RemoteSlackRouteRemovedRoute: typeof V2RemoteSlackRouteRemovedRoute
   V2RemoteSlackRouteValidateRoute: typeof V2RemoteSlackRouteValidateRoute
   V2RemoteTelegramRouteLinkRoute: typeof V2RemoteTelegramRouteLinkRoute
   V2RemoteTelegramRouteValidateRoute: typeof V2RemoteTelegramRouteValidateRoute
   V2RemoteWatchTicketRoute: typeof V2RemoteWatchTicketRoute
   V2RemoteWebhookRouteValidateRoute: typeof V2RemoteWebhookRouteValidateRoute
   ScimV2UsersIndexRoute: typeof ScimV2UsersIndexRoute
+  V1ExtensionSignInRequestsIndexRoute: typeof V1ExtensionSignInRequestsIndexRoute
   V1MarketplaceAgentsIndexRoute: typeof V1MarketplaceAgentsIndexRoute
   V1MediaJobsIndexRoute: typeof V1MediaJobsIndexRoute
   V2HostingServersIndexRoute: typeof V2HostingServersIndexRoute
   V2RemoteHostsIndexRoute: typeof V2RemoteHostsIndexRoute
   V2RemoteOwnerTransfersIndexRoute: typeof V2RemoteOwnerTransfersIndexRoute
   V2RemoteSessionsIndexRoute: typeof V2RemoteSessionsIndexRoute
+  V1ExtensionSignInRequestsIdAnswerRoute: typeof V1ExtensionSignInRequestsIdAnswerRoute
+  V1ExtensionSignInRequestsIdDenyRoute: typeof V1ExtensionSignInRequestsIdDenyRoute
   V1MarketplaceAgentsAdminSubmissionsRoute: typeof V1MarketplaceAgentsAdminSubmissionsRouteWithChildren
   V1SitesAdminSiteIdBlockRoute: typeof V1SitesAdminSiteIdBlockRoute
   V1SitesUploadsUploadIdActivateRoute: typeof V1SitesUploadsUploadIdActivateRoute
@@ -4984,6 +5092,27 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1BrowserExtensionXRulesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v1/extension-sign-in/poll': {
+      id: '/v1/extension-sign-in/poll'
+      path: '/v1/extension-sign-in/poll'
+      fullPath: '/v1/extension-sign-in/poll'
+      preLoaderRoute: typeof V1ExtensionSignInPollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/extension-sign-in/snooze': {
+      id: '/v1/extension-sign-in/snooze'
+      path: '/v1/extension-sign-in/snooze'
+      fullPath: '/v1/extension-sign-in/snooze'
+      preLoaderRoute: typeof V1ExtensionSignInSnoozeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/extension-sign-in/start': {
+      id: '/v1/extension-sign-in/start'
+      path: '/v1/extension-sign-in/start'
+      fullPath: '/v1/extension-sign-in/start'
+      preLoaderRoute: typeof V1ExtensionSignInStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/v1/feedback/similar': {
       id: '/v1/feedback/similar'
       path: '/similar'
@@ -5229,6 +5358,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V2AdminServerClaimsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v2/admin/truth-objects': {
+      id: '/v2/admin/truth-objects'
+      path: '/v2/admin/truth-objects'
+      fullPath: '/v2/admin/truth-objects'
+      preLoaderRoute: typeof V2AdminTruthObjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/v2/discord/authorize': {
       id: '/v2/discord/authorize'
       path: '/v2/discord/authorize'
@@ -5360,6 +5496,13 @@ declare module '@tanstack/solid-router' {
       path: '/v1/auth/email/verify'
       fullPath: '/v1/auth/email/verify'
       preLoaderRoute: typeof V1AuthEmailVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/extension-sign-in/requests/': {
+      id: '/v1/extension-sign-in/requests/'
+      path: '/v1/extension-sign-in/requests'
+      fullPath: '/v1/extension-sign-in/requests/'
+      preLoaderRoute: typeof V1ExtensionSignInRequestsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/marketplace/agents/': {
@@ -5670,6 +5813,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V2RemoteSignalHostsHomedElsewhereRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v2/remote/slack-route/removed': {
+      id: '/v2/remote/slack-route/removed'
+      path: '/v2/remote/slack-route/removed'
+      fullPath: '/v2/remote/slack-route/removed'
+      preLoaderRoute: typeof V2RemoteSlackRouteRemovedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/v2/remote/slack-route/validate': {
       id: '/v2/remote/slack-route/validate'
       path: '/v2/remote/slack-route/validate'
@@ -5703,6 +5853,20 @@ declare module '@tanstack/solid-router' {
       path: '/v2/remote/webhook-route/validate'
       fullPath: '/v2/remote/webhook-route/validate'
       preLoaderRoute: typeof V2RemoteWebhookRouteValidateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/extension-sign-in/requests/$id/answer': {
+      id: '/v1/extension-sign-in/requests/$id/answer'
+      path: '/v1/extension-sign-in/requests/$id/answer'
+      fullPath: '/v1/extension-sign-in/requests/$id/answer'
+      preLoaderRoute: typeof V1ExtensionSignInRequestsIdAnswerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/extension-sign-in/requests/$id/deny': {
+      id: '/v1/extension-sign-in/requests/$id/deny'
+      path: '/v1/extension-sign-in/requests/$id/deny'
+      fullPath: '/v1/extension-sign-in/requests/$id/deny'
+      preLoaderRoute: typeof V1ExtensionSignInRequestsIdDenyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/marketplace/agents/$agentId/avatar': {
@@ -6620,6 +6784,9 @@ const rootRouteChildren: RootRouteChildren = {
   V1AuthLogoutRoute: V1AuthLogoutRoute,
   V1AvatarsUserIdRoute: V1AvatarsUserIdRoute,
   V1BrowserExtensionXRulesRoute: V1BrowserExtensionXRulesRoute,
+  V1ExtensionSignInPollRoute: V1ExtensionSignInPollRoute,
+  V1ExtensionSignInSnoozeRoute: V1ExtensionSignInSnoozeRoute,
+  V1ExtensionSignInStartRoute: V1ExtensionSignInStartRoute,
   V1GithubInstallationTokensRoute: V1GithubInstallationTokensRoute,
   V1GithubPublicRepositoriesRoute: V1GithubPublicRepositoriesRoute,
   V1MediaBalanceRoute: V1MediaBalanceRoute,
@@ -6644,6 +6811,7 @@ const rootRouteChildren: RootRouteChildren = {
   V1TeamInvitationsEmailRoute: V1TeamInvitationsEmailRoute,
   V1TeamTunnelsProvisionRoute: V1TeamTunnelsProvisionRoute,
   V2AdminServerClaimsRoute: V2AdminServerClaimsRoute,
+  V2AdminTruthObjectsRoute: V2AdminTruthObjectsRoute,
   V2DiscordAuthorizeRoute: V2DiscordAuthorizeRoute,
   V2DiscordCallbackRoute: V2DiscordCallbackRoute,
   V2HostingPlansRoute: V2HostingPlansRoute,
@@ -6684,18 +6852,23 @@ const rootRouteChildren: RootRouteChildren = {
   V2RemoteResumeValidateBatchRoute: V2RemoteResumeValidateBatchRoute,
   V2RemoteSignalHostsHomedElsewhereRoute:
     V2RemoteSignalHostsHomedElsewhereRoute,
+  V2RemoteSlackRouteRemovedRoute: V2RemoteSlackRouteRemovedRoute,
   V2RemoteSlackRouteValidateRoute: V2RemoteSlackRouteValidateRoute,
   V2RemoteTelegramRouteLinkRoute: V2RemoteTelegramRouteLinkRoute,
   V2RemoteTelegramRouteValidateRoute: V2RemoteTelegramRouteValidateRoute,
   V2RemoteWatchTicketRoute: V2RemoteWatchTicketRoute,
   V2RemoteWebhookRouteValidateRoute: V2RemoteWebhookRouteValidateRoute,
   ScimV2UsersIndexRoute: ScimV2UsersIndexRoute,
+  V1ExtensionSignInRequestsIndexRoute: V1ExtensionSignInRequestsIndexRoute,
   V1MarketplaceAgentsIndexRoute: V1MarketplaceAgentsIndexRoute,
   V1MediaJobsIndexRoute: V1MediaJobsIndexRoute,
   V2HostingServersIndexRoute: V2HostingServersIndexRoute,
   V2RemoteHostsIndexRoute: V2RemoteHostsIndexRoute,
   V2RemoteOwnerTransfersIndexRoute: V2RemoteOwnerTransfersIndexRoute,
   V2RemoteSessionsIndexRoute: V2RemoteSessionsIndexRoute,
+  V1ExtensionSignInRequestsIdAnswerRoute:
+    V1ExtensionSignInRequestsIdAnswerRoute,
+  V1ExtensionSignInRequestsIdDenyRoute: V1ExtensionSignInRequestsIdDenyRoute,
   V1MarketplaceAgentsAdminSubmissionsRoute:
     V1MarketplaceAgentsAdminSubmissionsRouteWithChildren,
   V1SitesAdminSiteIdBlockRoute: V1SitesAdminSiteIdBlockRoute,

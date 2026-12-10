@@ -15,6 +15,14 @@ export const messages = {
     "Участники передавали эту задачу друг другу слишком много раз. Она остановлена, чтобы не зациклиться.",
   "channel.conversation.noMembers": "Добавьте агентов в настройках канала, чтобы начать работу.",
   "channel.conversation.waitFull": "Ожидание — {name} начнёт, когда завершится одна из текущих задач",
+  "channel.conversation.waitPlace": "Ожидание — {name} начнёт, когда освободится место. Сейчас работают: {working}",
+  "channel.conversation.waitFolder": "Ожидание — сначала папку {folder} использует {holder}, затем {name}",
+  "channel.conversation.waitBrowser": "Ожидание — сначала браузер использует {holder}, затем {name}",
+  "channel.conversation.waitHere": "Ожидание — {name} сначала завершит другую задачу",
+  "channel.conversation.waitLimit": "Ожидание — {name} достиг лимита использования",
+  "channel.conversation.waitLimitReset": "Ожидание — {name} достиг лимита использования до {reset}",
+  "channel.conversation.askSomeoneElse": "Спросить другого",
+  "channel.conversation.waitWork": "Ожидание — {name} начнёт, когда закончит текущую работу",
   "channel.conversation.archivedNotice": "Канал удалён. Только просмотр.",
   "channel.composer.label": "Сообщение в канал",
   "channel.composer.placeholder": "Сообщение: {name}",
@@ -49,6 +57,8 @@ export const messages = {
   "channel.settings.newConversation.failed": "Не удалось начать новый разговор.",
   "channel.settings.compact.title": "Сжать контекст",
   "channel.settings.compact.description": "Участники сохраняют краткую сводку сессии канала и тратят меньше токенов.",
+  "channel.settings.compact.started":
+    "Сжатие запущено. Участники будут использовать сокращённый контекст со следующего сообщения.",
   "channel.settings.compact.failed": "Не удалось сжать контекст канала.",
   "channel.settings.deleteHistory.title": "Удалить историю",
   "channel.settings.deleteHistory.description":

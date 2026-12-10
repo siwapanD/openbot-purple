@@ -15,6 +15,14 @@ export const messages = {
     "Los miembros se pasaron esta tarea demasiadas veces. Se detuvo para evitar un bucle.",
   "channel.conversation.noMembers": "Añade agentes en los ajustes del canal para empezar a trabajar.",
   "channel.conversation.waitFull": "En espera: {name} empieza cuando termine una tarea en curso",
+  "channel.conversation.waitPlace": "En espera: {name} empieza cuando haya un lugar libre. Trabajando ahora: {working}",
+  "channel.conversation.waitFolder": "En espera: {holder} usa la carpeta {folder} antes que {name}",
+  "channel.conversation.waitBrowser": "En espera: {holder} usa el navegador antes que {name}",
+  "channel.conversation.waitHere": "En espera: {name} termina primero otra tarea",
+  "channel.conversation.waitLimit": "En espera: {name} alcanzó su límite de uso",
+  "channel.conversation.waitLimitReset": "En espera: {name} alcanzó su límite de uso hasta {reset}",
+  "channel.conversation.askSomeoneElse": "Preguntar a otro",
+  "channel.conversation.waitWork": "En espera: {name} empieza cuando termine su trabajo actual",
   "channel.conversation.archivedNotice": "Canal eliminado. Solo vista previa.",
   "channel.composer.label": "Mensaje al canal",
   "channel.composer.placeholder": "Enviar mensaje a {name}",
@@ -49,6 +57,8 @@ export const messages = {
   "channel.settings.compact.title": "Compactar contexto",
   "channel.settings.compact.description":
     "Los miembros guardan un resumen breve de su sesión del canal y usan menos tokens.",
+  "channel.settings.compact.started":
+    "La compactación ha comenzado. Los miembros usarán el contexto más corto desde el siguiente mensaje.",
   "channel.settings.compact.failed": "No se pudo compactar el contexto del canal.",
   "channel.settings.deleteHistory.title": "Eliminar historial",
   "channel.settings.deleteHistory.description":

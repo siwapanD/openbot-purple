@@ -7,12 +7,14 @@ import type {
   NearWalletDesktopApi,
   OpenBotDesktopApi,
   ResetAgentSessionSettingInput,
+  RetryTurnInput,
   SaveSkillSuggestionInput,
   SaveSkillSuggestionResult,
   SetAgentSessionSettingInput,
   TestRoutineInput,
   WithdrawFeedbackResult,
 } from "@openbot/contracts/ipc";
+import type { AgentMemorySourceApi } from "@openbot/ui/features/conversation/AgentMemorySource";
 import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
 import type { ImageCopies } from "@openbot/ui/features/conversation/ImageLightbox";
 import type { AgentSkillCalls, SkillCatalogCalls } from "../../skills-port";
@@ -67,6 +69,8 @@ export interface ConversationRuntime {
     | "stop"
     | "answerPermission"
     | "answerHttpSignIn"
+    | "changeElementNotes"
+    | "takeElementNotes"
     | "releaseControl"
     | "setVisible"
     | "startTeach"
@@ -97,6 +101,7 @@ export interface ConversationRuntime {
   withdrawFeedback?: ((input: { agentId: string; messageId: string }) => Promise<WithdrawFeedbackResult>) | undefined;
   nearWallet?: NearWalletDesktopApi | undefined;
   saveSkillSuggestion?: ((input: SaveSkillSuggestionInput) => Promise<SaveSkillSuggestionResult>) | undefined;
+  retryTurn?: ((input: RetryTurnInput) => Promise<void>) | undefined;
   previewAttachment?: (attachment: AttachmentSummary) => Promise<FilePreview>;
   attachmentMedia?: AttachmentMediaSource;
   imageCopies?: ImageCopies | undefined;
@@ -119,6 +124,7 @@ export interface ConversationRuntime {
         sharedTables: SharedTableCalls;
         agentTemplates: AgentTemplatePublishCalls;
         eventRoutines?: EventRoutinesApi | undefined;
+        memorySource?: AgentMemorySourceApi | undefined;
         sessionSettings?:
           | {
               read(agentId: string): Promise<AgentSessionSettings>;

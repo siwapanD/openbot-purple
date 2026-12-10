@@ -6,8 +6,12 @@ export const messages = {
   "error.update.notReady": "อัปเดตยังไม่พร้อมติดตั้ง",
   "error.update.restartFailed": "Friday ไม่สามารถรีสตาร์ตเพื่อติดตั้งอัปเดตได้",
   "error.update.downloadStalled": "การดาวน์โหลดอัปเดตหยุดตอบสนอง ลองอีกครั้ง",
+  "error.update.downloadStopped": "การดาวน์โหลดอัปเดตหยุดลง ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
   "error.update.installFailed": "ติดตั้งอัปเดตไม่สำเร็จ ปิดแล้วเปิด Friday ใหม่ แล้วลองอีกครั้ง",
   "error.update.notInstalled": "การรีสตาร์ตครั้งล่าสุดไม่ได้ติดตั้งอัปเดต รีสตาร์ตเพื่อลองอีกครั้ง",
+  "error.update.notInstalledAgain": "อัปเดตไม่ได้ติดตั้งอีกครั้ง รีสตาร์ตเพื่อเปิดหน้าดาวน์โหลด แล้วติดตั้ง Friday จากหน้านั้น",
+  "error.update.needsAdministrator":
+    "Friday ติดตั้งอัปเดตเองไม่ได้ เพราะ macOS ขอรหัสผ่านผู้ดูแลระบบเพื่อแทนที่ Friday คลิก รีสตาร์ต บนคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสผ่าน",
   "error.update.downloadFailed": "ดาวน์โหลดอัปเดตไม่สำเร็จ ลองอีกครั้ง",
   "error.update.signatureNotConfirmed":
     "Friday ไม่สามารถยืนยันอัปเดตได้ ลองอีกครั้ง หากยังเกิดข้อผิดพลาดนี้ ให้ดาวน์โหลด Friday จาก openbot.run/download",

@@ -6,6 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "Esta dirección no forma parte de un inicio de sesión.",
   "error.mcp.redirectRefused": "Se rechazó el inicio de sesión. Vuelve a Friday e inténtalo de nuevo.",
   "error.mcp.redirectNoSignIn": "Este inicio de sesión ya no está activo. Vuelve a Friday e inicia sesión de nuevo.",
+  "error.mcp.redirectNotWaiting":
+    "Friday en este equipo no está esperando este inicio de sesión. Si lo iniciaste en la app web de Friday, en la app del teléfono o en otro equipo, copia la dirección completa de esta página desde la barra de direcciones y pégala allí, en la ventana de inicio de sesión. Si lo iniciaste en este equipo, vuelve a Friday e inicia sesión de nuevo.",
   "error.mcp.redirectSignedIn": "Friday ha iniciado sesión. Puedes cerrar esta ventana.",
   "error.mcp.redirectNotSaved": "El inicio de sesión no terminó. Vuelve a Friday para ver el motivo.",
   "error.mcp.signInFileUnreadable": "El archivo de inicio de sesión de MCP no se puede leer.",

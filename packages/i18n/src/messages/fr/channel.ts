@@ -15,6 +15,14 @@ export const messages = {
     "Les membres se sont passé cette tâche trop de fois. Elle a été arrêtée pour éviter une boucle.",
   "channel.conversation.noMembers": "Ajoutez des agents dans les réglages du canal pour commencer le travail.",
   "channel.conversation.waitFull": "En attente – {name} commence quand une tâche en cours se termine",
+  "channel.conversation.waitPlace": "En attente – {name} commence quand une place se libère. En cours : {working}",
+  "channel.conversation.waitFolder": "En attente – {holder} utilise le dossier {folder} avant {name}",
+  "channel.conversation.waitBrowser": "En attente – {holder} utilise le navigateur avant {name}",
+  "channel.conversation.waitHere": "En attente – {name} termine d'abord une autre tâche",
+  "channel.conversation.waitLimit": "En attente – {name} a atteint sa limite d'utilisation",
+  "channel.conversation.waitLimitReset": "En attente – {name} a atteint sa limite d'utilisation jusqu'à {reset}",
+  "channel.conversation.askSomeoneElse": "Demander à un autre",
+  "channel.conversation.waitWork": "En attente – {name} commence quand son travail en cours se termine",
   "channel.conversation.archivedNotice": "Canal supprimé. Aperçu uniquement.",
   "channel.composer.label": "Message au canal",
   "channel.composer.placeholder": "Message à {name}",
@@ -47,6 +55,8 @@ export const messages = {
   "channel.settings.compact.title": "Compacter le contexte",
   "channel.settings.compact.description":
     "Les membres gardent un court résumé de leur session du canal et utilisent moins de jetons.",
+  "channel.settings.compact.started":
+    "Compactage lancé. Les membres utiliseront le contexte réduit dès leur prochain message.",
   "channel.settings.compact.failed": "Impossible de compacter le contexte du canal.",
   "channel.settings.deleteHistory.title": "Supprimer l’historique",
   "channel.settings.deleteHistory.description":

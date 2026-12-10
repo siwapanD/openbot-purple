@@ -361,6 +361,10 @@ export const messages = {
   "server.settings.experimentalEmail": "E-posta",
   "server.settings.experimentalEmailDescription":
     "E-posta sayfasını tüm üyelere gösterin ve posta kutularında yeni postaları denetleyin. Kapattığınızda hesaplar kalır.",
+  "server.settings.experimentalEmailDefault": "Varsayılan posta kutusu",
+  "server.settings.experimentalEmailDefaultDescription":
+    "E-posta sayfası bu posta kutusuyla açılır. Önceki sürümün uygulamaları yalnızca bu posta kutusunu gösterir.",
+  "server.settings.experimentalMailboxEmpty": "Önce bir posta kutusu bağla.",
   "server.settings.agentDefaultsTitle": "Ajan varsayılanları",
   "server.settings.threadsCard": "Mesaj dizileri ve saat dilimi",
   "server.settings.creditsCard": "Krediler",
@@ -418,9 +422,12 @@ export const messages = {
   "server.settings.signalHomeNoAnswer": "Yanıt yok",
   "server.settings.signalHomePlaceHelsinki1": "Helsinki 1",
   "server.settings.signalHomePlaceHelsinki2": "Helsinki 2",
-  "server.settings.signalHomePlaceSanJose": "San Jose",
+  "server.settings.signalHomePlaceSanJose1": "San Jose 1",
+  "server.settings.signalHomePlaceSanJose2": "San Jose 2",
   "server.settings.signalHomePlaceSydney": "Sidney",
   "server.settings.signalHomePlaceSingapore": "Singapur",
+  "server.settings.signalHomePlaceTokyo": "Tokyo",
+  "server.settings.signalHomePlaceSaoPaulo": "São Paulo",
   "server.settings.voiceModel.section": "Konuşma tanıma",
   "server.settings.voiceModel.description":
     "Bu sunucudaki ajanlar, altyazısı olmayan videoların sesini yazıya dökmek için bu modeli kullanır.",
@@ -683,6 +690,9 @@ export const messages = {
   "server.update.autoInstallTitle": "Güncellemeleri otomatik olarak yükle",
   "server.update.autoInstallDescription":
     "{name}, ajanları boşta olduğunda indirilen güncellemeyle yeniden başlar. Üyelerin bağlantısı kısa bir süre için kesilir ve otomatik olarak tekrar bağlanır.",
+  "server.update.earlyAccessTitle": "Erken erişim",
+  "server.update.earlyAccessDescription": "{name}, her sürümü dağıtılırken sunucuların çoğundan önce alır.",
+  "server.update.earlyAccessUnstable": "Kararsız olabilir",
   "server.update.waitingFor": "{reasons} bekleniyor.",
   "server.update.disabledTitle": "Uzaktan güncellemeler kapalı",
   "server.update.disabledDescription":
@@ -749,6 +759,7 @@ export const messages = {
   "server.update.reason.browserControl": "bir ajan tarafından tarayıcı kontrolü",
   "server.update.reason.updateOperation": "başka bir güncelleme adımı",
   "server.update.reason.initialization": "Friday'un başlatılması",
+  "server.update.reason.openQuestion": "bir ajanın sorusuna yanıt",
   "server.update.reason.other": "diğer çalışmalar",
   "server.restartNotice.waitingTitle": "{name}, bir güncellemeyi yüklemek için yeniden başlatılacak",
   "server.restartNotice.waitingVersionTitle": "{name}, Friday {version} sürümünü yüklemek için yeniden başlatılacak",

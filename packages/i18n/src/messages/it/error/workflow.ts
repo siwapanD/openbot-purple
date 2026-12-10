@@ -16,6 +16,8 @@ export const messages = {
     "Questo flusso di lavoro ha passaggi di una versione più recente di Friday. Aggiorna Friday per modificarlo.",
   "error.workflow.nodeUnsupported":
     "Questa versione di Friday non può ancora eseguire passaggi di immagine, file e messaggio.",
+  "error.workflow.approvalAlone":
+    "Un passaggio di approvazione non può essere eseguito da solo. Esegui il workflow, o eseguilo da questo passaggio.",
   "error.workflow.interrupted": "Friday si è fermato durante questo passaggio. Eseguilo di nuovo.",
   "error.workflow.agentMissing": "Scegli un agente per questo passaggio.",
   "error.workflow.handoffFailed": "Friday non è riuscito a inviare questo passaggio al suo agente.",

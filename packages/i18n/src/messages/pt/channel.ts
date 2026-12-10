@@ -15,6 +15,15 @@ export const messages = {
     "Os membros passaram esta tarefa entre si vezes demais. Ela parou para evitar um loop.",
   "channel.conversation.noMembers": "Adicione agentes nas configurações do canal para começar o trabalho.",
   "channel.conversation.waitFull": "Aguardando - {name} começa quando uma tarefa em andamento terminar",
+  "channel.conversation.waitPlace":
+    "Aguardando - {name} começa quando houver um lugar livre. Trabalhando agora: {working}",
+  "channel.conversation.waitFolder": "Aguardando - {holder} usa a pasta {folder} antes de {name}",
+  "channel.conversation.waitBrowser": "Aguardando - {holder} usa o navegador antes de {name}",
+  "channel.conversation.waitHere": "Aguardando - {name} termina outra tarefa primeiro",
+  "channel.conversation.waitLimit": "Aguardando - {name} atingiu o limite de uso",
+  "channel.conversation.waitLimitReset": "Aguardando - {name} atingiu o limite de uso até {reset}",
+  "channel.conversation.askSomeoneElse": "Perguntar a outro",
+  "channel.conversation.waitWork": "Aguardando - {name} começa quando o trabalho atual terminar",
   "channel.conversation.archivedNotice": "Canal excluído. Somente visualização.",
   "channel.composer.label": "Mensagem para o canal",
   "channel.composer.placeholder": "Mensagem para {name}",
@@ -45,6 +54,8 @@ export const messages = {
   "channel.settings.newConversation.failed": "Não foi possível iniciar uma nova conversa.",
   "channel.settings.compact.title": "Compactar contexto",
   "channel.settings.compact.description": "Os membros mantêm um resumo curto da sessão do canal e usam menos tokens.",
+  "channel.settings.compact.started":
+    "Compactação iniciada. Os membros usarão o contexto menor a partir da próxima mensagem.",
   "channel.settings.compact.failed": "Não foi possível compactar o contexto do canal.",
   "channel.settings.deleteHistory.title": "Excluir histórico",
   "channel.settings.deleteHistory.description":

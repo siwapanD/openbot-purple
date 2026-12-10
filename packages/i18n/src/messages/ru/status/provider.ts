@@ -11,12 +11,24 @@ export const messages = {
     "{provider} не может подключиться к своему серверу. Повтор {attempt} из {maxAttempts}.",
   "status.provider.retryServerError":
     "Сервер {provider} перегружен или вернул ошибку. Повтор {attempt} из {maxAttempts}.",
+  "status.provider.retryUnreachableAgain": "{provider} не может подключиться к своему серверу и пробует снова.",
+  "status.provider.retryServerErrorAgain": "Сервер {provider} перегружен или вернул ошибку. {provider} пробует снова.",
   "status.provider.modelRetryUnreachable":
     "{provider} не может подключиться к поставщику модели. Новая попытка: {attempt}.",
   "status.provider.modelRetryServerError":
     "Поставщик модели перегружен или вернул ошибку. {provider} пробует снова: попытка {attempt}.",
   "status.provider.modelRetryOutOfMemory":
     "Серверу модели не хватило памяти для этого чата. {provider} пробует снова: попытка {attempt}. Новому чату нужно меньше памяти.",
+  "status.provider.modelRetryRateLimited":
+    "Поставщик модели ограничивает число запросов. {provider} пробует снова: попытка {attempt}.",
+  "status.provider.endpointRetryNotFound":
+    "Friday не может найти {host} — адрес «{provider}». Новая попытка: {attempt}.",
+  "status.provider.endpointRetryRefused":
+    "«{provider}» по адресу {host} не принимает подключение. Friday пробует снова: попытка {attempt}.",
+  "status.provider.endpointRetryCertificate":
+    "Сертификат безопасности «{provider}» по адресу {host} не считается доверенным. Friday пробует снова: попытка {attempt}.",
+  "status.provider.endpointRetryUnreachable":
+    "Friday не может подключиться к «{provider}» по адресу {host}. Новая попытка: {attempt}.",
   "status.provider.modelRetryRecovered": "Поставщик модели снова отвечает.",
   "status.provider.modelAttemptRetried": "Модель остановилась, не закончив ответ. {provider} попробовал снова.",
   "status.provider.retryRecovered": "{provider} снова получает ответы от своего сервера.",

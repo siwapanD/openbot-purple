@@ -15,6 +15,14 @@ export const messages = {
     "Üyeler bu görevi birbirine çok fazla kez aktardı. Döngüyü önlemek için durduruldu.",
   "channel.conversation.noMembers": "Çalışmayı başlatmak için kanal ayarlarından ajan ekleyin.",
   "channel.conversation.waitFull": "Bekliyor - {name}, devam eden bir görev bitince başlayacak",
+  "channel.conversation.waitPlace": "Bekliyor - {name}, yer açılınca başlayacak. Şu an çalışanlar: {working}",
+  "channel.conversation.waitFolder": "Bekliyor - {folder} klasörünü önce {holder}, sonra {name} kullanacak",
+  "channel.conversation.waitBrowser": "Bekliyor - tarayıcıyı önce {holder}, sonra {name} kullanacak",
+  "channel.conversation.waitHere": "Bekliyor - {name} önce başka bir görevi bitiriyor",
+  "channel.conversation.waitLimit": "Bekliyor - {name} kullanım sınırına ulaştı",
+  "channel.conversation.waitLimitReset": "Bekliyor - {name}, {reset} saatine kadar kullanım sınırında",
+  "channel.conversation.askSomeoneElse": "Başkasına sor",
+  "channel.conversation.waitWork": "Bekliyor - {name}, mevcut işi bitince başlayacak",
   "channel.conversation.archivedNotice": "Silinmiş kanal. Yalnızca önizleme.",
   "channel.composer.label": "Kanala mesaj",
   "channel.composer.placeholder": "{name} kanalına mesaj gönder",
@@ -45,6 +53,8 @@ export const messages = {
   "channel.settings.compact.title": "Bağlamı sıkıştır",
   "channel.settings.compact.description":
     "Üyeler kanal oturumlarının kısa bir özetini tutar ve daha az token kullanır.",
+  "channel.settings.compact.started":
+    "Sıkıştırma başladı. Üyeler sonraki mesajdan itibaren daha kısa bağlamı kullanır.",
   "channel.settings.compact.failed": "Kanal bağlamı sıkıştırılamadı.",
   "channel.settings.deleteHistory.title": "Geçmişi sil",
   "channel.settings.deleteHistory.description": "Mesajlar silinir ve üyeler onları unutur. Kanal kurulumu kalır.",

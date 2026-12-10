@@ -45,6 +45,7 @@ export interface AccountUsageProviderRow {
   reportsUsage: boolean;
   sharedQuotaWith: AgentProviderId | null;
   readFailed: boolean;
+  verifyAccount: boolean;
 }
 
 export function accountUsageProviderRows(
@@ -182,6 +183,7 @@ function usageRow(
     reportsUsage: windows.length > 0 || agentProviderDescriptor(provider).reportsUsage,
     sharedQuotaWith: limit?.sharedQuotaWith ?? null,
     readFailed: limit?.readFailed === true && windows.length === 0,
+    verifyAccount: limit?.readFailedReason === "accountVerification" && windows.length === 0,
   };
 }
 
@@ -242,7 +244,7 @@ export function accountUsageRowLabel(
 ): string {
   const { t } = text;
   if (!row.reportsUsage) return t("account.usage.row.notReported", { name: row.name });
-  if (row.remainingPercent === null)
+  if (row.remainingPercent === null && row.windows.length === 0)
     return t(loading ? "account.usage.row.loading" : "account.usage.row.unavailable", { name: row.name });
   const parts = [row.name];
   for (const window of row.windows) {

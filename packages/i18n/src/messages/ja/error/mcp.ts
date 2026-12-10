@@ -7,6 +7,8 @@ export const messages = {
   "error.mcp.redirectRefused": "サインインが拒否されました。Friday に戻って、もう一度お試しください。",
   "error.mcp.redirectNoSignIn":
     "このサインインは有効ではなくなりました。Friday に戻って、もう一度サインインを開始してください。",
+  "error.mcp.redirectNotWaiting":
+    "このコンピューターの Friday は、このサインインを待っていません。Friday の Web アプリ、スマートフォンのアプリ、または別のコンピューターで開始した場合は、アドレスバーからこのページの完全なアドレスをコピーし、そちらのサインイン画面に貼り付けてください。このコンピューターで開始した場合は、Friday に戻って、もう一度サインインを開始してください。",
   "error.mcp.redirectSignedIn": "Friday にサインインしました。このウィンドウは閉じてもかまいません。",
   "error.mcp.redirectNotSaved": "サインインは完了しませんでした。Friday に戻って理由を確認してください。",
   "error.mcp.signInFileUnreadable": "MCP のサインインファイルを読み取れません。",

@@ -15,6 +15,14 @@ export const messages = {
     "Członkowie przekazywali sobie to zadanie zbyt wiele razy. Zatrzymano je, aby uniknąć pętli.",
   "channel.conversation.noMembers": "Dodaj agentów w ustawieniach kanału, aby rozpocząć pracę.",
   "channel.conversation.waitFull": "Oczekiwanie – {name} zacznie, gdy skończy się trwające zadanie",
+  "channel.conversation.waitPlace": "Oczekiwanie – {name} zacznie, gdy zwolni się miejsce. Teraz pracują: {working}",
+  "channel.conversation.waitFolder": "Oczekiwanie – najpierw {holder} używa folderu {folder}, potem {name}",
+  "channel.conversation.waitBrowser": "Oczekiwanie – najpierw {holder} używa przeglądarki, potem {name}",
+  "channel.conversation.waitHere": "Oczekiwanie – {name} najpierw kończy inne zadanie",
+  "channel.conversation.waitLimit": "Oczekiwanie – {name} osiągnął limit użycia",
+  "channel.conversation.waitLimitReset": "Oczekiwanie – {name} osiągnął limit użycia do {reset}",
+  "channel.conversation.askSomeoneElse": "Zapytaj kogoś innego",
+  "channel.conversation.waitWork": "Oczekiwanie – {name} zacznie, gdy skończy bieżącą pracę",
   "channel.conversation.archivedNotice": "Usunięty kanał. Tylko podgląd.",
   "channel.composer.label": "Wiadomość do kanału",
   "channel.composer.placeholder": "Wiadomość do: {name}",
@@ -51,6 +59,8 @@ export const messages = {
   "channel.settings.compact.title": "Kompaktuj kontekst",
   "channel.settings.compact.description":
     "Członkowie zachowują krótkie podsumowanie sesji kanału i zużywają mniej tokenów.",
+  "channel.settings.compact.started":
+    "Rozpoczęto kompaktowanie. Członkowie użyją krótszego kontekstu od następnej wiadomości.",
   "channel.settings.compact.failed": "Nie udało się skompaktować kontekstu kanału.",
   "channel.settings.deleteHistory.title": "Usuń historię",
   "channel.settings.deleteHistory.description":

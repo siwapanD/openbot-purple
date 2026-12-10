@@ -15,6 +15,7 @@ export const messages = {
   "error.workflow.newerSteps":
     "Bu iş akışında daha yeni bir Friday sürümünden adımlar var. Değiştirmek için Friday'u güncelleyin.",
   "error.workflow.nodeUnsupported": "Friday'un bu sürümü görsel, dosya ve mesaj adımlarını henüz çalıştıramaz.",
+  "error.workflow.approvalAlone": "Onay adımı tek başına çalışamaz. İş akışını çalıştırın veya bu adımdan başlatın.",
   "error.workflow.interrupted": "Bu adım çalışırken Friday durdu. Adımı yeniden çalıştırın.",
   "error.workflow.agentMissing": "Bu adım için bir ajan seçin.",
   "error.workflow.handoffFailed": "Friday bu adımı ajanına gönderemedi.",

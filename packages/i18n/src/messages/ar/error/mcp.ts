@@ -6,6 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "هذا العنوان ليس جزءًا من عملية تسجيل دخول.",
   "error.mcp.redirectRefused": "رُفض تسجيل الدخول. ارجع إلى Friday وأعد المحاولة.",
   "error.mcp.redirectNoSignIn": "لم يعد تسجيل الدخول هذا نشطًا. ارجع إلى Friday وابدأ تسجيل الدخول مرة أخرى.",
+  "error.mcp.redirectNotWaiting":
+    "Friday على هذا الحاسوب لا ينتظر تسجيل الدخول هذا. إذا بدأته في تطبيق Friday على الويب أو في تطبيق الهاتف أو على حاسوب آخر، فانسخ العنوان الكامل لهذه الصفحة من شريط العناوين والصقه في نافذة تسجيل الدخول هناك. إذا بدأته على هذا الحاسوب، فارجع إلى Friday وابدأ تسجيل الدخول مرة أخرى.",
   "error.mcp.redirectSignedIn": "تم تسجيل دخول Friday. يمكنك إغلاق هذه النافذة.",
   "error.mcp.redirectNotSaved": "لم يكتمل تسجيل الدخول. ارجع إلى Friday لمعرفة السبب.",
   "error.mcp.signInFileUnreadable": "تتعذر قراءة ملف تسجيل الدخول إلى MCP.",

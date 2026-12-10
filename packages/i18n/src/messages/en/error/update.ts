@@ -5,8 +5,13 @@ export const messages = defineMessages("error.update", {
   "error.update.notReady": "An update is not ready to install.",
   "error.update.restartFailed": "Friday could not restart to install the update.",
   "error.update.downloadStalled": "The update download stopped responding. Try again.",
+  "error.update.downloadStopped": "The update download stopped. Check the internet connection, then try again.",
   "error.update.installFailed": "Could not install the update. Quit and reopen Friday, then try again.",
   "error.update.notInstalled": "The last restart did not install the update. Restart to try again.",
+  "error.update.notInstalledAgain":
+    "The update did not install again. Restart to open the download page, and install Friday from there.",
+  "error.update.needsAdministrator":
+    "Friday could not install the update by itself, because macOS asks for an administrator password to replace Friday. Click Restart on this computer, then enter the password.",
   "error.update.downloadFailed": "Could not download the update. Try again.",
   "error.update.signatureNotConfirmed":
     "Friday could not verify the update. Try again. If this error continues, download Friday from openbot.run/download.",

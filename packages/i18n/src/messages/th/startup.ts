@@ -40,4 +40,6 @@ export const messages = {
   "startup.recoveryQuit": "ออก",
   "startup.recoveryDiagnosticsSaved": "บันทึกไฟล์ข้อมูลวินิจฉัยแล้ว",
   "startup.recoveryActionFailed": "Friday ไม่สามารถดำเนินการนี้ได้",
+  "startup.databaseCheckTitle": "กำลังตรวจสอบฐานข้อมูล",
+  "startup.databaseCheckBody": "Friday ตรวจสอบข้อมูลของคุณก่อนเปิด หากฐานข้อมูลมีขนาดใหญ่ อาจใช้เวลาสองสามนาที",
 } as const satisfies PartialTranslation<typeof source>;
