@@ -4,7 +4,7 @@ import { PageHeader } from "@openbot/ui/features/window/PageHeader";
 import { useText } from "@openbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
 import { useLayout } from "../../layout";
-import { AgentUsagePanel, CrmPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
+import { AgentUsagePanel, CrmPage, DashboardPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
@@ -105,6 +105,11 @@ export function WindowPageView() {
               <Match when={usage.state.view === "crm"}>
                 <Loading>
                   <CrmPage serverId={serverId()} />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "dashboard"}>
+                <Loading>
+                  <DashboardPage serverId={serverId()} />
                 </Loading>
               </Match>
               <Match when={usage.state.view === "email"}>

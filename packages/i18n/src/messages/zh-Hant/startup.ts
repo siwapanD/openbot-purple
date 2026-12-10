@@ -39,4 +39,6 @@ export const messages = {
   "startup.recoveryQuit": "退出",
   "startup.recoveryDiagnosticsSaved": "診斷檔案已儲存。",
   "startup.recoveryActionFailed": "Friday 無法執行此操作。",
+  "startup.databaseCheckTitle": "正在檢查資料庫",
+  "startup.databaseCheckBody": "Friday 會在開啟前檢查你的資料。資料庫較大時，這可能需要幾分鐘。",
 } as const satisfies PartialTranslation<typeof source>;

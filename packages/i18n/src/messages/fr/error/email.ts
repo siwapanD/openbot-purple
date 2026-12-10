@@ -18,7 +18,12 @@ export const messages = {
   "error.email.server": "Le serveur de messagerie a refusé la demande. Réessayez plus tard.",
   "error.email.keywords": "Ce serveur de messagerie ne peut pas conserver d’étiquettes sur les messages.",
   "error.email.duplicate": "Cet élément existe déjà.",
+  "error.email.limit":
+    "Ce serveur a atteint le nombre maximal de boîtes aux lettres. Supprimez-en une avant d'en ajouter une autre.",
   "error.email.missing": "Cet élément n’existe plus. Rechargez les e-mails.",
+  "error.email.tooLarge": "Les fichiers sont trop volumineux. Envoyez moins de fichiers ou des fichiers plus petits.",
+  "error.email.filesGone": "Les fichiers joints ne sont plus sur le serveur. Retirez-les, puis joignez-les à nouveau.",
   "error.email.secretStorage": "Friday ne peut pas enregistrer le mot de passe de messagerie sur cet ordinateur.",
   "error.email.saveFailed": "Friday ne peut pas enregistrer les réglages e-mail sur cet ordinateur.",
+  "error.email.noReply": "Le modèle n’a pas rédigé de réponse. Réessayez.",
 } as const satisfies PartialTranslation<typeof source>;

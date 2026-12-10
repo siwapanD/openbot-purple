@@ -6,6 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "Ten adres nie jest częścią logowania.",
   "error.mcp.redirectRefused": "Logowanie zostało odrzucone. Wróć do Friday i spróbuj ponownie.",
   "error.mcp.redirectNoSignIn": "To logowanie nie jest już aktywne. Wróć do Friday i rozpocznij logowanie ponownie.",
+  "error.mcp.redirectNotWaiting":
+    "Friday na tym komputerze nie czeka na to logowanie. Jeśli rozpoczęto je w aplikacji webowej Friday, w aplikacji na telefon lub na innym komputerze, skopiuj pełny adres tej strony z paska adresu i wklej go tam w oknie logowania. Jeśli rozpoczęto je na tym komputerze, wróć do Friday i rozpocznij logowanie ponownie.",
   "error.mcp.redirectSignedIn": "Friday jest zalogowany. Możesz zamknąć to okno.",
   "error.mcp.redirectNotSaved": "Logowanie nie zostało zakończone. Wróć do Friday, aby zobaczyć powód.",
   "error.mcp.signInFileUnreadable": "Nie można odczytać pliku logowania MCP.",

@@ -24,6 +24,8 @@ const GEMINI_VERIFICATION_ANSWER =
   /(?:^|\n)[^\n]*:\s+(https:\/\/accounts\.google\.com\/(?:v\d+\/)?signin\/[^\s]*auth_success_gemini[^\s]*)\s*$/u;
 const GEMINI_ACCOUNT_LINK =
   /https:\/\/accounts\.google\.com\/(?:v\d+\/)?signin\/[^\s<>"'`)\]]*auth_success_gemini[^\s<>"'`)\]]*/u;
+const GEMINI_VERIFICATION_FALLBACK_LINK =
+  "https://accounts.google.com/signin/continue?sarp=1&scc=1&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini";
 const GEMINI_VERIFICATION_LINK = /https:\/\/accounts\.google\.com\/(?:v\d+\/)?signin\/continue\?[^\s<>"'`)\]}\\]*/u;
 const GEMINI_LOG_ACCOUNT_LINK =
   /https:\/\/accounts\.google\.com\/(?:v\d+\/)?signin\/(?:continue\?|[^\s<>"'`)\]}\\]*auth_success_gemini)[^\s<>"'`)\]}\\]*/gu;
@@ -74,7 +76,7 @@ function geminiMcpLoadFailure(text: string): { name: string; reason: string } | 
 }
 
 const GEMINI_NETWORK_FAILURE =
-  /\bconnection reset by peer\b|\bunexpected EOF\b|\bforcibly closed by the remote host\b/u;
+  /\bconnection reset by peer\b|\bunexpected EOF\b|\bforcibly closed by the remote host\b|\bnetwork issue connecting to the server\b/u;
 
 const GEMINI_REQUEST_FAILURES = [
   ["error.provider.antigravityLocationUnsupported", /\bUser location is not supported\b/iu],
@@ -159,6 +161,12 @@ function geminiTurnFailureCause(answer: string, reachedModel: boolean): CauseCod
   const { key } = geminiAnswerFailure(answer);
   if (key) return GEMINI_FAILURE_CAUSES[key] ?? null;
   return reachedModel && GEMINI_NOT_FOUND.test(answer) ? "provider_unavailable" : null;
+}
+
+const GEMINI_UNKNOWN_MODEL_ID = /^Unknown model ID: \S+$/u;
+
+function antigravityModelRefused(error: RequestError): boolean {
+  return error.code === -32602 && GEMINI_UNKNOWN_MODEL_ID.test(error.message.trim());
 }
 
 const GEMINI_INTERNAL_ERROR_PREFIX = /^(?:RequestError:\s*)?Internal error:\s*/u;
@@ -331,7 +339,7 @@ function antigravityAccountLink(text: string, argv: readonly string[]): string |
     const newest = links?.at(-1)?.replace(/[.,;:]+$/u, "");
     if (newest) return newest;
   }
-  return null;
+  return GEMINI_VERIFICATION_FALLBACK_LINK;
 }
 
 function folderNames(folder: string): string[] {
@@ -444,6 +452,7 @@ export const ANTIGRAVITY_ACP_FLAVOR: AcpFlavor = {
   approvedEditSweep: /^\s*Tool call was approved but never executed\.?\s*$/u,
   mcpCallInputNamesServer: true,
   bridgeToolsWithoutCard: true,
+  elicitationQuestionInTitle: true,
   sessionNotFound: (error, sessionId) => {
     if (error.code === -32603 && error.message.startsWith(`Failed to read session ${sessionId};`)) return true;
     if (error.code === -32602 && error.message === `Session not found: ${sessionId}`) return true;
@@ -500,6 +509,8 @@ export const ANTIGRAVITY_ACP_FLAVOR: AcpFlavor = {
   reopenKeepsPrompts: true,
   sessionProcesses: true,
   modelsLoadWithSession: true,
+  listedModelRefused: antigravityModelRefused,
   keepModelsOnRefreshFailure: true,
+  quietAnswerMarker: true,
   noModelsAfterRetry: () => sourceText("error.provider.geminiNoModels"),
 };

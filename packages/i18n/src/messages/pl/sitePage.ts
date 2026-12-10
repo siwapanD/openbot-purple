@@ -36,7 +36,7 @@ export const messages = {
   "sitePage.connect.failure.exchange": "{name} nie potwierdził połączenia. Spróbuj ponownie.",
   "sitePage.connect.failure.enterprise": "Połącz jeden obszar roboczy Slack, a nie całą organizację.",
   "sitePage.connect.failure.takenSlack":
-    "Inny serwer Friday już odpowiada w tym obszarze roboczym Slack. Odłącz go na tamtym serwerze, a potem spróbuj ponownie.",
+    "Inny serwer Friday już odpowiada w tym obszarze roboczym Slack. Odłącz go na tamtym serwerze albo poproś administratora Slack o usunięcie aplikacji Friday z obszaru roboczego. Potem spróbuj ponownie.",
   "sitePage.connect.failure.takenDiscord":
     "Inny serwer Friday już odpowiada na tym serwerze Discord. Odłącz go na tamtym serwerze, a potem spróbuj ponownie.",
   "sitePage.connect.failure.unavailable": "Friday nie może teraz połączyć się z {name}. Spróbuj później.",

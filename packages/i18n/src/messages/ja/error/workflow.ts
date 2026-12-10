@@ -17,6 +17,8 @@ export const messages = {
     "このワークフローには新しいバージョンの Friday のステップがあります。変更するには Friday を更新してください。",
   "error.workflow.nodeUnsupported":
     "このバージョンの Friday では、画像、ファイル、メッセージのステップはまだ実行できません。",
+  "error.workflow.approvalAlone":
+    "承認ステップは単独で実行できません。ワークフローを実行するか、このステップから実行してください。",
   "error.workflow.interrupted": "このステップの実行中に Friday が停止しました。もう一度実行してください。",
   "error.workflow.agentMissing": "このステップのエージェントを選択してください。",
   "error.workflow.handoffFailed": "Friday はこのステップをエージェントに送信できませんでした。",

@@ -1,5 +1,244 @@
 [
   {
+    "version": "0.87.0",
+    "date": "2026-12-08",
+    "notices": ["Zaktualizuj dołączony serwer do wersji 0.87.0, aby korzystać z nowych funkcji serwera."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Dodaj Gmail, Google Drive, Docs, Sheets, Slides i Calendar z Marketplace. Zaloguj się swoim kontem Google; nie musisz konfigurować Google Cloud.",
+          "Otwórz Your Year with Friday z karty w panelu bocznym, aby zobaczyć krótkie podsumowanie swojego roku na serwerze, i udostępnij je jako zdjęcie lub film.",
+          "Nowy wątek dostaje teraz krótki tytuł od modelu agenta."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Agenci próbują teraz sami rozwiązać CAPTCHA, zanim poproszą cię o przejęcie przeglądarki.",
+          "Długie nazwy plików są teraz ucinane w środku, aby nadal było widać typ pliku."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Wiadomość wysłana do zajętego agenta Claude nie powoduje już zatrzymania jego zadania.",
+          "Karta pytania agenta nie zamyka się już sama po 10 minutach."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.86.1",
+    "date": "2026-12-08",
+    "notices": ["Zaktualizuj dołączony serwer do wersji 0.86.1, aby połączyć tam agentów WhatsApp."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Połącz do 5 agentów WhatsApp za pomocą ich kluczy API w Marketplace › Aplikacje › WhatsApp i wybierz agenta Friday, który odpowiada każdemu z nich."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Łączenie numeru WhatsApp jako urządzenia jest teraz dawnym sposobem. Numer, który jest już połączony, nadal działa."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": ["Agent znów może sprawdzić status członków zespołu, gdy wiadomość w kolejce jest uszkodzona."]
+      }
+    ]
+  },
+  {
+    "version": "0.86.0",
+    "date": "2026-12-07",
+    "notices": ["Zaktualizuj dołączony serwer do wersji 0.86.0, aby korzystać z nowych funkcji serwera."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "W Ustawieniach dodaj konto Codex, Claude lub Gemini za pomocą klucza API.",
+          "Przypnij agenta lub kanał u góry jego folderu w panelu bocznym.",
+          "Zaplanowana rutyna może uruchomić skrypt sprawdzający i pominąć wywołanie modelu, jeśli nie ma nic do zrobienia."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Jeśli rutyna miała się uruchomić podczas restartu Friday na potrzeby aktualizacji, teraz uruchomi się po restarcie.",
+          "Przeniesienie serwera zachowuje teraz zagnieżdżone foldery i znajdujące się w nich kanały."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.85.0",
+    "date": "2026-12-05",
+    "notices": [
+      "Zaktualizuj także do tej wersji każdy dołączony serwer. Karta żądania, karta ponowienia, gdy dostawca Claude jest zajęty, szybsze filmy w czatach i wiele poprawek poniżej działają na serwerze tylko wtedy, gdy serwer ma tę wersję."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Gdy dostawca Claude jest zajęty, czat pokazuje, kiedy Friday próbuje ponownie. Gdy Friday przestaje próbować, karta pozwala ponowić tę samą turę albo ponowić ją na innym modelu agenta.",
+          "Menu na pasku menu lub w zasobniku systemowym pokazuje każdego agenta, który używa Sterowania komputerem, z pozycją, która go zatrzymuje. Zatrzymuje się tylko Sterowanie komputerem: agent, jego tura i czat zostają.",
+          "Przeglądarka obrazów ma nowy wygląd. Przesuń palcem w bok na gładziku, aby zmienić zdjęcie, przeciągnij w dół, aby zamknąć przeglądarkę, i kliknij dwukrotnie zdjęcie, aby je powiększyć.",
+          "Raport użycia pokazuje współczynnik trafień pamięci podręcznej promptów, dla całego użycia oraz dla każdego modelu i agenta.",
+          "W systemie Windows Ustawienia › Działanie aplikacji mają przełącznik „Używaj karty graficznej”. Wyłącz go, gdy Dynamic Island lub dok agentów pokazuje czarne plamy, a potem uruchom Friday ponownie."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Gdy agent zadaje pytanie, prosi o zatwierdzenie albo potrzebuje cię w swojej przeglądarce, żądanie pojawia się teraz na jednej karcie nad polem wiadomości. Naciśnij 1–9, aby wybrać odpowiedź, i Enter, aby wysłać.",
+          "Agenci szybciej klikają, piszą i otwierają strony w przeglądarce Friday oraz w twoim Chrome. Gdy agent czyta tę samą stronę ponownie, dostaje tylko zmienione części, więc zużywa mniej tokenów.",
+          "Na dołączonym serwerze film w czacie zaczyna się odtwarzać, zanim cały plik zostanie pobrany.",
+          "Każdy agent, który używa Sterowania komputerem w tym samym czasie, dostaje własną ramkę okna i własny kursor."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Gdy tura agenta się nie powiedzie, zanim napisze odpowiedź, czat zachowuje teraz wiersz, który mówi dlaczego.",
+          "Serwer z wieloma agentami nie przestaje już odpowiadać na kilka sekund, gdy otwiera czaty, wysyła aktualizacje czatów lub wybiera następną turę. Długie wyszukiwanie w wiadomościach nie zatrzymuje już aplikacji.",
+          "Wiadomość, którą wysyłasz, gdy agent pracuje nad żądaniem od innego agenta, czeka teraz w kolejce i dostaje własną odpowiedź.",
+          "Agent OpenCode albo inny agent działający przez ACP nie powtarza już tego samego kroku setki razy. Friday zatrzymuje turę po 8 identycznych krokach.",
+          "Na dołączonym serwerze pliki dołączone do wiadomości pozostają dołączone, gdy serwer się ponownie uruchomi.",
+          "W systemie Windows mysz nie zacina się już, gdy agent używa aplikacji na twoim komputerze.",
+          "Długa odpowiedź Claude pokazuje się teraz jako jedna całość. Wcześniej mogła się podzielić na dwie części w środku słowa.",
+          "Polecenia agenta ChatGPT (Codex) znów ufają certyfikatom głównym twojego komputera, na przykład za siecią firmową."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.84.0",
+    "date": "2026-12-04",
+    "notices": [
+      "Zaktualizuj także do tej wersji każdy dołączony serwer. Pulpit, nowe ustawienia powiadomień, Wczesny dostęp, reguły domen e-mail oraz podpisy w formie karty, a także wiele poprawek poniżej działają na serwerze tylko wtedy, gdy serwer ma tę wersję."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Nowa strona Pulpit pokazuje wykresy, liczby i notatki, które agenci umieszczają na niej, gdy o to poprosisz. Przesuwaj karty i zmieniaj ich rozmiar albo poproś agenta o aktualizację jednej z nich. Karta może też aktualizować się sama w określonym odstępie czasu, bez tury modelu i bez kosztów.",
+          "Ustawienia › Powiadomienia mają nowy wygląd. Wybierz rodzaje powiadomień, które dostajesz na wszystkich swoich serwerach, i dodaj wyjątki dla serwera, agenta lub kanału, z ich własnymi urządzeniami i wyciszeniem na określony czas.",
+          "„Między urządzeniami” ustawia, jak długo komputer musi być bezczynny, zanim telefon dostanie powiadomienia: od 30 sekund do 10 minut albo nigdy.",
+          "Włącz Wczesny dostęp w Ustawienia › Aktualizacje, aby dostawać każde wydanie podczas jego wdrażania, zanim dostanie je większość komputerów. Dołączony serwer ma ten sam przełącznik w Ustawienia serwera › Aktualizacje.",
+          "W polu wiadomości Tab wcina element listy punktowanej lub numerowanej, a Shift+Tab cofa go o jeden poziom.",
+          "Poczta ma okno Reguły, a reguła może przenieść całą pocztę z domeny, na przykład @example.com, do folderu. Podpisy e-mail mogą być teraz kartami z logo, twoim imieniem, stanowiskiem, danymi i linkami."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Agenci rysują wykresy pewniej: rysują wykres zamiast tekstowej grafiki i nie powtarzają wartości wykresu w tabeli.",
+          "Licznik nieprzeczytanych przy agencie na pasku bocznym liczy teraz także nowe odpowiedzi w jego wątkach.",
+          "Długi wątek e-mail otwiera się przy najnowszej wiadomości. Starsze wiadomości zwijają się do jednej linii, którą możesz otworzyć."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Czat z wieloma blokami kodu, tabelami lub wzorami otwiera się dużo szybciej. Wcześniej okno mogło zamarznąć na 20 do 50 sekund.",
+          "Aplikacja już nie zamarza, gdy wysyłasz wiadomość w długim czacie grupowym albo gdy agent tam zaczyna lub kończy pracę.",
+          "Pisanie w edytorze wiadomości e-mail jest znów szybkie w skrzynce z wieloma folderami.",
+          "Agenci Hermes, Grok, Gemini (Antigravity), OpenCode i OMP nie dostają już po przerwie 10 minut lub dłuższej pełnych instrukcji Friday, dzięki czemu zużywają mniej tokenów.",
+          "Pole wiadomości zachowuje kursor, gdy agent otwiera lub wczytuje strony w przeglądarce.",
+          "Czat agenta jest kontynuowany po tym, jak zabrakło miejsca na dysku w chwili zakończenia tury. Zwolnij miejsce na dysku i wyślij nową wiadomość, a twoje wiadomości w kolejce ruszą.",
+          "Agent może teraz wysyłać pliki do osoby w wiadomości bezpośredniej w Slacku.",
+          "Gdy przeczytasz wątek na jednym urządzeniu, na pozostałych też będzie oznaczony jako przeczytany."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.83.0",
+    "date": "2026-12-03",
+    "notices": [
+      "Zaktualizuj także do tej wersji każdy dołączony serwer. Wersje robocze, szablony i załączniki Poczty, głos każdego agenta, nowe modele mowy serwera, poziomy wysiłku modeli zapasowych i wiele poprawek poniżej działają na serwerze tylko wtedy, gdy serwer ma tę wersję."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Poczta zapisuje wersje robocze, gdy piszesz. Możesz dołączać pliki, dodawać DW, używać opcji „Odpowiedz wszystkim” i pisać z szablonami oraz podpisami, które tworzysz w „Zarządzaj szablonami…” i „Zarządzaj podpisami…”. Wiadomości HTML pokazują swój układ, a zdalne obrazy wczytują się dopiero wtedy, gdy wybierzesz „Pokaż obrazy”.",
+          "Przycisk z różdżką w odpowiedzi Poczty pokazuje 3 propozycje odpowiedzi z wątku. Gdy odpowiedź ma już tekst, różdżka skraca ją, czyni przyjaźniejszą albo bardziej formalną.",
+          "Daj każdemu agentowi inny głos. Wybierz głos żeński lub męski w ustawieniach agenta albo użyj opcji „Daj każdemu agentowi inny głos” w Ustawienia serwera › Agenci.",
+          "Użyj czterech nowych modeli rozpoznawania mowy do dyktowania: Parakeet Ultra, Qwen3-ASR, SenseVoice Small i Zipformer Thai. Wybierz języki w Ustawienia › Głos, a modele, które dobrze je znają, pojawią się na początku.",
+          "Komentuj elementy w pełnym widoku przeglądarki. Kliknij element na stronie, napisz do niego notatkę i wyślij swoje notatki do agenta z pola wiadomości.",
+          "Rozszerzenie Chrome może zalogować się przez aplikację Friday. Wpisz swój e-mail w rozszerzeniu, a potem dotknij tej samej liczby w aplikacji na komputer, w aplikacji internetowej lub w aplikacji na telefon."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Ustawienia › Głos ma nowy wygląd. Dwie karty pokazują używany model rozpoznawania mowy i głos odpowiedzi. „Zmień” otwiera listę wszystkich modeli z wyszukiwarką i filtrem.",
+          "Przycisk „Rozpocznij rozmowę głosową” jest teraz obok mikrofonu. Możesz rozpocząć połączenie, gdy pole wiadomości zawiera tekst albo gdy agent pracuje.",
+          "Każdy model zapasowy agenta ma teraz własny poziom wysiłku. Model zapasowy bez ustawionego poziomu korzysta z poziomu modelu głównego.",
+          "Na serwerze członek zespołu może teraz poprosić agenta o utworzenie, zmianę, uruchomienie lub usunięcie przepływu pracy. Agent używa tych samych uprawnień, które członek ma na stronie Przepływy pracy."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "W Windows aktualizacja zamyka teraz ostatni proces Friday, zanim zastąpi pliki. Gdy aktualizacja nadal nie może zastąpić poprzedniej wersji, Friday uruchamia się ponownie na poprzedniej wersji i pokazuje „Instalacja nieudana” z przyciskiem „Restart”. Wcześniej Friday zamykał się i nie wracał.",
+          "W Windows Friday uruchamia się teraz z normalną szybkością po ponownym uruchomieniu lub wyłączeniu komputera, gdy działa. Wcześniej kolejny start sprawdzał całą bazę danych, zanim pokazało się okno.",
+          "Agenci zachowują teraz język odpowiedzi, który nazwano w ich instrukcjach, także po prośbie członka zespołu i po podsumowaniu długiego czatu. Wcześniej ich wiersze postępu, pytania i część odpowiedzi często przechodziły na angielski.",
+          "Aktualizacja agenta z Marketplace zachowuje teraz jego rutyny tak, jak je ustawiłeś. Wcześniej rutyna, którą włączyłeś, mogła zostać wstrzymana i stracić harmonogram.",
+          "Przy wolnym połączeniu z dołączonym serwerem otwieranie wielu czatów naraz nie powoduje już co minutę rozłączenia i ponownego połączenia.",
+          "Agent z własnym procesem dostawcy, na przykład agent na drugim koncie Gemini, uruchamia teraz tylko jeden proces, gdy wiele wiadomości lub rutyn startuje w tym samym czasie. Wcześniej dodatkowe procesy zostawały w pamięci.",
+          "Pisanie w otwartym menu wiadomości nie otwiera już okna „Usunąć tę wiadomość?”. Wcześniej słowo zaczynające się na „u” wybierało Usuń, a wpisany tekst przepadał."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.82.0",
+    "date": "2026-12-02",
+    "notices": [
+      "Zaktualizuj także do tej wersji każdy dołączony serwer. Ustawienie limitu agentów, portfel kryptowalut NEAR, agenci kontynuujący pracę sami i wiele poprawek poniżej działają na serwerze tylko wtedy, gdy serwer ma tę wersję.",
+      "Zaloguj się jeszcze raz do stron, z których korzystasz we wbudowanej przeglądarce. Od teraz te logowania zostają po ponownym uruchomieniu Friday lub instalacji aktualizacji."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Użyj panelu Terminal w panelu bocznym lokalnego agenta. To pełny terminal, który uruchamia się w folderze agenta. Powłoka działa dalej, gdy zamkniesz panel. Kończy się, gdy usuniesz agenta lub zamkniesz Friday.",
+          "Przeciągnij kartę panelu bocznego, aby zmienić jej kolejność, przenieść ją do innej grupy albo podzielić grupę. Przerywana strefa pokazuje, gdzie trafi karta. Panel boczny ma najwyżej 3 grupy.",
+          "Ustaw, ilu agentów może mieć serwer. Właściciele i administratorzy wybierają od 1 do 500 w Ustawienia serwera › Ustawienia domyślne agentów › Agenci na tym serwerze. Domyślnie jest 100. Dopóki serwer ma ponad 100 agentów, aplikacje Friday w starszej wersji nie połączą się z nim przed aktualizacją.",
+          "Dyktuj w polu wiadomości aplikacji webowej. Serwer zapisuje tekst własnym modelem rozpoznawania mowy, który sam rozpoznaje język, którym mówisz. Serwer musi mieć wersję 0.78.0 lub nowszą.",
+          "Skonfiguruj portfel kryptowalut NEAR dołączonego serwera. Właściciele i administratorzy robią to w Ustawienia serwera › Sejf › Krypto, w aplikacji desktopowej lub w kliencie webowym. Podpis kluczem dostępu otwiera się w przeglądarce twojego komputera. Karty płatnicze w czatach dla tego serwera też działają.",
+          "Zmień plan hostowanego serwera w Rozliczeniach. Wybierz „Zmień plan” w menu serwera. Ulepszenie zaczyna się od razu, a płacisz tylko za dni pozostałe w okresie. Mniejszy plan zaczyna się przy odnowieniu. Po ulepszeniu serwer przechodzi na maszynę nowego planu, gdy nikt z niego nie korzysta, albo gdy wybierzesz „Przenieś teraz”."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "„Wczytuj treści zdalne w czatach” znów jest domyślnie włączone. Strony agentów działają od razu, a obrazy, ikony stron i diagramy w czatach wczytują się bez kliknięcia, tak jak przed 0.81.0. Jeśli wyłączyłeś to ustawienie, pozostaje wyłączone. Właściciele i administratorzy mogą je wyłączyć w Ustawienia serwera › Ogólne › Prywatność.",
+          "Wyciszony agent nie pokazuje licznika nieprzeczytanych. Jego nieprzeczytane odpowiedzi nie dodają się do liczników folderów, karty Nieprzeczytane, filtra Nieprzeczytane ani doku agentów. Pytanie lub prośba o zatwierdzenie nadal się pokazuje. Wyłącz wyciszenie agenta, aby znów zobaczyć jego licznik.",
+          "Dołączony serwer, który otwierałeś wcześniej, pokazuje od razu swoich agentów i czaty po przełączeniu się na niego. Friday wczytuje nowe dane w tle i nie pokazuje ekranu ładowania.",
+          "Pula kont nie przenosi już agentów między kontami Gemini. Google może zawiesić konta, które narzędzie przełącza automatycznie. Każdy agent Gemini zostaje na koncie, które dla niego wybrałeś."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Agent, który kończy turę bez odpowiedzi, teraz kontynuuje sam, gdy praca nie jest skończona. Wcześniej żądanie zatrzymywało się z komunikatem i musiałeś pytać ponownie.",
+          "Agent z otwartymi krokami w planie kontynuuje, dopóki nad nimi pracuje. Wcześniej zatrzymywał się po turze, która nie oznaczyła kroku jako zrobionego, i trzeba było wysłać wiadomość albo kliknąć „Pracuj dalej”.",
+          "Agent, którego wątek czeka na twoją odpowiedź lub zatwierdzenie, teraz pokazuje się w „Potrzebują cię” w pasku bocznym. Kliknij agenta, aby otworzyć ten wątek. Wcześniej pojawiały się tam tylko pytania z czatu głównego, a pytanie trzeba było szukać na stronie Wątki.",
+          "Czat nie przeskakuje już do starej wiadomości, gdy przychodzi nowa. Wcześniej działo się tak po otwarciu starej wiadomości z przypiętej wiadomości, wyniku wyszukiwania, linku do odpowiedzi lub powiadomienia, gdy czat nie mógł jej pokazać. Teraz czat przechodzi do tego miejsca raz, a potem zostaje tam, gdzie jesteś.",
+          "W Windows Friday nie zamyka się już po kilku resetach sterownika GPU. Agenci i rutyny działają dalej. Gdy GPU ciągle zawodzi, Friday uruchamia się ponownie raz, gdy agenci są bezczynni, i rysuje przez CPU do następnego startu.",
+          "Na macOS Friday nie przenosi cię już do swojego pulpitu, gdy przesuwasz palcem lub przechodzisz na inny pulpit. Wcześniej Dynamic Island albo dok agentów chwilę później przenosiły macOS z powrotem do okna Friday, także z pełnego ekranu.",
+          "Friday nie zamiera już na kilka sekund po starcie, gdy masz długie czaty. Czyszczenie w tle starych zdarzeń czatu działa teraz małymi krokami i zaczyna się 1 minutę po otwarciu aplikacji. Serwer musi mieć tę wersję, aby dostać poprawkę."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.81.3",
     "date": "2026-11-30",
     "notices": [
@@ -25,7 +264,7 @@
         "items": [
           "Agent Claude Code odzyskuje działanie, gdy Claude Code nie może znaleźć zapisanej sesji czatu. Wcześniej każda wiadomość kończyła się błędem „No conversation found with session ID”.",
           "Czat z agentem na dołączonym serwerze nie przestaje już się aktualizować po niektórych wiadomościach.",
-          "W Windows OpenBot rzadziej zamarza, gdy programy agentów się uruchamiają, zatrzymują lub są sprawdzane, oraz w pierwszych minutach po aktualizacji.",
+          "W Windows Friday rzadziej zamarza, gdy programy agentów się uruchamiają, zatrzymują lub są sprawdzane, oraz w pierwszych minutach po aktualizacji.",
           "Gdy Google blokuje modele Gemini w twoim planie do czasu resetu, agent Antigravity czeka do tego czasu albo przechodzi na zapasowy model.",
           "Hostowany serwer uruchamia się sam ponownie raz, gdy jego agenci nie wystartowali 15 minut po uruchomieniu serwera.",
           "Wyszukiwanie czatów jest szybsze, a odpowiedzi w czatach pojawiają się szybciej."
@@ -50,7 +289,7 @@
         "type": "changed",
         "items": [
           "Dostawca może teraz mieć do 100 kont. Wcześniej limit wynosił 20.",
-          "Twoje połączenia z serwerami pozostają otwarte, gdy serwer Signal OpenBot uruchamia się ponownie albo zatrzymuje na konserwację.",
+          "Twoje połączenia z serwerami pozostają otwarte, gdy serwer Signal Friday uruchamia się ponownie albo zatrzymuje na konserwację.",
           "Na dołączonym serwerze serwer MCP, który dodaje członek, działa tylko w agentach, którymi ten członek może zarządzać. Członkowie nie widzą już wartości sekretnych serwerów MCP, którymi nie mogą zarządzać."
         ]
       },
@@ -87,7 +326,7 @@
           "Na dołączonym serwerze aplikacja na komputer i klient webowy same na bieżąco aktualizują agentów, kanały, rutyny, przepływy pracy i najnowsze wiadomości. Serwer wysyła tylko to, co się zmieniło.",
           "Na dołączonym serwerze reakcje, oznaczenia przeczytania, przełączniki rutyn, polecenia kanałów i zmiany w wiadomościach w kolejce pokazują się od razu. Czaty i kanały otwierają się szybciej.",
           "Serwer z wieloma agentami lub długą historią wiadomości zużywa znacznie mniej procesora. Przy 70 000 wiadomości wysyłanie wiadomości i otwieranie rozmowy są od 5 do 30 razy szybsze.",
-          "Ceny kredytów OpenBot za obrazy i wideo są w większości niższe, nawet o 80%.",
+          "Ceny kredytów Friday za obrazy i wideo są w większości niższe, nawet o 80%.",
           "Menu, listy wyboru, podpowiedzi oraz karty użycia i kredytów mają teraz efekt matowego szkła. Gdy wyłączysz efekty rozmycia, są jednolite."
         ]
       },
@@ -98,7 +337,7 @@
           "Gdy lider kanału nie może przekierować wiadomości, kanał teraz mówi, dlaczego i co zrobić dalej.",
           "Obrazy w czacie na dołączonym serwerze mają poprawny rozmiar, zanim się wczytają, więc czat się nie przesuwa.",
           "W Windows aplikacja nie zatrzymuje się już na kilka sekund mniej więcej co 5 minut, gdy odczytuje zużycie planu Claude.",
-          "Gdy kontrola bezpieczeństwa modelu odrzuci obraz lub wideo za kredyty OpenBot, przepływ pracy i agent teraz mówią dlaczego. Kredyty nie są zużywane."
+          "Gdy kontrola bezpieczeństwa modelu odrzuci obraz lub wideo za kredyty Friday, przepływ pracy i agent teraz mówią dlaczego. Kredyty nie są zużywane."
         ]
       }
     ]
@@ -113,11 +352,11 @@
       {
         "type": "added",
         "items": [
-          "Twój serwer odpowiada bezpośrednio aplikacji OpenBot Apple Watch. Zegarek działa, gdy OpenBot na iPhonie działa w tle albo jest zamknięty. Zapytania i odpowiedzi są szyfrowane od końca do końca między zegarkiem a serwerem.",
+          "Twój serwer odpowiada bezpośrednio aplikacji Friday Apple Watch. Zegarek działa, gdy Friday na iPhonie działa w tle albo jest zamknięty. Zapytania i odpowiedzi są szyfrowane od końca do końca między zegarkiem a serwerem.",
           "Zobacz wskaźnik i wybrany krok każdej innej osoby, która ma otwarty ten sam przepływ pracy.",
           "Ustawienia › Dostawcy › Łącz konta w pulę mają nową opcję: Rozkładaj. Przydziela agentów do kont z największą ilością pozostałego użycia, dzięki czemu wszystkie konta są wykorzystywane. Najpierw zapełniaj pozostaje domyślną opcją.",
           "Każda płatność z portfela NEAR pokazuje w czacie kartę z jej stanem i linkiem do transakcji. Gdy konfigurujesz portfel albo zmieniasz wydatki, możesz wpisać własny dzienny limit.",
-          "MAGI-2 tworzy klipy wideo 1080p z dźwiękiem za kredyty OpenBot. Agent, który nie podaje modelu wideo, używa go teraz."
+          "MAGI-2 tworzy klipy wideo 1080p z dźwiękiem za kredyty Friday. Agent, który nie podaje modelu wideo, używa go teraz."
         ]
       },
       {
@@ -150,7 +389,7 @@
       {
         "type": "added",
         "items": [
-          "Agenci mogą tworzyć obrazy i filmy za kredyty OpenBot oraz edytować twoje zdjęcia. Karta zatwierdzenia pokazuje model, cenę i prompt. Zanim zezwolisz, możesz wybrać inny model. Pozycja Credits w lewym pasku pokazuje twoje saldo. Właściciel lub administrator może włączyć albo wyłączyć opcję „Agenci mogą używać kredytów”.",
+          "Agenci mogą tworzyć obrazy i filmy za kredyty Friday oraz edytować twoje zdjęcia. Karta zatwierdzenia pokazuje model, cenę i prompt. Zanim zezwolisz, możesz wybrać inny model. Pozycja Credits w lewym pasku pokazuje twoje saldo. Właściciel lub administrator może włączyć albo wyłączyć opcję „Agenci mogą używać kredytów”.",
           "Agenci mogą płacić na stronach kryptowalutami z portfela NEAR Intents. Połącz go w Ustawienia serwera › Sejf › Krypto za pomocą klucza dostępu, a potem dodaj środki. Każda płatność czeka na twoje zatwierdzenie w czacie, chyba że dla danej strony wybierzesz „Zawsze zezwalaj”. Budżet dzienny ogranicza wydatki agentów. Portfel działa tylko na tym komputerze, a płatności używają prawdziwych środków.",
           "Każde konto dostaje 10 darmowych kredytów powitalnych. Na stronie Credits możesz też zrealizować kod kredytowy przyciskiem Redeem code.",
           "Karta przeglądarki agenta może poprosić o twoją lokalizację. Czat najpierw cię pyta, a ty wybierasz Blokuj, Zawsze zezwalaj albo Zezwól. Wcześniej przeglądarka zawsze blokowała prośbę.",
@@ -171,8 +410,8 @@
           "Aplikacja zamarza rzadziej, głównie w Windows. Przez krótki czas zachowuje wyniki wolnych sprawdzeń i wykonuje wolną pracę w tle.",
           "Gdy agent Claude kończy plan w trybie planowania, czat pokazuje teraz plan z przyciskami Zatwierdź i Stop planning. Wcześniej nie pojawiało się zatwierdzenie i agent zaczynał budować.",
           "Wiadomość od innego agenta lub rutyny nie zatrzymuje już pracy zajętego agenta Claude.",
-          "Alert ze strony w karcie przeglądarki agenta nie zasłania już okna OpenBot, dopóki nie klikniesz OK. Alert zamyka się sam, a agent dostaje jego tekst.",
-          "Na pulpicie Linux X11 pisanie w OpenBot nie zatrzymuje się już po tym, jak agent użyje Sterowania komputerem w innej aplikacji. Jeśli pisanie już się zatrzymało, wyloguj się i zaloguj ponownie."
+          "Alert ze strony w karcie przeglądarki agenta nie zasłania już okna Friday, dopóki nie klikniesz OK. Alert zamyka się sam, a agent dostaje jego tekst.",
+          "Na pulpicie Linux X11 pisanie w Friday nie zatrzymuje się już po tym, jak agent użyje Sterowania komputerem w innej aplikacji. Jeśli pisanie już się zatrzymało, wyloguj się i zaloguj ponownie."
         ]
       }
     ]
@@ -201,7 +440,7 @@
       {
         "type": "fixed",
         "items": [
-          "Na Macu przyciski Połącz i Dodaj konto dla Claude otwierają teraz stronę logowania Claude z poziomu OpenBot.",
+          "Na Macu przyciski Połącz i Dodaj konto dla Claude otwierają teraz stronę logowania Claude z poziomu Friday.",
           "Gdy połączenie z dołączonym serwerem przestaje przesyłać dane, aplikacja sama łączy się ponownie.",
           "Długie kanały na dołączonym serwerze otwierają się i aktualizują szybciej.",
           "Wynik przepływu pracy „Powiadomienie” albo krok czekający na zatwierdzenie wysyła teraz powiadomienie na telefon.",
@@ -214,19 +453,19 @@
     "version": "0.77.0",
     "date": "2026-11-23",
     "notices": [
-      "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze modele płatne kredytami OpenBot, wstrzymane i wyeksportowane przepływy pracy, czaty WhatsApp tylko do odczytu, prośby o lokalizację oraz wybór serwera Signal działają tylko wtedy, gdy serwer ma tę wersję.",
-      "Po tej aktualizacji starsza wersja OpenBot nie może otworzyć twoich danych."
+      "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze modele płatne kredytami Friday, wstrzymane i wyeksportowane przepływy pracy, czaty WhatsApp tylko do odczytu, prośby o lokalizację oraz wybór serwera Signal działają tylko wtedy, gdy serwer ma tę wersję.",
+      "Po tej aktualizacji starsza wersja Friday nie może otworzyć twoich danych."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Kup kredyty OpenBot dla siebie lub dla serwera przyciskiem „Credits” w pasku stron albo w Ustawienia → Rozliczenia. Płatna licencja daje też darmowe kredyty co miesiąc.",
-          "Kroki z obrazami i wideo w przepływie pracy mogą używać modeli OpenBot opłacanych twoimi kredytami, bez dodatkowego logowania. Ustaw w kroku opcję „Liczba”, aby uzyskać jednocześnie do 4 wyników.",
+          "Kup kredyty Friday dla siebie lub dla serwera przyciskiem „Credits” w pasku stron albo w Ustawienia → Rozliczenia. Płatna licencja daje też darmowe kredyty co miesiąc.",
+          "Kroki z obrazami i wideo w przepływie pracy mogą używać modeli Friday opłacanych twoimi kredytami, bez dodatkowego logowania. Ustaw w kroku opcję „Liczba”, aby uzyskać jednocześnie do 4 wyników.",
           "Wstrzymaj przepływ pracy z jego menu. Możesz też wyeksportować przepływ pracy do pliku i zaimportować go na innym komputerze lub serwerze.",
           "Wpisz {{ w kroku przepływu pracy, aby dodać pole z wcześniejszego kroku. Wyzwalacze Harmonogram, GitHub, Discord, Telegram i Slack też teraz podają pola.",
           "Agent może poprosić o twoją lokalizację, gdy prośba jej wymaga, na przykład „restauracje w pobliżu”. Nic nie jest wysyłane, dopóki nie odpowiesz.",
-          "Ustaw dozwolony kontakt lub grupę WhatsApp jako tylko do odczytu. Twoi agenci mogą czytać czat, a OpenBot nigdy w nim nie pisze."
+          "Ustaw dozwolony kontakt lub grupę WhatsApp jako tylko do odczytu. Twoi agenci mogą czytać czat, a Friday nigdy w nim nie pisze."
         ]
       },
       {
@@ -234,7 +473,7 @@
         "items": [
           "Bezczynny czat Claude lub Pi z 200K lub więcej tokenów kontekstu sam się kompaktuje, zanim wygaśnie jego 1-godzinna pamięć podręczna promptu. Kosztuje to mniej niż ponowne odczytanie pełnego kontekstu. Wyłącz to w Ustawienia serwera → Dostawcy.",
           "Wybierz serwer Signal danego serwera w Ustawienia serwera → Ogólne. „Automatycznie” zachowuje najbliższy.",
-          "Agenci Gemini z „Pełnym dostępem” używają narzędzi OpenBot, takich jak pamięć, przeglądarka i kanały, bez karty zatwierdzenia."
+          "Agenci Gemini z „Pełnym dostępem” używają narzędzi Friday, takich jak pamięć, przeglądarka i kanały, bez karty zatwierdzenia."
         ]
       },
       {
@@ -243,7 +482,7 @@
           "Wiadomość wysłana do agenta Claude podczas jego pracy trafia do niego od razu, także gdy uruchamia subagenta lub długie narzędzie.",
           "Agent ChatGPT (Codex) ustawiony na „Najpierw pytaj” pyta cię teraz, zanim uruchomi polecenie lub zmieni plik.",
           "Hostowany lub samodzielnie hostowany serwer, który przestaje odpowiadać, uruchamia się znowu sam po 10 minutach.",
-          "Na macOS dok agentów nie spowalnia już OpenBot ani całego komputera.",
+          "Na macOS dok agentów nie spowalnia już Friday ani całego komputera.",
           "Długie czaty przewijają się płynnie. Wcześniej czat z ponad 100 wiadomościami szarpał podczas przewijania."
         ]
       }
@@ -253,8 +492,8 @@
     "version": "0.76.0",
     "date": "2026-11-21",
     "notices": [
-      "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze zadania uruchamiane równocześnie, konto głosu na żywo, przełącznik pamięci OpenBot, foldery przepływów pracy, typowane odpowiedzi w przepływach pracy i więcej niż 10 kont jednego dostawcy działają tylko wtedy, gdy serwer ma tę wersję.",
-      "Po tej aktualizacji starsza wersja OpenBot nie może otworzyć twoich danych."
+      "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze zadania uruchamiane równocześnie, konto głosu na żywo, przełącznik pamięci Friday, foldery przepływów pracy, typowane odpowiedzi w przepływach pracy i więcej niż 10 kont jednego dostawcy działają tylko wtedy, gdy serwer ma tę wersję.",
+      "Po tej aktualizacji starsza wersja Friday nie może otworzyć twoich danych."
     ],
     "groups": [
       {
@@ -293,23 +532,23 @@
     "date": "2026-11-20",
     "notices": [
       "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze ustawienia kroków przepływu pracy, Uruchom od tego kroku, przekazanie właściciela, przycisk Aktualizuj wszystkie i wiele poprawek dla agentów działają tylko wtedy, gdy serwer ma tę wersję.",
-      "Po tej aktualizacji starsza wersja OpenBot nie może otworzyć twoich danych."
+      "Po tej aktualizacji starsza wersja Friday nie może otworzyć twoich danych."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Rozmawiaj z agentem w trybie „Naciśnij, aby mówić”. Przytrzymaj przycisk mówienia albo klawisz mówienia, gdy mówisz. OpenBot wysyła to, co powiedziałeś, gdy puścisz. Zmień klawisz w Ustawienia > Głos.",
+          "Rozmawiaj z agentem w trybie „Naciśnij, aby mówić”. Przytrzymaj przycisk mówienia albo klawisz mówienia, gdy mówisz. Friday wysyła to, co powiedziałeś, gdy puścisz. Zmień klawisz w Ustawienia > Głos.",
           "Uruchom przepływ pracy ponownie od jednego kroku. W menu kroku wybierz Uruchom od tego kroku. Kroki przed nim zachowują swoje odpowiedzi i nie uruchamiają się ponownie.",
           "Zobacz ustawienia i dane wejściowe, które dały wynik kroku przepływu pracy. Wybierz Ustawienia przy kroku, a potem Użyj tych ustawień, aby uruchomić go ponownie w ten sam sposób.",
-          "Przekaż swój serwer innemu kontu OpenBot. W sekcji Ustawienia serwera > Członkowie wpisz e-mail nowego właściciela. Serwer zmienia właściciela, gdy on go przyjmie.",
+          "Przekaż swój serwer innemu kontu Friday. W sekcji Ustawienia serwera > Członkowie wpisz e-mail nowego właściciela. Serwer zmienia właściciela, gdy on go przyjmie.",
           "Zaktualizuj wszystkich dostawców naraz. Ustawienia > Dostawcy pokazuje przycisk Aktualizuj wszystkie, gdy jeden lub więcej dostawców ma aktualizację."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "OpenBot co godzinę aktualizuje CLI dostawców, które pobrał, gdy dostępna jest nowa wersja. Aktualizacja czeka, aż agenci będą bezczynni.",
+          "Friday co godzinę aktualizuje CLI dostawców, które pobrał, gdy dostępna jest nowa wersja. Aktualizacja czeka, aż agenci będą bezczynni.",
           "Każdy wątek agenta może używać kart przeglądarki, które otworzył główny czat albo inny wątek tego agenta.",
           "Karta Rutyny zniknęła z paska bocznego. Rutyny nadal działają. Zarządzaj nimi w ustawieniach agenta, na stronie Harmonogram i w sekcji Ustawienia serwera > Rutyny."
         ]
@@ -317,7 +556,7 @@
       {
         "type": "fixed",
         "items": [
-          "Restart po pobraniu aktualizacji czeka teraz, aż agenci będą bezczynni, z przyciskiem Anuluj restart. Wcześniej OpenBot zamykał się od razu i zatrzymywał zadanie agenta.",
+          "Restart po pobraniu aktualizacji czeka teraz, aż agenci będą bezczynni, z przyciskiem Anuluj restart. Wcześniej Friday zamykał się od razu i zatrzymywał zadanie agenta.",
           "Agent nie zostaje już w stanie „pracuje” z czekającymi wiadomościami po restarcie ani po limicie użycia. Zatrzymana tura jest pokazywana jako przerwana, a czekające wiadomości zaczynają działać.",
           "Zajęty serwer z wieloma agentami i dołączonymi urządzeniami nie wyczerpuje już pamięci i nie zawiesza się, gdy wybiera następną turę.",
           "Wiadomość wysłana po przerwie nie zostaje już w stanie „Nie wysłano” z komunikatem „Połącz Claude, aby kontynuować.”, gdy Claude jest zalogowany.",
@@ -331,7 +570,7 @@
     "date": "2026-11-19",
     "notices": [
       "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze małe kopie obrazów na kanwie przepływu pracy, własne długości wideo oraz agenci, którzy kończą żądanie bez twojego „kontynuuj”, działają tylko wtedy, gdy serwer ma tę wersję.",
-      "W systemie Linux, jeśli OpenBot nadal działa wolno po aktualizacji, usuń plik `~/.config/OpenBot/gpu-crash.json` i uruchom OpenBot ponownie.",
+      "W systemie Linux, jeśli Friday nadal działa wolno po aktualizacji, usuń plik `~/.config/Friday/gpu-crash.json` i uruchom Friday ponownie.",
       "Jeśli w ustawieniach dostawcy ustawiłeś Myślenie dla agenta Mistral, wybierz poziom ponownie w menu Wysiłek i zresetuj stary wiersz Myślenie."
     ],
     "groups": [
@@ -357,9 +596,9 @@
       {
         "type": "fixed",
         "items": [
-          "Agent Claude lub ChatGPT nie zostaje już godzinami w stanie „pracuje”, gdy dostawca przestaje odpowiadać. Po 15 minutach bez wyniku (60 minut, gdy działa narzędzie) OpenBot kończy turę, a wiadomości w kolejce są kontynuowane.",
+          "Agent Claude lub ChatGPT nie zostaje już godzinami w stanie „pracuje”, gdy dostawca przestaje odpowiadać. Po 15 minutach bez wyniku (60 minut, gdy działa narzędzie) Friday kończy turę, a wiadomości w kolejce są kontynuowane.",
           "Gdy opcja „Używaj mojej konfiguracji Claude Code” jest wyłączona, agenci Claude nie wczytują już twoich globalnych instrukcji i reguł Claude Code. Każda tura jest szybsza i kosztuje mniej. Aby je zachować, włącz „Używaj mojej konfiguracji Claude Code”.",
-          "Agenci dalej pracują, gdy OpenBot pobiera aktualizację dostawcy. Pobieranie, które przez minutę nie dostaje danych, zatrzymuje się i wznawia od miejsca, w którym przerwało, gdy spróbujesz ponownie.",
+          "Agenci dalej pracują, gdy Friday pobiera aktualizację dostawcy. Pobieranie, które przez minutę nie dostaje danych, zatrzymuje się i wznawia od miejsca, w którym przerwało, gdy spróbujesz ponownie.",
           "Agenci znów wysyłają wiadomości bezpośrednio do swoich agentów z zespołu. Wcześniej karta prosiła cię o zatwierdzenie każdego przekazania i praca stała, dopóki nie zatwierdziłeś.",
           "Agent z automatycznymi zapasowymi modelami przechodzi do następnego zapasowego modelu w większej liczbie przypadków, na przykład po limicie zapytań albo gdy Gemini traci połączenie z Google."
         ]
@@ -370,7 +609,7 @@
     "version": "0.73.0",
     "date": "2026-11-18",
     "notices": [
-      "Po zainstalowaniu tej wersji nie będziesz mógł wrócić do starszej wersji OpenBot na tym komputerze lub serwerze. Ta wersja zmniejsza bazę danych, a starsza wersja nie może jej otworzyć.",
+      "Po zainstalowaniu tej wersji nie będziesz mógł wrócić do starszej wersji Friday na tym komputerze lub serwerze. Ta wersja zmniejsza bazę danych, a starsza wersja nie może jej otworzyć.",
       "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze niestandardowe rozmiary obrazów, modele i ceny Sunra oraz Higgsfield, a także szybsze ładowanie wielu agentów działają tylko wtedy, gdy serwer ma tę wersję."
     ],
     "groups": [
@@ -381,14 +620,14 @@
           "Filtruj pasek boczny przyciskiem filtra na końcu pola wyszukiwania. Pokaż tylko agentów lub kanały, tylko nieprzeczytane czaty albo agentów w pracy, albo tylko czaty w wybranych folderach.",
           "Nadaj krokowi obrazu na kanwie przepływu pracy własny rozmiar w pikselach albo użyj proporcji 4:5 lub 5:4.",
           "Kanwa przepływu pracy pokazuje wszystkie modele obrazów i wideo Sunra oraz Higgsfield, a przycisk Uruchom pokazuje cenę w kredytach.",
-          "Wyłącz Rozmycie tła i Ruchome twarze agentów w Ustawienia → Wygląd → Ruch, aby OpenBot działał szybciej na wolnym komputerze."
+          "Wyłącz Rozmycie tła i Ruchome twarze agentów w Ustawienia → Wygląd → Ruch, aby Friday działał szybciej na wolnym komputerze."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Kilka osób może jednocześnie edytować jeden przepływ pracy. Kanwa dodaje zmiany innych osób, gdy je zapisują.",
-          "OpenBot zużywa dużo mniej CPU, gdy pracuje wielu agentów, a ty możesz pisać bez opóźnień.",
+          "Friday zużywa dużo mniej CPU, gdy pracuje wielu agentów, a ty możesz pisać bez opóźnień.",
           "Agenci kończą płatność, gdy bank prosi o kod 3-D Secure. Gdy kod jest w e-mailu lub SMS-ie, który agent może odczytać, agent go wpisuje.",
           "Ustawienia serwera → Przeniesienie → Kopiuj na inny serwer kopiuje teraz także przepływy pracy i przepływy rutyn agentów."
         ]
@@ -396,11 +635,11 @@
       {
         "type": "fixed",
         "items": [
-          "Baza danych OpenBot zajmuje dużo mniej miejsca. Po aktualizacji OpenBot w małych krokach usuwa stare kopie wiadomości czatu.",
+          "Baza danych Friday zajmuje dużo mniej miejsca. Po aktualizacji Friday w małych krokach usuwa stare kopie wiadomości czatu.",
           "W systemie Windows aktualizacja znów pokazuje postęp.",
           "Serwer, do którego dołączyłeś, z wieloma agentami oraz duży kanał otwierają się szybciej.",
           "Czaty Gemini z dużą liczbą obrazów lub długą historią nie przestają działać, a Gemini nie prosi już o ponowne logowanie, gdy zaczyna się nowy czat.",
-          "Aplikacja na komputer znów łączy się z serwerem z OpenBot v0.34.1 lub starszym."
+          "Aplikacja na komputer znów łączy się z serwerem z Friday v0.34.1 lub starszym."
         ]
       }
     ]
@@ -426,7 +665,7 @@
       {
         "type": "changed",
         "items": [
-          "Ustawienia mają nowy układ. Sekcje są w opisanych grupach, a Ustawienia serwera mają nowe sekcje Pamięć i Ustawienia domyślne agentów. Na macOS OpenBot używa czcionki systemowej.",
+          "Ustawienia mają nowy układ. Sekcje są w opisanych grupach, a Ustawienia serwera mają nowe sekcje Pamięć i Ustawienia domyślne agentów. Na macOS Friday używa czcionki systemowej.",
           "Dodawaj i edytuj własne serwery MCP w Marketplace → Aplikacje. Ustawienia serwera nie mają już sekcji MCP.",
           "W czacie z agentem twoje dymki przyjmują teraz kolor awatara agenta. Zmień to w Ustawienia → Wygląd → Twoje dymki.",
           "Rozmowa głosowa nie otwiera już panelu bocznego. Mały pasek u góry czatu pokazuje sterowanie głosem."
@@ -439,7 +678,7 @@
           "Więcej agentów przechodzi na model zapasowy, gdy limit użycia albo błąd dostawcy zatrzyma turę, w tym agenci Grok, Hermes i Claude.",
           "Agenci mogą używać zapisanego logowania w większej liczbie miejsc, na przykład w formularzu logowania w ramce.",
           "Rutyna pozostaje włączona po nieudanym uruchomieniu, a uruchomienie zaplanowane wtedy, gdy dostawca nie może wystartować, zostaje wykonane później.",
-          "OpenBot zużywa mniej CPU i baterii: filmy w czacie i w ukrytych kartach przeglądarki wstrzymują się, gdy ich nie widzisz."
+          "Friday zużywa mniej CPU i baterii: filmy w czacie i w ukrytych kartach przeglądarki wstrzymują się, gdy ich nie widzisz."
         ]
       }
     ]
@@ -477,7 +716,7 @@
           "Agent Claude zachowuje model w swoim profilu, gdy Claude Code zmienia swój model domyślny.",
           "Gdy Claude zatrzyma turę na miesięcznym limicie wydatków, agent z modelami zapasowymi kontynuuje na następnym modelu.",
           "Agenci dostają pełną transkrypcję filmu z napisami, na przykład filmu z YouTube.",
-          "OpenBot zużywa mniej CPU: karty przeglądarki, których nie widzisz, działają wolniej, a ruchome światło na linii aktywności agenta jest lżejsze."
+          "Friday zużywa mniej CPU: karty przeglądarki, których nie widzisz, działają wolniej, a ruchome światło na linii aktywności agenta jest lżejsze."
         ]
       }
     ]
@@ -513,8 +752,8 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot otwiera się szybciej, gdy twoje czaty są długie.",
-          "W systemach Windows i Linux OpenBot pyta przed zamknięciem, gdy agenci pracują. Wybierz Nie zamykaj, aby ukryć okno i pozwolić agentom skończyć.",
+          "Friday otwiera się szybciej, gdy twoje czaty są długie.",
+          "W systemach Windows i Linux Friday pyta przed zamknięciem, gdy agenci pracują. Wybierz Nie zamykaj, aby ukryć okno i pozwolić agentom skończyć.",
           "Urządzenia ponownie łączą się z serwerem, gdy połączenie jednego urządzenia zostanie przerwane podczas konfiguracji. Podgląd na żywo przeglądarki agenta na dołączonym serwerze również pozostaje otwarty przy wolnym połączeniu.",
           "Gdy poprosisz agenta o zrzut ekranu strony internetowej, dołącza teraz obraz do swojej odpowiedzi.",
           "Darmowe modele OpenCode znów odpowiadają, gdy zapisany jest klucz OpenCode Go."
@@ -526,7 +765,7 @@
     "version": "0.69.0",
     "date": "2026-11-12",
     "notices": [
-      "Ukryci agenci nadal pracują. OpenBot wyłączył rutyny agentów ukrytych przed tą wersją, więc włącz rutyny, które chcesz."
+      "Ukryci agenci nadal pracują. Friday wyłączył rutyny agentów ukrytych przed tą wersją, więc włącz rutyny, które chcesz."
     ],
     "groups": [
       {
@@ -547,15 +786,15 @@
           "Wiadomość, którą wyślesz do agenta, gdy pracuje, kieruje teraz bieżącą turą. Aby ustawić ją w kolejce jak dawniej, wyłącz Kieruj agentami podczas pracy w Ustawienia → Agenci.",
           "Ukryty agent działa dalej. Uruchamia swoje rutyny i pojawia się w Potrzebują cię, gdy czeka na twoją odpowiedź.",
           "Otwarty serwer pokazuje się jako logo na dole paska stron. Przycisk Nowy jest na końcu pola wyszukiwania paska bocznego.",
-          "OpenBot używa Electron 45.3.0 z Chromium 156, a więcej stron z weryfikacją antybotową ładuje się w przeglądarce agenta."
+          "Friday używa Electron 45.3.0 z Chromium 156, a więcej stron z weryfikacją antybotową ładuje się w przeglądarce agenta."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "OpenBot uruchamia się szybciej, przede wszystkim na Windows, a wolny komputer pozostaje używalny po starcie.",
-          "OpenBot pozostaje responsywny po ponownym uruchomieniu, gdy masz wiele zadań lub wątków.",
-          "Na Linuxie i Windows OpenBot kończy zamykanie, gdy zamkniesz główne okno.",
+          "Friday uruchamia się szybciej, przede wszystkim na Windows, a wolny komputer pozostaje używalny po starcie.",
+          "Friday pozostaje responsywny po ponownym uruchomieniu, gdy masz wiele zadań lub wątków.",
+          "Na Linuxie i Windows Friday kończy zamykanie, gdy zamkniesz główne okno.",
           "Rutyny uruchamiają się o czasie po poprawieniu zegara komputera.",
           "Tekst skopiowany z czatu nie ma już pustych linii na początku ani na końcu."
         ]
@@ -607,7 +846,7 @@
         "items": [
           "Gemini znów instaluje się i aktualizuje w systemie Windows. W wersji 0.67.0 zatrzymywał się z błędem dotyczącym linku lub pliku specjalnego.",
           "Agent, który wysyła wiadomość do zajętego członka zespołu, wie teraz, czy wiadomość trafiła do uruchomionego zadania tego członka. Gdy wiadomość czeka, agent może ci powiedzieć dlaczego.",
-          "Podczas Sterowania komputerem agenci nie mówią już, że kursor jest niedostępny. OpenBot rysuje kursor tam, gdzie agent klika, przewija lub przesuwa."
+          "Podczas Sterowania komputerem agenci nie mówią już, że kursor jest niedostępny. Friday rysuje kursor tam, gdzie agent klika, przewija lub przesuwa."
         ]
       }
     ]
@@ -635,7 +874,7 @@
         "items": [
           "Czaty z nieprzeczytanymi odpowiedziami pokazują się na początku, w grupie Nieprzeczytane. Aby zmienić kolejność, wybierz Sortuj czaty w menu listy czatów.",
           "Na serwerze, do którego należysz, na przykład na VPS, aplikacja desktopowa i aplikacja w przeglądarce mają teraz większość funkcji tego komputera.",
-          "Agenci dodają OpenBot jako współautora swoich commitów git. Ty pozostajesz autorem. Wyłącz to w Twoje ustawienia → Agenci.",
+          "Agenci dodają Friday jako współautora swoich commitów git. Ty pozostajesz autorem. Wyłącz to w Twoje ustawienia → Agenci.",
           "Agenci kończą zadania w przeglądarce w mniejszej liczbie kroków i z około 18% mniejszym zużyciem tokenów.",
           "Gemini działa teraz na Antigravity CLI. Twoje logowanie Google zostaje."
         ]
@@ -644,8 +883,8 @@
         "type": "fixed",
         "items": [
           "Agent Claude, którego zatrzymasz, zatrzymuje się teraz w około 10 sekund, a wiadomości z jego kolejki się uruchamiają.",
-          "W systemie Windows agenci mogą używać przeglądarki, gdy okno OpenBot jest zminimalizowane lub w zasobniku systemowym.",
-          "W macOS „Uruchom ponownie” nie zamyka już OpenBot, gdy działa on z obrazu dysku. Zamiast tego prosi o przeniesienie OpenBot do folderu Aplikacje.",
+          "W systemie Windows agenci mogą używać przeglądarki, gdy okno Friday jest zminimalizowane lub w zasobniku systemowym.",
+          "W macOS „Uruchom ponownie” nie zamyka już Friday, gdy działa on z obrazu dysku. Zamiast tego prosi o przeniesienie Friday do folderu Aplikacje.",
           "W rozmowie głosowej kaszlnięcie lub naciśnięcie klawisza nie przerywa już odpowiedzi agenta."
         ]
       }
@@ -664,7 +903,7 @@
           "W systemie Windows Dynamic Island i dok agentów pokazują twoich agentów, tak jak na Macu. Dok agentów może też zawierać kanały.",
           "Agenci mogą oglądać publiczne filmy w sieci, na przykład linki z YouTube lub TikToka.",
           "Zaznacz wiele plików w Bibliotece, aby pobrać lub usunąć je naraz.",
-          "Agenci mogą wysłać za ciebie zgłoszenie błędu lub pomysł na funkcję do zespołu OpenBot."
+          "Agenci mogą wysłać za ciebie zgłoszenie błędu lub pomysł na funkcję do zespołu Friday."
         ]
       },
       {
@@ -682,7 +921,7 @@
         "items": [
           "Kolejka agenta nie uruchamia już w kółko tej samej wiadomości, gdy agent czeka na odpowiedź na własne pytanie.",
           "Agent ChatGPT nie kompaktuje już kontekstu w kółko i nie zostaje bez końca na „Kompaktowanie kontekstu”.",
-          "Agenci w Cursor i kilku innych dostawcach zachowują swoje narzędzia OpenBot po ponownym uruchomieniu OpenBot.",
+          "Agenci w Cursor i kilku innych dostawcach zachowują swoje narzędzia Friday po ponownym uruchomieniu Friday.",
           "Agenci mogą używać zdalnego serwera MCP, na którym masz zalogowane konto, na przykład n8n, w najnowszej wersji MCP."
         ]
       }
@@ -708,7 +947,7 @@
         "type": "changed",
         "items": [
           "Agenci zużywają mniej tokenów w każdym zapytaniu w Claude, Codex, Pi, OpenCode, Grok i Hermes.",
-          "OpenBot zużywa mniej pamięci na karty przeglądarki, bezczynnych agentów i okna aplikacji.",
+          "Friday zużywa mniej pamięci na karty przeglądarki, bezczynnych agentów i okna aplikacji.",
           "Karty przeglądarki agentów czekają na weryfikacje antybotowe, które przechodzą same, i kończą krótkie zadania w mniejszej liczbie kroków.",
           "Powiadomienia mają nowy wygląd."
         ]
@@ -739,7 +978,7 @@
           "Rozpocznij nową rozmowę albo skompaktuj kontekst kanału w jego ustawieniach.",
           "Członkowie dołączonego serwera mogą dodawać własne serwery MCP i łączyć aplikacje, takie jak Trello.",
           "Wybierz, kto może sterować tym komputerem przez zdalny pulpit, w Ustawienia serwera → Zdalny pulpit.",
-          "Używaj OpenBot po hebrajsku i połącz GitLab, Omnisend oraz ElevenLabs w Marketplace."
+          "Używaj Friday po hebrajsku i połącz GitLab, Omnisend oraz ElevenLabs w Marketplace."
         ]
       },
       {
@@ -757,8 +996,8 @@
           "Wzmianki w postach na Slacku, Discordzie, Telegramie i WhatsAppie powiadamiają teraz oznaczoną osobę.",
           "Gdy limit dostawcy się wyczerpie, agent kontynuuje pracę na pierwszym gotowym modelu zapasowym.",
           "Czat, który kompaktował się ponownie po każdej turze, teraz zatrzymuje automatyczne kompaktowanie po 2 razach z rzędu.",
-          "OpenBot nie zamyka się już, gdy akcja agenta w przeglądarce czeka na stronę, która przechodzi pod inny adres.",
-          "Dane logowania z Proton Pass działają po ponownym uruchomieniu OpenBot."
+          "Friday nie zamyka się już, gdy akcja agenta w przeglądarce czeka na stronę, która przechodzi pod inny adres.",
+          "Dane logowania z Proton Pass działają po ponownym uruchomieniu Friday."
         ]
       }
     ]
@@ -789,7 +1028,7 @@
       {
         "type": "fixed",
         "items": [
-          "Claude pozostaje zalogowany po ponownym uruchomieniu lub aktualizacji OpenBot, a agenci Claude zużywają mniej z 5-godzinnego okna użycia.",
+          "Claude pozostaje zalogowany po ponownym uruchomieniu lub aktualizacji Friday, a agenci Claude zużywają mniej z 5-godzinnego okna użycia.",
           "Starsze wiadomości, które wczytasz w długim czacie, pozostają wczytane. Czat nie przeskakuje już z powrotem do najnowszych wiadomości.",
           "Automatyczne kompaktowanie czatu ChatGPT (Codex), Muse, Pi lub Antigravity zatrzymuje się po 2 nieudanych próbach z rzędu, więc czat nie zużywa już limitu planu.",
           "Głos GPT działa z każdym agentem, także gdy agent używa modelu Codex.",
@@ -807,7 +1046,7 @@
         "type": "added",
         "items": [
           "Nadaj profilowi przeglądarki własne proxy w Ustawienia serwera → Profile przeglądarki albo użyj swojego komputera jako proxy na dołączonym serwerze.",
-          "Połącz Proton Pass w Marketplace. Przeglądarka wypełnia dane logowania z sejfu, który udostępniasz OpenBot.",
+          "Połącz Proton Pass w Marketplace. Przeglądarka wypełnia dane logowania z sejfu, który udostępniasz Friday.",
           "Wpisz @ w czacie agenta, aby oznaczyć jedną z jego kart przeglądarki lub wątków pobocznych.",
           "Ustawienia → Głos mają dwa nowe lokalne modele dyktowania: Parakeet Unified EN i Cohere Transcribe.",
           "Wątek pokazuje niebieską kropkę, gdy agent coś w nim napisał, a wiadomość jest jeszcze nieprzeczytana.",
@@ -827,9 +1066,9 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot zużywa mniej energii, gdy jest otwarty bez zadania.",
+          "Friday zużywa mniej energii, gdy jest otwarty bez zadania.",
           "Długie czaty przewijają się bez zatrzymań i otwierają się szybciej.",
-          "OpenBot nie zatrzymuje się już przy starcie na „Łączenie z OpenBot” ani na ekranie ładowania serwera.",
+          "Friday nie zatrzymuje się już przy starcie na „Łączenie z Friday” ani na ekranie ładowania serwera.",
           "Uruchomienia rutyn znów mają Sterowanie komputerem, gdy jest ono włączone dla agenta."
         ]
       }
@@ -865,9 +1104,9 @@
         "type": "fixed",
         "items": [
           "Kanał z długą historią znów otwiera się szybko.",
-          "W systemie Linux OpenBot nie prosi już o ponowne logowanie po każdym restarcie, gdy pęk kluczy nie zachowuje swojego klucza.",
+          "W systemie Linux Friday nie prosi już o ponowne logowanie po każdym restarcie, gdy pęk kluczy nie zachowuje swojego klucza.",
           "W systemie Windows liderzy kanałów znów kierują wiadomości, a na tym komputerze można utworzyć serwer.",
-          "Gdy starszy OpenBot otwiera dane zapisane przez nowszą wersję, instaluje najnowszą wersję."
+          "Gdy starszy Friday otwiera dane zapisane przez nowszą wersję, instaluje najnowszą wersję."
         ]
       }
     ]
@@ -881,8 +1120,8 @@
         "type": "added",
         "items": [
           "Rozmawiaj z agentami przez WhatsApp. Połącz numer w Marketplace → Aplikacje → WhatsApp. Osobny numer jest bezpieczniejszy, bo WhatsApp może blokować numery, które uzna za zautomatyzowane.",
-          "Uruchom przepływ pracy, gdy ktoś oznaczy OpenBot na Slacku lub w grupie na Telegramie, i odeślij tam jego wynik.",
-          "Używaj OpenBot po arabsku. Układ odwraca się na kierunek od prawej do lewej.",
+          "Uruchom przepływ pracy, gdy ktoś oznaczy Friday na Slacku lub w grupie na Telegramie, i odeślij tam jego wynik.",
+          "Używaj Friday po arabsku. Układ odwraca się na kierunek od prawej do lewej.",
           "Wyłączaj modele w Ustawienia serwera → Dostawcy. Wybór modelu pokazuje najpierw najnowsze modele, a starsze są zwinięte.",
           "Ustawienia serwera mają Dziennik audytu ze zmianami członków, ról i dostępu agentów.",
           "Logowanie firmowe: właściciel serwera może połączyć Microsoft Entra ID, Okta, Google Workspace lub innego dostawcę OpenID Connect w Członkowie → Logowanie firmowe. Osoby z firmowym adresem e-mail dołączają wtedy bez zaproszenia.",
@@ -898,7 +1137,7 @@
           "Wiadomości czatu wykorzystują więcej miejsca w szerokim oknie.",
           "Każdy plik otwarty z czatu dostaje własną kartę w panelu bocznym.",
           "Wklejony tekst dłuższy niż 4000 znaków staje się załącznikiem pasted-text.txt, więc wiadomość zachowuje cały tekst.",
-          "OpenBot jest darmowy do użytku osobistego, o czym mówi pierwsze uruchomienie."
+          "Friday jest darmowy do użytku osobistego, o czym mówi pierwsze uruchomienie."
         ]
       },
       {
@@ -920,10 +1159,10 @@
       {
         "type": "added",
         "items": [
-          "Kimi to nowy dostawca. OpenBot pobiera Kimi Code CLI, a ty logujesz się kontem Kimi Code.",
+          "Kimi to nowy dostawca. Friday pobiera Kimi Code CLI, a ty logujesz się kontem Kimi Code.",
           "Używaj Hermes Agent od Nous Research jako dostawcy z własnymi wspomnieniami, umiejętnościami i logowaniami.",
-          "Na Macu OpenBot ma ikonę na pasku menu. Po zamknięciu okna ikona w Docku znika, a zadania działają dalej.",
-          "Uruchom przepływ pracy, gdy ktoś oznaczy OpenBot na Discordzie, i odeślij wynik jako odpowiedź, post lub reakcję.",
+          "Na Macu Friday ma ikonę na pasku menu. Po zamknięciu okna ikona w Docku znika, a zadania działają dalej.",
+          "Uruchom przepływ pracy, gdy ktoś oznaczy Friday na Discordzie, i odeślij wynik jako odpowiedź, post lub reakcję.",
           "Foldery na pasku bocznym mogą zawierać foldery, do trzech poziomów. Przeciągnij czat lub folder do folderu.",
           "Wybieraj poziomy rozumowania Brak, Minimalny i Ultra, gdy model je oferuje.",
           "Przypięci agenci i kanały są takie same na każdym urządzeniu, które łączy się z serwerem.",
@@ -944,10 +1183,10 @@
       {
         "type": "fixed",
         "items": [
-          "Wzmianki i wiadomości bezpośrednie ze Slacka znów docierają do OpenBot, gdy komputer z obszarem roboczym Slack jest wyłączony.",
+          "Wzmianki i wiadomości bezpośrednie ze Slacka znów docierają do Friday, gdy komputer z obszarem roboczym Slack jest wyłączony.",
           "Telefony i inne urządzenia mogą od razu łączyć się z twoimi serwerami po wybudzeniu komputera.",
           "Wysyłanie pliku w jednym czacie nie blokuje już przycisku Wyślij w innych czatach.",
-          "Tekst skopiowany z OpenBot wkleja się do innych aplikacji bez kolorów aplikacji."
+          "Tekst skopiowany z Friday wkleja się do innych aplikacji bez kolorów aplikacji."
         ]
       }
     ]
@@ -961,8 +1200,8 @@
         "type": "added",
         "items": [
           "Uruchom przepływ pracy z GitHub: wyzwalacz GitHub działa przy nowych zgłoszeniach, komentarzach, pull requestach, recenzjach, nieudanych testach lub wzmiance o @openbotgit.",
-          "Zmieniaj GitHub z przepływu pracy: komentuj, dodawaj etykiety, przypisuj, recenzuj, zamykaj lub twórz zgłoszenia jako OpenBot GitHub App.",
-          "Marketplace ma 17 nowych agentów OpenBot, takich jak QA Tester, PR Shepherd i Chief of Staff, oraz 15 nowych umiejętności dla nich.",
+          "Zmieniaj GitHub z przepływu pracy: komentuj, dodawaj etykiety, przypisuj, recenzuj, zamykaj lub twórz zgłoszenia jako Friday GitHub App.",
+          "Marketplace ma 17 nowych agentów Friday, takich jak QA Tester, PR Shepherd i Chief of Staff, oraz 15 nowych umiejętności dla nich.",
           "Użycie pokazuje miesięczny limit OpenCode Go jako trzeci pasek."
         ]
       },
@@ -1037,7 +1276,7 @@
       {
         "type": "changed",
         "items": [
-          "Dostawca używa zainstalowanego przez ciebie CLI, gdy ma tę samą wersję co kopia OpenBot lub nowszą.",
+          "Dostawca używa zainstalowanego przez ciebie CLI, gdy ma tę samą wersję co kopia Friday lub nowszą.",
           "Twoja odpowiedź w sprawie analityki przechodzi z kontem na inne urządzenia. Jeśli analityka była wyłączona przed tą wersją, pozostaje wyłączona na tym komputerze, dopóki tego tu nie zmienisz.",
           "Przeciągnij uchwyt pola Instrukcje, aby je powiększyć."
         ]
@@ -1046,7 +1285,7 @@
         "type": "fixed",
         "items": [
           "Weryfikacje Cloudflare przechodzą we wbudowanej przeglądarce.",
-          "CLI każdego dostawcy zajmuje około połowy miejsca na dysku: OpenBot zachowuje jedną wersję.",
+          "CLI każdego dostawcy zajmuje około połowy miejsca na dysku: Friday zachowuje jedną wersję.",
           "Wiadomość wysłana do agenta przy osiągniętym limicie użycia od razu ponawia próbę u dostawcy.",
           "Na pasku bocznym przeciągnięty czat trafia do sekcji pod wskaźnikiem."
         ]

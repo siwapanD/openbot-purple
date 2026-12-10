@@ -1,7 +1,7 @@
 import { GlassView } from "expo-glass-effect";
 import * as Linking from "expo-linking";
 import { router, useLocalSearchParams } from "expo-router";
-import { Spinner, Typography } from "heroui-native";
+import { Button, Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import AppWindow from "lucide-react-native/icons/app-window";
 import ArrowLeft from "lucide-react-native/icons/arrow-left";
@@ -86,6 +86,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
   const [wrap, setWrap] = useState(false);
   const remoteContent = entry.remoteContent === true;
   const [pageRun, setPageRun] = useState(remoteContent);
+  const [pageFailed, setPageFailed] = useState(false);
   const runnablePage = entry.kind === "html" && Boolean(entry.file) && HtmlPage !== null;
   const headerBottom = insets.top + HEADER_OFFSET + HEADER_HEIGHT + HEADER_OFFSET;
   const title =
@@ -177,13 +178,18 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
         ) : entry.kind === "spreadsheet" && file ? (
           <SpreadsheetFilePreview uri={file.uri} title={title} insets={{ top: headerBottom, bottom: insets.bottom }} />
         ) : entry.kind === "html" && file && HtmlPage ? (
-          <HtmlPage
-            source={entry.source}
-            title={title}
-            mode="screen"
-            scripts={pageRun}
-            insets={{ top: headerBottom, bottom: insets.bottom }}
-          />
+          pageFailed ? (
+            <PageFailed file={file} />
+          ) : (
+            <HtmlPage
+              source={entry.source}
+              title={title}
+              mode="screen"
+              scripts={pageRun}
+              insets={{ top: headerBottom, bottom: insets.bottom }}
+              onFailed={() => setPageFailed(true)}
+            />
+          )
         ) : entry.kind === "html" ? (
           <HtmlPreview
             source={entry.source}
@@ -229,7 +235,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
           />
         </SwitchLayer>
       )}
-      {view === "preview" && runnablePage && !pageRun ? (
+      {view === "preview" && runnablePage && !pageRun && !pageFailed ? (
         <View
           className="absolute inset-x-0 z-20 flex-row items-center justify-center"
           pointerEvents="box-none"
@@ -268,7 +274,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
             liquidGlassAvailable={liquidGlass}
             onPress={() => selectPart(textPart - 1)}
           >
-            <ChevronLeft color={String(foreground)} size={24} strokeWidth={2} style={MIRROR_IN_RTL} />
+            <ChevronLeft color={String(foreground)} size={24} style={MIRROR_IN_RTL} />
           </ChatGlassIconButton>
           <ChatGlassLabel fallbackBackground={fieldBackground} liquidGlassAvailable={liquidGlass}>
             <Typography.Paragraph type="body-sm" className="font-semibold text-foreground">
@@ -282,7 +288,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
             liquidGlassAvailable={liquidGlass}
             onPress={() => selectPart(textPart + 1)}
           >
-            <ChevronRight color={String(foreground)} size={24} strokeWidth={2} style={MIRROR_IN_RTL} />
+            <ChevronRight color={String(foreground)} size={24} style={MIRROR_IN_RTL} />
           </ChatGlassIconButton>
         </View>
       ) : null}
@@ -301,7 +307,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
             router.back();
           }}
         >
-          <ArrowLeft color={String(foreground)} size={24} strokeWidth={2} style={MIRROR_IN_RTL} />
+          <ArrowLeft color={String(foreground)} size={24} style={MIRROR_IN_RTL} />
         </ChatGlassIconButton>
         <GlassCapsule liquidGlass={liquidGlass} fallbackBackground={fieldBackground} style={{ flexShrink: 1 }}>
           <Animated.View
@@ -336,7 +342,7 @@ function PreviewContent({ entry }: { entry: CodePreviewEntry }) {
               accessibilityLabel={t("mobile.chat.preview.options")}
               className="flex-1 items-center justify-center"
             >
-              <Ellipsis color={String(foreground)} size={24} strokeWidth={2} />
+              <Ellipsis color={String(foreground)} size={24} />
             </View>
           </GlassCapsule>
         </MenuView>
@@ -379,6 +385,20 @@ function GlassCapsule({
 }
 
 const PART_GAP = 10;
+
+function PageFailed({ file }: { file: NonNullable<CodePreviewEntry["file"]> }) {
+  const { t } = useText();
+  return (
+    <View className="flex-1 items-center justify-center gap-4 px-6">
+      <Typography.Paragraph className="text-center text-muted">
+        {t("mobile.chat.preview.pageFailed")}
+      </Typography.Paragraph>
+      <Button variant="secondary" size="sm" onPress={() => void shareLocalAttachment(file)}>
+        <Button.Label>{t("mobile.chat.preview.share")}</Button.Label>
+      </Button>
+    </View>
+  );
+}
 
 function MarkdownPreview({
   source,

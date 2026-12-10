@@ -13,6 +13,7 @@ export const messages = {
   "error.workflow.serverTooOld": "لا يدعم هذا الخادم مسارات العمل. حدّث Friday على الحاسوب الذي يشغّله.",
   "error.workflow.newerSteps": "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Friday. حدّث Friday لتغييره.",
   "error.workflow.nodeUnsupported": "لا يستطيع هذا الإصدار من Friday تشغيل خطوات الصور والملفات والرسائل بعد.",
+  "error.workflow.approvalAlone": "لا يمكن تشغيل خطوة الموافقة وحدها. شغّل سير العمل، أو شغّله من هذه الخطوة.",
   "error.workflow.interrupted": "توقف Friday أثناء تشغيل هذه الخطوة. شغّلها مرة أخرى.",
   "error.workflow.agentMissing": "اختر وكيلًا لهذه الخطوة.",
   "error.workflow.handoffFailed": "تعذّر على Friday إرسال هذه الخطوة إلى وكيلها.",

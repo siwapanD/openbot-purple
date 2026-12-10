@@ -13,7 +13,11 @@ export const messages = {
   "error.email.server": "เซิร์ฟเวอร์อีเมลปฏิเสธคำขอ ลองอีกครั้งในภายหลัง",
   "error.email.keywords": "เซิร์ฟเวอร์อีเมลนี้เก็บแท็กบนข้อความไม่ได้",
   "error.email.duplicate": "มีรายการนี้อยู่แล้ว",
+  "error.email.limit": "เซิร์ฟเวอร์นี้มีกล่องจดหมายถึงจำนวนสูงสุดแล้ว ลบหนึ่งกล่องก่อนเพิ่มกล่องใหม่",
   "error.email.missing": "รายการนี้ไม่มีอยู่แล้ว โหลดอีเมลอีกครั้ง",
+  "error.email.tooLarge": "ไฟล์มีขนาดใหญ่เกินไป ส่งไฟล์ให้น้อยลงหรือเล็กลง",
+  "error.email.filesGone": "ไฟล์ที่แนบไว้ไม่อยู่บนเซิร์ฟเวอร์แล้ว ลบออกแล้วแนบใหม่อีกครั้ง",
   "error.email.secretStorage": "Friday บันทึกรหัสผ่านอีเมลบนคอมพิวเตอร์นี้ไม่ได้",
   "error.email.saveFailed": "Friday บันทึกการตั้งค่าอีเมลบนคอมพิวเตอร์นี้ไม่ได้",
+  "error.email.noReply": "โมเดลไม่ได้เขียนคำตอบ ลองอีกครั้ง",
 } as const satisfies PartialTranslation<typeof source>;

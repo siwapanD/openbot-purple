@@ -43,4 +43,7 @@ export const messages = {
   "startup.recoveryQuit": "Esci",
   "startup.recoveryDiagnosticsSaved": "Il file di diagnostica è stato salvato.",
   "startup.recoveryActionFailed": "Friday non è riuscito a eseguire questa azione.",
+  "startup.databaseCheckTitle": "Controllo del database",
+  "startup.databaseCheckBody":
+    "Friday controlla i tuoi dati prima di aprirsi. Con un database grande, può richiedere alcuni minuti.",
 } as const satisfies PartialTranslation<typeof source>;

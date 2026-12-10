@@ -7,6 +7,8 @@ export const messages = {
   "error.backend.creditsHoldAdminOnly":
     "Somente um proprietário ou administrador deste servidor pode permitir que os agentes usem créditos.",
   "error.backend.creditsHoldShort": "Ainda não há créditos suficientes.",
+  "error.backend.creditsHoldAgentsOff":
+    "Os agentes deste servidor não podem usar créditos. Peça a um proprietário ou administrador do servidor para ativar.",
   "error.backend.webhookRouteLimit": "Um computador anfitrião pode ter no máximo {limit} rotinas de webhook.",
   "error.backend.webhookSettingsInvalid": "Verifique as configurações do webhook e tente de novo.",
   "error.backend.webhookSenderSecretInvalid":
@@ -64,6 +66,8 @@ export const messages = {
   "error.backend.browserSignInLoadFailed":
     "O Friday não conseguiu carregar a página na janela de login. Verifique a conexão com a internet e abra a janela de login novamente.",
   "error.backend.browserSignInReadFailed": "O Friday não conseguiu ler o login da janela.",
+  "error.backend.browserSignInSitePrompt":
+    "Este site pede o próprio nome de usuário e senha. O Friday não pode enviar esse tipo de login a partir deste computador.",
   "error.backend.browserStopUnsupported":
     "Este computador anfitrião remoto não consegue parar o carregamento de uma página.",
   "error.backend.browserLocationFailed": "Não foi possível definir a localização da página.",
@@ -71,6 +75,8 @@ export const messages = {
   "error.backend.browserLocationRequired": "Envie a localização do dispositivo para permitir o pedido.",
   "error.backend.browserHttpSignInInactive": "Este site não pede mais login. Recarregue a página para tentar de novo.",
   "error.backend.browserHttpSignInUnsupported": "Este host remoto não pode receber um login de site.",
+  "error.backend.browserElementNotesUnavailable":
+    "Notas sobre elementos da página não estão disponíveis nesta aba ou neste host.",
   "error.backend.sharedDataLocalOnly":
     "Os dados compartilhados são gerenciados no computador que executa estes agentes.",
   "error.backend.browserUrlProtocol": "Somente URLs HTTP(S) são permitidas no navegador.",
@@ -126,6 +132,8 @@ export const messages = {
     "Esta solicitação excede o limite de contexto de encaminhamento. Selecione um membro ou envie uma solicitação mais curta.",
   "error.backend.channelTaskMemberRequired": "Escolha um membro para esta tarefa.",
   "error.backend.channelTaskStopped": "Parada. Continue ou reatribua esta tarefa.",
+  "error.backend.channelSteerUnconfirmed":
+    "O agente não confirmou que recebeu sua nova mensagem. Confira a última resposta dele e depois continue ou reatribua esta tarefa.",
   "error.backend.channelRoutingUnreadable": "O líder não conseguiu encaminhar esta mensagem. Reatribua-a a um membro.",
   "error.backend.channelRoutingFailed": "O encaminhamento falhou. Escolha um membro ou tente novamente.",
   "error.backend.channelLeadTimedOut": "O líder do canal não respondeu a tempo. Escolha um membro ou tente novamente.",
@@ -170,6 +178,8 @@ export const messages = {
   "error.backend.memoryOperationFailed": "A operação de memória falhou. Tente de novo.",
   "error.backend.memoryGone": "Esta memória não existe mais.",
   "error.backend.routineGone": "Esta rotina não existe mais.",
+  "error.backend.routineCheckScriptInvalid":
+    "O script de verificação deve ser o nome de um arquivo na pasta de scripts do agente.",
   "error.backend.routineRunGone": "Esta execução da rotina não existe mais.",
   "error.backend.routineRunFailedNoReason":
     "A execução parou com um erro, mas nenhum motivo foi informado. Abra a execução para ver o que o agente fez.",
@@ -197,7 +207,7 @@ export const messages = {
   "error.backend.draftAttachmentLimit": "Mantenha no máximo {limit} anexos de rascunho.",
   "error.backend.recipientRequired": "É necessário informar pelo menos um destinatário.",
   "error.backend.recipientLimit": "Uma mensagem pode ter no máximo {limit} destinatários.",
-  "error.backend.attachmentDraftGone": "O rascunho de anexo não existe mais: {id}",
+  "error.backend.attachmentDraftGone": "Um arquivo anexado não está mais disponível. Remova-o e anexe-o novamente.",
   "error.backend.attachmentInQueueEdit": "Um anexo pertence a uma edição da fila.",
   "error.backend.messageEmpty": "A mensagem não pode estar vazia.",
   "error.backend.attachLimit": "Anexe no máximo {limit} arquivos.",
@@ -309,8 +319,14 @@ export const messages = {
     "O servidor recusou a conta com que você entrou. Verifique se essa conta pode usar o serviço. Para usar outra conta, saia e entre de novo.",
   "error.backend.mcpSignInClientRefused":
     "O servidor de login não aceitou o Friday ao concluir o login. Entre de novo: o Friday se registra outra vez no servidor.",
+  "error.backend.googleSignInNeedsAccount":
+    "Primeiro, entre na sua conta Friday. O Friday precisa dela para concluir um login no Google.",
+  "error.backend.googleSignInUnavailable":
+    "O Friday não conseguiu concluir o login no Google. Tente de novo mais tarde.",
   "error.backend.mcpSignInAppRefused":
     "O servidor de login não aceitou o app de login deste servidor. Confira o ID do cliente e o segredo do cliente do app de login e entre de novo.",
+  "error.backend.mcpSignInAppSecretMissing":
+    "O servidor de login precisa de um segredo do cliente. Informe o segredo do cliente no app de login deste servidor e entre de novo.",
   "error.backend.mcpCommandNotFound": "Comando não encontrado: {command}",
   "error.backend.mcpProviderLimit":
     "Este agente só pode usar um número limitado de servidores MCP. Para usar este servidor, desative um servidor MCP de que o agente não precisa.",
@@ -348,6 +364,8 @@ export const messages = {
   "error.backend.mcpServerFailedToStart": "O servidor não iniciou: {reason}",
   "error.backend.mcpServerProgramMissing":
     "O Friday não conseguiu iniciar o servidor MCP {name}, porque o programa dele não está instalado no computador que executa o Friday. Instale o app que fornece {name} nesse computador, ou desative {name} na Loja, Apps.",
+  "error.backend.mcpServerToolSchemaUnsupported":
+    "{provider} não pode usar o servidor MCP {name}, porque a ferramenta {tool} tem um formato de entrada que {provider} não suporta. Os agentes de {provider} funcionam sem {name}. Agentes com outros provedores ainda podem usá-lo.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} parou de esperar antes de o servidor iniciar, por isso os agentes dele não recebem as ferramentas deste servidor.",
   "error.backend.mcpServerStoppedDuringCall": "O servidor MCP parou antes de responder a esta chamada.",
@@ -418,6 +436,13 @@ export const messages = {
   "error.backend.libraryFolderGone": "A pasta não existe ou já foi excluída.",
   "error.backend.libraryFolderOtherAgent": "Um arquivo só pode ir para uma pasta do seu agente.",
   "error.backend.libraryFolderMoveInvalid": "Esta pasta não pode ser movida para lá.",
+  "error.backend.dashboardCardLimit": "O Painel pode ter apenas {limit} cartões.",
+  "error.backend.dashboardCardGone": "O cartão não existe ou já foi removido.",
+  "error.backend.dashboardCardSize": "O cartão não pode ter este tamanho.",
+  "error.backend.dashboardChart": "O gráfico do cartão não é válido.",
+  "error.backend.dashboardContent": "O título ou o conteúdo do cartão está vazio ou é longo demais.",
+  "error.backend.dashboardRefresh":
+    "A atualização automática precisa de um comando e de um intervalo de 10 segundos a 1 dia.",
   "error.backend.workflowFolderLimit": "Um servidor pode ter até {limit} pastas de fluxos de trabalho.",
   "error.backend.workflowFolderPlacementLimit": "Há fluxos de trabalho demais nas pastas.",
   "error.backend.sectionNameDuplicate": "Os nomes das seções devem ser exclusivos.",
@@ -427,6 +452,8 @@ export const messages = {
   "error.backend.readBoundaryUnavailable": "O limite de leitura não está mais disponível.",
   "error.backend.sharedFileOutside": "O arquivo compartilhado deve estar dentro do diretório compartilhado.",
   "error.backend.sharedPathIsFolder": "O caminho compartilhado é uma pasta, não um arquivo.",
+  "error.backend.pathIsFolder":
+    "Este link aponta para uma pasta, não para um arquivo. Peça ao agente um link para um arquivo da pasta.",
   "error.backend.sharedPathNotFile": "O caminho compartilhado não é um arquivo.",
   "error.backend.workspaceFileOutside":
     "O arquivo do espaço de trabalho deve estar dentro do espaço de trabalho do agente.",
@@ -484,6 +511,14 @@ export const messages = {
     "O site ou o proxy deste perfil do navegador fechou a conexão sem resposta, por isso a página não abriu. Se nenhum site abrir, verifique o proxy do perfil.",
   "error.backend.browserProxyComputerUnreachable":
     "O computador que este perfil usa não responde, por isso a página não abriu.",
+  "error.backend.browserProxyMemberComputerOffline":
+    "O computador de {name} está offline, por isso a página não abriu. Abra o Friday nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
+  "error.backend.browserProxyComputerOffline":
+    "O computador que este perfil usa está offline, por isso a página não abriu. Abra o Friday nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
+  "error.backend.browserProxyComputerSiteNotFound":
+    "O computador que este perfil usa não encontra este site, por isso a página não abriu. Verifique o endereço. Se nenhum site abrir, verifique a ligação à internet desse computador.",
+  "error.backend.browserProxyComputerSiteNoAnswer":
+    "Este site não responde ao computador que este perfil usa, por isso a página não abriu. Tente novamente mais tarde. Se nenhum site abrir, verifique a ligação à internet desse computador.",
   "error.backend.browserProxyComputerLocalAddress":
     "O computador que este perfil usa abre apenas sites públicos. Ele não abre endereços de uma rede local, por isso a página não abriu.",
   "error.backend.browserCertificateUntrusted":
@@ -515,6 +550,7 @@ export const messages = {
     "O servidor respondeu com {status}. Verifique a chave de API ou outras credenciais.",
   "error.backend.mcpServerHttpUrl":
     "O servidor respondeu com {status}. Verifique a URL. O link pode estar incorreto, expirado ou excluído.",
+  "error.backend.mcpServerTemporaryFailure": "{host} está com um problema agora. Tente novamente em alguns minutos.",
   "error.backend.mcpServerBearerKey":
     "Este servidor usa uma chave de API, não um login. Em Cabeçalhos, defina a chave como Authorization e o valor como Bearer, um espaço e sua chave de API.",
   "error.backend.mcpSignInAppUrl": "O app de login precisa de uma URL de servidor válida.",
@@ -558,4 +594,15 @@ export const messages = {
   "error.backend.taskMessageFailed":
     "O Friday não conseguiu enviar a mensagem para a tarefa. Tente novamente mais tarde.",
   "error.backend.taskStartFailed": "O Friday não conseguiu iniciar a tarefa. Faça o trabalho neste turno.",
+  "error.backend.uiBlockActionRunning": "O Friday ainda está fazendo isso. Aguarde até terminar.",
+  "error.backend.gmailDraftChanged":
+    "O rascunho mudou depois que o Friday o mostrou, então não foi enviado. Peça ao agente para mostrá-lo de novo.",
+  "error.backend.gmailSendFailed": "O Gmail não enviou o rascunho: {reason}",
+  "error.backend.memorySourceSignedOut":
+    "O {name} não está conectado para este agente. Peça ao usuário para entrar de novo nas suas configurações.",
+  "error.backend.webhookDomainInvalid": "Digite um nome de domínio, por exemplo hooks.example.com.",
+  "error.backend.webhookDomainUnreachable":
+    "O Friday não conseguiu acessar https://{domain}. Verifique o registro DNS e o certificado TLS e tente novamente.",
+  "error.backend.webhookDomainNotForwarded":
+    "{domain} não envia as solicitações de webhook sem alterações para hooks.openbot.run. Verifique o proxy e tente novamente.",
 } as const satisfies PartialTranslation<typeof source>;

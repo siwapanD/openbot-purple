@@ -1,10 +1,10 @@
 {
-  "version": "0.81.3",
+  "version": "0.87.0",
   "highlights": [
-    "Click \"Keep working\" when an agent stops before the end of a request.",
-    "Let agents finish long requests: they keep going while each turn makes progress.",
-    "Keep using a Claude Code chat when Claude Code loses its saved session.",
-    "See your server list, profile and credits update on your other devices in about 1 second.",
-    "Use OpenBot on Windows with fewer freezes when agents start and stop."
+    "Update your joined server to 0.87.0 to use the new server features.",
+    "Connect Gmail, Google Drive, Docs, Sheets, Slides and Calendar with your Google account, with no Google Cloud setup.",
+    "Open Your Year with OpenBot to see your year on a server and share it as a picture or a video.",
+    "Agents now try to solve a CAPTCHA themselves before they ask you to take over the browser.",
+    "A message to a busy Claude agent no longer makes it stop its task."
   ]
 }

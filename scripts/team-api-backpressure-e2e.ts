@@ -238,6 +238,7 @@ const fakeAgents: TeamApiAgents = {
   getUsage: unused("getUsage"),
   getAnalytics: unused("getAnalytics"),
   getHostAnalytics: unused("getHostAnalytics"),
+  getServerRecap: unused("getServerRecap"),
   listModels: unused("listModels"),
   listAgents: () => [],
   sidebarChatIds: unused("sidebarChatIds"),
@@ -308,6 +309,7 @@ const fakeAgents: TeamApiAgents = {
   editQueuedMessage: unused("editQueuedMessage"),
   reorderQueue: unused("reorderQueue"),
   interrupt: unused("interrupt"),
+  retryTurn: unused("retryTurn"),
   clearAgentContext: unused("clearAgentContext"),
   deleteAgentHistory: unused("deleteAgentHistory"),
   clearChannelContext: unused("clearChannelContext"),
@@ -321,6 +323,7 @@ const fakeAgents: TeamApiAgents = {
   pendingMediaApproval: unused("pendingMediaApproval"),
   pendingCreditsHold: unused("pendingCreditsHold"),
   pendingPrompts: unused("pendingPrompts"),
+  attentionQueue: unused("attentionQueue"),
   respondToPrompt: unused("respondToPrompt"),
   respondToApproval: unused("respondToApproval"),
   respondToMediaApproval: unused("respondToMediaApproval"),
@@ -356,6 +359,8 @@ const browser: TeamApiBrowser = {
   answerViewDialog: unused("answerViewDialog"),
   importSignIn: unused("importSignIn"),
   answerHttpSignIn: unused("answerHttpSignIn"),
+  changeElementNotes: unused("changeElementNotes"),
+  takeElementNotes: unused("takeElementNotes"),
 };
 
 const mailbox: TeamApiMailbox = { resolveAttachment: () => Effect.succeed(null) };

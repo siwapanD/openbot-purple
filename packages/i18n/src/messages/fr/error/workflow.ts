@@ -17,6 +17,8 @@ export const messages = {
     "Ce workflow contient des étapes d’une version plus récente d’Friday. Mettez Friday à jour pour le modifier.",
   "error.workflow.nodeUnsupported":
     "Cette version d’Friday ne peut pas encore exécuter les étapes d’image, de fichier et de message.",
+  "error.workflow.approvalAlone":
+    "Une étape d’approbation ne peut pas s’exécuter seule. Lance le workflow, ou lance-le à partir de cette étape.",
   "error.workflow.interrupted": "Friday s’est arrêté pendant cette étape. Relancez-la.",
   "error.workflow.agentMissing": "Choisissez un agent pour cette étape.",
   "error.workflow.handoffFailed": "Friday n’a pas pu envoyer cette étape à son agent.",

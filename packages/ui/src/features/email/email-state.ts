@@ -1,27 +1,46 @@
-import type { EmailAccount, EmailFolder, EmailTag } from "@openbot/contracts/ipc";
-import { createEffect, createMemo, createStore } from "solid-js";
+import {
+  type DraftAttachment,
+  EMAIL_FOLDER_NAME_WILDCARDS,
+  type EmailAccount,
+  type EmailFolder,
+  type EmailTag,
+  emailDraftsFolder,
+  emailFolderNameAllowed,
+} from "@openbot/contracts/ipc";
+import { createEffect, createMemo, createStore, onCleanup, untrack } from "solid-js";
 import { useText } from "../../text";
 import { toast } from "../../toast";
 import type { SendShortcut } from "../conversation/send-shortcut";
 import type { EmailVoice } from "./EmailDictation";
 import {
   accountById,
+  EMAIL_PLACE_NAMES,
+  type EmailChosenTemplate,
   type EmailFilter,
+  type EmailFolderEntry,
+  type EmailFolderIndex,
   type EmailListItem,
   type EmailModel,
   type EmailPlace,
   filterMatches,
+  folderDelimiter,
+  folderIndex,
   folderLabel,
   folderTree,
   freeTagHue,
+  isDraftsFolder,
+  movedTo,
   placeSources,
   roleFolder,
   ruleOf,
   sameName,
   samePlace,
   senderName,
+  shownMailboxId,
   sortedTags,
 } from "./email-model";
+
+const NO_FOLDERS: readonly EmailFolderEntry[] = [];
 
 export type EmailFolderNaming =
   | { kind: "new"; accountId: string; parentPath: string | null; key?: string | undefined; sender?: boolean }
@@ -29,12 +48,20 @@ export type EmailFolderNaming =
 
 export type EmailTagNaming = { kind: "new"; key?: string | undefined } | { kind: "rename"; tagId: string };
 
+export type EmailOrderItem =
+  | { kind: "tag"; tagId: string }
+  | { kind: "folder"; accountId: string; parent: string | null; path: string };
+
 export interface EmailComposeDraft {
+  draft?: string;
   accountId: string;
   from: string;
   to: string[];
+  cc: string[];
   subject: string;
   text: string;
+  template: EmailChosenTemplate | null;
+  attachments: DraftAttachment[];
 }
 
 export interface EmailSender {
@@ -54,7 +81,12 @@ interface EmailViewStore {
   tagNaming: EmailTagNaming | null;
   dragKey: string | null;
   dropTarget: string | null;
+  ordering: EmailOrderItem | null;
+  orderTarget: string | null;
+  orderNote: { text: string } | null;
   replies: Record<string, string>;
+  replyFiles: Record<string, DraftAttachment[]>;
+  replyCc: Record<string, string[]>;
 }
 
 export const INBOX_TARGET = "inbox";
@@ -65,6 +97,14 @@ export function folderTarget(accountId: string, path: string): string {
 
 export function tagTarget(tagId: string): string {
   return `tag:${tagId}`;
+}
+
+export function sectionTarget(section: "tags" | { accountId: string }): string {
+  return section === "tags" ? "section:tags" : `section:folders:${section.accountId}`;
+}
+
+export function orderTarget(item: EmailOrderItem): string {
+  return item.kind === "tag" ? tagTarget(item.tagId) : folderTarget(item.accountId, item.path);
 }
 
 function sendersOf(threads: readonly EmailListItem[]): EmailSender[] {
@@ -95,7 +135,12 @@ export function createEmailView(
     tagNaming: null,
     dragKey: null,
     dropTarget: null,
+    ordering: null,
+    orderTarget: null,
+    orderNote: null,
     replies: {},
+    replyFiles: {},
+    replyCc: {},
   });
 
   const data = model.data;
@@ -105,11 +150,26 @@ export function createEmailView(
   const tagById = (tagId: string): EmailTag | undefined => overview()?.tags.find((tag) => tag.id === tagId);
   const tagsOf = (item: { tagIds: readonly string[] }) => tags().filter((tag) => item.tagIds.includes(tag.id));
   const account = (accountId: string) => accountById(overview(), accountId);
+  const scope = () => shownMailboxId(overview(), data.accountScope);
+  const scopeAccount = () => {
+    const accountId = scope();
+    return accountId === null ? undefined : accountById(overview(), accountId);
+  };
+  const inScope = (accountId: string) => scope() === accountId;
   const folder = (accountId: string, path: string): EmailFolder | undefined =>
     overview()?.folders.find((entry) => entry.accountId === accountId && entry.path === path);
-  const tree = (accountId: string) => folderTree(overview(), accountId);
-  const childrenOf = (accountId: string, parent: string | null) =>
-    tree(accountId).filter((entry) => entry.parent === parent);
+  const folderIndexes = createMemo(() => {
+    const found = overview();
+    const withDrafts = model.drafts;
+    const indexes = new Map<string, EmailFolderIndex>();
+    for (const entry of found?.accounts ?? []) {
+      indexes.set(entry.id, folderIndex(folderTree(found, entry.id, withDrafts)));
+    }
+    return indexes;
+  });
+  const tree = (accountId: string): readonly EmailFolderEntry[] => folderIndexes().get(accountId)?.list ?? NO_FOLDERS;
+  const childrenOf = (accountId: string, parent: string | null): readonly EmailFolderEntry[] =>
+    folderIndexes().get(accountId)?.children.get(parent) ?? NO_FOLDERS;
   const pathLabel = (accountId: string, path: string) => folderLabel(overview(), accountId, path);
   const inboxOf = (accountId: string) => {
     const found = overview();
@@ -119,14 +179,17 @@ export function createEmailView(
     inboxOf(item.accountId)?.path === item.folderPath;
 
   const fromAnyone = createMemo(() =>
-    data.threads.filter((item) => filterMatches(state.filter, item, data.keptUnread)),
+    data.threads.filter((item) => inScope(item.accountId) && filterMatches(state.filter, item, data.keptUnread)),
   );
   const bySender = (item: EmailListItem) => state.sender === null || item.from.address.toLowerCase() === state.sender;
   const visible = createMemo(() => fromAnyone().filter(bySender));
   const senders = createMemo(() => sendersOf(fromAnyone()));
   const filterCount = (filter: EmailFilter) =>
     data.threads.filter(
-      (item) => bySender(item) && filterMatches(filter, item, filter === state.filter ? data.keptUnread : null),
+      (item) =>
+        inScope(item.accountId) &&
+        bySender(item) &&
+        filterMatches(filter, item, filter === state.filter ? data.keptUnread : null),
     ).length;
   const selected = createMemo(() =>
     state.composing ? null : (data.threads.find((item) => item.key === data.selectedKey) ?? null),
@@ -137,10 +200,12 @@ export function createEmailView(
     return found ? senderName(found.from) : address;
   };
   const inboxUnread = () =>
-    (overview()?.folders ?? []).filter((entry) => entry.role === "inbox").reduce((sum, entry) => sum + entry.unread, 0);
+    (overview()?.folders ?? [])
+      .filter((entry) => entry.role === "inbox" && inScope(entry.accountId))
+      .reduce((sum, entry) => sum + entry.unread, 0);
   const starredCount = () =>
     (overview()?.folders ?? [])
-      .filter((entry) => entry.role === "flagged")
+      .filter((entry) => entry.role === "flagged" && inScope(entry.accountId))
       .reduce((sum, entry) => sum + entry.total, 0);
   const viewedFolder = () => {
     const place = data.place;
@@ -152,18 +217,16 @@ export function createEmailView(
   const placeName = (place: EmailPlace) => {
     if (place.kind === "folder") return folder(place.accountId, place.path)?.name ?? t("email.place.folder");
     if (place.kind === "tag") return tagById(place.tagId)?.name ?? t("email.place.tag");
-    return t(
-      (
-        {
-          inbox: "email.place.inbox",
-          unread: "email.place.unread",
-          starred: "email.place.starred",
-          sent: "email.place.sent",
-          archive: "email.place.archive",
-        } as const
-      )[place.kind],
-    );
+    return t(EMAIL_PLACE_NAMES[place.kind]);
   };
+  const draftCount = () =>
+    accounts().reduce(
+      (sum, entry) =>
+        sum + (inScope(entry.id) ? (emailDraftsFolder(overview()?.folders ?? [], entry.id)?.total ?? 0) : 0),
+      0,
+    );
+  const isDraft = (item: { accountId: string; folderPath: string }) =>
+    model.drafts && isDraftsFolder(overview(), item.accountId, item.folderPath);
   const isPlace = (place: EmailPlace) => data.query === "" && samePlace(data.place, place);
 
   createEffect(
@@ -176,7 +239,7 @@ export function createEmailView(
     (current) => {
       if (current.loading || current.composing) return;
       if (current.selectedKey !== null && current.keys.includes(current.selectedKey)) return;
-      model.select(current.keys[0] ?? null);
+      model.preview(current.keys[0] ?? null);
     },
   );
 
@@ -201,7 +264,7 @@ export function createEmailView(
     return list[index + 1]?.key ?? list[index - 1]?.key ?? null;
   };
   const leaving = (key: string) => {
-    if (data.selectedKey === key) model.select(neighborOf(key));
+    if (data.selectedKey === key) model.preview(neighborOf(key));
   };
   const move = (key: string, folderPath: string) => {
     leaving(key);
@@ -222,6 +285,12 @@ export function createEmailView(
       draft.sender = null;
     });
     model.setPlace(place);
+  };
+  const setScope = (accountId: string) => {
+    setState((draft) => {
+      draft.sender = null;
+    });
+    model.setAccountScope(accountId);
   };
   const setFilter = (filter: EmailFilter) =>
     setState((draft) => {
@@ -253,26 +322,44 @@ export function createEmailView(
     setState((draft) => {
       draft.replies[key] = text;
     });
+  const setReplyFiles = (key: string, files: readonly DraftAttachment[]) =>
+    setState((draft) => {
+      if (files.length === 0) delete draft.replyFiles[key];
+      else draft.replyFiles[key] = [...files];
+    });
+  const setReplyCc = (key: string, cc: readonly string[]) =>
+    setState((draft) => {
+      if (cc.length === 0) delete draft.replyCc[key];
+      else draft.replyCc[key] = [...cc];
+    });
+  onCleanup(() => {
+    const ids = Object.values(untrack(() => state.replyFiles)).flatMap((files) => files.map((file) => file.id));
+    if (ids.length > 0) model.discardFiles(ids);
+  });
   const clearReply = (key: string) =>
     setState((draft) => {
       delete draft.replies[key];
+      delete draft.replyFiles[key];
+      delete draft.replyCc[key];
     });
-  const toggleCollapsed = (accountId: string, path: string) => {
-    const id = folderTarget(accountId, path);
+  const toggleCollapsedId = (id: string) =>
     setState((draft) => {
       draft.collapsed = draft.collapsed.includes(id)
         ? draft.collapsed.filter((item) => item !== id)
         : [...draft.collapsed, id];
     });
-  };
+  const toggleCollapsed = (accountId: string, path: string) => toggleCollapsedId(folderTarget(accountId, path));
   const isCollapsed = (accountId: string, path: string) => state.collapsed.includes(folderTarget(accountId, path));
+  const toggleSection = (id: string) => toggleCollapsedId(id);
+  const isSectionCollapsed = (id: string) => state.collapsed.includes(id);
 
   const startNewFolder = (accountId: string, parentPath: string | null, key?: string, sender?: boolean) =>
     setState((draft) => {
       draft.tagNaming = null;
       draft.naming = { kind: "new", accountId, parentPath, key, sender: sender === true };
-      if (parentPath !== null)
-        draft.collapsed = draft.collapsed.filter((id) => id !== folderTarget(accountId, parentPath));
+      const opened = new Set([sectionTarget({ accountId })]);
+      if (parentPath !== null) opened.add(folderTarget(accountId, parentPath));
+      draft.collapsed = draft.collapsed.filter((id) => !opened.has(id));
     });
   const startRename = (accountId: string, path: string) =>
     setState((draft) => {
@@ -292,6 +379,14 @@ export function createEmailView(
         entry.path !== except &&
         sameName(entry.name, name),
     );
+  const nameRefused = (accountId: string, name: string) => {
+    const delimiter = folderDelimiter(overview(), accountId);
+    if (emailFolderNameAllowed(name, delimiter)) return false;
+    warnTaken(
+      t("email.folders.badName", { characters: [...EMAIL_FOLDER_NAME_WILDCARDS, delimiter].filter(Boolean).join(" ") }),
+    );
+    return true;
+  };
   const commitNaming = (raw: string) => {
     const naming = state.naming;
     const name = raw.trim();
@@ -306,6 +401,7 @@ export function createEmailView(
         cancelNaming();
         return true;
       }
+      if (nameRefused(naming.accountId, name)) return false;
       if (siblingTaken(naming.accountId, current?.parentPath ?? null, name, naming.path)) {
         warnTaken(t("email.folders.taken", { name }));
         return false;
@@ -314,6 +410,7 @@ export function createEmailView(
       model.renameFolder(naming.accountId, naming.path, name);
       return true;
     }
+    if (nameRefused(naming.accountId, name)) return false;
     if (siblingTaken(naming.accountId, naming.parentPath, name)) {
       warnTaken(t("email.folders.taken", { name }));
       return false;
@@ -331,7 +428,7 @@ export function createEmailView(
   };
   const unreadSources = (place: EmailPlace) => {
     const current = overview();
-    return current ? placeSources(current, place).filter((entry) => entry.unread > 0) : [];
+    return current ? placeSources(current, place).filter((entry) => inScope(entry.accountId) && entry.unread > 0) : [];
   };
   const canMarkRead = (place: EmailPlace) => unreadSources(place).length > 0;
   const markRead = (place: EmailPlace) => {
@@ -339,12 +436,13 @@ export function createEmailView(
   };
 
   const folderDeletable = (entry: EmailFolder) =>
-    entry.total === 0 && !tree(entry.accountId).some((item) => item.parent === entry.path);
+    entry.total === 0 && childrenOf(entry.accountId, entry.path).length === 0;
 
   const startNewTag = (key?: string) =>
     setState((draft) => {
       draft.naming = null;
       draft.tagNaming = { kind: "new", key };
+      draft.collapsed = draft.collapsed.filter((id) => id !== sectionTarget("tags"));
     });
   const startRenameTag = (tagId: string) =>
     setState((draft) => {
@@ -418,6 +516,73 @@ export function createEmailView(
     return true;
   };
 
+  const canReorder = () => model.canManage && model.canReorder;
+  const siblingsOf = (item: EmailOrderItem): string[] =>
+    item.kind === "tag"
+      ? tags().map((tag) => tag.id)
+      : childrenOf(item.accountId, item.parent).map((entry) => entry.folder.path);
+  const orderId = (item: EmailOrderItem) => (item.kind === "tag" ? item.tagId : item.path);
+  const indexOf = (item: EmailOrderItem) => siblingsOf(item).indexOf(orderId(item));
+  const reorder = (item: EmailOrderItem, index: number) => {
+    const siblings = siblingsOf(item);
+    const next = movedTo(siblings, orderId(item), index);
+    if (next.every((id, position) => id === siblings[position])) return;
+    if (item.kind === "tag") model.reorderTags(next);
+    else {
+      const group = new Set(siblings);
+      let position = 0;
+      const paths = tree(item.accountId).map((entry) =>
+        group.has(entry.folder.path) ? (next[position++] ?? entry.folder.path) : entry.folder.path,
+      );
+      model.reorderFolders(item.accountId, paths);
+    }
+    setState((draft) => {
+      draft.orderNote = {
+        text: t("email.side.moved", { position: next.indexOf(orderId(item)) + 1, total: next.length }),
+      };
+    });
+  };
+  const canMoveBy = (item: EmailOrderItem, offset: -1 | 1) => {
+    const index = indexOf(item) + offset;
+    return canReorder() && index >= 0 && index < siblingsOf(item).length;
+  };
+  const moveBy = (item: EmailOrderItem, offset: -1 | 1) => {
+    if (canMoveBy(item, offset)) reorder(item, indexOf(item) + offset);
+  };
+  const sameGroup = (left: EmailOrderItem, right: EmailOrderItem) =>
+    left.kind === "tag"
+      ? right.kind === "tag"
+      : right.kind === "folder" && left.accountId === right.accountId && left.parent === right.parent;
+  const canOrderDrop = (target: EmailOrderItem) => {
+    const source = state.ordering;
+    return source !== null && sameGroup(source, target) && orderId(source) !== orderId(target);
+  };
+  const orderMark = (item: EmailOrderItem): "before" | "after" | undefined => {
+    const source = state.ordering;
+    if (!source || state.orderTarget !== orderTarget(item) || !canOrderDrop(item)) return undefined;
+    return indexOf(item) < indexOf(source) ? "before" : "after";
+  };
+  const startOrder = (item: EmailOrderItem) =>
+    setState((draft) => {
+      draft.ordering = item;
+      draft.orderTarget = null;
+    });
+  const endOrder = () =>
+    setState((draft) => {
+      draft.ordering = null;
+      draft.orderTarget = null;
+    });
+  const setOrderTarget = (target: string | null) =>
+    setState((draft) => {
+      draft.orderTarget = target;
+    });
+  const dropOrder = (target: EmailOrderItem) => {
+    const source = state.ordering;
+    const allowed = canOrderDrop(target);
+    endOrder();
+    if (source && allowed) reorder(source, indexOf(target));
+  };
+
   return {
     model,
     data,
@@ -427,6 +592,8 @@ export function createEmailView(
     tagById,
     tagsOf,
     account,
+    scope,
+    scopeAccount,
     folder,
     tree,
     childrenOf,
@@ -442,6 +609,8 @@ export function createEmailView(
     rulesIn,
     inboxUnread,
     starredCount,
+    draftCount,
+    isDraft,
     viewedFolder,
     placeName,
     isPlace,
@@ -453,15 +622,29 @@ export function createEmailView(
     toggleStar,
     toggleTag,
     setPlace,
+    setScope,
     setFilter,
     setSender,
     setSearching,
     setComposing,
     openDraft,
     setReply,
+    setReplyFiles,
+    setReplyCc,
     clearReply,
     toggleCollapsed,
     isCollapsed,
+    toggleSection,
+    isSectionCollapsed,
+    canReorder,
+    canMoveBy,
+    moveBy,
+    canOrderDrop,
+    orderMark,
+    startOrder,
+    endOrder,
+    setOrderTarget,
+    dropOrder,
     startNewFolder,
     startRename,
     cancelNaming,

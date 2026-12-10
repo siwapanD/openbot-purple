@@ -13,6 +13,7 @@ export const messages = {
   "error.workflow.serverTooOld": "เซิร์ฟเวอร์นี้ไม่รองรับเวิร์กโฟลว์ อัปเดต Friday บนคอมพิวเตอร์ที่รันเซิร์ฟเวอร์",
   "error.workflow.newerSteps": "เวิร์กโฟลว์นี้มีขั้นตอนจาก Friday เวอร์ชันที่ใหม่กว่า อัปเดต Friday เพื่อแก้ไข",
   "error.workflow.nodeUnsupported": "Friday เวอร์ชันนี้ยังไม่สามารถรันขั้นตอนรูปภาพ ไฟล์ และข้อความได้",
+  "error.workflow.approvalAlone": "ไม่สามารถรันขั้นตอนการอนุมัติเพียงลำพังได้ รันเวิร์กโฟลว์ หรือรันจากขั้นตอนนี้",
   "error.workflow.interrupted": "Friday หยุดทำงานระหว่างที่ขั้นตอนนี้กำลังรัน รันอีกครั้ง",
   "error.workflow.agentMissing": "เลือกเอเจนต์สำหรับขั้นตอนนี้",
   "error.workflow.handoffFailed": "Friday ไม่สามารถส่งขั้นตอนนี้ไปยังเอเจนต์ได้",

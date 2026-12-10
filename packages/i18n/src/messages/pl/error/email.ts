@@ -17,7 +17,11 @@ export const messages = {
   "error.email.server": "Serwer poczty odrzucił żądanie. Spróbuj ponownie później.",
   "error.email.keywords": "Ten serwer poczty nie może przechowywać tagów wiadomości.",
   "error.email.duplicate": "To już istnieje.",
+  "error.email.limit": "Ten serwer ma maksymalną liczbę skrzynek. Usuń jedną, zanim dodasz kolejną.",
   "error.email.missing": "To już nie istnieje. Wczytaj pocztę ponownie.",
+  "error.email.tooLarge": "Pliki są za duże. Wyślij mniej plików lub mniejsze pliki.",
+  "error.email.filesGone": "Załączonych plików nie ma już na serwerze. Usuń je i załącz ponownie.",
   "error.email.secretStorage": "Friday nie może zapisać hasła poczty na tym komputerze.",
   "error.email.saveFailed": "Friday nie może zapisać ustawień poczty na tym komputerze.",
+  "error.email.noReply": "Model nie napisał odpowiedzi. Spróbuj ponownie.",
 } as const satisfies PartialTranslation<typeof source>;

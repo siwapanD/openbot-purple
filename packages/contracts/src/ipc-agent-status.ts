@@ -273,6 +273,13 @@ export interface AccountUsageLimit {
   sharedQuotaWith?: AgentProviderId;
   creditsAvailable?: boolean;
   readFailed?: true;
+  readFailedReason?: AccountUsageReadFailedReason;
+}
+
+export type AccountUsageReadFailedReason = "accountVerification";
+
+export function isAccountUsageReadFailedReason(value: unknown): value is AccountUsageReadFailedReason {
+  return value === "accountVerification";
 }
 
 export interface AccountUsage {
@@ -305,7 +312,9 @@ export function isAccountUsage(value: unknown): value is AccountUsage {
             limit.groups.every(isAccountUsageGroup))) &&
         (limit.sharedQuotaWith === undefined || isAgentProvider(limit.sharedQuotaWith)) &&
         (limit.creditsAvailable === undefined || typeof limit.creditsAvailable === "boolean") &&
-        (limit.readFailed === undefined || limit.readFailed === true),
+        (limit.readFailed === undefined || limit.readFailed === true) &&
+        (limit.readFailedReason === undefined ||
+          (limit.readFailed === true && isAccountUsageReadFailedReason(limit.readFailedReason))),
     )
   );
 }
