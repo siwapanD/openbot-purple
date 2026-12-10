@@ -76,30 +76,34 @@ export class NineRouterUsage {
                   ]);
                   if (!response.ok && response.status !== 401 && response.status !== 403) {
                     await response.body?.cancel();
-                    return { provider, groups: [], routerAccount, failed: response.status !== 404, credits };
+                    return {
+                      provider,
+                      groups: [],
+                      routerAccount,
+                      failed: response.status !== 404,
+                      resetCards: undefined,
+                    };
                   }
                   const body = await readJson(response);
+                  const groups = usageGroups(body, prefix);
                   return {
                     provider,
-                    groups: usageGroups(body, prefix),
+                    groups,
                     routerAccount,
                     failed: false,
-                    credits,
+                    resetCards: accountResetCards(provider, groups, body, credits),
                   };
                 }),
               );
-              for (const { provider, groups, routerAccount, failed, credits } of readings) {
+              for (const { provider, groups, routerAccount, failed, resetCards } of readings) {
                 if (failed && !byProvider.has(provider)) byProvider.set(provider, []);
-                if (failed || groups.length || credits) {
+                if (failed || groups.length || resetCards) {
                   const session = groups.find((group) => group.primary.windowDurationMins === 300);
                   const weekly = groups.find((group) => group.primary.windowDurationMins === 10_080);
                   const extra = groups.filter((group) => group !== session && group !== weekly);
                   localLimits.push({
                     id: provider,
-                    routerAccount:
-                      provider === "codex"
-                        ? { ...routerAccount, resetCards: resetCardReading(groups, credits) }
-                        : routerAccount,
+                    routerAccount: resetCards ? { ...routerAccount, resetCards } : routerAccount,
                     primary: (session ?? (weekly ? undefined : extra[0]))?.primary ?? null,
                     secondary: (weekly ?? (session ? undefined : extra[1]))?.primary ?? null,
                     ...(extra.length
@@ -132,8 +136,10 @@ export class NineRouterUsage {
               }),
             });
             const recommended = localLimits
-              .flatMap(({ routerAccount }) =>
-                routerAccount?.resetCards && eligibleReset(routerAccount.resetCards) ? [routerAccount.resetCards] : [],
+              .flatMap(({ id, routerAccount }) =>
+                id === "codex" && routerAccount?.resetCards && eligibleReset(routerAccount.resetCards)
+                  ? [routerAccount.resetCards]
+                  : [],
               )
               .sort(compareResetPriority)[0];
             if (recommended) recommended.recommended = true;
@@ -329,6 +335,29 @@ function resetCreditsPath(id: string): string {
 function timestamp(value: unknown): number | null {
   const milliseconds = typeof value === "string" ? Date.parse(value) : NaN;
   return Number.isFinite(milliseconds) ? Math.floor(milliseconds / 1000) : null;
+}
+
+function accountResetCards(
+  provider: AgentProviderId,
+  groups: RouterQuotaGroup[],
+  usage: DynamicRecord,
+  codexCredits: DynamicRecord | null,
+): RouterResetCards | undefined {
+  if (provider === "codex") return resetCardReading(groups, codexCredits);
+  if (provider !== "claude" || !isDynamicRecord(usage.resetCredits)) return undefined;
+  return resetCardReading(groups, claudeCredits(usage.resetCredits));
+}
+
+function claudeCredits({ availableCount, grants }: DynamicRecord): DynamicRecord {
+  const credits = Array.isArray(grants)
+    ? grants.filter(isDynamicRecord).flatMap((grant) => {
+        const left = grant.resetsLeft;
+        if (grant.paused === true || typeof left !== "number" || !(left > 0)) return [];
+        const credit = { status: "available", grantedAt: grant.startsAt, expiresAt: grant.endsAt };
+        return Array.from({ length: Math.min(Math.floor(left), 100) }, () => credit);
+      })
+    : [];
+  return { availableCount, credits };
 }
 
 function resetCardReading(
