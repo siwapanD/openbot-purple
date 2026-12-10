@@ -1403,6 +1403,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Prima la scadenza più vicina, su tutti gli account. Scadenza sconosciuta per ultima. Ripristina solo quando la quota è esaurita.",
   "mobile.server.planLimits.resetCards.remaining": "Scade tra {hours} h {minutes} min",
+  "mobile.server.planLimits.resetCards.quotaResets": "La quota si azzera {time}",
   "mobile.server.planLimits.button": "Limiti del piano: {summary}",
   "mobile.server.planLimits.left": "{percent}% rimanente",
   "mobile.server.planLimits.windowLeft": "{window}: {percent}% rimanente",

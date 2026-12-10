@@ -14,6 +14,7 @@ export const messages = {
   "account.usage.resetCards.nextExpiry": "ใบที่ใกล้หมดอายุที่สุด เหลืออีก",
   "account.usage.resetCards.expiryLabel": "บัตรจะหมดอายุในอีก",
   "account.usage.resetCards.expires": "หมดอายุ {time}",
+  "account.usage.resetCards.quotaResets": "โควตารีเซ็ต {time}",
   "account.usage.resetCards.noExpiry": "ไม่ทราบวันหมดอายุ",
   "account.usage.resetCards.confirm":
     "วันหมดอายุไม่ใช่เวลารีเซ็ตอัตโนมัติ ให้เอเจนต์ช่วยใช้บัตรได้หลังจากคุณยืนยัน โดย 9Router เป็นผู้เลือกใบที่จะใช้",

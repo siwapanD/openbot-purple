@@ -1376,6 +1376,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "全アカウントで期限が近い順。期限不明は最後。クォータを使い切ったときだけリセットしてください。",
   "mobile.server.planLimits.resetCards.remaining": "あと {hours} 時間 {minutes} 分で期限切れ",
+  "mobile.server.planLimits.resetCards.quotaResets": "クォータのリセット {time}",
   "mobile.server.planLimits.button": "プランの上限: {summary}",
   "mobile.server.planLimits.left": "残り {percent}%",
   "mobile.server.planLimits.windowLeft": "{window} 残り {percent}%",

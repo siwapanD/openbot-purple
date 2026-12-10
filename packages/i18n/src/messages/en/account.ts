@@ -14,6 +14,7 @@ export const messages = defineMessages("account", {
   "account.usage.resetCards.nextExpiry": "First card expires in",
   "account.usage.resetCards.expiryLabel": "Card expires in",
   "account.usage.resetCards.expires": "Expires {time}",
+  "account.usage.resetCards.quotaResets": "Quota resets {time}",
   "account.usage.resetCards.noExpiry": "Expiry not reported",
   "account.usage.resetCards.confirm":
     "Expiry is not an automatic reset. Ask your agent to use a card; your confirmation is required. 9Router selects the card.",

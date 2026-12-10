@@ -55,9 +55,14 @@ export function ResetCardOverview(props: { rows: readonly AccountUsageProviderRo
               <span class="reset-card-expiry-date">
                 {entry.card.expiresAt === null
                   ? t("account.usage.resetCards.noExpiry")
-                  : t("account.usage.resetCards.expires", {
-                      time: formatUsageReset(entry.card.expiresAt, text) ?? "—",
-                    })}
+                  : t(
+                      entry.row.provider === "claude"
+                        ? "account.usage.resetCards.quotaResets"
+                        : "account.usage.resetCards.expires",
+                      {
+                        time: formatUsageReset(entry.card.expiresAt, text) ?? "—",
+                      },
+                    )}
               </span>
             </li>
           )}

@@ -1264,6 +1264,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "按所有账户中最早到期优先排序,到期未知的排在最后。仅在额度用尽时重置。",
   "mobile.server.planLimits.resetCards.remaining": "{hours} 小时 {minutes} 分钟后到期",
+  "mobile.server.planLimits.resetCards.quotaResets": "配额重置时间 {time}",
   "mobile.server.planLimits.button": "套餐额度：{summary}",
   "mobile.server.planLimits.left": "剩余 {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}剩余 {percent}%",

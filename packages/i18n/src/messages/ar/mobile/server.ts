@@ -1885,6 +1885,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "الأقرب انتهاءً أولاً عبر كل الحسابات. غير المعروف آخراً. أعد الضبط فقط عند نفاد الحصة.",
   "mobile.server.planLimits.resetCards.remaining": "تنتهي خلال {hours} س {minutes} د",
+  "mobile.server.planLimits.resetCards.quotaResets": "يُعاد ضبط الحصة {time}",
   "mobile.server.planLimits.button": "حدود الخطة: {summary}",
   "mobile.server.planLimits.left": "متبقٍّ {percent}%",
   "mobile.server.planLimits.windowLeft": "{window} متبقٍّ {percent}%",

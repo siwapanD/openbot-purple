@@ -1419,6 +1419,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Primeiro o que expira antes, em todas as contas. Validade desconhecida por último. Redefina só quando a cota acabar.",
   "mobile.server.planLimits.resetCards.remaining": "Expira em {hours} h {minutes} min",
+  "mobile.server.planLimits.resetCards.quotaResets": "A cota é redefinida {time}",
   "mobile.server.planLimits.button": "Limites do plano: {summary}",
   "mobile.server.planLimits.left": "{percent}% restante",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% restante",

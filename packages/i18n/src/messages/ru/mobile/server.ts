@@ -1526,6 +1526,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Сначала ближайшие к истечению, по всем аккаунтам. Неизвестный срок — в конце. Сбрасывайте, только когда лимит исчерпан.",
   "mobile.server.planLimits.resetCards.remaining": "Истекает через {hours} ч {minutes} мин",
+  "mobile.server.planLimits.resetCards.quotaResets": "Квота сбросится {time}",
   "mobile.server.planLimits.button": "Лимиты тарифа: {summary}",
   "mobile.server.planLimits.left": "Осталось {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: осталось {percent}%",

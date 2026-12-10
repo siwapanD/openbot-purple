@@ -1444,6 +1444,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Früheste Ablaufzeit zuerst, über alle Konten. Unbekanntes Ablaufdatum zuletzt. Nur zurücksetzen, wenn das Kontingent aufgebraucht ist.",
   "mobile.server.planLimits.resetCards.remaining": "Läuft ab in {hours} Std. {minutes} Min.",
+  "mobile.server.planLimits.resetCards.quotaResets": "Kontingent wird zurückgesetzt {time}",
   "mobile.server.planLimits.button": "Tariflimits: {summary}",
   "mobile.server.planLimits.left": "{percent}% übrig",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% übrig",

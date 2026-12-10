@@ -1686,6 +1686,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.recommended": "แนะนำให้รีเซ็ต: บัญชีนี้โควตาหมดและมีบัตรที่ใกล้หมดอายุที่สุด",
   "mobile.server.planLimits.resetCards.wait": "บัญชีนี้ยังไม่ต้องรีเซ็ต",
   "mobile.server.planLimits.resetCards.expires": "บัตรหมดอายุ {time}",
+  "mobile.server.planLimits.resetCards.quotaResets": "โควตารีเซ็ต {time}",
   "mobile.server.planLimits.resetCards.noExpiry": "ไม่ทราบวันหมดอายุบัตร",
   "mobile.server.planLimits.resetCards.confirm": "ขอให้เอเจนต์ใช้บัตรได้หลังจากคุณยืนยัน โดย 9Router เป็นผู้เลือกใบที่จะใช้",
   "mobile.server.planLimits.button": "ขีดจำกัดแพ็กเกจ: {summary}",

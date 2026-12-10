@@ -1345,6 +1345,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "모든 계정에서 만료가 가장 빠른 순서입니다. 만료를 알 수 없으면 마지막입니다. 할당량이 소진되었을 때만 리셋하세요.",
   "mobile.server.planLimits.resetCards.remaining": "{hours}시간 {minutes}분 후 만료",
+  "mobile.server.planLimits.resetCards.quotaResets": "할당량 초기화 {time}",
   "mobile.server.planLimits.button": "요금제 한도: {summary}",
   "mobile.server.planLimits.left": "{percent}% 남음",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% 남음",

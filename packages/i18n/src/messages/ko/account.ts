@@ -2,6 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
+  "account.usage.resetCards.quotaResets": "할당량 초기화 {time}",
   "account.menu.billing": "결제",
   "account.menu.sendFeedback": "피드백 보내기",
   "account.menu.signOut": "로그아웃",

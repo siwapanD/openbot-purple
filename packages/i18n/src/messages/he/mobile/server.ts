@@ -1811,6 +1811,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "התפוגה הקרובה ביותר קודם, בכל החשבונות. תפוגה לא ידועה אחרונה. אפסו רק כשהמכסה נגמרה.",
   "mobile.server.planLimits.resetCards.remaining": "יפוג בעוד {hours} שע׳ {minutes} דק׳",
+  "mobile.server.planLimits.resetCards.quotaResets": "המכסה תתאפס {time}",
   "mobile.server.planLimits.button": "מגבלות המסלול: {summary}",
   "mobile.server.planLimits.left": "נותרו {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: נותרו {percent}%",

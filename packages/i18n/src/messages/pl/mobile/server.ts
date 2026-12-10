@@ -1531,6 +1531,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Najpierw najwcześniejsze wygaśnięcie, we wszystkich kontach. Nieznane na końcu. Resetuj tylko, gdy limit się wyczerpie.",
   "mobile.server.planLimits.resetCards.remaining": "Wygasa za {hours} godz. {minutes} min",
+  "mobile.server.planLimits.resetCards.quotaResets": "Limit zostanie zresetowany {time}",
   "mobile.server.planLimits.button": "Limity planu: {summary}",
   "mobile.server.planLimits.left": "Pozostało {percent}%",
   "mobile.server.planLimits.windowLeft": "{window}: pozostało {percent}%",

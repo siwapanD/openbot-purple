@@ -2,6 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
+  "account.usage.resetCards.quotaResets": "クォータのリセット {time}",
   "account.menu.billing": "お支払い",
   "account.menu.sendFeedback": "フィードバックを送信",
   "account.menu.signOut": "サインアウト",

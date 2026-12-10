@@ -1375,6 +1375,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Vroegste vervaldatum eerst, over alle accounts. Onbekende vervaldatum laatst. Reset alleen als het quotum op is.",
   "mobile.server.planLimits.resetCards.remaining": "Verloopt over {hours} u {minutes} min",
+  "mobile.server.planLimits.resetCards.quotaResets": "Quotum wordt gereset {time}",
   "mobile.server.planLimits.button": "Abonnementslimieten: {summary}",
   "mobile.server.planLimits.left": "{percent}% over",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% over",

@@ -64,9 +64,12 @@ export function AllResetCardsScreen() {
               </Typography.Paragraph>
               {card.expiresAt === null ? null : (
                 <Typography.Paragraph type="body-xs" className="text-grouped-secondary">
-                  {t("mobile.server.planLimits.resetCards.expires", {
-                    time: format.date(new Date(card.expiresAt * 1000), PLAN_LIMIT_RESET_FORMAT),
-                  })}
+                  {t(
+                    row.provider === "claude"
+                      ? "mobile.server.planLimits.resetCards.quotaResets"
+                      : "mobile.server.planLimits.resetCards.expires",
+                    { time: format.date(new Date(card.expiresAt * 1000), PLAN_LIMIT_RESET_FORMAT) },
+                  )}
                 </Typography.Paragraph>
               )}
             </View>

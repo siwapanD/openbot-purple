@@ -1801,6 +1801,7 @@ export const messages = defineMessages("mobile.server", {
     "Recommended: this account has no quota left and has the earliest expiring card.",
   "mobile.server.planLimits.resetCards.wait": "No reset recommended for this account now.",
   "mobile.server.planLimits.resetCards.expires": "Card expires {time}",
+  "mobile.server.planLimits.resetCards.quotaResets": "Quota resets {time}",
   "mobile.server.planLimits.resetCards.noExpiry": "Card expiry not reported",
   "mobile.server.planLimits.resetCards.confirm":
     "Ask your agent to use a reset card. You confirm before use. 9Router chooses the card.",

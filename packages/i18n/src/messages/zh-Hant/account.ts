@@ -3,6 +3,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
+  "account.usage.resetCards.quotaResets": "配額重置時間 {time}",
   "account.menu.billing": "帳單",
   "account.menu.sendFeedback": "傳送回饋",
   "account.menu.signOut": "登出",

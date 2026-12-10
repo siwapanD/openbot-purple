@@ -1399,6 +1399,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Tüm hesaplarda önce en yakın bitiş. Bilinmeyen bitiş en sonda. Yalnızca kota tükendiğinde sıfırlayın.",
   "mobile.server.planLimits.resetCards.remaining": "{hours} sa {minutes} dk içinde sona erer",
+  "mobile.server.planLimits.resetCards.quotaResets": "Kota sıfırlanır {time}",
   "mobile.server.planLimits.button": "Plan limitleri: {summary}",
   "mobile.server.planLimits.left": "%{percent} kaldı",
   "mobile.server.planLimits.windowLeft": "{window} %{percent} kaldı",

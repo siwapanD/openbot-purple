@@ -1424,6 +1424,7 @@ export const messages = {
   "mobile.server.planLimits.resetCards.orderHint":
     "Primero las que caducan antes, en todas las cuentas. Las de caducidad desconocida van al final. Restablece solo cuando se agote la cuota.",
   "mobile.server.planLimits.resetCards.remaining": "Caduca en {hours} h {minutes} min",
+  "mobile.server.planLimits.resetCards.quotaResets": "La cuota se restablece {time}",
   "mobile.server.planLimits.button": "Límites del plan: {summary}",
   "mobile.server.planLimits.left": "{percent}% restante",
   "mobile.server.planLimits.windowLeft": "{window} {percent}% restante",
