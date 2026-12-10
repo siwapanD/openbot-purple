@@ -45,6 +45,8 @@ export const messages = {
   "channel.settings.newConversation.failed": "Não foi possível iniciar uma nova conversa.",
   "channel.settings.compact.title": "Compactar contexto",
   "channel.settings.compact.description": "Os membros mantêm um resumo curto da sessão do canal e usam menos tokens.",
+  "channel.settings.compact.started":
+    "Compactação iniciada. Os membros usarão o contexto menor a partir da próxima mensagem.",
   "channel.settings.compact.failed": "Não foi possível compactar o contexto do canal.",
   "channel.settings.deleteHistory.title": "Excluir histórico",
   "channel.settings.deleteHistory.description":

@@ -49,6 +49,8 @@ export const messages = {
   "channel.settings.newConversation.failed": "Не удалось начать новый разговор.",
   "channel.settings.compact.title": "Сжать контекст",
   "channel.settings.compact.description": "Участники сохраняют краткую сводку сессии канала и тратят меньше токенов.",
+  "channel.settings.compact.started":
+    "Сжатие запущено. Участники будут использовать сокращённый контекст со следующего сообщения.",
   "channel.settings.compact.failed": "Не удалось сжать контекст канала.",
   "channel.settings.deleteHistory.title": "Удалить историю",
   "channel.settings.deleteHistory.description":

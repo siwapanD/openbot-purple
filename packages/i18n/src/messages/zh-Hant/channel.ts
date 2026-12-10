@@ -41,6 +41,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "無法開始新對話。",
   "channel.settings.compact.title": "壓縮上下文",
   "channel.settings.compact.description": "成員保留頻道會話的簡短摘要,使用更少的令牌。",
+  "channel.settings.compact.started": "已開始壓縮。成員從下一條訊息起使用更短的上下文。",
   "channel.settings.compact.failed": "無法壓縮頻道上下文。",
   "channel.settings.deleteHistory.title": "刪除歷史記錄",
   "channel.settings.deleteHistory.description": "訊息會被刪除，成員也會忘記它們。頻道設定保持不變。",

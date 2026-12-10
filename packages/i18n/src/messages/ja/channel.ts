@@ -43,6 +43,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "新しい会話を始められませんでした。",
   "channel.settings.compact.title": "コンテキストを圧縮",
   "channel.settings.compact.description": "メンバーはチャンネルのセッションの短い要約を残し、使うトークンが減ります。",
+  "channel.settings.compact.started": "圧縮を開始しました。メンバーは次のメッセージから短いコンテキストを使います。",
   "channel.settings.compact.failed": "チャンネルのコンテキストを圧縮できませんでした。",
   "channel.settings.deleteHistory.title": "履歴を削除",
   "channel.settings.deleteHistory.description": "メッセージを削除し、メンバーも忘れます。チャンネルの設定は残ります。",

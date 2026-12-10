@@ -24,6 +24,7 @@ export function ChannelContextActions(props: {
   const [confirmOpen, setConfirmOpen] = createSignal(false);
   const [confirmFailure, setConfirmFailure] = createSignal<UserErrorDetails | null>(null);
   const [compacting, setCompacting] = createSignal(false);
+  const [compactedChannel, setCompactedChannel] = createSignal<string | null>(null);
   const [compactFailure, setCompactFailure] = createSignal<UserErrorDetails | null>(null);
   const [deleteOpen, setDeleteOpen] = createSignal(false);
   const [deleteFailure, setDeleteFailure] = createSignal<UserErrorDetails | null>(null);
@@ -58,9 +59,12 @@ export function ChannelContextActions(props: {
 
   async function compact(run: () => Promise<void>): Promise<void> {
     setCompactFailure(null);
+    setCompactedChannel(null);
     setCompacting(true);
+    const channelName = props.channelName;
     try {
       await run();
+      setCompactedChannel(channelName);
     } catch (error) {
       setCompactFailure({
         message: errorMessage(error, t("channel.settings.compact.failed")),
@@ -136,6 +140,11 @@ export function ChannelContextActions(props: {
           </Item>
         </Show>
       </ItemGroup>
+      <Show when={compactedChannel() === props.channelName}>
+        <Text as="p" variant="caption" tone="muted" role="status">
+          {t("channel.settings.compact.started")}
+        </Text>
+      </Show>
       <Show when={compactFailure()}>
         {(failure) => (
           <Text as="p" variant="caption" tone="danger" role="alert">

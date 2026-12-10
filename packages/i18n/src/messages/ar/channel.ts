@@ -49,6 +49,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "تعذر بدء محادثة جديدة.",
   "channel.settings.compact.title": "ضغط السياق",
   "channel.settings.compact.description": "يحتفظ الأعضاء بملخص قصير لجلسة القناة ويستخدمون رموزًا أقل.",
+  "channel.settings.compact.started": "بدأ ضغط السياق. سيستخدم الأعضاء السياق الأقصر بدءًا من الرسالة التالية.",
   "channel.settings.compact.failed": "تعذر ضغط سياق القناة.",
   "channel.settings.deleteHistory.title": "حذف السجل",
   "channel.settings.deleteHistory.description": "تُحذف الرسائل وينساها الأعضاء. يبقى إعداد القناة كما هو.",

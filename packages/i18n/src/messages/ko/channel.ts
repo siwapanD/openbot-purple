@@ -44,6 +44,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "새 대화를 시작할 수 없습니다.",
   "channel.settings.compact.title": "컨텍스트 압축",
   "channel.settings.compact.description": "멤버가 채널 세션의 짧은 요약을 유지하고 토큰을 덜 사용합니다.",
+  "channel.settings.compact.started": "압축을 시작했습니다. 멤버는 다음 메시지부터 줄어든 컨텍스트를 사용합니다.",
   "channel.settings.compact.failed": "채널 컨텍스트를 압축할 수 없습니다.",
   "channel.settings.deleteHistory.title": "기록 삭제",
   "channel.settings.deleteHistory.description": "메시지가 삭제되고 멤버도 잊어요. 채널 설정은 그대로예요.",

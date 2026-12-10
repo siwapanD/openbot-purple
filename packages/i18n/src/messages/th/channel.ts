@@ -40,6 +40,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "เริ่มบทสนทนาใหม่ไม่ได้",
   "channel.settings.compact.title": "ย่อบริบท",
   "channel.settings.compact.description": "สมาชิกจะเก็บสรุปสั้น ๆ ของเซสชันในช่องไว้ และใช้โทเค็นน้อยลง",
+  "channel.settings.compact.started": "เริ่มย่อบริบทแล้ว สมาชิกจะใช้บริบทที่สั้นลงตั้งแต่ข้อความถัดไป",
   "channel.settings.compact.failed": "ย่อบริบทของช่องไม่ได้",
   "channel.settings.deleteHistory.title": "ลบประวัติ",
   "channel.settings.deleteHistory.description": "ข้อความจะถูกลบ และสมาชิกจะลืมข้อความเหล่านั้น การตั้งค่าช่องยังคงอยู่",

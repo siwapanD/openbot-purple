@@ -46,6 +46,7 @@ export const messages = {
   "channel.settings.newConversation.failed": "לא ניתן להתחיל שיחה חדשה.",
   "channel.settings.compact.title": "דחיסת ההקשר",
   "channel.settings.compact.description": "החברים שומרים סיכום קצר של הסשן שלהם בערוץ ומשתמשים בפחות טוקנים.",
+  "channel.settings.compact.started": "הדחיסה התחילה. החברים ישתמשו בהקשר הקצר יותר החל מההודעה הבאה.",
   "channel.settings.compact.failed": "לא ניתן לדחוס את ההקשר של הערוץ.",
   "channel.settings.deleteHistory.title": "מחיקת היסטוריה",
   "channel.settings.deleteHistory.description": "ההודעות נמחקות והחברים שוכחים אותן. הגדרות הערוץ נשארות.",

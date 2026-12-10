@@ -49,6 +49,8 @@ export const messages = {
   "channel.settings.compact.title": "Compactar contexto",
   "channel.settings.compact.description":
     "Los miembros guardan un resumen breve de su sesión del canal y usan menos tokens.",
+  "channel.settings.compact.started":
+    "La compactación ha comenzado. Los miembros usarán el contexto más corto desde el siguiente mensaje.",
   "channel.settings.compact.failed": "No se pudo compactar el contexto del canal.",
   "channel.settings.deleteHistory.title": "Eliminar historial",
   "channel.settings.deleteHistory.description":
