@@ -3250,12 +3250,8 @@ textarea {
   fill: var(--openbot-provider-current);
 }
 
-.reset-card-overview .reset-card-expiry-date {
-  grid-column: 2;
-}
 .reset-card-overview .reset-card-time {
   grid-column: 3;
-  grid-row: 1 / 3;
   font-size: var(--openbot-text-md);
 }
 
