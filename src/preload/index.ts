@@ -94,6 +94,7 @@ import {
   decodeRegistryOperations,
   decodeRemoteChatContentChange,
   decodeRemovableRuntimes,
+  decodeResetSchedules,
   decodeSaveAgentProfileResult,
   decodeSaveSkillSuggestionResult,
   decodeServerAuditLog,
@@ -1269,6 +1270,10 @@ const openbotApi: OpenBotDesktopApi = {
     get: decodeNineRouterSettings,
     save: decodeNineRouterSettings,
     test: decodeNineRouterTestResult,
+    resetSchedules: decodeResetSchedules,
+    scheduleReset: decodeResetSchedules,
+    cancelReset: decodeResetSchedules,
+    resetNow: decodeResetSchedules,
   }),
   acpRegistry: bridgeGroup(IPC_ENDPOINTS.acpRegistry, {
     search: decodeRegistryEntries,

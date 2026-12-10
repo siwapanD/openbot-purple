@@ -2,11 +2,13 @@ import { ResetCardOverview } from "@openbot/ui/features/account/ResetCardOvervie
 import { PageHeader } from "@openbot/ui/features/window/PageHeader";
 import { useText } from "@openbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
+import { useLayout } from "../../layout";
 import { AgentUsagePanel, CrmPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
+import { useResetCardActions } from "../usage/reset-card-actions";
 import { UsageMachine } from "../usage/UsageMachine";
 import { useUsage } from "../usage/usage-context";
 import { CreditsPage } from "./CreditsPage";
@@ -21,6 +23,12 @@ export function WindowPageView() {
   const resetCardRows = usePlanLimitRows();
   const headerFrame = createPageHeaderFrame();
   const { servers } = useServers();
+  const layout = useLayout();
+  const resetActions = useResetCardActions(
+    () =>
+      usage.state.view === "reset-cards" &&
+      servers().find((server) => server.id === usage.state.serverId)?.kind === "local",
+  );
   const settingsKind = (): SettingsKind | null => {
     const page = windowPage.page();
     if (page === "settings") return "personal";
@@ -64,7 +72,12 @@ export function WindowPageView() {
                     onBack={usage.closeUsage}
                     frame={headerFrame()}
                   />
-                  <ResetCardOverview rows={resetCardRows()} />
+                  <ResetCardOverview
+                    rows={resetCardRows()}
+                    pinned={layout.railPinned().includes("reset-cards")}
+                    onPinChange={(pinned) => layout.setRailPinned("reset-cards", pinned)}
+                    actions={resetActions()}
+                  />
                 </main>
               </Match>
               <Match when={usage.state.view === "schedule"}>

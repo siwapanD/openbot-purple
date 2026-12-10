@@ -170,6 +170,49 @@ export class NineRouterUsage {
     }),
   );
 
+  readonly resetState = Effect.fn("NineRouterUsage.resetState")((id: string) =>
+    Effect.tryPromise({
+      try: async (signal) => {
+        const { get, connections } = await this.#session(signal);
+        const provider = connections.get(id);
+        if (provider !== "codex" && provider !== "claude") return null;
+        const [usage, codexCredits] = await Promise.all([
+          get(`/api/usage/${encodeURIComponent(id)}`).then(readOptionalJson),
+          provider === "codex" ? get(resetCreditsPath(id)).then(readOptionalJson) : null,
+        ]);
+        if (!usage) return null;
+        const reading = accountResetCards(provider, usageGroups(usage), usage, codexCredits);
+        if (!reading) return null;
+        const grants = usage.resetCredits;
+        const grantId = isDynamicRecord(grants) && typeof grants.nextGrantId === "string" ? grants.nextGrantId : null;
+        return { ...reading, provider, grantId };
+      },
+      catch: quotaReadFailed,
+    }),
+  );
+
+  readonly redeemForOwner = Effect.fn("NineRouterUsage.redeemForOwner")((id: string) =>
+    this.#redemption.withPermit(
+      Effect.gen({ self: this }, function* () {
+        if (Date.now() - (this.#attempts.get(id) ?? 0) < 60_000) return "checkBeforeRetry" as const;
+        const state = yield* this.resetState(id);
+        if (!state || (state.available ?? 0) <= 0) return "unavailable" as const;
+        if (state.provider === "claude" && !state.grantId) return "unavailable" as const;
+        return yield* Effect.tryPromise({
+          try: async (signal) => {
+            const { post } = await this.#session(signal);
+            return this.#consume(id, () =>
+              state.provider === "codex"
+                ? post(resetCreditsPath(id))
+                : post(`/api/usage/${encodeURIComponent(id)}/claude-reset`, { grantId: state.grantId ?? "" }),
+            );
+          },
+          catch: quotaReadFailed,
+        });
+      }),
+    ),
+  );
+
   readonly resetOptions = Effect.fn("NineRouterUsage.resetOptions")(() =>
     Effect.tryPromise({
       try: async (signal) => {
@@ -203,27 +246,31 @@ export class NineRouterUsage {
           const option = await this.#resetOption(get, id);
           if (!(option.blockedUntil > 0 && option.available && option.available > 0))
             return "noLongerEligible" as const;
-          const now = Date.now();
-          for (const [account, attemptedAt] of this.#attempts) {
-            if (now - attemptedAt >= 60_000) this.#attempts.delete(account);
-          }
-          this.#attempts.set(id, now);
-          this.#gate.reset();
-          this.#usage = undefined;
-          try {
-            const result = await readJson(await post(resetCreditsPath(id)));
-            return result.reset === true ? ("reset" as const) : ("checkBeforeRetry" as const);
-          } catch {
-            return "checkBeforeRetry" as const;
-          } finally {
-            this.#gate.reset();
-            this.#usage = undefined;
-          }
+          return this.#consume(id, () => post(resetCreditsPath(id)));
         },
         catch: quotaReadFailed,
       }),
     ),
   );
+
+  async #consume(id: string, send: () => Promise<Response>) {
+    const now = Date.now();
+    for (const [account, attemptedAt] of this.#attempts) {
+      if (now - attemptedAt >= 60_000) this.#attempts.delete(account);
+    }
+    this.#attempts.set(id, now);
+    this.#gate.reset();
+    this.#usage = undefined;
+    try {
+      const result = await readJson(await send());
+      return result.reset === true || result.ok === true ? ("reset" as const) : ("checkBeforeRetry" as const);
+    } catch {
+      return "checkBeforeRetry" as const;
+    } finally {
+      this.#gate.reset();
+      this.#usage = undefined;
+    }
+  }
 
   async #resetOption(get: (path: string) => Promise<Response>, id: string) {
     const now = Date.now() / 1000;
@@ -323,7 +370,13 @@ export class NineRouterUsage {
       if (page >= totalPages) break;
     }
 
-    const post = (path: string) => request(path, this.#cookie ? { Cookie: this.#cookie } : {}, undefined, "POST");
+    const post = (path: string, body?: Record<string, string>) =>
+      request(
+        path,
+        { ...(this.#cookie ? { Cookie: this.#cookie } : {}), ...(body ? { "Content-Type": "application/json" } : {}) },
+        body,
+        "POST",
+      );
     return { get, post, connections, labels };
   }
 }

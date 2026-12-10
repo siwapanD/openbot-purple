@@ -839,6 +839,7 @@ function registerIpcHandlers({
   events,
   customProviderChanges,
   nineRouterSettings,
+  resetCardSchedules,
   customAgentChanges,
   acpRegistry,
   providerDetection,
@@ -872,6 +873,7 @@ function registerIpcHandlers({
   email,
   routineResults,
 }: ApplicationServices): void {
+  teardown.push(0, "reset card schedules", () => resetCardSchedules.dispose());
   const getDialogParent = () => windows.getChatWindows().find((window) => window.isFocused()) ?? windowHolder.current;
 
   registerIpcGroups({
@@ -1001,7 +1003,7 @@ function registerIpcHandlers({
     ...hostedServerIpcHandlers({ hostedServers }),
     ...localServerIpcHandlers({ localServers }),
     ...customProviderIpcHandlers(customProviderChanges),
-    ...nineRouterIpcHandlers(nineRouterSettings),
+    ...nineRouterIpcHandlers(nineRouterSettings, resetCardSchedules),
     ...customAgentIpcHandlers({ changes: customAgentChanges, remoteServers }),
     ...acpRegistryIpcHandlers(acpRegistry, remoteServers),
     ...providerDetectionIpcHandlers({

@@ -2489,6 +2489,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     this.#nineRouterUsage = source ? new NineRouterUsage(source.url, source.password) : undefined;
   }
 
+  get nineRouterUsage(): NineRouterUsage | undefined {
+    return this.#nineRouterUsage;
+  }
+
   getProviderAccountUsage() {
     return this.#nineRouterUsage ? Effect.succeed({ limits: [] }) : this.#providers.accountUsage();
   }

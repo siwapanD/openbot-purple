@@ -21,6 +21,7 @@ import {
   PinOff,
   Plug,
   Popover,
+  RotateCcw,
   Settings,
   Sparkles,
   Store,
@@ -548,6 +549,7 @@ export type PageRailPage =
   | "email"
   | "marketplace"
   | "credits"
+  | "reset-cards"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
@@ -555,6 +557,7 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "tasks",
   "schedule",
   "usage",
+  "reset-cards",
   "library",
   "providers",
   "crm",
@@ -618,7 +621,6 @@ interface RailPage {
 }
 
 function RailMoreMenu(props: {
-  onResetCards?: ((button: HTMLElement) => void) | undefined;
   pages: readonly RailPage[];
   current: PageRailPage | null;
   pinned: readonly PageRailPinnablePage[];
@@ -655,12 +657,6 @@ function RailMoreMenu(props: {
       </MotionTooltip>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="agent-context-menu window-rail-more-menu" aria-label={t("app.rail.more")}>
-          <Show when={props.onResetCards}>
-            <DropdownMenu.Item onSelectAfterClose={() => trigger && props.onResetCards?.(trigger)}>
-              <CalendarClock class="agent-context-icon size-4" aria-hidden="true" />
-              <span>{t("account.usage.resetCards.all")}</span>
-            </DropdownMenu.Item>
-          </Show>
           <For each={props.pages} keyed={(page) => page.id}>
             {(page) => (
               <div role="none" class="window-rail-more-row" data-pinned={pinned(page().id) ? "" : undefined}>
@@ -828,6 +824,10 @@ export function PageRail(props: PageRailProps) {
       });
     }
     list.push({ id: "usage", label: t("app.rail.usage"), icon: ChartArea, open: props.onUsage });
+    const onResetCards = props.onResetCards;
+    if (onResetCards) {
+      list.push({ id: "reset-cards", label: t("account.usage.resetCards.all"), icon: RotateCcw, open: onResetCards });
+    }
     const onLibrary = props.onLibrary;
     if (onLibrary) {
       list.push({ id: "library", label: t("app.rail.library"), icon: GalleryVerticalEnd, open: onLibrary });
@@ -897,13 +897,7 @@ export function PageRail(props: PageRailProps) {
               </RailButton>
             )}
           </For>
-          <RailMoreMenu
-            onResetCards={props.onResetCards}
-            pages={pages()}
-            current={props.current}
-            pinned={props.pinned}
-            onPinChange={props.onPinChange}
-          />
+          <RailMoreMenu pages={pages()} current={props.current} pinned={props.pinned} onPinChange={props.onPinChange} />
         </div>
         <div
           class="window-rail-end"

@@ -1,5 +1,7 @@
-### Changed
+### Added
 
-- The app is now called Friday and is a separate app from OpenBot. It has its own data folder, workspace folder and Keychain entry, and starts with no agents or chats. It does not read the data of OpenBot.
-- Friday does not check for updates yet. It no longer uses the update feed of OpenBot.
-- Settings > Providers has a 9Router section: set the dashboard address and password, test the connection, and add its models as the ss provider.
+- The All reset cards page recommends which card to use first, filters cards by provider, and can be
+  pinned to the sidebar.
+- On this computer, you can use a Claude or ChatGPT reset card from the page, or schedule it: when the
+  quota is exhausted, 1 hour before the card expires, or at a set time. Friday must be open. These
+  actions are not available for a joined server.

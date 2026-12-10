@@ -532,6 +532,9 @@ import type {
 import type {
   NineRouterSettings,
   NineRouterTestResult,
+  ResetCardTarget,
+  ResetSchedule,
+  ResetSchedules,
   SaveNineRouterInput,
   TestNineRouterInput,
 } from "./ipc-nine-router";
@@ -1074,6 +1077,10 @@ export const IPC_ENDPOINTS = {
     get: request<undefined, NineRouterSettings>()("nine-router:get"),
     save: request<SaveNineRouterInput, NineRouterSettings>()("nine-router:save"),
     test: request<TestNineRouterInput, NineRouterTestResult>()("nine-router:test"),
+    resetSchedules: request<undefined, ResetSchedules>()("nine-router:reset-schedules"),
+    scheduleReset: request<ResetSchedule, ResetSchedules>()("nine-router:schedule-reset"),
+    cancelReset: request<ResetCardTarget, ResetSchedules>()("nine-router:cancel-reset"),
+    resetNow: request<ResetCardTarget, ResetSchedules>()("nine-router:reset-now"),
   },
   providerDetection: {
     scanModelServers: scopedQuery<DetectedModelServer[], "required">()("provider-detection:scan-model-servers"),

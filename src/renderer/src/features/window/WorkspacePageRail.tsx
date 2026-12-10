@@ -112,7 +112,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         serverSettingsShownSection() === "providers" && serverSettingsTarget()?.id === activeServer()?.id;
       return providers ? "providers" : null;
     }
-    return page === "pricing" || page === "reset-cards" ? null : page;
+    return page === "pricing" ? null : page;
   };
   return (
     <PageRail

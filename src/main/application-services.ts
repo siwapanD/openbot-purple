@@ -460,6 +460,7 @@ import { remoteSyncProfileFile } from "./remote-sync-profile-file";
 import { sendToRenderer } from "./renderer-ipc";
 import { HOSTED_UPDATE_MAXIMUM_IDLE_WAIT_MS, RequestedUpdate, RequestedUpdateRefusal } from "./requested-update";
 import { RequiredUpdate } from "./required-update";
+import { RESET_SCHEDULE_PREFERENCE_FILE, ResetCardScheduleService } from "./reset-card-schedules";
 import { ResourceMonitor } from "./resource-monitor";
 import { StatementTimings } from "./resource-summary";
 import { RoutineFeedServer } from "./routine-feed-server";
@@ -842,6 +843,7 @@ export interface ApplicationServices {
   customProviders: CustomProviderStore;
   customProviderChanges: CustomProviderChanges;
   nineRouterSettings: NineRouterSettingsService;
+  resetCardSchedules: ResetCardScheduleService;
   customAgentChanges: CustomAgentChanges;
   acpRegistry: AcpRegistry;
   providerDetection: ProviderDetection;
@@ -2489,6 +2491,11 @@ export async function createApplicationServices({
     apply: (source) => service.setNineRouterSource(source),
   });
   await runCauseEffect(nineRouterSettings.load());
+  const resetCardSchedules = new ResetCardScheduleService({
+    path: join(app.getPath("userData"), RESET_SCHEDULE_PREFERENCE_FILE),
+    redeemer: () => service.nineRouterUsage,
+  });
+  await runCauseEffect(resetCardSchedules.load());
   const agentTerminals = new AgentTerminals({
     agents: () => service.listAgents(),
     platform: process.platform,
@@ -4897,6 +4904,7 @@ export async function createApplicationServices({
     customProviders,
     customProviderChanges,
     nineRouterSettings,
+    resetCardSchedules,
     customAgentChanges,
     acpRegistry,
     providerDetection,

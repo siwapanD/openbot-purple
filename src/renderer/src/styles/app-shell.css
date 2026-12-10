@@ -3723,3 +3723,40 @@ textarea {
   font-size: var(--openbot-text-sm);
   line-height: var(--openbot-leading-sm);
 }
+
+.reset-card-heading-end {
+  display: flex;
+  align-items: center;
+  gap: var(--openbot-space-3);
+}
+
+.reset-card-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--openbot-space-2);
+  margin-block-end: var(--openbot-space-3);
+}
+
+.reset-card-overview-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reset-card-actions {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--openbot-space-2);
+}
+
+.reset-card-panel {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: var(--openbot-space-2);
+  padding: var(--openbot-space-3) var(--openbot-space-4);
+  border: 1px solid var(--openbot-border);
+  border-radius: var(--openbot-radius-md);
+}

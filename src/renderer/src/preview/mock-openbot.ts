@@ -10,6 +10,7 @@ import type {
   ListArchivedAgentTasksInput,
   McpSignInApp,
   McpSignInAppState,
+  ResetSchedules,
   ServerNotificationLevel,
 } from "@openbot/contracts/ipc";
 import {
@@ -739,6 +740,9 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
   };
   let nineRouterUrl = "";
   let nineRouterHasPassword = false;
+  let resetSchedules: ResetSchedules = { schedules: [], results: [] };
+  const withoutReset = (connectionId: string) =>
+    resetSchedules.schedules.filter((item) => item.connectionId !== connectionId);
   let customProviders = clone(
     options.customProviders ?? [
       {
@@ -1935,6 +1939,25 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         ),
     },
     nineRouter: {
+      resetSchedules: async () => resetSchedules,
+      scheduleReset: async (input) => {
+        resetSchedules = {
+          schedules: [...withoutReset(input.connectionId), input],
+          results: resetSchedules.results,
+        };
+        return resetSchedules;
+      },
+      cancelReset: async (input) => {
+        resetSchedules = { schedules: withoutReset(input.connectionId), results: resetSchedules.results };
+        return resetSchedules;
+      },
+      resetNow: async (input) => {
+        resetSchedules = {
+          schedules: withoutReset(input.connectionId),
+          results: [{ connectionId: input.connectionId, outcome: "reset", finishedAt: Math.floor(Date.now() / 1000) }],
+        };
+        return resetSchedules;
+      },
       get: async () => ({ url: nineRouterUrl, hasPassword: nineRouterHasPassword }),
       save: async (input) => {
         nineRouterUrl = input.url.trim();
