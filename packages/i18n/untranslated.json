@@ -91,22 +91,6 @@
     "tr",
     "zh"
   ],
-  "account.usage.resetCards.listed": [
-    "ar",
-    "de",
-    "es",
-    "fr",
-    "he",
-    "it",
-    "ja",
-    "ko",
-    "nl",
-    "pl",
-    "pt",
-    "ru",
-    "tr",
-    "zh"
-  ],
   "account.usage.resetCards.nextExpiry": [
     "ar",
     "de",
@@ -124,22 +108,6 @@
     "zh"
   ],
   "account.usage.resetCards.noExpiry": [
-    "ar",
-    "de",
-    "es",
-    "fr",
-    "he",
-    "it",
-    "ja",
-    "ko",
-    "nl",
-    "pl",
-    "pt",
-    "ru",
-    "tr",
-    "zh"
-  ],
-  "account.usage.resetCards.orderHint": [
     "ar",
     "de",
     "es",

@@ -1,4 +1,5 @@
 import { ResetCardOverview } from "@openbot/ui/features/account/ResetCardOverview";
+import { ResetCardSoonest } from "@openbot/ui/features/account/ResetCardSoonest";
 import { PageHeader } from "@openbot/ui/features/window/PageHeader";
 import { useText } from "@openbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
@@ -59,7 +60,15 @@ export function WindowPageView() {
                     hostName={hostName(serverId())}
                     agentId={usage.state.agentId}
                     onBack={usage.closeUsage}
-                    machine={<UsageMachine serverId={serverId()} />}
+                    machine={
+                      <>
+                        <ResetCardSoonest
+                          rows={resetCardRows()}
+                          onOpen={(button) => usage.openResetCards(serverId(), button)}
+                        />
+                        <UsageMachine serverId={serverId()} />
+                      </>
+                    }
                   />
                 </Loading>
               }

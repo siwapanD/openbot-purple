@@ -54,43 +54,39 @@ export function ResetCardOverview(props: {
   const [mode, setMode] = createSignal<ResetScheduleMode>("exhausted");
   const [at, setAt] = createSignal("");
 
-  const entries = () => {
+  const entries = () => orderedResetCards(props.rows, now() / 1_000);
+  const cards = () => {
     const seen = new Set<string>();
-    return orderedResetCards(props.rows, now() / 1_000).map((entry, index) => {
-      const connectionId = entry.row.routerAccount?.connectionId ?? "";
-      const first = entry.kind === "card" && !seen.has(connectionId);
-      if (first) seen.add(connectionId);
-      return { ...entry, connectionId, first, rank: index + 1, key: `${connectionId}-${index}` };
-    });
+    return entries()
+      .filter((entry) => entry.kind === "card")
+      .map((entry, index) => {
+        const connectionId = entry.row.routerAccount?.connectionId ?? "";
+        const first = !seen.has(connectionId);
+        seen.add(connectionId);
+        return { ...entry, connectionId, first, rank: index + 1, key: `${connectionId}-${index}` };
+      });
   };
   const scheduleOf = (connectionId: string) =>
     props.actions?.state.schedules.find((item) => item.connectionId === connectionId);
   const resultOf = (connectionId: string) =>
     props.actions?.state.results.find((item) => item.connectionId === connectionId);
+  const matches = (provider: string) => filter() === "all" || filter() === provider;
   const shown = () =>
-    entries().filter((entry) => {
-      const selected = filter();
-      if (selected === "all") return true;
-      if (selected === "scheduled") return !!scheduleOf(entry.connectionId);
-      return entry.row.provider === selected;
-    });
-  const cards = () => entries().filter((entry) => entry.kind === "card");
+    cards().filter((entry) =>
+      filter() === "scheduled" ? !!scheduleOf(entry.connectionId) : matches(entry.row.provider),
+    );
+  const quotaOnly = () => entries().filter((entry) => entry.kind === "window" && matches(entry.row.provider));
+  const soon = (expiresAt: number | null) =>
+    expiresAt !== null && expiresAt * 1_000 > now() && expiresAt * 1_000 - now() <= 86_400_000;
   const urgent = () =>
     cards().find((entry) => (entry.row.routerAccount?.resetCards?.blockedUntil ?? 0) * 1_000 > now());
   const next = () => urgent() ?? cards()[0];
-  const later = () => [
-    ...new Set(
-      cards()
-        .map((entry) => entry.row.name)
-        .filter((name) => name !== next()?.row.name),
-    ),
-  ];
   const filters = (): { id: ResetCardFilter; label: string; count: number }[] => [
-    { id: "all", label: t("account.usage.resetCards.filterAll"), count: entries().length },
+    { id: "all", label: t("account.usage.resetCards.filterAll"), count: cards().length },
     ...(["claude", "codex"] as const).map((id) => ({
       id,
       label: agentProviderName(id),
-      count: entries().filter((entry) => entry.row.provider === id).length,
+      count: cards().filter((entry) => entry.row.provider === id).length,
     })),
     ...(props.actions
       ? [
@@ -128,49 +124,46 @@ export function ResetCardOverview(props: {
       <header class="reset-card-overview-heading">
         <div>
           <h2>{t("account.usage.resetCards.title")}</h2>
-          <p>{t("account.usage.resetCards.orderHint")}</p>
+          <p>
+            {t("account.usage.resetCards.summary", {
+              count: cards().length,
+              soon: cards().filter((entry) => soon(entry.card.expiresAt)).length,
+            })}
+          </p>
         </div>
-        <div class="reset-card-heading-end">
-          <span class="reset-card-total">
-            <strong>{cards().length}</strong>
-            {t("account.usage.resetCards.listed")}
-          </span>
-          <Show when={props.onPinChange}>
-            <Button type="button" variant="ghost" onClick={() => props.onPinChange?.(!props.pinned)}>
-              <Show when={props.pinned} fallback={<Pin aria-hidden="true" />}>
-                <PinOff aria-hidden="true" />
-              </Show>
-              {t(props.pinned ? "account.usage.resetCards.unpin" : "account.usage.resetCards.pin")}
-            </Button>
-          </Show>
-        </div>
-      </header>
-      <div class="reset-card-advice">
-        <strong>{t("account.usage.resetCards.recommendation")}</strong>
-        <Show when={next()} fallback={<p>{t("account.usage.resetCards.empty")}</p>}>
-          {(entry) => (
-            <>
-              <p class="reset-card-status" data-recommended={urgent() ? "true" : undefined}>
-                {urgent()
-                  ? t("account.usage.resetCards.useNow", { name: entry().row.name })
-                  : t("account.usage.resetCards.keep", {
-                      name: entry().row.name,
-                      time: formatUsageReset(entry().card.expiresAt, text) ?? "—",
-                    })}
-              </p>
-              <Show when={later().length > 0}>
-                <p class="reset-card-help">{t("account.usage.resetCards.then", { names: later().join(" → ") })}</p>
-              </Show>
-            </>
-          )}
+        <Show when={props.onPinChange}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => props.onPinChange?.(!props.pinned)}>
+            <Show when={props.pinned} fallback={<Pin aria-hidden="true" />}>
+              <PinOff aria-hidden="true" />
+            </Show>
+            {t(props.pinned ? "account.usage.resetCards.unpin" : "account.usage.resetCards.pin")}
+          </Button>
         </Show>
-      </div>
+      </header>
+      <Show when={next()} fallback={<p class="reset-card-advice">{t("account.usage.resetCards.empty")}</p>}>
+        {(entry) => (
+          <div class="reset-card-advice" data-recommended={urgent() ? "true" : undefined}>
+            <span class="reset-card-help">{t("account.usage.resetCards.recommendation")}</span>
+            <strong>
+              {urgent()
+                ? t("account.usage.resetCards.useNow", { name: entry().row.name })
+                : t("account.usage.resetCards.keep", { name: entry().row.name })}
+            </strong>
+            <span class="reset-card-expiry-date">
+              {t("account.usage.resetCards.expires", {
+                time: formatUsageReset(entry().card.expiresAt, text) ?? "—",
+              })}
+            </span>
+          </div>
+        )}
+      </Show>
       <div class="reset-card-filters">
         <For each={filters()} keyed={(item) => item.id}>
           {(item) => (
             <Button
               type="button"
-              variant={filter() === item().id ? "default" : "ghost"}
+              size="sm"
+              variant={filter() === item().id ? "secondary" : "ghost"}
               aria-pressed={filter() === item().id ? "true" : "false"}
               onClick={() => setFilter(item().id)}
             >
@@ -182,32 +175,22 @@ export function ResetCardOverview(props: {
       <ol class="reset-card-overview-list">
         <For each={shown()} keyed={(entry) => entry.key}>
           {(entry) => (
-            <li
-              class="reset-card-expiry"
-              data-soon={
-                entry().card.expiresAt !== null &&
-                (entry().card.expiresAt ?? 0) * 1000 > now() &&
-                (entry().card.expiresAt ?? 0) * 1000 - now() <= 86_400_000
-                  ? "true"
-                  : undefined
-              }
-            >
+            <li class="reset-card-expiry" data-soon={soon(entry().card.expiresAt) ? "true" : undefined}>
               <span class="reset-card-rank">{entry().rank}</span>
-              <span class="reset-card-account">
-                <ProviderLogo provider={entry().row.provider} class="reset-card-account-logo" />
-                <strong>{entry().row.name}</strong>
+              <span class="reset-card-identity">
+                <span class="reset-card-account">
+                  <ProviderLogo provider={entry().row.provider} class="reset-card-account-logo" />
+                  <strong>{entry().row.name}</strong>
+                </span>
+                <span class="reset-card-expiry-date">
+                  {entry().card.expiresAt === null
+                    ? t("account.usage.resetCards.noExpiry")
+                    : t("account.usage.resetCards.expires", {
+                        time: formatUsageReset(entry().card.expiresAt, text) ?? "—",
+                      })}
+                </span>
               </span>
               <strong class="reset-card-time">{formatUsageResetIn(entry().card.expiresAt, now(), text) ?? "—"}</strong>
-              <span class="reset-card-expiry-date">
-                {entry().card.expiresAt === null
-                  ? t("account.usage.resetCards.noExpiry")
-                  : t(
-                      entry().kind === "window"
-                        ? "account.usage.resetCards.quotaResets"
-                        : "account.usage.resetCards.expires",
-                      { time: formatUsageReset(entry().card.expiresAt, text) ?? "—" },
-                    )}
-              </span>
               <Show when={entry().first ? props.actions : undefined}>
                 {(actions) => (
                   <div class="reset-card-actions">
@@ -225,6 +208,7 @@ export function ResetCardOverview(props: {
                           <Button
                             type="button"
                             variant="ghost"
+                            size="sm"
                             disabled={actions().busy}
                             onClick={() => actions().onCancel(entry().connectionId)}
                           >
@@ -239,6 +223,7 @@ export function ResetCardOverview(props: {
                     <Button
                       type="button"
                       variant="ghost"
+                      size="sm"
                       disabled={actions().busy}
                       onClick={() => toggle(entry().key, "schedule", entry().card.expiresAt)}
                     >
@@ -247,6 +232,7 @@ export function ResetCardOverview(props: {
                     <Button
                       type="button"
                       variant="ghost"
+                      size="sm"
                       disabled={actions().busy}
                       onClick={() => toggle(entry().key, "now", entry().card.expiresAt)}
                     >
@@ -312,6 +298,26 @@ export function ResetCardOverview(props: {
           )}
         </For>
       </ol>
+      <Show when={filter() !== "scheduled" && quotaOnly().length > 0}>
+        <h3 class="reset-card-help">{t("account.usage.resetCards.quotaSection")}</h3>
+        <ul class="reset-card-overview-list">
+          <For each={quotaOnly()}>
+            {(entry) => (
+              <li class="reset-card-quota">
+                <span class="reset-card-account">
+                  <ProviderLogo provider={entry.row.provider} class="reset-card-account-logo" />
+                  {entry.row.name}
+                </span>
+                <span class="reset-card-expiry-date">
+                  {t("account.usage.resetCards.quotaResets", {
+                    time: formatUsageReset(entry.card.expiresAt, text) ?? "—",
+                  })}
+                </span>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
       <For each={props.rows.filter((row) => row.routerAccount?.resetCards?.available === null)}>
         {(row) => (
           <p>

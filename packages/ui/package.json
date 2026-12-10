@@ -77,6 +77,7 @@
     "./features/account/AppLoadingShell": "./src/features/account/AppLoadingShell.tsx",
     "./features/account/AccountUsageDetails": "./src/features/account/AccountUsageDetails.tsx",
     "./features/account/ResetCardOverview": "./src/features/account/ResetCardOverview.tsx",
+    "./features/account/ResetCardSoonest": "./src/features/account/ResetCardSoonest.tsx",
     "./features/account/OtpInput": "./src/features/account/OtpInput.tsx",
     "./features/account/otp-input.css": "./src/features/account/otp-input.css",
     "./features/account/account-usage-view": "./src/features/account/account-usage-view.ts",

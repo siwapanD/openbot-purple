@@ -3206,20 +3206,6 @@ textarea {
   line-height: 1.6;
 }
 
-.reset-card-total {
-  display: grid;
-  text-align: end;
-  white-space: nowrap;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-}
-
-.reset-card-total strong {
-  font-size: var(--openbot-text-xl);
-  color: var(--openbot-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
 .reset-card-advice {
   border: 1px solid var(--openbot-border);
   border-radius: var(--openbot-radius-md);
@@ -3232,11 +3218,11 @@ textarea {
 }
 
 .reset-card-overview .reset-card-expiry {
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 28px minmax(0, 1fr) 80px minmax(200px, auto);
   border: 0;
   border-block-end: 1px solid var(--openbot-border);
   border-radius: 0;
-  padding: var(--openbot-space-4);
+  padding: var(--openbot-space-3) var(--openbot-space-4);
   background: transparent;
 }
 
@@ -3245,7 +3231,6 @@ textarea {
 }
 
 .reset-card-rank {
-  grid-row: 1 / 3;
   color: var(--openbot-text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -3724,12 +3709,6 @@ textarea {
   line-height: var(--openbot-leading-sm);
 }
 
-.reset-card-heading-end {
-  display: flex;
-  align-items: center;
-  gap: var(--openbot-space-3);
-}
-
 .reset-card-filters {
   display: flex;
   flex-wrap: wrap;
@@ -3744,7 +3723,6 @@ textarea {
 }
 
 .reset-card-actions {
-  grid-column: 2 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3759,4 +3737,26 @@ textarea {
   padding: var(--openbot-space-3) var(--openbot-space-4);
   border: 1px solid var(--openbot-border);
   border-radius: var(--openbot-radius-md);
+}
+
+.reset-card-identity,
+.reset-card-advice {
+  display: grid;
+  gap: var(--openbot-space-1);
+  min-width: 0;
+}
+
+.reset-card-advice[data-recommended="true"] {
+  border-color: var(--openbot-warning);
+}
+
+.reset-card-quota {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--openbot-space-4);
+  padding: var(--openbot-space-2) var(--openbot-space-4);
+}
+
+.reset-card-panel {
+  grid-column: 2 / -1;
 }

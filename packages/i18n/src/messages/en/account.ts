@@ -2,14 +2,10 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("account", {
   "account.usage.resetCards.all": "All reset cards",
-  "account.usage.resetCards.listed": "cards listed",
-  "account.usage.resetCards.orderHint":
-    "Use order: earliest expiry first across all accounts. Unknown expiry comes last. Only reset when quota is exhausted.",
   "account.usage.resetCards.title": "Reset cards",
   "account.usage.resetCards.unknown": "Could not read reset cards.",
   "account.usage.resetCards.empty": "No reset cards available.",
   "account.usage.resetCards.recommended": "Reset recommended · quota exhausted, earliest expiry first",
-  "account.usage.resetCards.wait": "Keep for later · no reset needed now",
   "account.usage.resetCards.nextExpiry": "First card expires in",
   "account.usage.resetCards.expiryLabel": "Card expires in",
   "account.usage.resetCards.expires": "Expires {time}",
@@ -19,8 +15,6 @@ export const messages = defineMessages("account", {
   "account.usage.resetCards.unpin": "Unpin from sidebar",
   "account.usage.resetCards.recommendation": "Recommendation",
   "account.usage.resetCards.useNow": "Use {name} now. Its quota is exhausted.",
-  "account.usage.resetCards.keep": "Keep your cards. Next to use: {name}, expires {time}.",
-  "account.usage.resetCards.then": "Then: {names}",
   "account.usage.resetCards.filterAll": "All",
   "account.usage.resetCards.filterScheduled": "Scheduled",
   "account.usage.resetCards.schedule": "Schedule",
@@ -40,6 +34,11 @@ export const messages = defineMessages("account", {
   "account.usage.resetCards.outcomeMissed": "Missed: Friday was not open in time",
   "account.usage.resetCards.outcomeFailed": "Reset failed",
   "account.usage.resetCards.help": "Expiry does not reset quota. 9Router selects the card of the account.",
+  "account.usage.resetCards.keep": "Next card to use: {name}",
+  "account.usage.resetCards.summary": "Cards: {count} · Expiring within 24 hours: {soon}",
+  "account.usage.resetCards.quotaSection": "Accounts without reset cards",
+  "account.usage.resetCards.soonest": "{name} card: {time} left",
+  "account.usage.resetCards.wait": "Keep for later · no reset needed now",
   "account.usage.resetCards.confirm":
     "Expiry is not an automatic reset. Ask your agent to use a card; your confirmation is required. 9Router selects the card.",
   "account.menu.billing": "Billing",
