@@ -120,7 +120,7 @@ export class NineRouterSettingsService {
     if (origin === null) return { status: "invalidUrl", models: [] };
     const password = input.password ?? this.#password();
     const models = await readModelIds(origin).catch(() => null);
-    const usage = new NineRouterUsage(origin, password);
+    const usage = new NineRouterUsage(origin, password === undefined ? undefined : () => password);
     const quotaOk = await Effect.runPromise(usage.verify()).then(
       () => true,
       () => false,
