@@ -121,7 +121,7 @@ export class NineRouterSettingsService {
     const password = input.password ?? this.#password();
     const models = await readModelIds(origin).catch(() => null);
     const usage = new NineRouterUsage(origin, password);
-    const quotaOk = await Effect.runPromise(usage.read()).then(
+    const quotaOk = await Effect.runPromise(usage.verify()).then(
       () => true,
       () => false,
     );

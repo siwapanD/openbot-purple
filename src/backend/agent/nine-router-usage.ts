@@ -155,6 +155,15 @@ export class NineRouterUsage {
       ),
   );
 
+  readonly verify = Effect.fn("NineRouterUsage.verify")(() =>
+    Effect.tryPromise({
+      try: async (signal) => {
+        await this.#session(signal);
+      },
+      catch: quotaReadFailed,
+    }),
+  );
+
   readonly resetOptions = Effect.fn("NineRouterUsage.resetOptions")(() =>
     Effect.tryPromise({
       try: async (signal) => {
