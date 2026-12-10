@@ -40,7 +40,7 @@ export function AllResetCardsScreen() {
         </SettingsNote>
       ) : null}
       <SettingsSection>
-        {cards.map(({ row, card, key }, index) => {
+        {cards.map(({ row, card, key, kind }, index) => {
           const minutes =
             card.expiresAt === null ? null : Math.max(0, Math.ceil((card.expiresAt * 1000 - now) / 60_000));
           const hours = minutes === null ? null : Math.floor(minutes / 60);
@@ -65,7 +65,7 @@ export function AllResetCardsScreen() {
               {card.expiresAt === null ? null : (
                 <Typography.Paragraph type="body-xs" className="text-grouped-secondary">
                   {t(
-                    row.provider === "claude"
+                    kind === "window"
                       ? "mobile.server.planLimits.resetCards.quotaResets"
                       : "mobile.server.planLimits.resetCards.expires",
                     { time: format.date(new Date(card.expiresAt * 1000), PLAN_LIMIT_RESET_FORMAT) },

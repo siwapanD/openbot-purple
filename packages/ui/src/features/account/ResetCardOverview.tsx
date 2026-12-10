@@ -56,7 +56,7 @@ export function ResetCardOverview(props: { rows: readonly AccountUsageProviderRo
                 {entry.card.expiresAt === null
                   ? t("account.usage.resetCards.noExpiry")
                   : t(
-                      entry.row.provider === "claude"
+                      entry.kind === "window"
                         ? "account.usage.resetCards.quotaResets"
                         : "account.usage.resetCards.expires",
                       {

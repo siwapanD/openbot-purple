@@ -99,9 +99,7 @@ export class NineRouterUsage {
                     routerAccount:
                       provider === "codex"
                         ? { ...routerAccount, resetCards: resetCardReading(groups, credits) }
-                        : provider === "claude"
-                          ? { ...routerAccount, resetCards: windowResetReading(groups) }
-                          : routerAccount,
+                        : routerAccount,
                     primary: (session ?? (weekly ? undefined : extra[0]))?.primary ?? null,
                     secondary: (weekly ?? (session ? undefined : extra[1]))?.primary ?? null,
                     ...(extra.length
@@ -359,23 +357,6 @@ function resetCardReading(
     available: typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : null,
     cards,
     blockedUntil: blockedUntil || null,
-    recommended: false,
-  };
-}
-
-function windowResetReading(groups: RouterQuotaGroup[], now = Date.now() / 1000): RouterResetCards {
-  const upcoming = groups
-    .flatMap(({ primary }) => ((primary.resetsAt ?? 0) > now ? [primary.resetsAt ?? 0] : []))
-    .sort((left, right) => left - right);
-  const blocked = groups.reduce(
-    (latest, { primary }) =>
-      primary.usedPercent >= 100 && (primary.resetsAt ?? 0) > now ? Math.max(latest, primary.resetsAt ?? 0) : latest,
-    0,
-  );
-  return {
-    available: 0,
-    cards: upcoming[0] === undefined ? [] : [{ grantedAt: null, expiresAt: upcoming[0] }],
-    blockedUntil: blocked || null,
     recommended: false,
   };
 }
