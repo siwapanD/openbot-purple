@@ -34,6 +34,7 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "ตรวจใน 9Router ก่อนลองอีกครั้ง",
   "account.usage.resetCards.outcomeMissed": "พลาดเวลา เพราะ Friday ไม่ได้เปิดอยู่",
   "account.usage.resetCards.outcomeFailed": "รีเซ็ตไม่สำเร็จ",
+  "account.usage.resetCards.autoUse": "Friday จะใช้บัตรให้เองก่อนหมดอายุ 15 นาที และต้องเปิด Friday ไว้บนเครื่องนี้",
   "account.usage.resetCards.help": "การหมดอายุไม่ได้รีเซ็ตโควตา 9Router เป็นผู้เลือกบัตรของบัญชี",
   "account.usage.resetCards.keep": "บัตรใบต่อไป: {name}",
   "account.usage.resetCards.summary": "บัตร {count} ใบ · หมดอายุใน 24 ชั่วโมง {soon} ใบ",

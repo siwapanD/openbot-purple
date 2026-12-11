@@ -25,6 +25,7 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "重试前请检查 9Router",
   "account.usage.resetCards.outcomeMissed": "已错过：到时间时 Friday 未打开",
   "account.usage.resetCards.outcomeFailed": "重置失败",
+  "account.usage.resetCards.autoUse": "Friday 会在卡到期前 15 分钟自动使用。此电脑上的 Friday 必须保持打开。",
   "account.usage.resetCards.help": "到期不会重置配额。账户使用哪张卡由 9Router 决定。",
   "account.usage.resetCards.keep": "下一张卡：{name}",
   "account.usage.resetCards.summary": "卡片：{count} · 24 小时内到期：{soon}",

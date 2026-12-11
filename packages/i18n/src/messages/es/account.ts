@@ -26,6 +26,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Revisa 9Router antes de volver a intentarlo",
   "account.usage.resetCards.outcomeMissed": "Perdido: Friday no estaba abierto a tiempo",
   "account.usage.resetCards.outcomeFailed": "El restablecimiento falló",
+  "account.usage.resetCards.autoUse":
+    "Friday usa una tarjeta automáticamente 15 minutos antes de que caduque. Friday debe estar abierto en este equipo.",
   "account.usage.resetCards.help": "La caducidad no restablece la cuota. 9Router elige la tarjeta de la cuenta.",
   "account.usage.resetCards.keep": "Siguiente tarjeta: {name}",
   "account.usage.resetCards.summary": "Tarjetas: {count} · Caducan en 24 horas: {soon}",
