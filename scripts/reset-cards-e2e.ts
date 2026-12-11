@@ -8,6 +8,7 @@ import { ResetCardScheduleService } from "../src/main/reset-card-schedules";
 const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
 let exhausted = false;
 const consumed: string[] = [];
+let codexExpiries = [inDays(3)];
 
 const server = Bun.serve({
   port: 0,
@@ -38,9 +39,13 @@ const server = Bun.serve({
     if (pathname === "/api/usage/codex1/codex-reset-credits") {
       if (request.method === "POST") {
         consumed.push("codex1");
+        if (codexExpiries.length > 1) codexExpiries = codexExpiries.slice(1);
         return Response.json({ reset: true });
       }
-      return Response.json({ availableCount: 1, credits: [{ status: "available", expiresAt: inDays(3) }] });
+      return Response.json({
+        availableCount: codexExpiries.length,
+        credits: codexExpiries.map((expiresAt) => ({ status: "available", expiresAt })),
+      });
     }
     if (pathname === "/api/usage/claude1/claude-reset" && request.method === "POST") {
       consumed.push(`claude1:${await request.text()}`);
@@ -93,6 +98,58 @@ try {
   await second.run();
   checks.cancelledScheduleDoesNothing = consumed.length === 2;
   second.dispose();
+
+  exhausted = false;
+  clock = Date.now();
+  const inMinutes = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
+  const connect = () => new NineRouterUsage(`http://127.0.0.1:${server.port}`, () => "e2e");
+  let router = connect();
+  const autoUse = () => {
+    router = connect();
+    return new ResetCardScheduleService({ path, redeemer: () => router, now: () => clock });
+  };
+
+  codexExpiries = [inMinutes(20)];
+  const early = autoUse();
+  await Effect.runPromise(early.load());
+  await early.run();
+  checks.cardWithMoreThanFifteenMinutesWaits = consumed.length === 2;
+  early.dispose();
+
+  codexExpiries = [inMinutes(10)];
+  const due = autoUse();
+  await Effect.runPromise(due.load());
+  await due.run();
+  checks.expiringCardIsUsedWithoutASchedule = consumed.length === 3 && consumed.at(-1) === "codex1";
+  clock += 3 * 60_000;
+  await due.run();
+  checks.sameCardIsNotUsedAgain = consumed.length === 3;
+  due.dispose();
+
+  clock = Date.now();
+  codexExpiries = [inMinutes(10)];
+  codexExpiries.push(codexExpiries[0] ?? "");
+  const pair = autoUse();
+  await Effect.runPromise(pair.load());
+  await pair.run();
+  clock += 3 * 60_000;
+  router = connect();
+  await pair.run();
+  checks.bothExpiringCardsAreUsed = consumed.length === 5;
+  pair.dispose();
+
+  clock = Date.now();
+  codexExpiries = [inMinutes(10)];
+  const planned = autoUse();
+  await Effect.runPromise(planned.load());
+  await planned.schedule({ connectionId: "codex1", mode: "at", at: Math.floor(clock / 1000) + 300 });
+  await planned.run();
+  checks.plannedTimeBeforeExpiryWins = consumed.length === 5;
+  clock += 301_000;
+  router = connect();
+  await planned.run();
+  checks.plannedTimeUsesOneCard = consumed.length === 6;
+  planned.dispose();
 } finally {
   server.stop(true);
   await rm(folder, { recursive: true, force: true });
@@ -101,4 +158,4 @@ try {
 await mkdir(".openbot-build", { recursive: true });
 await writeFile(".openbot-build/reset-cards-e2e.json", `${JSON.stringify({ checks, consumed }, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(checks, null, 2)}\n`);
-if (Object.keys(checks).length !== 7 || Object.values(checks).includes(false)) process.exit(1);
+if (Object.keys(checks).length !== 13 || Object.values(checks).includes(false)) process.exit(1);

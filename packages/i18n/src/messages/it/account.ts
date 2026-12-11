@@ -26,6 +26,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Controlla 9Router prima di riprovare",
   "account.usage.resetCards.outcomeMissed": "Saltato: Friday non era aperto in tempo",
   "account.usage.resetCards.outcomeFailed": "Azzeramento non riuscito",
+  "account.usage.resetCards.autoUse":
+    "Friday usa una carta automaticamente 15 minuti prima della scadenza. Friday deve essere aperto su questo computer.",
   "account.usage.resetCards.help": "La scadenza non azzera la quota. 9Router sceglie la scheda dell’account.",
   "account.usage.resetCards.keep": "Prossima scheda: {name}",
   "account.usage.resetCards.summary": "Schede: {count} · In scadenza entro 24 ore: {soon}",
