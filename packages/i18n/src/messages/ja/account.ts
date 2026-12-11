@@ -26,6 +26,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "再試行の前に9Routerを確認してください",
   "account.usage.resetCards.outcomeMissed": "未実行: 時刻にFridayが開いていませんでした",
   "account.usage.resetCards.outcomeFailed": "リセットに失敗しました",
+  "account.usage.resetCards.autoUse":
+    "Friday は有効期限の15分前にカードを自動で使います。このコンピュータで Friday を開いておく必要があります。",
   "account.usage.resetCards.help": "期限切れでクォータはリセットされません。アカウントのカードは9Routerが選びます。",
   "account.usage.resetCards.keep": "次に使うカード: {name}",
   "account.usage.resetCards.summary": "カード: {count} · 24時間以内に期限切れ: {soon}",
@@ -109,6 +111,7 @@ export const messages = {
   "account.login.email": "メールアドレス",
   "account.login.emailRequired": "メールアドレスを入力してください。",
   "account.login.emailInvalid": "有効なメールアドレスを入力してください。",
+  "account.login.emailSuggestion": "{email} ではありませんか？",
   "account.login.checkDelivery": "配信を確認",
   "account.login.checkAgainIn": "{time} 後に再確認",
   "account.login.sendCode": "サインインコードを送信",

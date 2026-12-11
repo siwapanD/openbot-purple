@@ -33,6 +33,8 @@ export const messages = defineMessages("account", {
   "account.usage.resetCards.outcomeCheck": "Check 9Router before you try again",
   "account.usage.resetCards.outcomeMissed": "Missed: Friday was not open in time",
   "account.usage.resetCards.outcomeFailed": "Reset failed",
+  "account.usage.resetCards.autoUse":
+    "Friday uses a card by itself 15 minutes before it expires. Friday must be open on this computer.",
   "account.usage.resetCards.help": "Expiry does not reset quota. 9Router selects the card of the account.",
   "account.usage.resetCards.keep": "Next card to use: {name}",
   "account.usage.resetCards.summary": "Cards: {count} · Expiring within 24 hours: {soon}",
@@ -118,6 +120,7 @@ export const messages = defineMessages("account", {
   "account.login.email": "Email",
   "account.login.emailRequired": "Enter your email address.",
   "account.login.emailInvalid": "Enter a valid email address.",
+  "account.login.emailSuggestion": "Did you mean {email}?",
   "account.login.checkDelivery": "Check delivery",
   "account.login.checkAgainIn": "Check again in {time}",
   "account.login.sendCode": "Send sign-in code",

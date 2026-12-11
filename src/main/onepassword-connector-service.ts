@@ -24,11 +24,11 @@ import {
 import { installedManagedCli, installOnePasswordCli } from "./onepassword-cli-installer";
 import type { OnePasswordConnectorRecord, OnePasswordConnectorStore } from "./onepassword-connector-store";
 import { OnePasswordOperationError, onePasswordCall, onePasswordDecode } from "./onepassword-effects";
+import { SHARED_VAULT_NAME, sharedVaultName } from "./password-managers/shared-vault-name";
 import type { RuntimeTarget } from "./provider-runtime-descriptors";
 
 const logger = createOpenBotLogger("onepassword-connector");
 
-const ONEPASSWORD_SHARED_VAULT = "Shared with OpenBot";
 const MIN_CLI_VERSION = [2, 18] as const;
 const CLI_TIMEOUT_MS = 2 * 60_000;
 const SETUP_CHECK_TIMEOUT_MS = 15_000;
@@ -621,13 +621,14 @@ export class OnePasswordConnectorService implements PasswordVault {
     const vaults = yield* this.#cli(["vault", "list", ...scope, "--format", "json"], signal).pipe(
       Effect.flatMap(cliJson(vaultListSchema)),
     );
+    const sharedName = sharedVaultName(vaults.map((vault) => vault.name));
     const vaultId =
-      vaults.find((vault) => vault.name === ONEPASSWORD_SHARED_VAULT)?.id ??
+      vaults.find((vault) => vault.name === sharedName)?.id ??
       (yield* this.#cli(
         [
           "vault",
           "create",
-          ONEPASSWORD_SHARED_VAULT,
+          SHARED_VAULT_NAME,
           "--description",
           "Logins that OpenBot agents may use to sign in to sites.",
           ...scope,

@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Проверьте 9Router перед повторной попыткой",
   "account.usage.resetCards.outcomeMissed": "Пропущено: Friday не был открыт вовремя",
   "account.usage.resetCards.outcomeFailed": "Сбой сброса",
+  "account.usage.resetCards.autoUse":
+    "Friday автоматически использует карту за 15 минут до окончания срока. Friday должен быть открыт на этом компьютере.",
   "account.usage.resetCards.help": "Истечение срока не сбрасывает квоту. Карту аккаунта выбирает 9Router.",
   "account.usage.resetCards.keep": "Следующая карта: {name}",
   "account.usage.resetCards.summary": "Карт: {count} · Истекают за 24 часа: {soon}",
@@ -113,6 +115,7 @@ export const messages = {
   "account.login.email": "Эл. почта",
   "account.login.emailRequired": "Введите адрес эл. почты.",
   "account.login.emailInvalid": "Введите корректный адрес эл. почты.",
+  "account.login.emailSuggestion": "Возможно, вы имели в виду {email}?",
   "account.login.checkDelivery": "Проверить доставку",
   "account.login.checkAgainIn": "Проверить снова через {time}",
   "account.login.sendCode": "Отправить код для входа",

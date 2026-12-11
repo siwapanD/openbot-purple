@@ -18,6 +18,7 @@ import {
 } from "../backend/password-vault";
 import { stopWindowsProcessTree } from "../backend/windows-process-tree";
 import type { BitwardenConnectorRecord, BitwardenConnectorStore } from "./bitwarden-connector-store";
+import { sharedVaultName } from "./password-managers/shared-vault-name";
 
 const logger = createOpenBotLogger("bitwarden-connector");
 const { io: vaultCall } = causeHelpers(PasswordVaultError);
@@ -552,7 +553,8 @@ export class BitwardenConnectorService implements PasswordVault {
       try: () => Schema.decodeUnknownSync(foldersSchema)(JSON.parse(output)),
       catch: failure,
     });
-    const shared = folders.filter((folder) => folder.name === "Shared with OpenBot");
+    const sharedName = sharedVaultName(folders.map((folder) => folder.name));
+    const shared = folders.filter((folder) => folder.name === sharedName);
     if (shared.length !== 1 || !shared[0]?.id)
       return yield* new PasswordVaultError({ cause: new Error(sourceText("error.connector.bitwardenFolderMissing")) });
     session.folderId = shared[0].id;

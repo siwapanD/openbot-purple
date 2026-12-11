@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "تحقق من 9Router قبل المحاولة مجددًا",
   "account.usage.resetCards.outcomeMissed": "فات الموعد: لم يكن Friday مفتوحًا",
   "account.usage.resetCards.outcomeFailed": "فشلت إعادة الضبط",
+  "account.usage.resetCards.autoUse":
+    "يستخدم Friday البطاقة تلقائيًا قبل 15 دقيقة من انتهاء صلاحيتها. يجب أن يكون Friday مفتوحًا على هذا الكمبيوتر.",
   "account.usage.resetCards.help": "انتهاء الصلاحية لا يعيد ضبط الحصة. يختار 9Router بطاقة الحساب.",
   "account.usage.resetCards.keep": "البطاقة التالية: {name}",
   "account.usage.resetCards.summary": "البطاقات: {count} · تنتهي خلال 24 ساعة: {soon}",
@@ -114,6 +116,7 @@ export const messages = {
   "account.login.email": "البريد الإلكتروني",
   "account.login.emailRequired": "أدخل عنوان بريدك الإلكتروني.",
   "account.login.emailInvalid": "أدخل عنوان بريد إلكتروني صالحًا.",
+  "account.login.emailSuggestion": "هل تقصد {email}؟",
   "account.login.checkDelivery": "التحقق من التسليم",
   "account.login.checkAgainIn": "تحقّق مرة أخرى بعد {time}",
   "account.login.sendCode": "إرسال رمز تسجيل الدخول",

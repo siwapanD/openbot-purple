@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "יש לבדוק ב-9Router לפני ניסיון נוסף",
   "account.usage.resetCards.outcomeMissed": "הוחמץ: Friday לא היה פתוח בזמן",
   "account.usage.resetCards.outcomeFailed": "האיפוס נכשל",
+  "account.usage.resetCards.autoUse":
+    "Friday משתמש בכרטיס באופן אוטומטי 15 דקות לפני שתוקפו פג. Friday חייב להיות פתוח במחשב הזה.",
   "account.usage.resetCards.help": "פקיעה אינה מאפסת מכסה. 9Router בוחר את הכרטיס של החשבון.",
   "account.usage.resetCards.keep": "הכרטיס הבא: {name}",
   "account.usage.resetCards.summary": "כרטיסים: {count} · פגים בתוך 24 שעות: {soon}",
@@ -107,6 +109,7 @@ export const messages = {
   "account.login.email": "אימייל",
   "account.login.emailRequired": "יש להזין כתובת אימייל.",
   "account.login.emailInvalid": "יש להזין כתובת אימייל תקינה.",
+  "account.login.emailSuggestion": "האם התכוונת ל-{email}?",
   "account.login.checkDelivery": "בדיקת המשלוח",
   "account.login.checkAgainIn": "אפשר לבדוק שוב בעוד {time}",
   "account.login.sendCode": "שליחת קוד התחברות",

@@ -16,8 +16,10 @@ export const RESET_SCHEDULE_PREFERENCE_FILE = "reset-card-schedules.json";
 const TICK_MS = 60_000;
 const EXHAUSTED_CHECK_MS = 5 * 60_000;
 const LATE_LIMIT_MS = 15 * 60_000;
+const AUTO_USE_MS = 15 * 60_000;
+const REDEEM_PAUSE_MS = 2 * 60_000;
 
-type Redeemer = Pick<NineRouterUsage, "resetState" | "redeemForOwner">;
+type Redeemer = Pick<NineRouterUsage, "read" | "resetState" | "redeemForOwner">;
 
 function decodeStored(parsed: unknown): ResetSchedules | null {
   if (!isDynamicRecord(parsed) || !Array.isArray(parsed.schedules) || !Array.isArray(parsed.results)) return null;
@@ -29,6 +31,8 @@ export class ResetCardScheduleService {
   readonly #redeemer: () => Redeemer | undefined;
   readonly #now: () => number;
   readonly #checked = new Map<string, number>();
+  readonly #redeemedAt = new Map<string, number>();
+  readonly #autoUsed = new Map<string, number>();
   #timer: ReturnType<typeof setInterval> | undefined;
   #running: Promise<void> | undefined;
 
@@ -83,9 +87,11 @@ export class ResetCardScheduleService {
   }
 
   run(): Promise<void> {
-    this.#running ??= this.#runDue().finally(() => {
-      this.#running = undefined;
-    });
+    this.#running ??= this.#runDue()
+      .then(() => this.#useExpiring())
+      .finally(() => {
+        this.#running = undefined;
+      });
     return this.#running;
   }
 
@@ -97,6 +103,31 @@ export class ResetCardScheduleService {
       if (schedule.at !== null && this.#now() - schedule.at * 1000 > LATE_LIMIT_MS)
         await this.#record(schedule.connectionId, "missed");
       else await this.#redeem(schedule.connectionId);
+    }
+  }
+
+  async #useExpiring(): Promise<void> {
+    const redeemer = this.#redeemer();
+    if (!redeemer) return;
+    const usage = await Effect.runPromise(redeemer.read(true)).catch(() => undefined);
+    for (const { routerAccount } of usage?.limits ?? []) {
+      if (!routerAccount?.resetCards) continue;
+      const { connectionId, resetCards } = routerAccount;
+      const expiring = resetCards.cards.flatMap(({ expiresAt }) => {
+        if (expiresAt === null) return [];
+        const left = expiresAt * 1000 - this.#now();
+        return left > 0 && left <= AUTO_USE_MS ? [expiresAt] : [];
+      });
+      const [soonest] = expiring;
+      if (soonest === undefined) continue;
+      const plannedInTime = this.#store
+        .get()
+        .schedules.some((item) => item.connectionId === connectionId && item.at !== null && item.at <= soonest);
+      if (plannedInTime) continue;
+      if (this.#now() - (this.#redeemedAt.get(connectionId) ?? 0) < REDEEM_PAUSE_MS) continue;
+      const attempt = `${connectionId}:${soonest}`;
+      if (expiring.length >= (this.#autoUsed.get(attempt) ?? Number.POSITIVE_INFINITY)) continue;
+      if ((await this.#redeem(connectionId)) !== "failed") this.#autoUsed.set(attempt, expiring.length);
     }
   }
 
@@ -112,12 +143,14 @@ export class ResetCardScheduleService {
     );
   }
 
-  async #redeem(connectionId: string): Promise<void> {
+  async #redeem(connectionId: string): Promise<ResetOutcome> {
+    this.#redeemedAt.set(connectionId, this.#now());
     const redeemer = this.#redeemer();
     const outcome = redeemer
       ? await Effect.runPromise(redeemer.redeemForOwner(connectionId)).catch(() => "failed" as const)
       : "unavailable";
     await this.#record(connectionId, outcome);
+    return outcome;
   }
 
   async #record(connectionId: string, outcome: ResetOutcome): Promise<void> {

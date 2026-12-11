@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Yeniden denemeden önce 9Router'ı kontrol edin",
   "account.usage.resetCards.outcomeMissed": "Kaçırıldı: Friday zamanında açık değildi",
   "account.usage.resetCards.outcomeFailed": "Sıfırlama başarısız",
+  "account.usage.resetCards.autoUse":
+    "Friday, bir kartı süresi dolmadan 15 dakika önce kendiliğinden kullanır. Friday bu bilgisayarda açık olmalıdır.",
   "account.usage.resetCards.help": "Süre dolması kotayı sıfırlamaz. Hesabın kartını 9Router seçer.",
   "account.usage.resetCards.keep": "Sıradaki kart: {name}",
   "account.usage.resetCards.summary": "Kart: {count} · 24 saat içinde dolacak: {soon}",
@@ -108,6 +110,7 @@ export const messages = {
   "account.login.email": "E-posta",
   "account.login.emailRequired": "E-posta adresinizi girin.",
   "account.login.emailInvalid": "Geçerli bir e-posta adresi girin.",
+  "account.login.emailSuggestion": "{email} mı demek istediniz?",
   "account.login.checkDelivery": "Teslimatı kontrol et",
   "account.login.checkAgainIn": "{time} sonra tekrar kontrol edin",
   "account.login.sendCode": "Giriş kodunu gönder",
