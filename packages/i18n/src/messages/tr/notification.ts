@@ -30,6 +30,7 @@ export const messages = {
   "notification.machineAlert.body": "{level} uyarı seviyesi aşıldı. Sunucu ayarları > Depolama bölümüne bakın.",
   "notification.test": "Bildirimler çalışıyor.",
   "notification.welcome": "Bir ajanın size ihtiyacı olduğunda Friday burada bildirecektir.",
+  "notification.resetCardUsed": "Friday, süresi dolmak üzere olan bir sıfırlama kartını kullandı.",
   "notification.toast.region": "Bildirimler",
   "notification.toast.close": "Bildirimi kapat",
 } as const satisfies PartialTranslation<typeof source>;

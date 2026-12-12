@@ -104,9 +104,17 @@ try {
   const inMinutes = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
   const connect = () => new NineRouterUsage(`http://127.0.0.1:${server.port}`, () => "e2e");
   let router = connect();
+  let notices = 0;
   const autoUse = () => {
     router = connect();
-    return new ResetCardScheduleService({ path, redeemer: () => router, now: () => clock });
+    return new ResetCardScheduleService({
+      path,
+      redeemer: () => router,
+      now: () => clock,
+      onAutoUsed: () => {
+        notices += 1;
+      },
+    });
   };
 
   codexExpiries = [inMinutes(20)];
@@ -114,6 +122,7 @@ try {
   await Effect.runPromise(early.load());
   await early.run();
   checks.cardWithMoreThanFifteenMinutesWaits = consumed.length === 2;
+  checks.noNoticeBeforeTheExpiryWindow = notices === 0;
   early.dispose();
 
   codexExpiries = [inMinutes(10)];
@@ -124,6 +133,7 @@ try {
   clock += 3 * 60_000;
   await due.run();
   checks.sameCardIsNotUsedAgain = consumed.length === 3;
+  checks.oneNoticeForOneAutomaticUse = notices === 1;
   due.dispose();
 
   clock = Date.now();
@@ -149,6 +159,7 @@ try {
   router = connect();
   await planned.run();
   checks.plannedTimeUsesOneCard = consumed.length === 6;
+  checks.plannedUseSendsNoNotice = notices === 3;
   planned.dispose();
 } finally {
   server.stop(true);
@@ -158,4 +169,4 @@ try {
 await mkdir(".openbot-build", { recursive: true });
 await writeFile(".openbot-build/reset-cards-e2e.json", `${JSON.stringify({ checks, consumed }, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(checks, null, 2)}\n`);
-if (Object.keys(checks).length !== 13 || Object.values(checks).includes(false)) process.exit(1);
+if (Object.keys(checks).length !== 16 || Object.values(checks).includes(false)) process.exit(1);

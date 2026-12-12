@@ -28,6 +28,7 @@ export const messages = {
   "notification.machineAlert.body": "ค่าเกินระดับแจ้งเตือน {level} แล้ว ดูที่ การตั้งค่าเซิร์ฟเวอร์ > พื้นที่จัดเก็บ",
   "notification.test": "การแจ้งเตือนทำงานได้ปกติ",
   "notification.welcome": "Friday จะแจ้งคุณที่นี่เมื่อเอเจนต์ต้องการคุณ",
+  "notification.resetCardUsed": "Friday ใช้บัตรรีเซ็ตที่ใกล้หมดอายุให้แล้ว",
   "notification.toast.region": "การแจ้งเตือน",
   "notification.toast.close": "ปิดการแจ้งเตือน",
 } as const satisfies PartialTranslation<typeof source>;

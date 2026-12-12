@@ -30,6 +30,7 @@ export const messages = {
   "notification.machineAlert.body": "Het alarmniveau van {level} is overschreden. Zie Serverinstellingen > Opslag.",
   "notification.test": "Meldingen werken.",
   "notification.welcome": "Friday laat je hier weten wanneer een agent je nodig heeft.",
+  "notification.resetCardUsed": "Friday heeft een resetkaart gebruikt die bijna verliep.",
   "notification.toast.region": "Meldingen",
   "notification.toast.close": "Melding sluiten",
 } as const satisfies PartialTranslation<typeof source>;

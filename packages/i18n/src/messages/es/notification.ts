@@ -31,6 +31,7 @@ export const messages = {
     "Superó el nivel de alerta del {level}. Consulta Ajustes del servidor > Almacenamiento.",
   "notification.test": "Las notificaciones funcionan.",
   "notification.welcome": "Friday te avisará aquí cuando un agente te necesite.",
+  "notification.resetCardUsed": "Friday usó una tarjeta de reinicio que estaba a punto de caducar.",
   "notification.toast.region": "Notificaciones",
   "notification.toast.close": "Cerrar notificación",
 } as const satisfies PartialTranslation<typeof source>;

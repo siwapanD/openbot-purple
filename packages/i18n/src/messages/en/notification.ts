@@ -29,6 +29,7 @@ export const messages = defineMessages("notification", {
   "notification.machineAlert.body": "It passed the alert level of {level}. See Server settings > Storage.",
   "notification.test": "Notifications are working.",
   "notification.welcome": "Friday will tell you here when an agent needs you.",
+  "notification.resetCardUsed": "Friday used a reset card that was about to expire.",
   "notification.toast.region": "Notifications",
   "notification.toast.close": "Close notification",
 });

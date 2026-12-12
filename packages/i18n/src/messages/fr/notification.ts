@@ -30,6 +30,7 @@ export const messages = {
   "notification.machineAlert.body": "Le seuil d’alerte de {level} est dépassé. Voir Réglages du serveur > Stockage.",
   "notification.test": "Les notifications fonctionnent.",
   "notification.welcome": "Friday vous préviendra ici quand un agent aura besoin de vous.",
+  "notification.resetCardUsed": "Friday a utilisé une carte de réinitialisation sur le point d'expirer.",
   "notification.toast.region": "Notifications",
   "notification.toast.close": "Fermer la notification",
 } as const satisfies PartialTranslation<typeof source>;

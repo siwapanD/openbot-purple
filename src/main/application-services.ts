@@ -271,7 +271,7 @@ import { CustomProviderStore } from "./custom-provider-store";
 import { DashboardService } from "./dashboard-service";
 import { whileDatabaseCheckWindowShows } from "./database-check-window";
 import { MCP_OAUTH_REDIRECT_URL } from "./deep-link-router";
-import { desktopRulesAgentEventLevel, desktopShowsAgentEvent } from "./desktop-notifications";
+import { desktopRulesAgentEventLevel, desktopShowsAgentEvent, showRetainedNotification } from "./desktop-notifications";
 import { DetachedBrowserWindow } from "./detached-browser-window";
 import { shouldAutoStartHost } from "./development-profile";
 import {
@@ -2701,6 +2701,12 @@ export async function createApplicationServices({
   const resetCardSchedules = new ResetCardScheduleService({
     path: join(app.getPath("userData"), RESET_SCHEDULE_PREFERENCE_FILE),
     redeemer: () => service.nineRouterUsage,
+    onAutoUsed: () => {
+      if (!Notification.isSupported() || !notificationPreference.get().desktopNotifications) return;
+      showRetainedNotification(
+        new Notification({ title: "Friday", body: language.translate("notification.resetCardUsed") }),
+      );
+    },
   });
   await runCauseEffect(resetCardSchedules.load());
   const agentTerminals = new AgentTerminals({

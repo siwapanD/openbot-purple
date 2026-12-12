@@ -34,6 +34,7 @@ export const messages = {
   "notification.machineAlert.body": "Przekroczono poziom alertu {level}. Zobacz Ustawienia serwera > Pamięć dyskowa.",
   "notification.test": "Powiadomienia działają.",
   "notification.welcome": "Friday powiadomi cię tutaj, gdy agent będzie cię potrzebować.",
+  "notification.resetCardUsed": "Friday użył karty resetu, która miała wkrótce wygasnąć.",
   "notification.toast.region": "Powiadomienia",
   "notification.toast.close": "Zamknij powiadomienie",
 } as const satisfies PartialTranslation<typeof source>;

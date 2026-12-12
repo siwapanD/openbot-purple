@@ -30,14 +30,21 @@ export class ResetCardScheduleService {
   readonly #store: PreferenceStore<ResetSchedules>;
   readonly #redeemer: () => Redeemer | undefined;
   readonly #now: () => number;
+  readonly #onAutoUsed: (() => void) | undefined;
   readonly #checked = new Map<string, number>();
   readonly #redeemedAt = new Map<string, number>();
   readonly #autoUsed = new Map<string, number>();
   #timer: ReturnType<typeof setInterval> | undefined;
   #running: Promise<void> | undefined;
 
-  constructor(options: { path: string; redeemer: () => Redeemer | undefined; now?: () => number }) {
+  constructor(options: {
+    path: string;
+    redeemer: () => Redeemer | undefined;
+    now?: () => number;
+    onAutoUsed?: () => void;
+  }) {
     this.#redeemer = options.redeemer;
+    this.#onAutoUsed = options.onAutoUsed;
     this.#now = options.now ?? Date.now;
     this.#store = new PreferenceStore<ResetSchedules>({
       path: options.path,
@@ -127,7 +134,9 @@ export class ResetCardScheduleService {
       if (this.#now() - (this.#redeemedAt.get(connectionId) ?? 0) < REDEEM_PAUSE_MS) continue;
       const attempt = `${connectionId}:${soonest}`;
       if (expiring.length >= (this.#autoUsed.get(attempt) ?? Number.POSITIVE_INFINITY)) continue;
-      if ((await this.#redeem(connectionId)) !== "failed") this.#autoUsed.set(attempt, expiring.length);
+      const outcome = await this.#redeem(connectionId);
+      if (outcome !== "failed") this.#autoUsed.set(attempt, expiring.length);
+      if (outcome === "reset") this.#onAutoUsed?.();
     }
   }
 
