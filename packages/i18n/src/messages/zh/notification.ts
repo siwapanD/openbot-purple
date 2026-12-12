@@ -30,6 +30,7 @@ export const messages = {
   "notification.machineAlert.body": "已超过 {level} 的警报阈值。请查看“服务器设置 > 存储”。",
   "notification.test": "通知功能正常。",
   "notification.welcome": "当助手需要你时，Friday 会在这里通知你。",
+  "notification.resetCardUsed": "Friday 已使用一张即将过期的重置卡。",
   "notification.toast.region": "通知",
   "notification.toast.close": "关闭通知",
 } as const satisfies PartialTranslation<typeof source>;

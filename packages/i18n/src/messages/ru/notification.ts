@@ -34,6 +34,7 @@ export const messages = {
   "notification.machineAlert.body": "Превышен порог оповещения {level}. См. «Настройки сервера» → «Хранилище».",
   "notification.test": "Уведомления работают.",
   "notification.welcome": "Friday сообщит здесь, когда вы понадобитесь агенту.",
+  "notification.resetCardUsed": "Friday использовал карту сброса, срок действия которой почти истёк.",
   "notification.toast.region": "Уведомления",
   "notification.toast.close": "Закрыть уведомление",
 } as const satisfies PartialTranslation<typeof source>;

@@ -31,6 +31,7 @@ export const messages = {
     "Der Warnwert von {level} wurde überschritten. Siehe Servereinstellungen → Speicher.",
   "notification.test": "Benachrichtigungen funktionieren.",
   "notification.welcome": "Friday informiert dich hier, wenn ein Agent dich braucht.",
+  "notification.resetCardUsed": "Friday hat eine Reset-Karte genutzt, die bald ablief.",
   "notification.toast.region": "Benachrichtigungen",
   "notification.toast.close": "Benachrichtigung schließen",
 } as const satisfies PartialTranslation<typeof source>;

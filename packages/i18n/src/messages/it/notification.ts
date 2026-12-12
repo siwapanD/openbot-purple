@@ -31,6 +31,7 @@ export const messages = {
     "Ha superato la soglia di avviso di {level}. Vedi Impostazioni server > Archiviazione.",
   "notification.test": "Le notifiche funzionano.",
   "notification.welcome": "Friday ti avviserà qui quando un agente ha bisogno di te.",
+  "notification.resetCardUsed": "Friday ha usato una carta di reset che stava per scadere.",
   "notification.toast.region": "Notifiche",
   "notification.toast.close": "Chiudi notifica",
 } as const satisfies PartialTranslation<typeof source>;

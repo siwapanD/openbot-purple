@@ -25,6 +25,7 @@ export const messages = {
     "アラートのしきい値 {level} を超えました。「サーバーの設定」→「ストレージ」を確認してください。",
   "notification.test": "通知は正常に動作しています。",
   "notification.welcome": "エージェントが対応を必要とするときは、ここでお知らせします。",
+  "notification.resetCardUsed": "Friday は、期限が近いリセットカードを使いました。",
   "notification.toast.region": "通知",
   "notification.toast.close": "通知を閉じる",
 } as const satisfies PartialTranslation<typeof source>;

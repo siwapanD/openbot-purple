@@ -50,6 +50,7 @@ const RAIL_PINNED_BY_DEFAULT: ReadonlySet<PageRailPinnablePage> = new Set([
   "tasks",
   "workflows",
   "usage",
+  "reset-cards",
   "library",
   "crm",
   "email",

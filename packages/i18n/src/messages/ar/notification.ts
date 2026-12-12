@@ -38,6 +38,7 @@ export const messages = {
   "notification.machineAlert.body": "تجاوز مستوى التنبيه البالغ {level}. راجع إعدادات الخادم > التخزين.",
   "notification.test": "الإشعارات تعمل.",
   "notification.welcome": "سيخبرك Friday هنا عندما يحتاج إليك وكيل.",
+  "notification.resetCardUsed": "استخدم Friday بطاقة إعادة ضبط كانت على وشك الانتهاء.",
   "notification.toast.region": "الإشعارات",
   "notification.toast.close": "إغلاق الإشعار",
 } as const satisfies PartialTranslation<typeof source>;

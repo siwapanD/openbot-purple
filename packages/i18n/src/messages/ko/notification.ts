@@ -22,6 +22,7 @@ export const messages = {
   "notification.machineAlert.body": "알림 기준치({level})를 넘었어요. 서버 설정 > 저장 공간을 확인해 보세요.",
   "notification.test": "알림이 정상적으로 작동해요.",
   "notification.welcome": "에이전트가 도움을 필요로 하면 Friday이 여기서 알려드려요.",
+  "notification.resetCardUsed": "Friday가 곧 만료될 초기화 카드를 사용했습니다.",
   "notification.toast.region": "알림",
   "notification.toast.close": "알림 닫기",
 } as const satisfies PartialTranslation<typeof source>;
