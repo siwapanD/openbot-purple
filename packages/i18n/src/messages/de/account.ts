@@ -26,6 +26,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Vor einem neuen Versuch 9Router prüfen",
   "account.usage.resetCards.outcomeMissed": "Verpasst: Friday war nicht rechtzeitig geöffnet",
   "account.usage.resetCards.outcomeFailed": "Zurücksetzen fehlgeschlagen",
+  "account.usage.resetCards.autoUse":
+    "Friday nutzt eine Karte 15 Minuten vor ihrem Ablauf automatisch. Friday muss auf diesem Computer geöffnet sein.",
   "account.usage.resetCards.help": "Der Ablauf setzt kein Kontingent zurück. 9Router wählt die Karte des Kontos.",
   "account.usage.resetCards.keep": "Nächste Karte: {name}",
   "account.usage.resetCards.summary": "Karten: {count} · Ablauf in 24 Stunden: {soon}",
@@ -112,6 +114,7 @@ export const messages = {
   "account.login.email": "E-Mail",
   "account.login.emailRequired": "Gib deine E-Mail-Adresse ein.",
   "account.login.emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+  "account.login.emailSuggestion": "Meintest du {email}?",
   "account.login.checkDelivery": "Zustellung prüfen",
   "account.login.checkAgainIn": "In {time} erneut prüfen",
   "account.login.sendCode": "Anmeldecode senden",

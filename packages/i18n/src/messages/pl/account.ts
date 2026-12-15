@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Sprawdź 9Router przed kolejną próbą",
   "account.usage.resetCards.outcomeMissed": "Pominięto: Friday nie był otwarty na czas",
   "account.usage.resetCards.outcomeFailed": "Reset nieudany",
+  "account.usage.resetCards.autoUse":
+    "Friday automatycznie używa karty 15 minut przed jej wygaśnięciem. Friday musi być otwarty na tym komputerze.",
   "account.usage.resetCards.help": "Wygaśnięcie nie resetuje limitu. Kartę konta wybiera 9Router.",
   "account.usage.resetCards.keep": "Następna karta: {name}",
   "account.usage.resetCards.summary": "Karty: {count} · Wygasają w ciągu 24 godzin: {soon}",
@@ -113,6 +115,7 @@ export const messages = {
   "account.login.email": "E-mail",
   "account.login.emailRequired": "Wpisz adres e-mail.",
   "account.login.emailInvalid": "Wpisz prawidłowy adres e-mail.",
+  "account.login.emailSuggestion": "Czy chodziło Ci o {email}?",
   "account.login.checkDelivery": "Sprawdź dostarczenie",
   "account.login.checkAgainIn": "Sprawdź ponownie za {time}",
   "account.login.sendCode": "Wyślij kod logowania",
