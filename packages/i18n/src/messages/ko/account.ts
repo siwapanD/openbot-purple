@@ -25,6 +25,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "다시 시도하기 전에 9Router를 확인하세요",
   "account.usage.resetCards.outcomeMissed": "놓침: 시간에 Friday가 열려 있지 않았습니다",
   "account.usage.resetCards.outcomeFailed": "초기화 실패",
+  "account.usage.resetCards.autoUse":
+    "Friday는 만료 15분 전에 카드를 자동으로 사용합니다. 이 컴퓨터에서 Friday가 열려 있어야 합니다.",
   "account.usage.resetCards.help": "만료는 할당량을 초기화하지 않습니다. 계정의 카드는 9Router가 고릅니다.",
   "account.usage.resetCards.keep": "다음에 쓸 카드: {name}",
   "account.usage.resetCards.summary": "카드: {count} · 24시간 내 만료: {soon}",
