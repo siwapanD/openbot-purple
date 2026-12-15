@@ -7,8 +7,35 @@ const { join } = require("node:path");
 // key that sends.
 const GOOGLE_SERVICES_FILE = "./google-services.json";
 
+const FRIDAY_TEAM_ID = "3MRGQS4FH3";
+
+/** @param {import('expo/config').ExpoConfig} config */
+function fridayIosConfig(config) {
+  const renamed = JSON.parse(JSON.stringify(config).replaceAll("run.openbot.mobile", "run.friday.mobile"));
+  return {
+    ...renamed,
+    icon: "./assets/icons/friday.png",
+    ios: {
+      ...renamed.ios,
+      appleTeamId: FRIDAY_TEAM_ID,
+      associatedDomains: [],
+      icon: "./assets/icons/friday.png",
+      infoPlist: {
+        ...renamed.ios.infoPlist,
+        BGTaskSchedulerPermittedIdentifiers: config.ios?.infoPlist?.BGTaskSchedulerPermittedIdentifiers,
+      },
+    },
+    plugins: renamed.plugins.filter(
+      (/** @type {unknown} */ plugin) =>
+        plugin !== "./plugins/with-watch-targets" && plugin !== "./plugins/with-app-icons",
+    ),
+    updates: { ...renamed.updates, enabled: false },
+  };
+}
+
 /** @param {{ config: import('expo/config').ExpoConfig }} context */
 module.exports = ({ config }) => {
+  if (process.env.FRIDAY_REMASTER_IOS === "1") return fridayIosConfig(config);
   if (process.env.FRIDAY_REMASTER_APK === "1") {
     return {
       ...config,
