@@ -17,7 +17,7 @@ module.exports = ({ config }) => {
       android: {
         ...config.android,
         package: "run.friday.remaster",
-        versionCode: 3,
+        versionCode: 4,
         googleServicesFile: undefined,
         icon: "./assets/icons/friday.png",
         adaptiveIcon: {
