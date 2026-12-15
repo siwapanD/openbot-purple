@@ -8,6 +8,8 @@ export const messages = {
   "status.messaging.requestRefused":
     "Een bericht van {name} heeft de agent niet bereikt, omdat er te veel verzoeken wachtten. Stuur het opnieuw als de agent vrij is.",
   "status.messaging.failed": "Friday kon dit verzoek niet afronden. De Friday-host heeft de details.",
+  "status.messaging.stalled":
+    "De agent liet lange tijd geen voortgang zien, dus Friday heeft dit verzoek beëindigd. Stuur het bericht opnieuw.",
   "status.messaging.noAnswer": "Friday is klaar zonder geschreven antwoord.",
   "status.messaging.noAgent": "Er kan hier nog geen agent antwoorden. Voeg de Slack-orchestrator toe in Friday.",
   "status.messaging.delegated": "Een teamgenoot is ermee bezig. Het antwoord komt hier.",

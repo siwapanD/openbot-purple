@@ -22,6 +22,7 @@ export const messages = {
     "หากคุณออกจาก Friday เอเจนต์จะหยุดทำงาน ให้ Friday ทำงานต่อเพื่อให้เอเจนต์ทำงานเสร็จ หากต้องการแสดงหน้าต่างอีกครั้ง ให้เปิด Friday",
   "menu.closeKeepRunning": "ให้ทำงานต่อ",
   "menu.trayOpen": "เปิด Friday",
+  "menu.trayToggle": "แสดงหรือซ่อน Friday",
   "menu.trayQuit": "ออกจาก Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "ควบคุมคอมพิวเตอร์",

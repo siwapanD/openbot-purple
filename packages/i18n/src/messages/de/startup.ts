@@ -5,6 +5,8 @@ export const messages = {
   "startup.failedTitle": "Friday konnte nicht starten",
   "startup.failedBody":
     "{message}\n\nDeine lokalen Daten wurden weder zurückgesetzt noch überschrieben. Schritte zur Wiederherstellung findest du in der Anleitung zur Fehlerbehebung.",
+  "startup.damagedDataBody":
+    "Die Friday-Daten auf diesem Computer sind beschädigt, und Friday kann sie nicht öffnen. Deine lokalen Daten wurden weder zurückgesetzt noch überschrieben.\n\nLösche den Friday-Datenordner nicht. Erstelle eine Kopie davon, bevor du es erneut versuchst. Wenn Friday nach mehreren Versuchen nicht öffnet, zeigt es ein Wiederherstellungsfenster. Dort kannst du die Diagnosedaten exportieren und die Datei mit deinem Bericht senden.",
   "startup.archiveChangedTitle": "Friday-Dateien wurden geändert",
   "startup.archiveChangedBody":
     "Ein anderes Programm hat die Friday-Datei app.asar geändert. Friday läuft jetzt, startet aber nicht mehr, wenn du es beendest.\n\nInstalliere Friday erneut, um es zu reparieren. Deine lokalen Daten bleiben erhalten.",
@@ -35,6 +37,8 @@ export const messages = {
     "Versuche es erneut oder installiere die letzte Version, die sich geöffnet hat. Für Hilfe exportiere die Diagnosedaten und sende die Datei mit deinem Bericht.",
   "startup.recoveryHintLatest":
     "Friday hat keine frühere Version gefunden, die deine Daten öffnen kann. Versuche es erneut oder installiere die neueste Version. Für Hilfe exportiere die Diagnosedaten und sende die Datei mit deinem Bericht.",
+  "startup.recoveryHintDamagedData":
+    "Die Friday-Daten auf diesem Computer sind beschädigt. Eine andere Friday-Version kann sie auch nicht öffnen. Lösche den Datenordner nicht: Öffne ihn und erstelle eine Kopie. Exportiere dann die Diagnosedaten und sende die Datei mit deinem Bericht.",
   "startup.recoveryRetry": "Wiederholen",
   "startup.recoveryPreviousVersion": "Vorherige Version laden",
   "startup.recoveryLatestVersion": "Neueste Version laden",

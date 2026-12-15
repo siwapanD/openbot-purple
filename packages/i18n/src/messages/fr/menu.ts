@@ -22,6 +22,7 @@ export const messages = {
     "Si vous quittez Friday, les agents s’arrêtent. Laissez-le tourner pour qu’ils terminent. Pour revoir la fenêtre, ouvrez Friday.",
   "menu.closeKeepRunning": "Continuer",
   "menu.trayOpen": "Ouvrir Friday",
+  "menu.trayToggle": "Afficher ou masquer Friday",
   "menu.trayQuit": "Quitter Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Computer Use",

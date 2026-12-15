@@ -8,6 +8,7 @@ export const messages = {
   "status.messaging.requestRefused":
     "لم تصل رسالة من {name} إلى الوكيل لأن طلبات كثيرة جدًا كانت في الانتظار. أرسلها مرة أخرى عندما يصبح الوكيل متاحًا.",
   "status.messaging.failed": "تعذّر على Friday إنهاء هذا الطلب. التفاصيل لدى مضيف Friday.",
+  "status.messaging.stalled": "لم يُظهر الوكيل أي تقدّم لمدة طويلة، لذا أنهى Friday هذا الطلب. أرسل الرسالة مرة أخرى.",
   "status.messaging.noAnswer": "انتهى Friday دون إجابة مكتوبة.",
   "status.messaging.noAgent": "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف Slack Orchestrator في Friday.",
   "status.messaging.delegated": "يعمل زميل على ذلك. ستصل الإجابة هنا.",

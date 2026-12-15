@@ -239,6 +239,14 @@ export const messages = {
   "error.remote.serverNotLoaded": "Friday no pudo cargar el servidor. Inténtalo de nuevo.",
   "error.remote.localServerNotStarted":
     "El servidor de este equipo no se inició. Inténtalo de nuevo. Si no se inicia, reinicia Friday en este equipo.",
+  "error.remote.restoreConflict":
+    "Faltan archivos del servidor o se han modificado. Friday no puede restaurar el servidor de forma segura.",
+  "error.remote.localServerShared":
+    "Otra cuenta usa este espacio de trabajo local. Friday no puede eliminarlo desde esta cuenta.",
+  "error.remote.localServerCleanupPending":
+    "Friday no pudo mover todos los archivos del servidor. Volverá a intentarlo en el próximo inicio.",
+  "error.remote.localServerBusy":
+    "Espera a que terminen los agentes, los flujos de trabajo y las transferencias de archivos en este equipo. Luego vuelve a intentarlo.",
   "error.remote.localServerAccountRemovalFailed":
     "El servidor está eliminado en su ordenador, pero la cuenta aún lo muestra. Elimínalo otra vez para quitarlo de la cuenta.",
 } as const satisfies PartialTranslation<typeof source>;

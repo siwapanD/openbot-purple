@@ -8,6 +8,7 @@ export const messages = {
   "status.messaging.requestRefused":
     "הודעה מ־{name} לא הגיעה לסוכן כי יותר מדי בקשות המתינו. אפשר לשלוח אותה שוב כשהסוכן יתפנה.",
   "status.messaging.failed": "Friday לא הצליח לסיים את הבקשה הזו. הפרטים נמצאים במארח Friday.",
+  "status.messaging.stalled": "הסוכן לא הראה התקדמות זמן רב, ולכן Friday סיים את הבקשה הזו. שלח את ההודעה שוב.",
   "status.messaging.noAnswer": "Friday סיים בלי תשובה כתובה.",
   "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-Friday.",
   "status.messaging.delegated": "חבר צוות עובד על זה. התשובה תגיע לכאן.",

@@ -8,6 +8,8 @@ export const messages = {
   "status.messaging.requestRefused":
     "{name} からのメッセージはエージェントに届きませんでした。待機中のリクエストが多すぎたためです。エージェントが空いたらもう一度送ってください。",
   "status.messaging.failed": "Friday はこのリクエストを完了できませんでした。詳細は Friday のホストにあります。",
+  "status.messaging.stalled":
+    "エージェントが長い間進まなかったため、Friday はこのリクエストを終了しました。もう一度メッセージを送ってください。",
   "status.messaging.noAnswer": "Friday はテキストの回答を返さずに終了しました。",
   "status.messaging.noAgent":
     "ここで回答できるエージェントはまだいません。Friday で Slack Orchestrator を追加してください。",

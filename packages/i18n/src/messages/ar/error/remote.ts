@@ -225,6 +225,11 @@ export const messages = {
   "error.remote.serverNotLoaded": "تعذّر على Friday تحميل الخادم. حاول مرة أخرى.",
   "error.remote.localServerNotStarted":
     "لم يبدأ الخادم على هذا الحاسوب. حاول مرة أخرى. إذا لم يبدأ، فأعد تشغيل Friday على هذا الحاسوب.",
+  "error.remote.restoreConflict": "بعض ملفات الخادم مفقودة أو تغيّرت. لا يمكن لـ Friday استعادة الخادم بأمان.",
+  "error.remote.localServerShared": "يستخدم حساب آخر مساحة العمل المحلية هذه. لا يمكن لـ Friday حذفها من هذا الحساب.",
+  "error.remote.localServerCleanupPending": "تعذّر على Friday نقل جميع ملفات الخادم. سيعيد المحاولة عند التشغيل التالي.",
+  "error.remote.localServerBusy":
+    "انتظر حتى تنتهي مهام الوكلاء وسير العمل ونقل الملفات على هذا الكمبيوتر. ثم حاول مرة أخرى.",
   "error.remote.localServerNotFound": "هذا الخادم ليس على هذا الحاسوب.",
   "error.remote.localServerAccountRemovalFailed":
     "حُذف الخادم على حاسوبه، لكن الحساب لا يزال يُدرجه. احذفه مرة أخرى لإزالته من الحساب.",

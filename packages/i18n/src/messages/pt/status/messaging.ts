@@ -2,48 +2,47 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/status/messaging";
 
 export const messages = {
-  "status.messaging.working": "Trabalhando nisso…",
+  "status.messaging.working": "Cuidando disso…",
   "status.messaging.queued": "Aguardando o fim de uma solicitação anterior. A resposta chegará aqui.",
-  "status.messaging.busy": "Há muitas solicitações na fila. Tente novamente mais tarde.",
+  "status.messaging.busy": "Há muitas solicitações em espera. Tente de novo mais tarde.",
   "status.messaging.requestRefused":
     "Uma mensagem de {name} não chegou ao agente porque havia muitas solicitações na fila. Envie de novo quando o agente estiver livre.",
-  "status.messaging.failed":
-    "O Friday não conseguiu concluir esta solicitação. Os detalhes estão no computador anfitrião do Friday.",
-  "status.messaging.noAnswer": "O Friday terminou sem uma resposta por escrito.",
-  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Slack no Friday.",
-  "status.messaging.delegated": "Um colega está trabalhando nisso. A resposta chegará aqui.",
+  "status.messaging.failed": "O Friday não conseguiu concluir esta solicitação. O anfitrião do Friday tem os detalhes.",
+  "status.messaging.stalled":
+    "O agente não mostrou progresso por muito tempo, então o Friday encerrou esta solicitação. Envie a mensagem de novo.",
+  "status.messaging.noAnswer": "O Friday terminou sem uma resposta escrita.",
+  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Slack Orchestrator no Friday.",
+  "status.messaging.delegated": "Um colega de equipe está cuidando disso. A resposta chega aqui.",
   "status.messaging.delegatedBehindOtherWork":
     "Um colega vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
   "status.messaging.delegatedTo": "O colega {agent} está trabalhando nisso. A resposta chegará aqui.",
   "status.messaging.delegatedToBusy":
     "O colega {agent} vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
-  "status.messaging.stopped": "Interrompido.",
+  "status.messaging.stopped": "Parou.",
   "status.messaging.stop": "Parar",
-  "status.messaging.approvalTitle": "O Friday pede aprovação para continuar.",
+  "status.messaging.approvalTitle": "O Friday precisa de aprovação para continuar.",
   "status.messaging.approvalTitleTeammate": "O colega {agent} pede aprovação para continuar.",
-  "status.messaging.approvalCommand": "Executar um comando",
-  "status.messaging.approvalFileChange": "Alterar arquivos",
-  "status.messaging.approvalPermissions": "Obter mais permissões",
+  "status.messaging.approvalCommand": "Rodar um comando",
+  "status.messaging.approvalFileChange": "Modificar arquivos",
+  "status.messaging.approvalPermissions": "Pedir mais permissões",
   "status.messaging.approve": "Aprovar",
-  "status.messaging.deny": "Negar",
-  "status.messaging.approvedBy": "Aprovado por {user}.",
-  "status.messaging.deniedBy": "Negado por {user}.",
-  "status.messaging.answeredOnHost": "Respondido no computador anfitrião do Friday.",
-  "status.messaging.requestInactive": "Esta solicitação não está mais ativa.",
-  "status.messaging.onlyRequester":
-    "Somente {user} pode fazer isso. Também é possível responder no computador anfitrião do Friday.",
-  "status.messaging.hostOnly": "Esta solicitação só pode ser respondida no computador anfitrião do Friday.",
-  "status.messaging.filesSkipped": "Alguns arquivos não foram enviados: {names}.",
-  "status.messaging.orchestratorName": "Orquestrador do Slack",
-  "status.messaging.orchestratorTitle": "Responde no Slack e consulta a equipe",
+  "status.messaging.deny": "Recusar",
+  "status.messaging.approvedBy": "{user} aprovou.",
+  "status.messaging.deniedBy": "{user} recusou.",
+  "status.messaging.answeredOnHost": "Respondido no anfitrião do Friday.",
+  "status.messaging.requestInactive": "Esta solicitação já não está ativa.",
+  "status.messaging.onlyRequester": "Só {user} pode fazer isso. O anfitrião do Friday também pode responder.",
+  "status.messaging.hostOnly": "Só o anfitrião do Friday pode responder a esta solicitação.",
+  "status.messaging.filesSkipped": "Alguns arquivos ficaram de fora: {names}.",
+  "status.messaging.orchestratorName": "Slack Orchestrator",
+  "status.messaging.orchestratorTitle": "Responde pelo Slack e consulta a equipe",
   "status.messaging.discordNoAgent":
     "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Discord no Friday.",
   "status.messaging.discordOrchestratorName": "Orquestrador do Discord",
   "status.messaging.discordOrchestratorTitle": "Responde no Discord e consulta a equipe",
   "status.messaging.integrationsSection": "Integrações",
-  "status.messaging.signInReceived": "O Friday recebeu a instalação do Slack. Você pode fechar esta aba.",
-  "status.messaging.signInUnknown":
-    "O Friday não iniciou esta instalação do Slack. Inicie a instalação novamente no Friday.",
+  "status.messaging.signInReceived": "O Friday recebeu a instalação do Slack. Pode fechar esta aba.",
+  "status.messaging.signInUnknown": "O Friday não iniciou esta instalação do Slack. Inicie-a de novo no Friday.",
   "status.messaging.telegramNoAgent":
     "Nenhum agente pode responder aqui ainda. No Friday, abra Loja > Apps > Telegram e clique em Adicionar agente.",
   "status.messaging.telegramLinked":

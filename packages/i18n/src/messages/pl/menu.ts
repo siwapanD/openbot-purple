@@ -27,6 +27,7 @@ export const messages = {
     "Jeśli zamkniesz Friday, agenci się zatrzymają. Zostaw go uruchomionego, aby skończyli. Aby znowu pokazać okno, otwórz Friday.",
   "menu.closeKeepRunning": "Nie zamykaj",
   "menu.trayOpen": "Otwórz Friday",
+  "menu.trayToggle": "Pokaż lub ukryj Friday",
   "menu.trayQuit": "Zamknij Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Sterowanie komputerem",
