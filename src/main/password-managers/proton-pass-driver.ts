@@ -25,11 +25,11 @@ import { type PasswordManagerDriver, PasswordManagerError, passwordManagerFailur
 import type { EncryptedRecordStore } from "./encrypted-record-store";
 import { type ExtraPasswordAnswer, openExtraPasswordPipe } from "./extra-password-pipe";
 import { allowedSignInPage } from "./password-managers-service";
+import { SHARED_VAULT_NAME, sharedVaultName } from "./shared-vault-name";
 
 const logger = createOpenBotLogger("proton-pass");
 const { io } = causeHelpers(PasswordManagerError);
 
-const PROTON_PASS_SHARED_VAULT = "Shared with OpenBot";
 const PROTON_PASS_SIGN_IN_HOSTS = ["account.proton.me"] as const;
 const TOKEN_VARIABLE = "PROTON_PASS_PERSONAL_ACCESS_TOKEN";
 const READ_REASON = "OpenBot fills this login in its browser.";
@@ -158,7 +158,8 @@ function vaultNames(output: string): string[] {
 }
 
 function sharedVaultFirst(names: readonly string[]): string[] {
-  return [...names].sort((a, b) => Number(b === PROTON_PASS_SHARED_VAULT) - Number(a === PROTON_PASS_SHARED_VAULT));
+  const shared = sharedVaultName(names);
+  return [...names].sort((a, b) => Number(b === shared) - Number(a === shared));
 }
 
 function vaultShareIds(output: string): string[] {
@@ -592,8 +593,10 @@ export class ProtonPassDriver implements PasswordManagerDriver, PasswordVault {
           try: () => vaultNames(vaults.stdout),
           catch: () => fail(sourceText("error.connector.protonPassSetupFailed")),
         });
-        if (!names.includes(PROTON_PASS_SHARED_VAULT)) {
-          const created = yield* call(["vault", "create", "--name", PROTON_PASS_SHARED_VAULT]);
+        const existingName = sharedVaultName(names);
+        const sharedName = existingName ?? SHARED_VAULT_NAME;
+        if (!existingName) {
+          const created = yield* call(["vault", "create", "--name", sharedName]);
           if (created.code !== 0) return yield* fail(sourceText("error.connector.protonPassSetupFailed"));
         }
         const hostPart = `OpenBot ${this.#options.hostName}`.slice(0, 57);
@@ -605,7 +608,7 @@ export class ProtonPassDriver implements PasswordManagerDriver, PasswordVault {
           "--expiration",
           AGENT_EXPIRATION,
           "--vault",
-          PROTON_PASS_SHARED_VAULT,
+          sharedName,
         ]);
         const token = agent.code === 0 ? createdAccessKey(agent.stdout) : null;
         if (!token) return yield* fail(sourceText("error.connector.protonPassSetupFailed"));

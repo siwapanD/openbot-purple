@@ -5,6 +5,8 @@ export const messages = {
   "startup.failedTitle": "Friday no pudo iniciarse",
   "startup.failedBody":
     "{message}\n\nTus datos locales no se han restablecido ni sobrescrito. Consulta la guía de solución de problemas para recuperarlos.",
+  "startup.damagedDataBody":
+    "Los datos de Friday en este ordenador están dañados y Friday no puede abrirlos. Tus datos locales no se restablecieron ni se sobrescribieron.\n\nNo elimines la carpeta de datos de Friday. Haz una copia antes de volver a intentarlo. Si Friday no se abre después de varios intentos, muestra una ventana de recuperación. Allí puedes exportar el diagnóstico y enviar el archivo con tu informe.",
   "startup.archiveChangedTitle": "Se cambiaron archivos de Friday",
   "startup.archiveChangedBody":
     "Otro programa cambió el archivo app.asar de Friday. Friday funciona ahora, pero no se abrirá después de cerrarlo.\n\nPara repararlo, vuelve a instalar Friday. Tus datos locales se conservan.",
@@ -35,6 +37,8 @@ export const messages = {
     "Vuelve a intentarlo o instala la última versión que se abrió. Para obtener ayuda, exporta el diagnóstico y envía el archivo con tu informe.",
   "startup.recoveryHintLatest":
     "Friday no encontró una versión anterior que pueda abrir tus datos. Vuelve a intentarlo o instala la última versión. Para obtener ayuda, exporta el diagnóstico y envía el archivo con tu informe.",
+  "startup.recoveryHintDamagedData":
+    "Los datos de Friday en este ordenador están dañados. Otra versión de Friday tampoco puede abrirlos. No elimines la carpeta de datos: ábrela y haz una copia. Después exporta el diagnóstico y envía el archivo con tu informe.",
   "startup.recoveryRetry": "Reintentar",
   "startup.recoveryPreviousVersion": "Descargar versión anterior",
   "startup.recoveryLatestVersion": "Descargar última versión",

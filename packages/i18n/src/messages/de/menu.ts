@@ -22,6 +22,7 @@ export const messages = {
     "Wenn du Friday beendest, stoppen die Agenten. Lass Friday laufen, damit sie fertig werden. Öffne Friday, um das Fenster wieder zu zeigen.",
   "menu.closeKeepRunning": "Weiterlaufen",
   "menu.trayOpen": "Friday öffnen",
+  "menu.trayToggle": "Friday ein- oder ausblenden",
   "menu.trayQuit": "Friday beenden",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Computersteuerung",

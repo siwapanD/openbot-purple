@@ -2,9 +2,11 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/startup";
 
 export const messages = {
-  "startup.failedTitle": "Friday başlatılamadı",
+  "startup.failedTitle": "Friday açılamadı",
   "startup.failedBody":
-    "{message}\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı. Kurtarma adımları için sorun giderme kılavuzuna bakın.",
+    "{message}\n\nYerel verilerinize dokunulmadı, silinmedi ya da üzerine yazılmadı. Kurtarma adımları için sorun giderme rehberine göz atın.",
+  "startup.damagedDataBody":
+    "Bu bilgisayardaki Friday verileri hasarlı ve Friday bu verileri açamıyor. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.\n\nFriday veri klasörünü silmeyin. Yeniden denemeden önce klasörün bir kopyasını alın. Friday birkaç denemeden sonra da açılmazsa bir kurtarma penceresi gösterir. Orada tanılamayı dışa aktarabilir ve dosyayı raporunuzla gönderebilirsiniz.",
   "startup.archiveChangedTitle": "Friday dosyaları değiştirildi",
   "startup.archiveChangedBody":
     "Başka bir program Friday’un app.asar dosyasını değiştirdi. Friday şu an çalışıyor, ancak kapattıktan sonra açılmayacak.\n\nOnarmak için Friday’u yeniden yükleyin. Yerel verileriniz korunur.",
@@ -35,6 +37,8 @@ export const messages = {
     "Yeniden deneyin veya açılan son sürümü yükleyin. Yardım almak için tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
   "startup.recoveryHintLatest":
     "Friday verilerinizi açabilen daha eski bir sürüm bulamadı. Yeniden deneyin veya en son sürümü yükleyin. Yardım almak için tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
+  "startup.recoveryHintDamagedData":
+    "Bu bilgisayardaki Friday verileri hasarlı. Friday'un başka bir sürümü de bu verileri açamaz. Veri klasörünü silmeyin: açın ve bir kopyasını alın. Ardından tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
   "startup.recoveryRetry": "Yeniden dene",
   "startup.recoveryPreviousVersion": "Önceki sürümü indir",
   "startup.recoveryLatestVersion": "En son sürümü indir",

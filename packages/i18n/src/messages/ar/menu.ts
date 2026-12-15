@@ -29,6 +29,7 @@ export const messages = {
     "إذا أنهيت Friday، يتوقف الوكلاء. أبقه قيد التشغيل ليُكملوا عملهم. لإظهار النافذة مرة أخرى، افتح Friday.",
   "menu.closeKeepRunning": "إبقاء التشغيل",
   "menu.trayOpen": "فتح Friday",
+  "menu.trayToggle": "إظهار Friday أو إخفاؤه",
   "menu.trayQuit": "إنهاء Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "التحكم في الحاسوب",

@@ -325,6 +325,9 @@ export function ResetCardOverview(props: {
           </p>
         )}
       </For>
+      <Show when={props.actions}>
+        <p class="reset-card-help">{t("account.usage.resetCards.autoUse")}</p>
+      </Show>
       <p class="reset-card-help">{t("account.usage.resetCards.help")}</p>
     </section>
   );

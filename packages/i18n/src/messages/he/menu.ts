@@ -26,6 +26,7 @@ export const messages = {
     "יציאה מ-Friday עוצרת את הסוכנים. אפשר להשאיר אותו פועל כדי שיסיימו. כדי להציג שוב את החלון, יש לפתוח את Friday.",
   "menu.closeKeepRunning": "להמשיך לפעול",
   "menu.trayOpen": "פתיחת Friday",
+  "menu.trayToggle": "הצגה או הסתרה של Friday",
   "menu.trayQuit": "יציאה מ-Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "שליטה במחשב",

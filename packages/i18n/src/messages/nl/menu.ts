@@ -22,6 +22,7 @@ export const messages = {
     "Als je Friday stopt, stoppen de agents. Laat Friday draaien, zodat ze klaar worden. Open Friday om het venster weer te tonen.",
   "menu.closeKeepRunning": "Laat draaien",
   "menu.trayOpen": "Open Friday",
+  "menu.trayToggle": "Friday tonen of verbergen",
   "menu.trayQuit": "Stop Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Computerbesturing",
