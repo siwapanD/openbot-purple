@@ -66,13 +66,27 @@ export function usageExactCost(value: number | null, text: UsageText = currentTe
 export function usageProviderName(provider: string): string {
   return isAgentProvider(provider) ? agentProviderName(provider) : provider;
 }
+function routedModel(model: AnalyticsModel): boolean {
+  return model.provider === "opencode" && model.model.includes("/");
+}
 export function usageProviders(models: AnalyticsModel[]) {
-  const providers = new Map<string, { provider: string; tokens: number; cost: number | null }>();
+  const providers = new Map<
+    string,
+    { key: string; provider: string; name: string; tokens: number; cost: number | null }
+  >();
   for (const model of models) {
-    const row = providers.get(model.provider) ?? { provider: model.provider, tokens: 0, cost: null };
+    const routed = routedModel(model);
+    const key = routed ? `${model.provider}:${model.model}` : model.provider;
+    const row = providers.get(key) ?? {
+      key,
+      provider: model.provider,
+      name: routed ? model.model : usageProviderName(model.provider),
+      tokens: 0,
+      cost: null,
+    };
     row.tokens += analyticsTokens(model);
     if (model.estimatedCostUsd !== null) row.cost = (row.cost ?? 0) + model.estimatedCostUsd;
-    providers.set(model.provider, row);
+    providers.set(key, row);
   }
   return [...providers.values()];
 }

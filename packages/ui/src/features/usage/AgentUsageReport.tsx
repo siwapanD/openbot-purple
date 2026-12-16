@@ -104,7 +104,7 @@ export function AgentUsageReport(props: {
   const text = useText();
   const { t, format } = text;
   onSettled(() => queueMicrotask(props.onReady));
-  const [state, setState] = createStore({ breakdown: "agent" });
+  const [state, setState] = createStore({ breakdown: "model" });
   const totals = () => props.result.totals;
   const cacheHitRate = createMemo(() => analyticsCacheHitRate(totals()));
   const cost = () => props.metric === "cost";
@@ -195,7 +195,7 @@ export function AgentUsageReport(props: {
                           aria-hidden="true"
                         />
                         <UsageProviderMark provider={provider.provider} />
-                        {usageProviderName(provider.provider)}
+                        {provider.name}
                       </span>
                       <strong>
                         <Amount value={cost() ? provider.cost : provider.tokens} cost={cost()} />
