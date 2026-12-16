@@ -5,3 +5,10 @@
 - On this computer, you can use a Claude or ChatGPT reset card from the page, or schedule it: when the
   quota is exhausted, 1 hour before the card expires, or at a set time. Friday must be open. These
   actions are not available for a joined server.
+
+### Fixed
+
+- The Usage page shows an estimated cost for OpenCode agents that use 9Router models, such as
+  `ai/cc/claude-sonnet-5-5`. Before, these agents showed $0.00 because OpenCode reported no cost
+  for them. The estimate uses the API rates of the model, not subscription charges. It also applies
+  to the usage that Friday recorded before.

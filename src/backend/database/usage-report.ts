@@ -205,17 +205,18 @@ function bucket(): Bucket {
   return { values: emptyAnalyticsTotals(), sessions: new Set(), turns: new Set(), usageTurns: new Set() };
 }
 export function recordCost(row: DynamicRecord, tokens: UsageTokens): number | null {
-  return (
-    optionalNumberColumn(row, "estimated_cost_usd") ??
-    estimateUsageCost(
-      requiredStringColumn(row, "provider"),
-      requiredStringColumn(row, "model"),
-      tokens,
-      null,
-      null,
-      requiredStringColumn(row, "occurred_at"),
-    ).cost
-  );
+  const stored = optionalNumberColumn(row, "estimated_cost_usd");
+  const provider = requiredStringColumn(row, "provider");
+  if (stored !== null && !(stored === 0 && provider === "opencode")) return stored;
+  const estimate = estimateUsageCost(
+    provider,
+    requiredStringColumn(row, "model"),
+    tokens,
+    null,
+    null,
+    requiredStringColumn(row, "occurred_at"),
+  ).cost;
+  return estimate ?? stored;
 }
 function finish(item: Bucket): AnalyticsTotals {
   return {

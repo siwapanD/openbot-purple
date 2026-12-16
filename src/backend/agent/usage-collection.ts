@@ -118,6 +118,7 @@ export function collectProviderUsage(
       counterId: `${session.id}:opencode:${getString(params, "promptId") ?? turnId}`,
       costCounterId: `${session.id}:opencode:cost`,
       reportedCost: isDynamicRecord(params) && !accountUsageCoversModel("opencode", model) ? cost(params.cost) : null,
+      zeroCostUnpriced: true,
       baseline: false,
       tokens: {
         uncachedInput: count(value.inputTokens),

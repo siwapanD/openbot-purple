@@ -155,6 +155,21 @@ function priceOf(provider: string, model: string): Price | undefined {
   return effort ? PRICES[`${provider}:${model.slice(0, effort.index)}`] : undefined;
 }
 
+const ROUTED_MODEL_PROVIDERS = ["claude", "codex", "antigravity", "grok"] as const;
+
+function routedModelPrice(model: string): Price | undefined {
+  const name = model.slice(model.lastIndexOf("/") + 1);
+  for (const provider of ROUTED_MODEL_PROVIDERS) {
+    const price = priceOf(provider, name);
+    if (price) return price;
+  }
+  return undefined;
+}
+
+function usagePriceOf(provider: string, model: string): Price | undefined {
+  return priceOf(provider, model) ?? (provider === "opencode" ? routedModelPrice(model) : undefined);
+}
+
 export function inputPrice(provider: string, model: string): number | null {
   return priceOf(provider, model)?.short.input ?? null;
 }
@@ -210,7 +225,7 @@ export function estimateUsageCost(
   requests: readonly UsageTokens[] | null = null,
   occurredAt: string = new Date().toISOString(),
 ): UsageCostEstimate {
-  const price = priceOf(provider, model);
+  const price = usagePriceOf(provider, model);
   if (
     !price ||
     tokens.uncachedInput === null ||
