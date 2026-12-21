@@ -11,6 +11,7 @@ import {
   parseHostAnalyticsInput,
   type SentMessageStats,
   type UsageTokens,
+  usageProviderOf,
 } from "@openbot/contracts/ipc";
 import type { DynamicRecord } from "@openbot/contracts/runtime-values";
 import { estimateUsageCost } from "../agent/usage-pricing";
@@ -121,10 +122,11 @@ export function readUsageReport(connection: DatabaseSync, raw: HostAnalyticsInpu
       agentEntry = bucket();
       agents.set(agentId, agentEntry);
     }
-    const cellKey = JSON.stringify([date, provider]);
+    const cellProvider = usageProviderOf(provider, model);
+    const cellKey = JSON.stringify([date, cellProvider]);
     let cell = providerDays.get(cellKey);
     if (!cell) {
-      cell = { date, provider, processedTokens: 0, cachedInput: null, estimatedCostUsd: null };
+      cell = { date, provider: cellProvider, processedTokens: 0, cachedInput: null, estimatedCostUsd: null };
       providerDays.set(cellKey, cell);
     }
     return { targets: [totals, day, entry.bucket, agentEntry], cell };

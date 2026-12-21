@@ -1,5 +1,4 @@
-import { analyticsDate, type HostAnalytics } from "@openbot/contracts/ipc";
-import { usageProviders } from "./usage-format";
+import { type AnalyticsModel, analyticsDate, type HostAnalytics, usageProviderOf } from "@openbot/contracts/ipc";
 
 export const API_KEY_PLAN_ID = "api-key";
 
@@ -115,18 +114,27 @@ function paidOffDay(result: HostAnalytics, dates: readonly string[], covered: Re
   return null;
 }
 
+function providerCosts(models: readonly AnalyticsModel[]): Map<string, number> {
+  const costs = new Map<string, number>();
+  for (const model of models) {
+    if (model.estimatedCostUsd === null) continue;
+    const provider = usageProviderOf(model.provider, model.model);
+    costs.set(provider, (costs.get(provider) ?? 0) + model.estimatedCostUsd);
+  }
+  return costs;
+}
+
 export function usageSavings(result: HostAnalytics, choices: UsagePlanChoices) {
   const dates = collectedDates(result);
   const days = Math.max(1, dates.length);
   const months = periodMonths(days);
-  const rows: UsageProviderSavings[] = usageProviders(result.models)
-    .flatMap((row) => {
-      if (!isUsageSavingsProvider(row.provider) || !row.cost) return [];
-      const planId = usagePlanId(row.provider, choices);
-      const plan = usageSubscriptionPlan(row.provider, planId);
-      const apiUsd = row.cost;
+  const rows: UsageProviderSavings[] = [...providerCosts(result.models)]
+    .flatMap(([provider, apiUsd]) => {
+      if (!isUsageSavingsProvider(provider) || !apiUsd) return [];
+      const planId = usagePlanId(provider, choices);
+      const plan = usageSubscriptionPlan(provider, planId);
       const paidUsd = plan ? plan.monthlyUsd * months : apiUsd;
-      return [{ provider: row.provider, planId, plan, apiUsd, paidUsd, savedUsd: plan ? apiUsd - paidUsd : null }];
+      return [{ provider, planId, plan, apiUsd, paidUsd, savedUsd: plan ? apiUsd - paidUsd : null }];
     })
     .sort((a, b) => b.apiUsd - a.apiUsd);
   const covered = rows.filter((row) => row.plan !== null);

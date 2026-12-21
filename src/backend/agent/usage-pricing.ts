@@ -247,9 +247,10 @@ export function estimateUsageCost(
     requests !== null &&
     requests.length > 0 &&
     requests.every((request) => (requestInput(request) ?? 0) >= long.from);
-  const context =
+  const measured =
     !long || input < long.from ? "short" : input === lastRequestInputTokens || allRequestsLong ? "long" : null;
-  if (context === null && requests) return estimateEachRequest(provider, model, tokens, requests, occurredAt);
+  if (measured === null && requests) return estimateEachRequest(provider, model, tokens, requests, occurredAt);
+  const context = measured ?? (provider === "opencode" && !priceOf(provider, model) ? "short" : null);
   const changed = price.change && occurredAt >= price.change.on ? price.change : null;
   const rates = context === "short" ? (changed?.short ?? price.short) : context === "long" ? long : null;
   if (!rates || (tokens.cacheCreation !== 0 && rates.cacheWrite === undefined)) return { cost: null, basis: null };

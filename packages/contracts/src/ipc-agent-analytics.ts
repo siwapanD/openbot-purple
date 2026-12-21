@@ -47,6 +47,22 @@ export interface AnalyticsProviderDay {
   cachedInput?: number | null;
   estimatedCostUsd: number | null;
 }
+const ROUTED_MODEL_PROVIDERS = [
+  ["claude-", "claude"],
+  ["gpt-", "codex"],
+  ["gemini-", "antigravity"],
+  ["grok-", "grok"],
+] as const;
+
+export function routedUsageProvider(provider: string, model: string): string | null {
+  if (provider !== "opencode" || !model.includes("/")) return null;
+  const name = model.slice(model.lastIndexOf("/") + 1).toLowerCase();
+  return ROUTED_MODEL_PROVIDERS.find(([prefix]) => name.startsWith(prefix))?.[1] ?? null;
+}
+
+export function usageProviderOf(provider: string, model: string): string {
+  return routedUsageProvider(provider, model) ?? provider;
+}
 export function analyticsTokens(row: { processedTokens: number; cachedInput?: number | null }): number {
   return Math.max(0, row.processedTokens - (row.cachedInput ?? 0));
 }
