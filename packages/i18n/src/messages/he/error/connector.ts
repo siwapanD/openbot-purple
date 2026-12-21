@@ -12,6 +12,7 @@ export const messages = {
   "error.connector.githubOffline":
     "Friday לא מצליח להגיע אל GitHub. יש לבדוק את החיבור לאינטרנט ואת הגדרות ה-DNS של המחשב או השרת שמריץ את Friday, ולנסות שוב.",
   "error.connector.githubExpired": "החיבור ל-GitHub פג תוקף. יש לחבר את GitHub מחדש.",
+  "error.connector.githubTooManyAccounts": "Friday יכול לחבר עד {limit} חשבונות GitHub. יש להסיר קודם חשבון אחד.",
   "error.connector.githubFileUnreadable": "קובץ החיבור ל-GitHub אינו קריא.",
   "error.connector.githubFileTooLarge": "קובץ החיבור ל-GitHub גדול מדי.",
   "error.connector.linkDenied": "ההתחברות ל-Link נדחתה.",

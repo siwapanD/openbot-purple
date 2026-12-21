@@ -1,6 +1,8 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("status.agent", {
+  "status.agent.followUpsFailedTitle": "Fix the checks on {pull}",
+  "status.agent.followUpsFailedReason": "A GitHub check failed on the latest commit.",
   "status.agent.mcpSignInPage": "{name} asks you to sign in on `{address}`. [Sign in]({url}), then choose Continue.",
   "status.agent.mcpSignInPageDoneDetail": "The agent tries the request again.",
   "status.agent.mcpSignInPageDecline": "Don't sign in",
@@ -22,6 +24,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.instructionsChanged": "Updated its instructions",
   "status.agent.modelSwitchedForLimit": "Usage limit reached. Switched to {model}.",
   "status.agent.modelReturnedAfterLimit": "Usage limit ended. Switched back to {model}.",
+  "status.agent.modelTriedAfterLimit":
+    "Switched back to {model} to try it again. The provider did not show if the usage limit ended.",
   "status.agent.routineSkippedRunOpen": "Skipped: the last run had not finished",
   "status.agent.routineSkippedUsageLimit": "Skipped: usage limit reached",
   "status.agent.modelSwitchedForError": "Provider error. Switched to {model}.",
@@ -70,6 +74,18 @@ export const messages = defineMessages("status.agent", {
     "Use one Codex reset credit for {name} (9Router account {accountId}). You cannot undo this action.",
   "status.agent.feedbackRecentErrors": "Recent errors in the chat:",
   "status.agent.feedbackSameAs": "Adds to issue #{issue}",
+  "status.agent.feedbackError":
+    "Friday support asks about issue #{issue}. What error did you see? Reply here to add details.",
+  "status.agent.feedbackFrequency":
+    "Friday support asks about issue #{issue}. How often does this happen? Reply here to add details.",
+  "status.agent.feedbackRecovery":
+    "Friday support asks about issue #{issue}. What happened when you tried to continue? Reply here to add details.",
+  "status.agent.feedbackRegression":
+    "Friday support asks about issue #{issue}. In which version did this last work? Reply here to add details.",
+  "status.agent.feedbackSteps":
+    "Friday support asks about issue #{issue}. What did you do just before the problem? Reply here to add details.",
+  "status.agent.feedbackSurface":
+    "Friday support asks about issue #{issue}. Did this happen in the desktop app, on the web or on your phone? Reply here to add details.",
   "status.agent.feedbackSent": "Sent to the Friday team: {title}",
   "status.agent.feedbackWithdrawn": "Removed from GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Remove report #{issue} from GitHub",
@@ -90,6 +106,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.browserProfileOwn": "Give {agents} each a browser profile of its own. Their open tabs close.",
   "status.agent.addFolders": "Let {agent} change files in {folders}.",
   "status.agent.newAgentFolders": "Make the agent {agent} and let it change files in {folders}.",
+  "status.agent.feedbackPreparing": "Preparing your feedback…",
   "status.agent.feedbackSending": "Sending your feedback to the Friday team…",
   "status.agent.workflowDelete": "Delete the workflow {title} with its runs and versions. Its open steps stop.",
   "status.agent.deleteAgents": "Delete {agents} with their chats and files. You cannot undo this.",
@@ -132,6 +149,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.skillUsing": "Using the skill {name}…",
   "status.agent.backdropSetting": "Changing the backdrop…",
   "status.agent.dashboardUpdating": "Updating the Dashboard…",
+  "status.agent.widgetUpdating": "Updating a Home Screen widget…",
   "status.agent.skillReading": "Reading a skill…",
   "status.agent.toolStepFailed": "A tool step failed; reviewing the result and deciding what to try next…",
   "status.agent.toolResultReviewing": "Reviewing the latest tool result…",
@@ -213,6 +231,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.planContinues": "The plan has open steps. The agent continues ({current} of {limit}).",
   "status.agent.planStopped": "The agent stopped with open steps in its plan. Send a message to continue.",
   "status.agent.turnStopped": "The agent stopped.",
+  "status.agent.restartStopped": "Friday restarted before the agent finished. Send a message to continue.",
+  "status.agent.restartContinues": "Friday restarted before the agent finished. The agent continues.",
   "status.agent.continuationLimitReached":
     "The agent stopped before the request was done. It cannot continue by itself again. Send a message to continue.",
   "status.agent.compactionContinues":
@@ -231,6 +251,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.gmailSend.textVersion": "Mail apps that show only plain text show this version:",
   "status.agent.gmailSend.send": "Send email",
   "status.agent.gmailSend.cancel": "Don't send",
+  "status.agent.gmailSend.sendAlways": "Send, don't ask again",
+  "status.agent.gmailSend.automaticTitle": "Sending this email",
   "status.agent.importedChatTitle": "Imported chat",
   "status.agent.takeoverLateCompleted":
     "I finished the browser takeover in tab {tabId}. Take a fresh snapshot and continue.",

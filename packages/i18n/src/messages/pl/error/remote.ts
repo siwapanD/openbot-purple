@@ -203,6 +203,8 @@ export const messages = {
     "Signal nie przesłał serwerów przekaźnikowych dla tego połączenia. Spróbuj ponownie później.",
   "error.remote.iceFailed":
     "Nie udało się nawiązać bezpośredniego połączenia z hostem. Może je blokować zapora, VPN lub serwer proxy.",
+  "error.remote.hostPrivateNetwork":
+    "Host podał tylko adresy sieci prywatnej (Tailscale lub ta sama sieć Wi-Fi), a to urządzenie nie może się z nimi połączyć. Połącz to urządzenie z tą siecią. Jeśli host używa opcji Sieć prywatna, ustaw na hoście Mobile Connect > Jak łączą się urządzenia na Przez Friday.",
   "error.remote.iceDisconnected": "Bezpośrednie połączenie z hostem zostało utracone.",
   "error.remote.webrtcBlocked":
     "To urządzenie blokuje połączenie, którego potrzebuje Friday. Jeśli tryb blokady jest włączony, wyłącz go dla Friday w Ustawienia > Prywatność i ochrona > Tryb blokady.",
@@ -235,6 +237,14 @@ export const messages = {
   "error.remote.serverNotLoaded": "Nie udało się wczytać serwera. Spróbuj ponownie.",
   "error.remote.localServerNotStarted":
     "Serwer na tym komputerze się nie uruchomił. Spróbuj ponownie. Jeśli nadal się nie uruchamia, uruchom ponownie Friday na tym komputerze.",
+  "error.remote.restoreConflict":
+    "Brakuje niektórych plików serwera lub ich zawartość się zmieniła. Friday nie może bezpiecznie przywrócić serwera.",
+  "error.remote.localServerShared":
+    "Inne konto używa tego lokalnego obszaru roboczego. Friday nie może go usunąć z tego konta.",
+  "error.remote.localServerCleanupPending":
+    "Nie udało się przenieść wszystkich plików serwera. Friday spróbuje ponownie przy następnym uruchomieniu.",
+  "error.remote.localServerBusy":
+    "Poczekaj, aż agenci, przepływy pracy i transfery plików na tym komputerze zakończą działanie. Następnie spróbuj ponownie.",
   "error.remote.localServerAccountRemovalFailed":
     "Serwer został usunięty na swoim komputerze, ale konto nadal go pokazuje. Usuń go ponownie, aby usunąć go z konta.",
 } as const satisfies PartialTranslation<typeof source>;

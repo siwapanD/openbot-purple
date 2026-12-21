@@ -20,6 +20,7 @@ import { channelReplyNotifications } from "@openbot/team-client/channel-notifica
 import {
   notificationAllowed,
   notificationRulesAllow,
+  notificationRulesAllowMutableKind,
   notificationTargetForAgentEvent,
 } from "@openbot/team-client/notification-rules";
 import type { TextValue } from "@openbot/ui/text";
@@ -34,6 +35,7 @@ import {
   requestWebNotificationPermission,
   showWebAgentNotification,
   showWebChannelNotifications,
+  showWebFollowUpNotification,
   watchWebTabFocus,
   withdrawSettledWebAgentNotifications,
   withdrawWebAgentNotification,
@@ -45,7 +47,9 @@ export function createWebNotificationRouting(options: {
   workspace: Pick<WebWorkspace, "state" | "onHostEvent" | "onHostNotice">;
   notifications: ReturnType<typeof createWebServerNotifications>;
   t: TextValue["t"];
+  format: TextValue["format"];
   onOpen: (hostId: string, agentId: string) => void;
+  onOpenFollowUps: (hostId: string) => void;
   onOpenChannel: (hostId: string, channelId: string) => void;
   channelForThread: (hostId: string, threadId: string) => AgentNotificationChannel | null;
   readAgentLevels?: ((hostId: string) => Promise<AgentNotificationLevelsSnapshot>) | undefined;
@@ -131,6 +135,7 @@ export function createWebNotificationRouting(options: {
     void rulesOf(hostId, true);
   }
   function notify(hostId: string, event: AgentEvent, agents: ClientAgentSummary[]): void {
+    if (event.type === "agent-access-changed") return;
     if (event.type === "runtime-snapshot") {
       for (const key of settledRequestKeys(hostId, event.snapshot, waitingRequests)) waitingRequests.delete(key);
       withdrawSettledWebAgentNotifications(hostId, event.snapshot);
@@ -145,6 +150,36 @@ export function createWebNotificationRouting(options: {
     if (teammateTurnCompleted(event)) return;
     const { muted, level } = untrack(() => notifications.state(hostId));
     if (muted) return;
+    if (event.type === "follow-ups-changed") {
+      if (event.alert)
+        void rulesOf(hostId, true).then((rules) => {
+          const current = untrack(() => notifications.state(hostId));
+          if (current.muted) return;
+          if (
+            rules
+              ? !notificationRulesAllow(
+                  rules,
+                  { kind: "workflow", agentId: null, channelId: null },
+                  "computer",
+                  Date.now(),
+                )
+              : current.level !== "all"
+          )
+            return;
+          showWebFollowUpNotification(hostId, options.t, options.onOpenFollowUps);
+        });
+      return;
+    }
+    if (event.type === "usage-limit-reached") {
+      void rulesOf(hostId).then((rules) => {
+        const current = untrack(() => notifications.state(hostId));
+        if (current.muted) return;
+        if (!rules) show(hostId, event, agents, current.level);
+        else if (notificationRulesAllowMutableKind(rules, null, "computer", Date.now()))
+          show(hostId, event, agents, "all");
+      });
+      return;
+    }
     const agentId = agentEventAgentId(event);
     if (agentId === null) {
       const allowed = rulesDecision(hostId, savedRules.get(hostId), event, null, false);
@@ -173,6 +208,7 @@ export function createWebNotificationRouting(options: {
       agents,
       level,
       translate: options.t,
+      format: options.format,
       channel: threadId === null ? null : options.channelForThread(hostId, threadId),
       onOpen: (agentId, channelId) =>
         channelId ? options.onOpenChannel(hostId, channelId) : options.onOpen(hostId, agentId),

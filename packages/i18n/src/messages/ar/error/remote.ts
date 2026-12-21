@@ -195,6 +195,8 @@ export const messages = {
   "error.remote.signalClosed": "أُغلق الاتصال بـ Signal قبل أن يرد المضيف.",
   "error.remote.relayUnavailable": "لم يرسل Signal أي خوادم ترحيل لهذا الاتصال. أعد المحاولة لاحقًا.",
   "error.remote.iceFailed": "تعذّر إنشاء اتصال مباشر بالمضيف. قد يحظره جدار حماية أو VPN أو وكيل.",
+  "error.remote.hostPrivateNetwork":
+    "عرض المضيف عناوين شبكة خاصة فقط (Tailscale أو شبكة Wi-Fi نفسها)، ولا يستطيع هذا الجهاز الوصول إليها. اتصل بهذه الشبكة من هذا الجهاز. إذا كان المضيف يستخدم شبكة خاصة، فاضبط على المضيف Mobile Connect > كيف تتصل الأجهزة على عبر Friday.",
   "error.remote.iceDisconnected": "فُقد الاتصال المباشر بالمضيف.",
   "error.remote.webrtcBlocked":
     "هذا الجهاز يحظر الاتصال الذي يحتاجه Friday. إذا كان نمط المنع قيد التشغيل، فأوقفه لـ Friday في الإعدادات > الخصوصية والأمن > نمط المنع.",
@@ -225,6 +227,11 @@ export const messages = {
   "error.remote.serverNotLoaded": "تعذّر على Friday تحميل الخادم. حاول مرة أخرى.",
   "error.remote.localServerNotStarted":
     "لم يبدأ الخادم على هذا الحاسوب. حاول مرة أخرى. إذا لم يبدأ، فأعد تشغيل Friday على هذا الحاسوب.",
+  "error.remote.restoreConflict": "بعض ملفات الخادم مفقودة أو تغيّرت. لا يمكن لـ Friday استعادة الخادم بأمان.",
+  "error.remote.localServerShared": "يستخدم حساب آخر مساحة العمل المحلية هذه. لا يمكن لـ Friday حذفها من هذا الحساب.",
+  "error.remote.localServerCleanupPending": "تعذّر على Friday نقل جميع ملفات الخادم. سيعيد المحاولة عند التشغيل التالي.",
+  "error.remote.localServerBusy":
+    "انتظر حتى تنتهي مهام الوكلاء وسير العمل ونقل الملفات على هذا الكمبيوتر. ثم حاول مرة أخرى.",
   "error.remote.localServerNotFound": "هذا الخادم ليس على هذا الحاسوب.",
   "error.remote.localServerAccountRemovalFailed":
     "حُذف الخادم على حاسوبه، لكن الحساب لا يزال يُدرجه. احذفه مرة أخرى لإزالته من الحساب.",

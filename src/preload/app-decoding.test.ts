@@ -1,4 +1,5 @@
 import type {
+  AccountDeletionStatus,
   AccountSession,
   AppAppearancePreference,
   AppInfo,
@@ -13,6 +14,7 @@ import type {
 } from "@openbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
+  decodeAccountDeletionStatus,
   decodeAccountSessions,
   decodeAnalyticsPreference,
   decodeAppAppearancePreference,
@@ -31,15 +33,19 @@ import {
   decodeCustomServerCheckoutResult,
   decodeDetectedModelServers,
   decodeDiscoverModelsResult,
+  decodeFollowUpsOpenedEvent,
   decodeHostedServer,
+  decodeHostedServerLatency,
   decodeInstalledFonts,
   decodeMobileConnectedDevices,
   decodeMobileConnectTicket,
   decodeNotificationOpenedEvent,
   decodeNotificationPreference,
+  decodePendingEmailLink,
   decodePendingMarketplaceListing,
   decodeProviderDetectionSettings,
   decodeSentMessageStats,
+  decodeTelemetryPreference,
   decodeUpdatePreference,
   decodeUpdateStatus,
   decodeVoiceServerProbe,
@@ -115,6 +121,9 @@ const voiceServer = {
 };
 
 const valid: [string, (value: unknown) => unknown, unknown][] = [
+  ["server latency null", decodeHostedServerLatency, null],
+  ["server latency 1", decodeHostedServerLatency, 1],
+  ["server latency 6000", decodeHostedServerLatency, 6000],
   ["an opened custom server checkout", decodeCustomServerCheckoutResult, { opened: true }],
   ["a custom server checkout with no link", decodeCustomServerCheckoutResult, { opened: false }],
   [
@@ -123,6 +132,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     {
       launchAtLogin: true,
       keepRunningInBackground: false,
+      showInDock: true,
       keepAwake: null,
       keepAwakeOnBattery: null,
       quitGuard: "always",
@@ -136,6 +146,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     {
       launchAtLogin: true,
       keepRunningInBackground: false,
+      showInDock: true,
       keepAwake: null,
       keepAwakeOnBattery: null,
       quitGuard: null,
@@ -215,6 +226,17 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
       dynamicIslandUnavailable: true,
     } satisfies AppInfo,
   ],
+  [
+    "app info with all telemetry off",
+    decodeAppInfo,
+    {
+      name: "OpenBot",
+      version: "1.0.0",
+      platform: "darwin",
+      variant: "production",
+      telemetryOff: true,
+    } satisfies AppInfo,
+  ],
   ["sent message stats", decodeSentMessageStats, { firstSentAt: "2026-11-01T09:30:00.000Z", sentCount: 12 }],
   ["sent message stats before the first message", decodeSentMessageStats, { firstSentAt: null, sentCount: 0 }],
   [
@@ -223,6 +245,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     { completed: true, preferredProvider: "codex", preferredModel: null } satisfies AppSetupState,
   ],
   ["analytics preference", decodeAnalyticsPreference, { enabled: false }],
+  ["telemetry preference", decodeTelemetryPreference, { off: true }],
   [
     "approval automation",
     decodeApprovalAutomationPreference,
@@ -314,6 +337,28 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     } satisfies CentralAuthState,
   ],
   [
+    "signed in with personal follow-up settings",
+    decodeCentralAuthState,
+    {
+      status: "signed_in",
+      user: {
+        id: "user-1",
+        email: "user@example.com",
+        name: null,
+        avatarUrl: null,
+        followUpPreferences: {
+          revision: 1,
+          enabled: false,
+          alerts: false,
+          topics: ["waiting"],
+          timezone: "UTC",
+          startHour: 8,
+          endHour: 18,
+        },
+      },
+    } satisfies CentralAuthState,
+  ],
+  [
     "signed in with an analytics answer",
     decodeCentralAuthState,
     {
@@ -342,12 +387,42 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     decodeCentralAuthState,
     { status: "error", issue: { code: "offline", message: "No network." } } satisfies CentralAuthState,
   ],
+  [
+    "account error with an email suggestion",
+    decodeCentralAuthState,
+    {
+      status: "error",
+      issue: { code: "invalid_email", message: "Enter a valid email address.", suggestion: "ada@gmail.com" },
+    } satisfies CentralAuthState,
+  ],
+  [
+    "account error with a human check link",
+    decodeCentralAuthState,
+    {
+      status: "error",
+      issue: {
+        code: "rate_limited",
+        message: "Wait.",
+        retryAfterSeconds: 3_600,
+        humanCheckUrl: "https://openbot.run/human-check#t=token",
+      },
+    } satisfies CentralAuthState,
+  ],
   ["Mobile Connect ticket", decodeMobileConnectTicket, { qrData: "openbot://mobile-connect", expiresAt: 1 }],
   [
     "connected devices",
     decodeMobileConnectedDevices,
     [
       { sessionId: "session-1", name: "Phone", platform: "ios", connectedAt: 1, lastActiveAt: 2, via: "link" },
+      {
+        sessionId: "session-2",
+        name: "Phone",
+        platform: "ios",
+        connectedAt: 1,
+        lastActiveAt: 2,
+        via: "link",
+        connectLinkHostId: "studio",
+      },
     ] satisfies MobileConnectedDevice[],
   ],
   [
@@ -355,7 +430,27 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     decodeAccountSessions,
     [
       { sessionId: "session-1", name: "Mac", kind: "desktop", current: true, connectedAt: 1, lastActiveAt: 2 },
+      {
+        sessionId: "session-2",
+        name: "Team server",
+        kind: "desktop",
+        current: false,
+        connectedAt: 1,
+        lastActiveAt: 2,
+        hostedServer: true,
+        revocable: false,
+      },
     ] satisfies AccountSession[],
+  ],
+  [
+    "an account deletion that is not scheduled",
+    decodeAccountDeletionStatus,
+    { scheduledAt: null, blockers: { paidPlans: 1, sharedServers: 0 } } satisfies AccountDeletionStatus,
+  ],
+  [
+    "a scheduled account deletion",
+    decodeAccountDeletionStatus,
+    { scheduledAt: 1_800_000_000_000, blockers: { paidPlans: 0, sharedServers: 0 } } satisfies AccountDeletionStatus,
   ],
   ["update status", decodeUpdateStatus, updateStatus],
   ["host-managed update status", decodeUpdateStatus, { ...updateStatus, managedByHost: true } satisfies UpdateStatus],
@@ -390,6 +485,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     decodeWorkflowNotificationOpenedEvent,
     { serverId: "local", workflowId: "workflow-1" } satisfies WorkflowNotificationOpenedEvent,
   ],
+  ["opened follow-ups", decodeFollowUpsOpenedEvent, { serverId: "local" }],
   ["chat windows", decodeChatWindowTargets, [{ serverId: "local", agentId: "agent-1" }]],
   ["detected model servers", decodeDetectedModelServers, [detectedServer]],
   ["custom agents", decodeCustomAgents, [customAgent, { ...customAgent, id: "qwen", resolvedCommand: null }]],
@@ -412,6 +508,11 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
 ];
 
 const malformed: [string, (value: unknown) => unknown, unknown][] = [
+  ["server latency 0", decodeHostedServerLatency, 0],
+  ["server latency 1.5", decodeHostedServerLatency, 1.5],
+  ["server latency 6001", decodeHostedServerLatency, 6001],
+  ["server latency 10", decodeHostedServerLatency, "10"],
+  ["server latency Number.NaN", decodeHostedServerLatency, Number.NaN],
   ["a custom server checkout without a result", decodeCustomServerCheckoutResult, {}],
   ["a custom server checkout with a text result", decodeCustomServerCheckoutResult, { opened: "yes" }],
   [
@@ -420,6 +521,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     {
       launchAtLogin: true,
       keepRunningInBackground: false,
+      showInDock: true,
       keepAwake: null,
       keepAwakeOnBattery: null,
       quitGuard: "sometimes",
@@ -428,7 +530,27 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "a missing quit guard",
     decodeAppBehaviorPreference,
-    { launchAtLogin: true, keepRunningInBackground: false, keepAwake: null, keepAwakeOnBattery: null },
+    {
+      launchAtLogin: true,
+      keepRunningInBackground: false,
+      showInDock: true,
+      keepAwake: null,
+      keepAwakeOnBattery: null,
+    },
+  ],
+  [
+    "a Dock choice that is not a switch",
+    decodeAppBehaviorPreference,
+    {
+      launchAtLogin: true,
+      keepRunningInBackground: true,
+      showInDock: "hidden",
+      keepAwake: null,
+      keepAwakeOnBattery: null,
+      quitGuard: null,
+      useGpu: null,
+      useGpuAtStart: null,
+    },
   ],
   [
     "a GPU choice that is not a switch",
@@ -436,6 +558,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     {
       launchAtLogin: true,
       keepRunningInBackground: false,
+      showInDock: true,
       keepAwake: null,
       keepAwakeOnBattery: null,
       quitGuard: null,
@@ -497,6 +620,13 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     { completed: true, preferredProvider: "other", preferredModel: null },
   ],
   ["analytics preference without a switch", decodeAnalyticsPreference, {}],
+  ["telemetry preference without a switch", decodeTelemetryPreference, {}],
+  ["telemetry preference with a string switch", decodeTelemetryPreference, { off: "true" }],
+  [
+    "app info with a telemetry switch that is not true",
+    decodeAppInfo,
+    { name: "OpenBot", version: "1", platform: "darwin", variant: "production", telemetryOff: false },
+  ],
   ["approval automation without overrides", decodeApprovalAutomationPreference, { defaultAutoApprove: true }],
   ["language preference with an unknown tag", decodeAppLanguagePreference, { language: "xx" }],
   ["appearance preference with no transparent window", decodeAppAppearancePreference, { appearance: "dark" }],
@@ -597,8 +727,28 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   ["signed in without a user", decodeCentralAuthState, { status: "signed_in" }],
   ["code sent with a text expiry", decodeCentralAuthState, { ...codeSent, expiresAt: "soon" }],
   ["Mobile Connect ticket without data", decodeMobileConnectTicket, { expiresAt: 1 }],
+  [
+    "an invalid phone link host",
+    decodeMobileConnectedDevices,
+    [
+      {
+        sessionId: "s",
+        name: "n",
+        platform: "ios",
+        connectedAt: 1,
+        lastActiveAt: 2,
+        via: "link",
+        connectLinkHostId: false,
+      },
+    ],
+  ],
   ["a device on an unknown platform", decodeMobileConnectedDevices, [{ sessionId: "s", name: "n", platform: "tv" }]],
   ["account sessions that are not a list", decodeAccountSessions, { sessionId: "s" }],
+  [
+    "an account session with a text revocable",
+    decodeAccountSessions,
+    [{ sessionId: "s", name: "n", kind: "desktop", current: false, connectedAt: 1, lastActiveAt: 2, revocable: "no" }],
+  ],
   ["update status in an unknown phase", decodeUpdateStatus, { ...updateStatus, phase: "done" }],
   ["update status with an unknown failure", decodeUpdateStatus, { ...updateStatus, errorCode: "boom" }],
   ["update status with a staged release that is not text", decodeUpdateStatus, { ...updateStatus, stagedVersion: 68 }],
@@ -615,6 +765,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     decodeNotificationOpenedEvent,
     { serverId: "local", agentId: "agent-1", threadId: null, channelId: 7 },
   ],
+  ["opened follow-ups without a server", decodeFollowUpsOpenedEvent, {}],
   ["opened workflow notification without a workflow", decodeWorkflowNotificationOpenedEvent, { serverId: "local" }],
   ["a chat window without an agent", decodeChatWindowTargets, [{ serverId: "local" }]],
   ["chat windows that are not a list", decodeChatWindowTargets, { serverId: "local", agentId: "agent-1" }],
@@ -626,6 +777,40 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   ["a custom agent with a two-line usage prompt", decodeCustomAgents, [{ ...customAgent, usagePrompt: "/usage\nrm" }]],
   ["custom agent usage of an invalid id", decodeCustomAgentUsage, [{ id: "Not An Id", text: "42%" }]],
   ["custom agent usage with no text", decodeCustomAgentUsage, [{ id: "devin", text: null }]],
+  ["an account deletion with no blockers", decodeAccountDeletionStatus, { scheduledAt: null }],
+  [
+    "an account deletion with a negative blocker count",
+    decodeAccountDeletionStatus,
+    { scheduledAt: null, blockers: { paidPlans: -1, sharedServers: 0 } },
+  ],
+  [
+    "an account deletion with a text date",
+    decodeAccountDeletionStatus,
+    { scheduledAt: "2027-01-07", blockers: { paidPlans: 0, sharedServers: 0 } },
+  ],
+  [
+    "personal follow-up settings with server data",
+    decodeCentralAuthState,
+    {
+      status: "signed_in",
+      user: {
+        id: "user-1",
+        email: "user@example.com",
+        name: null,
+        avatarUrl: null,
+        followUpPreferences: {
+          revision: 1,
+          enabled: true,
+          alerts: false,
+          topics: ["waiting"],
+          timezone: "UTC",
+          startHour: 8,
+          endHour: 18,
+          focus: "server only",
+        },
+      },
+    },
+  ],
   [
     "an account analytics answer that is not a yes or a no",
     decodeCentralAuthState,
@@ -649,6 +834,11 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
       status: "signed_in",
       user: { id: "user-1", email: "user@example.com", name: null, avatarUrl: null, chatColor: "red;x:url(a)" },
     },
+  ],
+  [
+    "a human check link that is not a web address",
+    decodeCentralAuthState,
+    { status: "error", issue: { code: "rate_limited", message: "Wait.", humanCheckUrl: "javascript:alert(1)" } },
   ],
   ["a model list with an empty id", decodeDiscoverModelsResult, { models: [{ id: "" }] }],
   [
@@ -701,6 +891,28 @@ describe("pending Marketplace listing", () => {
     ["an id that is not text", { kind: "agent", id: 42 }],
   ])("refuses %s", (_name, value) => {
     expect(decodePendingMarketplaceListing(value)).toBeNull();
+  });
+});
+
+describe("pending email link", () => {
+  const link = { serverId: AGENT_ID, accountId: "mailbox-1", messageId: "<order-42@acme.test>" };
+
+  it("keeps a link and drops a field main did not name", () => {
+    expect(decodePendingEmailLink(link)).toEqual(link);
+    expect(decodePendingEmailLink({ ...link, open: true })).toEqual(link);
+  });
+
+  it.each([
+    ["no link", null],
+    ["a link as text", "openbot://email/server/mailbox?message=order-42%40acme.test"],
+    ["a server id with a path", { ...link, serverId: "../account" }],
+    ["a mailbox id with a slash", { ...link, accountId: "mailbox/1" }],
+    ["a message id without angle brackets", { ...link, messageId: "order-42@acme.test" }],
+    ["a message id with a space", { ...link, messageId: "<order 42@acme.test>" }],
+    ["a message id over 998 characters", { ...link, messageId: `<${"a".repeat(999)}>` }],
+    ["a mailbox id that is not text", { ...link, accountId: 42 }],
+  ])("refuses %s", (_name, value) => {
+    expect(decodePendingEmailLink(value)).toBeNull();
   });
 });
 

@@ -70,6 +70,17 @@ export const messages = {
   "connector.github.disconnectEffectKeptHost": "הצ'אטים, הקבצים והזיכרון של הסוכנים נשארים ב-{host}.",
   "connector.github.keepConnected": "השארת החיבור",
   "connector.github.close": "סגירה",
+  "connector.github.accountsTitle": "חשבונות",
+  "connector.github.accountsDescription": "הסוכנים משתמשים בחשבון שיש לו גישה לכל מאגר. החשבון הראשון הוא ברירת המחדל.",
+  "connector.github.addAccount": "הוספת חשבון",
+  "connector.github.addAccountHint": "GitHub נפתח בדפדפן. יש להתחבר שם עם החשבון שרוצים להוסיף, ואז להקליד את הקוד.",
+  "connector.github.removeAccount": "הסרה",
+  "connector.github.removeAccountLabel": "הסרת @{login}",
+  "connector.github.removeAccountConfirmTitle": "להסיר את @{login}?",
+  "connector.github.removeAccountConfirmDescription":
+    "הסוכנים מאבדים את המאגרים שרק ל־@{login} יש גישה אליהם. שאר חשבונות GitHub נשארים מחוברים.",
+  "connector.github.disconnectAllDescription": "ניתוק מסיר את כל חשבונות GitHub מהמחשב הזה.",
+  "connector.github.disconnectAllDescriptionHost": "ניתוק מסיר את כל חשבונות GitHub מ־{host}.",
   "connector.dangerZone": "אזור מסוכן",
   "connector.statusUnknown": "לא ידוע",
   "connector.readFailed": "Friday לא הצליח לקרוא את מצב החיבור הזה.",
@@ -369,7 +380,7 @@ export const messages = {
     "רק הצ'אט ״הודעה לעצמך״ והאנשים שאישרת יכולים לכתוב. אנשים אחרים לא מקבלים תשובה. כשהאפשרות כבויה, Friday משיב לאנשים לא מוכרים עם קוד.",
   "connector.whatsapp.workingMessage": "הודעת ״עובד על זה…״",
   "connector.whatsapp.workingMessageDescription":
-    "Friday שולח אותה בזמן שהסוכן עובד, ואז מחליף אותה בתשובה. בקשה שממתינה לבקשה קודמת מקבלת גם הודעת המתנה. במספר אישי, רק הצ'אט ״הודעה לעצמך״ מקבל את ההודעות האלה. יש לכבות כדי לשלוח רק את התשובה.",
+    "Friday שולח אותה בזמן שהסוכן עובד, ואז מחליף אותה בתשובה. בקשה שממתינה לבקשה קודמת מקבלת גם הודעת המתנה. רק הצ'אט ״הודעה לעצמך״ מקבל את ההודעות האלה, ולא צ'אטים וקבוצות אחרים. יש לכבות כדי לשלוח רק את התשובה.",
   "connector.whatsapp.statusReactions": "תגובות סטטוס",
   "connector.whatsapp.statusReactionsDescription":
     "Friday מגיב עם 👀 כשהודעה מגיעה ועם ✅ כשהתשובה מוכנה. יש לכבות כדי לא לשלוח תגובות.",
@@ -464,11 +475,14 @@ export const messages = {
   "connector.whatsapp.groupsNoMatch": "אין קבוצה בשם הזה.",
   "connector.whatsapp.groupAdded": "נוספה",
   "connector.whatsapp.requestsTitle": "בקשות עבור {number}",
-  "connector.whatsapp.requestsDescription": "האנשים האלה כתבו למספר וקיבלו קוד. יש לאשר אדם רק אם מסר לך את אותו קוד.",
+  "connector.whatsapp.requestsDescription":
+    "האנשים האלה כתבו למספר וקיבלו קוד. יש לאשר אדם רק אם מסר לך את אותו קוד. אחרי דחיית בקשה, האדם יכול לכתוב שוב ולקבל קוד חדש.",
   "connector.whatsapp.requestsEmpty": "אין בקשות.",
   "connector.whatsapp.requestDetail": "קוד {code} · {number}",
   "connector.whatsapp.approve": "אישור",
   "connector.whatsapp.deny": "דחייה",
+  "connector.whatsapp.deniedToast": "הבקשה של {name} נדחתה",
+  "connector.whatsapp.deniedToastDetail": "אם האדם הזה יכתוב שוב, תופיע כאן בקשה חדשה.",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
     "אפשר לשתף עם Friday כספת ייעודית של 1Password דרך חשבון שירות, כדי שסוכנים יוכלו להתחבר לאתרים בדפדפן של Friday.",

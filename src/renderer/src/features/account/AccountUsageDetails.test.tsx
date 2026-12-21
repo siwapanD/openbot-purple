@@ -1,4 +1,4 @@
-import { AccountUsageDetails } from "@openbot/ui/features/account/AccountUsageDetails";
+import { ResetCardList } from "@openbot/ui/features/account/AccountUsageDetails";
 import { accountUsageProviderRows } from "@openbot/ui/features/account/account-usage-view";
 import { PageRail } from "@openbot/ui/features/window/PageRail";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
@@ -31,19 +31,15 @@ function accountRows() {
   });
 }
 
+function resetCardsOf(rows: ReturnType<typeof accountRows>) {
+  const cards = rows[0]?.routerAccount?.resetCards;
+  if (!cards) throw new Error("Missing reset cards");
+  return cards;
+}
+
 it("opens and closes reset card details when the quota windows are unavailable", async () => {
   const rows = accountRows();
-  render(() => (
-    <AccountUsageDetails
-      rows={rows}
-      loading={false}
-      error={null}
-      refreshActive={false}
-      refreshDisabled={false}
-      onRefresh={vi.fn()}
-      title="Quota"
-    />
-  ));
+  render(() => <ResetCardList cards={resetCardsOf(rows)} now={Date.now()} />);
 
   const button = await screen.findByRole("button", { name: /^Reset cards\s*2$/u });
   expect(button).toHaveAttribute("aria-expanded", "false");
@@ -104,17 +100,7 @@ it.each([
   if (!resetCards) throw new Error("Missing reset cards");
   resetCards.available = available;
   resetCards.cards = cards;
-  render(() => (
-    <AccountUsageDetails
-      rows={rows}
-      loading={false}
-      error={null}
-      refreshActive={false}
-      refreshDisabled={false}
-      onRefresh={vi.fn()}
-      title="Quota"
-    />
-  ));
+  render(() => <ResetCardList cards={resetCardsOf(rows)} now={Date.now()} />);
   fireEvent.click(await screen.findByRole("button", { name: /^Reset cards/u }));
   expect(await screen.findByText(message)).toBeVisible();
   expect(screen.queryByText(/Ask your agent to use a card/u)).not.toBeInTheDocument();
@@ -127,17 +113,7 @@ it("shows the recommended account and sorts dated cards before unknown expiry", 
   resetCards.recommended = true;
   resetCards.available = 3;
   resetCards.cards.push({ grantedAt: null, expiresAt: 2_000_000_000 });
-  render(() => (
-    <AccountUsageDetails
-      rows={rows}
-      loading={false}
-      error={null}
-      refreshActive={false}
-      refreshDisabled={false}
-      onRefresh={vi.fn()}
-      title="Quota"
-    />
-  ));
+  render(() => <ResetCardList cards={resetCardsOf(rows)} now={Date.now()} />);
   fireEvent.click(await screen.findByRole("button", { name: /^Reset cards\s*3$/u }));
   expect(await screen.findByText(/Reset recommended/u)).toBeVisible();
   const entries = await screen.findAllByText(/^(Expires |Expiry not reported$)/u);

@@ -22,6 +22,7 @@ export const messages = {
     "Si sales de Friday, los agentes se detienen. Déjalo abierto para que terminen. Para ver la ventana de nuevo, abre Friday.",
   "menu.closeKeepRunning": "Seguir",
   "menu.trayOpen": "Abrir Friday",
+  "menu.trayToggle": "Mostrar u ocultar Friday",
   "menu.trayQuit": "Salir de Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Uso del equipo",

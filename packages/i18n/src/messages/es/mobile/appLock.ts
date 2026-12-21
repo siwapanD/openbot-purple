@@ -57,7 +57,6 @@ export const messages = {
   "mobile.appLock.lock.signOutTitle": "¿Cerrar sesión en Friday?",
   "mobile.appLock.lock.signOutBody":
     "Esto quita el bloqueo de la app y cierra tu sesión en este teléfono. Vuelve a conectarte escaneando un nuevo código desde Friday en tu equipo.",
-  "mobile.appLock.lock.signedOut": "Demasiados PIN incorrectos. Friday cerró tu sesión en este teléfono.",
   "mobile.appLock.lock.delete": "Borrar dígito",
   "mobile.appLock.lock.progress": {
     one: "{count} de 4 dígitos introducidos",

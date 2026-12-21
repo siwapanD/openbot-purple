@@ -12,6 +12,8 @@ export const messages = {
   "error.connector.githubOffline":
     "Friday kan GitHub niet bereiken. Controleer de internetverbinding en de DNS-instellingen van de computer of server waarop Friday draait en probeer het opnieuw.",
   "error.connector.githubExpired": "De verbinding met GitHub is verlopen. Verbind GitHub opnieuw.",
+  "error.connector.githubTooManyAccounts":
+    "Friday kan maximaal {limit} GitHub-accounts verbinden. Verwijder eerst een account.",
   "error.connector.githubFileUnreadable": "Het verbindingsbestand van GitHub is onleesbaar.",
   "error.connector.githubFileTooLarge": "Het verbindingsbestand van GitHub is te groot.",
   "error.connector.nearSignIn": "Log in bij Friday om de cryptowallet te gebruiken.",

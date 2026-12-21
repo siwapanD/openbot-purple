@@ -2,9 +2,11 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/startup";
 
 export const messages = {
-  "startup.failedTitle": "Friday non è riuscito ad avviarsi",
+  "startup.failedTitle": "Non è stato possibile avviare Friday",
   "startup.failedBody":
-    "{message}\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti. Consulta la guida alla risoluzione dei problemi per i passaggi di ripristino.",
+    "{message}\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti. Per i passaggi di ripristino, consulta la guida alla risoluzione dei problemi.",
+  "startup.damagedDataBody":
+    "I dati di Friday su questo computer sono danneggiati e Friday non riesce ad aprirli. I tuoi dati locali non sono stati reimpostati né sovrascritti.\n\nNon eliminare la cartella dati di Friday. Fanne una copia prima di riprovare. Se Friday non si apre dopo alcuni tentativi, mostra una finestra di ripristino. Lì puoi esportare la diagnostica e inviare il file con la tua segnalazione.",
   "startup.archiveChangedTitle": "I file di Friday sono stati modificati",
   "startup.archiveChangedBody":
     "Un altro programma ha modificato il file app.asar di Friday. Friday ora funziona, ma non si aprirà più dopo la chiusura.\n\nPer ripararlo, installa di nuovo Friday. I tuoi dati locali restano.",
@@ -24,6 +26,11 @@ export const messages = {
   "startup.newerDataLoopBody":
     "Una versione più recente di Friday ha salvato i tuoi dati e questa versione ({version}) non può aprirli. Friday {loopVersion} si è fermato prima di aprirsi più volte di seguito, quindi non viene installato di nuovo.\n\nInstalla una versione più recente di {loopVersion} quando sarà disponibile. Per ricevere aiuto, apri la guida.\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti.",
   "startup.newerDataReleases": "Mostra versioni",
+  "startup.windowBlockedTitle": "Friday non è riuscito ad aprire la sua finestra",
+  "startup.windowBlockedBody":
+    "Probabilmente un software di sicurezza su questo computer ha fermato la finestra di Friday. Installa l’ultima versione di Friday, poi avvialo di nuovo. Se Friday ancora non si apre, aggiungi Friday.exe come applicazione attendibile nel tuo software di sicurezza. Il Controllo intelligente delle app di Sicurezza di Windows non ha un’impostazione per questo.\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti.",
+  "startup.windowBlockedUpdatingBody":
+    "Probabilmente un software di sicurezza su questo computer ha fermato la finestra di Friday. Friday installa l’ultima versione e poi si riapre.\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti.",
   "startup.recoveryWindowTitle": "Ripristino di Friday",
   "startup.recoveryTitle": "Friday non si è aperto",
   "startup.recoveryBody": {
@@ -35,6 +42,8 @@ export const messages = {
     "Riprova, oppure installa l’ultima versione che si è aperta. Per ricevere aiuto, esporta la diagnostica e invia il file con la tua segnalazione.",
   "startup.recoveryHintLatest":
     "Friday non ha trovato una versione precedente che possa aprire i tuoi dati. Riprova, oppure installa l’ultima versione. Per ricevere aiuto, esporta la diagnostica e invia il file con la tua segnalazione.",
+  "startup.recoveryHintDamagedData":
+    "I dati di Friday su questo computer sono danneggiati. Anche un’altra versione di Friday non riesce ad aprirli. Non eliminare la cartella dati: aprila e fanne una copia. Poi esporta la diagnostica e invia il file con la tua segnalazione.",
   "startup.recoveryRetry": "Riprova",
   "startup.recoveryPreviousVersion": "Scarica versione precedente",
   "startup.recoveryLatestVersion": "Scarica ultima versione",

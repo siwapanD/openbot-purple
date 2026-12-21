@@ -1,3 +1,4 @@
+import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
 import {
   type AccountUsage,
   type AccountUsageLimit,
@@ -24,6 +25,7 @@ function authFailureCode(value: string | undefined): string {
     case "email_delivery_failed":
     case "email_delivery_not_configured":
     case "email_delivery_rate_limited":
+    case "email_undeliverable":
     case "email_sign_in_failed":
     case "email_sign_in_start_failed":
     case "invalid_email":
@@ -118,6 +120,10 @@ const Auth = createSimpleContext({
       applyCentralAuthState(await accountPort().auth.openCompanySignIn());
     }
 
+    function openHumanCheck(): Promise<boolean> {
+      return accountPort().auth.openHumanCheck();
+    }
+
     async function retryCentralAccount(): Promise<void> {
       applyCentralAuthState({ status: "loading" });
       applyCentralAuthState(await accountPort().auth.retry());
@@ -166,6 +172,14 @@ const Auth = createSimpleContext({
 
     async function updateAccountName(name: string): Promise<void> {
       applyCentralAuthState(await accountPort().auth.updateName(name));
+    }
+
+    async function setFollowUpPreferences(preferences: FollowUpPreferences) {
+      const next = await accountPort().auth.updateFollowUpPreferences(preferences);
+      if (next.status !== "signed_in" || !next.user.followUpPreferences || next.user.id !== signedInAccount()?.id)
+        throw new Error(currentText().t("error.agent.followUpsChange"));
+      applyCentralAuthState(next);
+      return next.user.followUpPreferences;
     }
 
     async function setChatColor(color: AvatarColor | null): Promise<void> {
@@ -284,12 +298,14 @@ const Auth = createSimpleContext({
       refreshAccountUsage,
       requestEmailCode,
       openCompanySignIn,
+      openHumanCheck,
       retryCentralAccount,
       verifyEmailCode,
       logoutCentralAccount,
       updateAccountName,
       updateAccountAvatar,
       setChatColor,
+      setFollowUpPreferences,
       createMobileConnect,
       cancelMobileConnect: () => trackMobileConnect("cancelled", () => accountPort().auth.cancelMobileConnect()),
       getMobileConnectLink: () => accountPort().auth.getMobileConnectLink(),
@@ -301,6 +317,9 @@ const Auth = createSimpleContext({
       revokeMobileConnectedDevice,
       listAccountSessions: () => accountPort().auth.listAccountSessions(),
       revokeAccountSession: (sessionId: string) => accountPort().auth.revokeAccountSession(sessionId),
+      getAccountDeletion: () => accountPort().auth.getAccountDeletion(),
+      scheduleAccountDeletion: () => accountPort().auth.scheduleAccountDeletion(),
+      cancelAccountDeletion: () => accountPort().auth.cancelAccountDeletion(),
     };
   },
 });

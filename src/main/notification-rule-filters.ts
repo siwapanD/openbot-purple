@@ -1,11 +1,10 @@
 import {
-  MUTE_EXEMPT_NOTIFICATION_KINDS,
   NOTIFICATION_AWAY_SECONDS,
   NOTIFICATION_KINDS,
   type NotificationDevice,
   type NotificationRules,
 } from "@openbot/contracts/ipc";
-import { notificationAllowed } from "@openbot/team-client/notification-rules";
+import { notificationAllowed, otherMembersAgentMuted } from "@openbot/team-client/notification-rules";
 
 export const LONGEST_AWAY_MS = Math.max(...NOTIFICATION_AWAY_SECONDS) * 1_000;
 
@@ -18,19 +17,6 @@ function notificationRulesAllowAnything(
   return NOTIFICATION_KINDS.some((kind) => notificationAllowed(rules, { kind, agentId, channelId: null }, device, now));
 }
 
-export function notificationRulesAllowMutableKind(
-  rules: NotificationRules,
-  agentId: string | null,
-  device: NotificationDevice,
-  now: number,
-): boolean {
-  return NOTIFICATION_KINDS.some(
-    (kind) =>
-      !MUTE_EXEMPT_NOTIFICATION_KINDS.includes(kind) &&
-      notificationAllowed(rules, { kind, agentId, channelId: null }, device, now),
-  );
-}
-
 export function notificationRulesQuietAgents(
   rules: NotificationRules,
   agentIds: Iterable<string>,
@@ -39,7 +25,8 @@ export function notificationRulesQuietAgents(
 ): Set<string> {
   const quiet = new Set<string>();
   for (const agentId of agentIds) {
-    if (!notificationRulesAllowAnything(rules, agentId, device, now)) quiet.add(agentId);
+    if (otherMembersAgentMuted(rules, agentId) || !notificationRulesAllowAnything(rules, agentId, device, now))
+      quiet.add(agentId);
   }
   return quiet;
 }

@@ -144,14 +144,14 @@ export function collectProviderUsage(
     });
     return;
   }
-  if (session.provider === "acp") {
+  if (session.provider === "acp" || session.provider === "mistral") {
     usage.record({
       agentId: agent.id,
       sessionId: session.id,
       turnId,
       provider: session.provider,
       model,
-      counterId: `${session.id}:acp:${getString(params, "promptId") ?? turnId}`,
+      counterId: `${session.id}:${session.provider}:${getString(params, "promptId") ?? turnId}`,
       costCounterId: `${session.id}:grok`,
       baseline: false,
       tokens: acpTokens(value),
@@ -192,7 +192,14 @@ export function workflowUsageObserver(
 }
 
 export function sideSessionUsageObserver(
-  kind: "memory-review" | "finish-check" | "web-search" | "voice-summary" | "topic-check" | "thread-title",
+  kind:
+    | "memory-review"
+    | "follow-up"
+    | "finish-check"
+    | "web-search"
+    | "voice-summary"
+    | "topic-check"
+    | "thread-title",
   usage: AgentUsage,
   agentId: string,
   provider: ProviderSession["provider"],
