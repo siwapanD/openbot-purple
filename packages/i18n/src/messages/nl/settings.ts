@@ -23,6 +23,27 @@ export const messages = {
   "settings.codeFont.title": "Lettertype voor code",
   "settings.codeFont.description": "Het lettertype van code, terminals en bestandspaden.",
   "settings.codeFont.default": "Standaard",
+  "settings.textWeight.title": "Tekstdikte",
+  "settings.textWeight.description": "Hoe dik de letters van de tekst zijn.",
+  "settings.textWeight.light": "Licht",
+  "settings.textWeight.regular": "Normaal",
+  "settings.textWeight.medium": "Medium",
+  "settings.letterSpacing.title": "Letterafstand",
+  "settings.letterSpacing.description": "De ruimte tussen de letters van de tekst.",
+  "settings.letterSpacing.tight": "Smal",
+  "settings.letterSpacing.regular": "Normaal",
+  "settings.letterSpacing.wide": "Breed",
+  "settings.chatTextSize.title": "Tekstgrootte in chats",
+  "settings.chatTextSize.description": "De grootte van de berichttekst in chats.",
+  "settings.chatTextSize.small": "Klein",
+  "settings.chatTextSize.regular": "Normaal",
+  "settings.chatTextSize.large": "Groot",
+  "settings.chatTextSize.larger": "Groter",
+  "settings.chatLineSpacing.title": "Regelafstand in chats",
+  "settings.chatLineSpacing.description": "De ruimte tussen de regels van chatberichten.",
+  "settings.chatLineSpacing.compact": "Compact",
+  "settings.chatLineSpacing.regular": "Normaal",
+  "settings.chatLineSpacing.relaxed": "Ruim",
   "settings.motion.title": "Beweging",
   "settings.backgroundBlur.title": "Achtergrondvervaging",
   "settings.backgroundBlur.description":
@@ -30,6 +51,9 @@ export const messages = {
   "settings.movingFaces.title": "Bewegende agentgezichten",
   "settings.movingFaces.description":
     "Agentgezichten knipperen en bewegen. Staan eerst stil op een computer zonder GPU.",
+  "settings.iconAnimations.title": "Pictogramanimaties",
+  "settings.iconAnimations.description":
+    "Pictogrammen springen op als je de aanwijzer over een bedieningselement beweegt.",
   "settings.startupAnimation.title": "Startanimatie",
   "settings.startupAnimation.description": "Toon de agentanimatie terwijl Friday opent.",
   "settings.logoColor.title": "Logokleur",
@@ -98,7 +122,10 @@ export const messages = {
   "settings.keepRunning.title": "Laat Friday op de achtergrond draaien",
   "settings.keepRunning.description": "Laat actieve taken doorlopen nadat je het venster sluit.",
   "settings.menuBar.title": "Friday in de menubalk tonen",
-  "settings.menuBar.description": "Open of stop Friday via een symbool in de menubalk.",
+  "settings.menuBar.description": "Stel een vraag over het scherm of open Friday via de menubalk.",
+  "settings.showInDock.title": "Friday in het Dock tonen",
+  "settings.showInDock.description":
+    "Als dit uit staat, zie je het Dock-symbool alleen zolang er een Friday-venster open is.",
   "settings.keepAwake.title": "Houd deze computer wakker",
   "settings.keepAwake.description":
     "Routines starten op tijd zolang de computer op netstroom is aangesloten. Het scherm kan nog steeds uitgaan.",
@@ -228,6 +255,10 @@ export const messages = {
     "Zet elk soort melding aan dat je wilt. Dit is de standaard voor alle servers, agents en kanalen.",
   "settings.notificationRules.groupNeedsMe": "Als een agent mij nodig heeft",
   "settings.notificationRules.groupUpdates": "Updates",
+  "settings.notificationRules.groupAgents": "Agents",
+  "settings.notificationRules.onlyMyAgents": "Alleen mijn agents",
+  "settings.notificationRules.onlyMyAgentsDetail":
+    "Demp de agents die een rol alleen aan andere leden geeft. Dit dempt ook hun vragen en goedkeuringen.",
   "settings.notificationRules.kindInput": "Vragen",
   "settings.notificationRules.kindInputDetail": "Een agent vraagt je iets en wacht.",
   "settings.notificationRules.kindApproval": "Goedkeuringen",
@@ -405,6 +436,13 @@ export const messages = {
     "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van Friday, met de websites die jij en je agents bezoeken, het gebruik van tools en een dagelijks overzicht van je installatie. Uit: alleen basisgebruik, zoals beurten en aantallen tokens, gaat met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd.",
   "settings.analytics.webDescription":
     "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van Friday. Uit: dezelfde metadata gaat alleen met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd. Deze instelling geldt voor deze browser.",
+  "settings.telemetryOff.title": "Alle telemetrie uitzetten",
+  "settings.telemetryOff.description":
+    "Deze app en de server op deze computer sturen geen gebruiksgegevens en geen foutrapporten. Friday verwijdert de willekeurige installatie-ID.",
+  "settings.telemetryOff.confirmTitle": "Alle telemetrie uitzetten?",
+  "settings.telemetryOff.confirmDescription":
+    "Friday stuurt geen gebruiksgegevens en foutrapporten meer van deze app en van de server op deze computer. Als er iets misgaat, zien we het niet en lossen we het minder snel op.",
+  "settings.telemetryOff.confirm": "Uitzetten",
   "settings.tab.general.title": "Algemeen",
   "settings.tab.general.description": "Bepaal hoe chats werken en wat Friday deelt.",
   "settings.tab.agents.title": "Agents",
@@ -609,6 +647,52 @@ export const messages = {
   "settings.profile.account.title": "Account",
   "settings.profile.email.title": "E-mail",
   "settings.profile.email.description": "Gebruikt om in te loggen bij Friday.",
+  "settings.profile.deletion.title": "Account verwijderen",
+  "settings.profile.deletion.description":
+    "Friday verwijdert je account {days} dagen nadat je bevestigt. Tot die tijd kun je het annuleren.",
+  "settings.profile.deletion.paidPlans": {
+    one: "Je betaalt voor {count} abonnement. Zeg het op in Facturering en wacht tot de betaalde periode afloopt.",
+    other: "Je betaalt voor {count} abonnementen. Zeg ze op in Facturering en wacht tot hun betaalde periode afloopt.",
+  },
+  "settings.profile.deletion.sharedServers": {
+    one: "Je bent eigenaar van {count} server die andere mensen gebruiken. Verwijder de andere mensen of draag de server over aan een nieuwe eigenaar.",
+    other:
+      "Je bent eigenaar van {count} servers die andere mensen gebruiken. Verwijder de andere mensen of draag de servers over aan nieuwe eigenaren.",
+  },
+  "settings.profile.deletion.openBilling": "Facturering openen",
+  "settings.profile.deletion.action": "Account verwijderen",
+  "settings.profile.deletion.scheduledTitle": "Verwijdering gepland",
+  "settings.profile.deletion.daysLeft": { one: "Over {count} dag", other: "Over {count} dagen" },
+  "settings.profile.deletion.scheduledDescription": "Friday verwijdert je account op {date}.",
+  "settings.profile.deletion.scheduledBlocked":
+    "Als je op die datum nog voor een abonnement betaalt of eigenaar bent van een server die andere mensen gebruiken, annuleert Friday de verwijdering.",
+  "settings.profile.deletion.cancel": "Verwijdering annuleren",
+  "settings.profile.deletion.cancelled": "De verwijdering van je account is geannuleerd. Je account blijft bestaan.",
+  "settings.profile.deletion.loadFailed": "Kan de status van de accountverwijdering niet laden.",
+  "settings.profile.deletion.scheduleFailed": "Kan de accountverwijdering niet plannen. Probeer het opnieuw.",
+  "settings.profile.deletion.scheduleBlocked":
+    "Je kunt het account nu niet verwijderen. Je betaalt voor een abonnement of bent eigenaar van een server die andere mensen gebruiken.",
+  "settings.profile.deletion.cancelFailed": "Kan de accountverwijdering niet annuleren. Probeer het opnieuw.",
+  "settings.profile.deletion.dialog.title": "Je account verwijderen?",
+  "settings.profile.deletion.dialog.description":
+    "Friday verwijdert je account {days} dagen nadat je bevestigt. Tot die tijd kun je het annuleren.",
+  "settings.profile.deletion.dialog.timeline": "Wat er gebeurt",
+  "settings.profile.deletion.dialog.today": "Vandaag",
+  "settings.profile.deletion.dialog.todayDetail":
+    "De verwijdering wordt gepland. Je blijft ingelogd en je kunt het annuleren in Instellingen.",
+  "settings.profile.deletion.dialog.endDetail":
+    "Friday verwijdert het account. Na deze datum kun je het niet terugkrijgen.",
+  "settings.profile.deletion.dialog.deleted": "Verwijderd",
+  "settings.profile.deletion.dialog.deletedProfile": "Je profiel, naam en foto",
+  "settings.profile.deletion.dialog.deletedSessions": "Je aanmeldingen op alle computers en telefoons",
+  "settings.profile.deletion.dialog.deletedServers":
+    "De verbinding van je servers met Friday, je lidmaatschappen en je openstaande uitnodigingen",
+  "settings.profile.deletion.dialog.kept": "Behouden",
+  "settings.profile.deletion.dialog.keptLocal":
+    "Agents, chats en bestanden op je computers en servers. Ze hebben die nooit verlaten.",
+  "settings.profile.deletion.dialog.keptInvoices": "Facturen, omdat de wet dat vereist.",
+  "settings.profile.deletion.dialog.hold": "Ingedrukt houden om account te verwijderen",
+  "settings.profile.deletion.dialog.holdHint": "Houd de knop 2 seconden ingedrukt.",
   "settings.profile.sessions.title": "Accountsessies",
   "settings.profile.sessions.description":
     "Sessies blijven ingelogd tot je uitlogt of ze verbreekt. Verbreken beëindigt ook de actieve externe verbindingen van dit account.",
@@ -620,6 +704,8 @@ export const messages = {
   "settings.profile.sessions.kind.hostedServer": "Gehoste server",
   "settings.profile.sessions.hostedServerNote":
     "Verbreken logt de server uit. Start de server opnieuw om hem weer in te loggen.",
+  "settings.profile.sessions.hostedServerPoolNote":
+    "Deze server blijft ingelogd. Open Facturering om hem te verwijderen.",
   "settings.profile.sessions.details": "{kind} · Ingelogd {signedIn} · Laatst actief {lastActive}",
   "settings.profile.sessions.disconnectLabel": "Verbreek sessie {name} van {signedIn}",
   "settings.profile.sessions.loadFailed": "Kan accountsessies niet laden. Probeer het opnieuw.",
@@ -667,9 +753,9 @@ export const messages = {
     "Friday start opnieuw met een gedownloade update wanneer de agents inactief zijn. Leden van je servers worden kort losgekoppeld.",
   "settings.updates.idleRestart.title": "Friday opnieuw starten",
   "settings.updates.idleRestart.relaunchDescription":
-    "Friday start opnieuw wanneer geen agent werkt. Nieuwe routineruns wachten tot dan.",
+    "Friday start opnieuw op als geen enkele agent aan het werk is. Routines blijven tot dan draaien.",
   "settings.updates.idleRestart.updateDescription":
-    "Friday installeert {target} wanneer geen agent werkt. Nieuwe routineruns wachten tot dan.",
+    "Friday installeert {target} als geen enkele agent aan het werk is. Routines blijven tot dan draaien.",
   "settings.updates.idleRestart.relaunch": "Herstart bij inactiviteit",
   "settings.updates.idleRestart.update": "Installeer bij inactiviteit",
   "settings.updates.allowRemote.title": "Sta updates van serverleden toe",
@@ -789,6 +875,8 @@ export const messages = {
   "settings.voice.pause.description":
     "In een spraakgesprek verstuurt Friday je woorden als je zo lang niet spreekt. Kies een langere pauze als je langzaam spreekt of stopt om na te denken. Codex live spraak vindt het einde zelf.",
   "settings.voice.pause.seconds": "{seconds} s",
+  "settings.voice.pause.custom": "Aangepast",
+  "settings.voice.pause.range": "Voer een waarde van {min} tot {max} seconden in.",
   "settings.voice.loadFailed": "Kan de spraakmodellen niet lezen.",
   "settings.voice.saveFailed": "Kan de spraakinstelling niet opslaan. Probeer het opnieuw.",
   "settings.voice.downloadFailed": "Kan de download niet starten. Probeer het opnieuw.",
@@ -815,8 +903,15 @@ export const messages = {
     "Spraakgesprekken met elke agent gebruiken live spraak van OpenAI met je Codex-aanmelding. Je stem, je verzoeken en de antwoorden van de agent gaan naar OpenAI.",
   "settings.voice.speech.codexLive.serverDescription":
     "Spraakgesprekken met elke agent gebruiken live spraak van OpenAI met de Codex-aanmelding van de server. Je stem, je verzoeken en de antwoorden van de agent gaan naar OpenAI.",
+  "settings.voice.geminiLive.title": "Gemini live spraak",
+  "settings.voice.geminiLive.description":
+    "Spraakgesprekken met elke agent gebruiken Gemini 4 Live met je Gemini API-sleutel. Je stem, je verzoeken en de antwoorden van de agent gaan naar Google.",
+  "settings.voice.geminiLive.serverDescription":
+    "Spraakgesprekken met elke agent gebruiken Gemini 4 Live met de Gemini API-sleutel van de server. Je stem, je verzoeken en de antwoorden van de agent gaan naar Google.",
   "settings.voice.speech.speed.title": "Snelheid",
   "settings.voice.speech.voice.title": "Stem",
+  "settings.voice.speech.voice.description":
+    "Geldt vanaf je volgende spraakgesprek. Een agent met een eigen stem houdt die.",
   "settings.voice.speech.voice.female": "Vrouwenstem {number}",
   "settings.voice.speech.voice.male": "Mannenstem {number}",
   "settings.voice.speech.voice.listen": "Luisteren",
@@ -824,13 +919,13 @@ export const messages = {
   "settings.voice.speech.sample": "Hallo. Zo klinken je antwoorden.",
   "settings.voice.speech.listenFailed": "Kan het voorbeeld niet afspelen.",
   "settings.voice.live.section": "Live spraak",
-  "settings.voice.talk.section": "Spraakgesprek",
-  "settings.voice.talkKey.title": "Toets om te praten",
-  "settings.voice.talkKey.description": "Houd deze toetsen ingedrukt om te praten in een spraakgesprek.",
-  "settings.voice.talkKey.change": "Toets om te praten wijzigen",
-  "settings.voice.talkKey.recording": "Druk op de toetsen",
-  "settings.voice.talkKey.refused": "Voeg nog een toets toe",
-  "settings.voice.talkKey.reset": "Herstellen",
+  "settings.voice.talk.section": "Gesproken gesprek",
+  "settings.voice.talkKey.title": "Praattoets",
+  "settings.voice.talkKey.description": "Houd deze toetsen ingedrukt om in een spraakgesprek te praten.",
+  "settings.voice.talkKey.change": "De toets om te praten wijzigen",
+  "settings.voice.talkKey.recording": "Druk de toetsen in",
+  "settings.voice.talkKey.refused": "Voeg een extra toets toe",
+  "settings.voice.talkKey.reset": "Opnieuw instellen",
   "settings.tab.keyboard.title": "Toetsenbord",
   "settings.tab.keyboard.description": "Wijzig de sneltoetsen op dit apparaat.",
   "settings.shortcuts.section": "Sneltoetsen",
@@ -848,6 +943,7 @@ export const messages = {
   "settings.shortcuts.command.showShortcuts": "Sneltoetsen tonen",
   "settings.shortcuts.command.openSettings": "Instellingen openen",
   "settings.shortcuts.command.stopAllAgents": "Alle agents stoppen",
+  "settings.shortcuts.command.switchAgent": "Agent wisselen",
   "settings.shortcuts.command.switchServer": "Server wisselen",
   "settings.shortcuts.command.zoom": "Zoom",
   "settings.shortcuts.refused.invalid": "Voeg een speciale toets toe",
@@ -901,10 +997,13 @@ export const messages = {
     "Trager. 30 talen, ook Chinees gemengd met Engels. Herkent zelf de gesproken taal.",
   "settings.voice.model.senseVoice.description": "Snel. Chinees, Kantonees, Japans, Koreaans en Engels.",
   "settings.voice.model.zipformerThai.description": "Snel. Alleen Thai. Kleine download.",
+  "settings.voice.model.lomasubOpen.description": "Minder fouten dan Zipformer Thai. Alleen Thai. Langzamer.",
   "settings.voice.language.findsItself":
     "Dit model herkent zelf de gesproken taal. Gebruik Whisper, Cohere of ElevenLabs om een taal in te stellen.",
   "settings.voice.language.thaiOnly":
     "Zipformer Thai herkent alleen Thai. Gebruik Whisper, Cohere of ElevenLabs om een taal in te stellen.",
+  "settings.voice.language.lomasubThaiOnly":
+    "Lomasub-open herkent alleen Thai. Gebruik Whisper, Cohere of ElevenLabs om een taal in te stellen.",
   "settings.voice.languages.title": "Voorkeurstalen",
   "settings.voice.languages.description": "Modellen die deze talen goed kennen, staan bovenaan, als voorgesteld.",
   "settings.voice.languages.edit": "Voorkeurstalen bewerken",
@@ -1037,4 +1136,47 @@ export const messages = {
   "settings.profile.extensionSignIn.snoozedOff": "Verborgen tot je ze weer aanzet.",
   "settings.profile.extensionSignIn.turnOn": "Weer aanzetten",
   "settings.profile.extensionSignIn.failed": "Kan inlogverzoeken niet weer aanzetten.",
+  "settings.googleApps.title": "Google-apps",
+  "settings.googleApps.description": "Aanroepen die agents doen naar Gmail, Google Agenda en Google Drive.",
+  "settings.googleApps.loadFailed": "Kan het gebruik van Google-apps niet laden.",
+  "settings.googleApps.month.title": "Deze maand",
+  "settings.googleApps.month.description":
+    "Alle Google-apps op deze server delen {free} gratis aanroepen per maand. Daarna geldt 1 credit = {perCredit} aanroepen. Een zoekopdracht telt als {search} aanroepen.",
+  "settings.googleApps.month.calls": "Aanroepen in {month}",
+  "settings.googleApps.calls": { one: "{amount} aanroep", other: "{amount} aanroepen" },
+  "settings.googleApps.credits": { one: "{amount} credit", other: "{amount} credits" },
+  "settings.googleApps.bar.pace": "tot nu toe · ongeveer {amount} op {date}",
+  "settings.googleApps.bar.summary": "{used} tot nu toe, ongeveer {paced} op {date}",
+  "settings.googleApps.bar.need": "Ongeveer {credits} voor {month}",
+  "settings.googleApps.bar.freeEnough": "Gratis aanroepen zijn genoeg voor {month}",
+  "settings.googleApps.bar.free": "Gratis",
+  "settings.googleApps.bar.credits": "Credits",
+  "settings.googleApps.bar.expected": "Verwacht",
+  "settings.googleApps.bar.overLimit": "Boven limiet",
+  "settings.googleApps.bar.noCredits": "Geen credits",
+  "settings.googleApps.bar.limit": "Limiet",
+  "settings.googleApps.bar.of": "{used} van {total}",
+  "settings.googleApps.bar.setLimit": "Limiet op {amount} zetten",
+  "settings.googleApps.balance.title": "Servercredits",
+  "settings.googleApps.balance.empty": "Geen credits meer. Aanroepen naar Google-apps zijn gestopt.",
+  "settings.googleApps.balance.enough": "Genoeg voor {month} in dit tempo.",
+  "settings.googleApps.balance.runsOut": "Op rond {date} in dit tempo.",
+  "settings.googleApps.limit.title": "Maandelijkse creditlimiet",
+  "settings.googleApps.limit.description":
+    "Als de server de limiet bereikt, stoppen aanroepen naar Google-apps tot {date}.",
+  "settings.googleApps.limit.value": "Limiet",
+  "settings.googleApps.limit.valueDescription":
+    "1 credit = {perCredit} aanroepen, dus {credits} = {calls} na de gratis aanroepen.",
+  "settings.googleApps.limit.unit": "credits per maand",
+  "settings.googleApps.stopped.limitTitle": "Google-apps gestopt voor deze maand",
+  "settings.googleApps.stopped.limit":
+    "De server heeft zijn limiet van {credits} bereikt. Verhoog de limiet of wacht tot {date}.",
+  "settings.googleApps.stopped.creditsTitle": "Google-apps gestopt",
+  "settings.googleApps.stopped.credits":
+    "De server heeft geen credits meer. Koop credits of wacht tot {date} voor nieuwe gratis aanroepen.",
+  "settings.googleApps.apps.title": "Per app",
+  "settings.googleApps.apps.description": "Alle Google-accounts en leden op deze server.",
+  "settings.googleApps.apps.bar": "{app}: {calls} in {month}",
+  "settings.googleApps.tierNotice":
+    "Google wijzigt op {date} zijn beleid voor deze apps. Vanaf die datum kunnen de gratis aanroepen en de prijzen veranderen.",
 } as const satisfies PartialTranslation<typeof source>;

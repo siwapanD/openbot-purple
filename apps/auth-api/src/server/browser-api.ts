@@ -28,9 +28,11 @@ import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/cont
 import { sourceText } from "@openbot/i18n/source";
 import { Cause, Effect } from "effect";
 import { type AccountAttribution, requestFirstTouch } from "./account-attribution";
+import type { AccountDeletion } from "./account-deletion";
 import {
   type AuthService,
   AuthServiceError,
+  analyticsRegionDefault,
   isStrictAccountWrite,
   ownAccountReadsFor,
   readAnalyticsAnswer,
@@ -70,8 +72,13 @@ export interface BrowserApiServices {
     | "verifyEmailCode"
     | "authenticate"
     | "enforceTeamInviteRateLimit"
+    | "admitInviteRecipient"
+    | "releaseInviteRecipient"
     | "updateAnalytics"
+    | "readAnalytics"
+    | "recordAnalyticsRegion"
     | "updateChatColor"
+    | "updateFollowUpPreferences"
     | "updateName"
     | "updateAvatar"
     | "listAccountSessions"
@@ -132,6 +139,7 @@ export interface BrowserApiServices {
     | "referralCredit"
   > | null;
   referrals: () => Pick<Referrals, "page">;
+  accountDeletion: () => AccountDeletion;
   avatarBucket: () => R2Bucket;
   hostedSites: () => Pick<HostedSiteService, "list" | "delete">;
   sourceIp: (request: Request) => string;
@@ -194,6 +202,11 @@ export function browserSessionToken(request: Request): string | null {
 
 const METHODS: ReadonlySet<string> = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
 const AVATAR_PATH = "v1/me/avatar";
+const ACCOUNT_DELETION_ACTIONS: Partial<Record<string, "status" | "schedule" | "cancel">> = {
+  GET: "status",
+  POST: "schedule",
+  DELETE: "cancel",
+};
 
 function browserWriteContentTypeAllowed(request: Request, path: string): boolean {
   const contentType = request.headers.get("Content-Type")?.toLowerCase() ?? "";
@@ -496,12 +509,21 @@ const handleAccount = Effect.fn("BrowserApi.handleAccount")(function* (
       return yield* new AuthServiceError(400, "invalid_profile_name", "Enter a valid display name.");
     return json(yield* services.auth.updateName(token, body.name));
   }
+  if (path === "v1/me/analytics" && request.method === "GET") {
+    return json(yield* services.auth.readAnalytics(token));
+  }
+  if (path === "v1/me/analytics" && request.method === "POST") {
+    const body = yield* readJsonObject(request);
+    return json(yield* services.auth.recordAnalyticsRegion(token, analyticsRegionDefault(request, body)));
+  }
   if (path === "v1/me/analytics" && request.method === "PUT") {
     const answer = readAnalyticsAnswer(yield* readJsonObject(request));
     if (!answer)
       return yield* new AuthServiceError(400, "invalid_analytics_preference", "The analytics setting is not valid.");
     return json(yield* services.auth.updateAnalytics(token, answer));
   }
+  if (path === "v1/me/follow-ups" && request.method === "PUT")
+    return json(yield* services.auth.updateFollowUpPreferences(user, yield* readJsonObject(request)));
   if (path === "v1/me/chat-color" && request.method === "PUT") {
     const chatColor = readChatColor(yield* readJsonObject(request));
     if (chatColor === undefined)
@@ -518,6 +540,10 @@ const handleAccount = Effect.fn("BrowserApi.handleAccount")(function* (
     return json(yield* removeAccountAvatar(services.auth, services.avatarBucket(), token, user));
   if (path === "v1/me/sessions" && request.method === "GET")
     return json({ sessions: yield* services.auth.listAccountSessions(token) });
+  if (path === "v1/me/deletion") {
+    const action = ACCOUNT_DELETION_ACTIONS[request.method];
+    if (action) return json(yield* services.accountDeletion()[action](user.id));
+  }
   if (path === "v2/server-claims" && request.method === "POST")
     return json(yield* services.auth.createServerClaimForUser(user.id));
   if (path.startsWith("v1/me/billing") || path.startsWith("v1/me/license"))
@@ -674,6 +700,7 @@ const handleHosting = Effect.fn("BrowserApi.handleHosting")(function* (
           interval: body.interval,
           currency: body.currency,
           entryPoint: body.entryPoint,
+          configuration: body.configuration,
           license: body.license,
           earlyStart: body.earlyStart,
         },

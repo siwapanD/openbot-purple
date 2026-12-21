@@ -44,6 +44,8 @@ export interface PlanLimitListedWindow extends PlanLimitWindow {
   group: PlanLimitGroup | null;
 }
 
+export type PlanLimitUnavailable = "readFailed" | "noReading";
+
 export interface PlanLimitRow {
   provider: AgentProviderId;
   accountId: string | null;
@@ -52,6 +54,7 @@ export interface PlanLimitRow {
   listedWindows: readonly PlanLimitListedWindow[];
   remainingPercent: number;
   tone: PlanLimitTone;
+  unavailable: PlanLimitUnavailable | null;
 }
 
 export interface PlanLimits {
@@ -135,6 +138,11 @@ function limitWindows(limit: AccountUsageLimit): PlanLimitWindow[] {
   return pools.flatMap(([window, pool]) => (window ? [planLimitWindow(window, pool)] : []));
 }
 
+function unavailableReading(limit: AccountUsageLimit): PlanLimitUnavailable | null {
+  if (limit.readFailed === true) return "readFailed";
+  return limit.accountId === undefined ? null : "noReading";
+}
+
 export function planLimitRows(usage: AccountUsage | null | undefined): PlanLimitRow[] {
   const rows: PlanLimitRow[] = [];
   for (const limit of usage?.limits ?? []) {
@@ -150,8 +158,11 @@ export function planLimitRows(usage: AccountUsage | null | undefined): PlanLimit
       );
     });
     const hasReading = windows.length > 0 || groupWindows.length > 0;
-    if (!hasReading && !limit.routerAccount?.resetCards) continue;
-    const remainingPercent = hasReading ? Math.min(100, ...windows.map((window) => window.remainingPercent)) : 0;
+    const hasResetCards = Boolean(limit.routerAccount?.resetCards);
+    const unavailable = hasReading || hasResetCards ? null : unavailableReading(limit);
+    if (!hasReading && !hasResetCards && unavailable === null) continue;
+    const remainingPercent =
+      hasReading || unavailable !== null ? Math.min(100, ...windows.map((window) => window.remainingPercent)) : 0;
     rows.push({
       provider: limit.id,
       accountId: limit.accountId ?? null,
@@ -160,6 +171,7 @@ export function planLimitRows(usage: AccountUsage | null | undefined): PlanLimit
       listedWindows: groupWindows.length > 0 ? groupWindows : windows.map((window) => ({ ...window, group: null })),
       remainingPercent,
       tone: usageTone(remainingPercent),
+      unavailable,
     });
   }
   return rows.sort(

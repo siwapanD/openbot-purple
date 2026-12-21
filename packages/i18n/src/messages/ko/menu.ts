@@ -22,6 +22,7 @@ export const messages = {
     "Friday을 종료하면 에이전트가 멈춰요. 작업이 끝나도록 계속 실행해 두세요. 창을 다시 보려면 Friday을 여세요.",
   "menu.closeKeepRunning": "계속 실행",
   "menu.trayOpen": "Friday 열기",
+  "menu.trayToggle": "Friday 표시 또는 숨기기",
   "menu.trayQuit": "Friday 종료",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "컴퓨터 제어",

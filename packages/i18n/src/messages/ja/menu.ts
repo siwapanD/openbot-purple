@@ -22,6 +22,7 @@ export const messages = {
     "Friday を終了すると、エージェントは止まります。終わるまで Friday を実行したままにしてください。ウィンドウをもう一度表示するには、Friday を開きます。",
   "menu.closeKeepRunning": "実行を続ける",
   "menu.trayOpen": "Friday を開く",
+  "menu.trayToggle": "Fridayの表示を切り替える",
   "menu.trayQuit": "Friday を終了",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Computer Use",

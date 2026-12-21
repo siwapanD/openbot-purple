@@ -2,6 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/status/agent";
 
 export const messages = {
+  "status.agent.followUpsFailedTitle": "แก้การตรวจสอบของ {pull}",
+  "status.agent.followUpsFailedReason": "การตรวจสอบ GitHub สำหรับคอมมิตล่าสุดล้มเหลว",
   "status.agent.mcpSignInPage": "{name} ขอให้คุณลงชื่อเข้าใช้ที่ `{address}` [ลงชื่อเข้าใช้]({url}) แล้วเลือก “ดำเนินการต่อ”",
   "status.agent.mcpSignInPageDoneDetail": "เอเจนต์จะลองส่งคำขออีกครั้ง",
   "status.agent.mcpSignInPageDecline": "ไม่ลงชื่อเข้าใช้",
@@ -22,6 +24,7 @@ export const messages = {
   "status.agent.instructionsChanged": "อัปเดตคำสั่งของตัวเองแล้ว",
   "status.agent.modelSwitchedForLimit": "ถึงขีดจำกัดการใช้งานแล้ว สลับไปใช้ {model}",
   "status.agent.modelReturnedAfterLimit": "ขีดจำกัดการใช้งานสิ้นสุดแล้ว สลับกลับไปใช้ {model}",
+  "status.agent.modelTriedAfterLimit": "สลับกลับไปใช้ {model} เพื่อลองอีกครั้ง ผู้ให้บริการไม่ได้แสดงว่าขีดจำกัดการใช้งานสิ้นสุดแล้วหรือไม่",
   "status.agent.routineSkippedRunOpen": "ข้าม: การรันครั้งก่อนยังไม่เสร็จ",
   "status.agent.routineSkippedUsageLimit": "ข้าม: ถึงขีดจำกัดการใช้งานแล้ว",
   "status.agent.modelSwitchedForError": "ผู้ให้บริการเกิดข้อผิดพลาด สลับไปใช้ {model}",
@@ -123,6 +126,7 @@ export const messages = {
   "status.agent.skillUsing": "กำลังใช้สกิล {name}…",
   "status.agent.backdropSetting": "กำลังเปลี่ยนพื้นหลัง…",
   "status.agent.dashboardUpdating": "กำลังอัปเดตแดชบอร์ด…",
+  "status.agent.widgetUpdating": "กำลังอัปเดตวิดเจ็ตหน้าจอโฮม…",
   "status.agent.skillReading": "กำลังอ่านสกิล…",
   "status.agent.toolStepFailed": "ขั้นตอนของเครื่องมือล้มเหลว กำลังตรวจสอบผลลัพธ์และตัดสินใจว่าจะลองอะไรต่อ…",
   "status.agent.toolResultReviewing": "กำลังตรวจสอบผลลัพธ์ล่าสุดของเครื่องมือ…",
@@ -204,6 +208,8 @@ export const messages = {
   "status.agent.planContinues": "แผนยังมีขั้นตอนที่ค้างอยู่ เอเจนต์กำลังทำต่อ ({current} จาก {limit})",
   "status.agent.planStopped": "เอเจนต์หยุดโดยที่แผนยังมีขั้นตอนค้างอยู่ ส่งข้อความเพื่อทำต่อ",
   "status.agent.turnStopped": "เอเจนต์หยุดแล้ว",
+  "status.agent.restartStopped": "Friday รีสตาร์ตก่อนที่เอเจนต์จะทำเสร็จ ส่งข้อความเพื่อทำต่อ",
+  "status.agent.restartContinues": "Friday รีสตาร์ตก่อนที่เอเจนต์จะทำเสร็จ เอเจนต์กำลังทำต่อ",
   "status.agent.continuationLimitReached": "เอเจนต์หยุดก่อนที่คำขอจะเสร็จ และทำต่อเองไม่ได้อีกแล้ว ส่งข้อความเพื่อทำต่อ",
   "status.agent.compactionContinues": "การเชื่อมต่อหยุดระหว่างที่เอเจนต์บีบอัดบริบท เอเจนต์กำลังทำต่อ",
   "status.agent.providerExitContinues": "เอเจนต์หยุดก่อนตอบเสร็จ เอเจนต์กำลังทำต่อ",
@@ -220,6 +226,8 @@ export const messages = {
   "status.agent.gmailSend.textVersion": "แอปอีเมลที่แสดงเฉพาะข้อความธรรมดาจะแสดงเวอร์ชันนี้:",
   "status.agent.gmailSend.send": "ส่งอีเมล",
   "status.agent.gmailSend.cancel": "ไม่ส่ง",
+  "status.agent.gmailSend.sendAlways": "ส่งและไม่ต้องถามอีก",
+  "status.agent.gmailSend.automaticTitle": "กำลังส่งอีเมลนี้",
   "status.agent.importedChatTitle": "แชทที่นำเข้า",
   "status.agent.takeoverLateCompleted": "ฉันควบคุมเบราว์เซอร์แทนในแท็บ {tabId} เสร็จแล้ว ถ่ายสแนปช็อตใหม่แล้วทำต่อ",
   "status.agent.takeoverLateCancelled": "ฉันยกเลิกการควบคุมเบราว์เซอร์แทนในแท็บ {tabId} แล้ว อย่าลองอีกจนกว่าฉันจะขอ",

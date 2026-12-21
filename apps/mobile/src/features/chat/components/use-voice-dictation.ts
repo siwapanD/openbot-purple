@@ -396,7 +396,11 @@ function useSystemDictation({
   return { available, capture: false, liveText: true, phase, level, start, finish, cancel };
 }
 
-function useActiveRecognition(): "system" | ModelRecognition {
+export function takesDictationLanguage(engine: "system" | ModelRecognition): boolean {
+  return engine === "system" || engine === "elevenlabs" || engine === "groq" || engine === "voice-server";
+}
+
+export function useActiveRecognition(): "system" | ModelRecognition {
   const recognition = useVoiceSettings((state) => state.recognition);
   const hasKey = useVoiceSettings((state) => state.hasElevenLabsKey);
   const parakeetReady = useParakeetModel((state) => state.phase === "ready");
@@ -405,6 +409,7 @@ function useActiveRecognition(): "system" | ModelRecognition {
   const whisperReady = useWhisperModel((state) => state.phase === "ready");
   const ultraReady = useLocalModelReady("parakeet-ultra");
   const thaiReady = useLocalModelReady("zipformer-thai");
+  const lomasubReady = useLocalModelReady("lomasub-open");
   const senseVoiceReady = useLocalModelReady("sense-voice");
   const serverDictates = useVoiceServer((state) => state.server?.routes.dictation === true);
   const hasGroqKey = useVoiceSettings((state) => state.hasGroqKey);
@@ -416,6 +421,7 @@ function useActiveRecognition(): "system" | ModelRecognition {
     "whisper-turbo": whisperReady,
     "parakeet-ultra": ultraReady,
     "zipformer-thai": thaiReady,
+    "lomasub-open": lomasubReady,
     "sense-voice": senseVoiceReady,
   };
   if (isLocalRecognition(recognition) && ready[recognition] && localRecognitionSupported(recognition))

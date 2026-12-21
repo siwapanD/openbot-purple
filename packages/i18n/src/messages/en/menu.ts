@@ -21,6 +21,7 @@ export const messages = defineMessages("menu", {
     "If you quit Friday, the agents stop. Keep it running to let them finish. To show the window again, open Friday.",
   "menu.closeKeepRunning": "Keep Running",
   "menu.trayOpen": "Open Friday",
+  "menu.trayToggle": "Toggle Friday",
   "menu.trayQuit": "Quit Friday",
   "menu.trayTooltip": "Friday",
   "menu.trayComputerUse": "Computer Use",

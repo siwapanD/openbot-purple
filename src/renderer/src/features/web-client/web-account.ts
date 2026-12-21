@@ -1,3 +1,4 @@
+import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@openbot/contracts/account-deletion";
 import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
@@ -8,24 +9,30 @@ import {
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
 } from "@openbot/contracts/extension-sign-in";
+import { type FollowUpPreferences, isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
 import type { AccountSession, AvatarColor, AvatarImageInput } from "@openbot/contracts/ipc";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import type { AccountDeletionCalls } from "@openbot/ui/features/settings/AccountDeletionRow";
 import { currentText } from "@openbot/ui/text";
 
 export interface WebAccountCalls {
   updateName: (name: string) => Promise<void>;
   updateAnalytics: (enabled: boolean, ageMs: number) => Promise<boolean | null>;
+  recordAnalyticsRegion: () => Promise<void>;
   updateAvatar: (image: AvatarImageInput | null) => Promise<void>;
   setChatColor: (color: AvatarColor | null) => Promise<void>;
+  setFollowUpPreferences: (preferences: FollowUpPreferences) => Promise<FollowUpPreferences>;
   listSessions: () => Promise<AccountSession[]>;
   revokeSession: (sessionId: string) => Promise<void>;
   listExtensionSignIns: () => Promise<ExtensionSignInRequests>;
   answerExtensionSignIn: (id: string, number: number) => Promise<ExtensionSignInAnswer>;
   denyExtensionSignIn: (id: string, snooze: ExtensionSignInSnooze | null) => Promise<ExtensionSignInDenial>;
   unsnoozeExtensionSignIn: () => Promise<void>;
+  accountDeletion: AccountDeletionCalls;
 }
 
 const REQUEST_TIMEOUT_MS = 15_000;
+const ACCOUNT_DELETION_PATH = "v1/me/deletion";
 
 export function createWebAccountCalls(
   accountFetch: typeof fetch,
@@ -51,8 +58,19 @@ export function createWebAccountCalls(
     }).catch(() => {
       throw new Error(errorMessage(null));
     });
+    if (response.status === 409 && path === "v1/me/follow-ups") {
+      await onAccountChanged();
+      throw new Error(currentText().t("error.agent.followUpsStale"));
+    }
     if (!response.ok) throw new Error(errorMessage(await response.json().catch(() => null)));
     return response;
+  }
+
+  async function accountDeletion(method: "GET" | "POST" | "DELETE"): Promise<AccountDeletionStatus> {
+    const response = await request(ACCOUNT_DELETION_PATH, method === "GET" ? { method } : { method, body: "{}" });
+    const status = parseAccountDeletionStatus(await response.json().catch(() => null));
+    if (!status) throw new Error(errorMessage(null));
+    return status;
   }
 
   return {
@@ -66,6 +84,12 @@ export function createWebAccountCalls(
       await onAccountChanged();
       return isDynamicRecord(user) && isBoolean(user.analyticsEnabled) ? user.analyticsEnabled : null;
     },
+    async recordAnalyticsRegion() {
+      await request("v1/me/analytics", {
+        method: "POST",
+        body: JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      });
+    },
     async updateAvatar(image) {
       await request(
         "v1/me/avatar",
@@ -74,6 +98,14 @@ export function createWebAccountCalls(
           : { method: "DELETE", body: "{}" },
       );
       await onAccountChanged();
+    },
+    async setFollowUpPreferences(preferences) {
+      const response = await request("v1/me/follow-ups", { method: "PUT", body: JSON.stringify({ preferences }) });
+      const user = await response.json().catch(() => null);
+      if (!isDynamicRecord(user) || !isFollowUpPreferences(user.followUpPreferences))
+        throw new Error(currentText().t("error.agent.followUpsChange"));
+      await onAccountChanged();
+      return user.followUpPreferences;
     },
     async setChatColor(color) {
       await request("v1/me/chat-color", { method: "PUT", body: JSON.stringify({ chatColor: color }) });
@@ -108,6 +140,11 @@ export function createWebAccountCalls(
     async unsnoozeExtensionSignIn() {
       await request(`${EXTENSION_SIGN_IN_BROWSER_PATH}/snooze`, { method: "DELETE", body: "{}" });
     },
+    accountDeletion: {
+      status: () => accountDeletion("GET"),
+      schedule: () => accountDeletion("POST"),
+      cancel: () => accountDeletion("DELETE"),
+    },
   };
 }
 
@@ -130,7 +167,8 @@ function decodeSession(value: unknown): AccountSession {
     !isBoolean(value.current) ||
     !isNumber(value.connectedAt) ||
     !isNumber(value.lastActiveAt) ||
-    (value.hostedServer !== undefined && !isBoolean(value.hostedServer))
+    (value.hostedServer !== undefined && !isBoolean(value.hostedServer)) ||
+    (value.revocable !== undefined && !isBoolean(value.revocable))
   )
     throw new Error(errorMessage(null));
   return {
@@ -141,5 +179,6 @@ function decodeSession(value: unknown): AccountSession {
     connectedAt: value.connectedAt,
     lastActiveAt: value.lastActiveAt,
     ...(value.hostedServer === undefined ? {} : { hostedServer: value.hostedServer }),
+    ...(value.revocable === undefined ? {} : { revocable: value.revocable }),
   };
 }

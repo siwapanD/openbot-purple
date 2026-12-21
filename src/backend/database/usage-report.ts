@@ -9,11 +9,19 @@ import {
   type HostAnalytics,
   type HostAnalyticsInput,
   parseHostAnalyticsInput,
+  type SentMessageStats,
   type UsageTokens,
+  usageProviderOf,
 } from "@openbot/contracts/ipc";
 import type { DynamicRecord } from "@openbot/contracts/runtime-values";
 import { estimateUsageCost } from "../agent/usage-pricing";
-import { databaseRow, databaseRows, optionalNumberColumn, requiredStringColumn } from "./database-rows";
+import {
+  databaseRow,
+  databaseRows,
+  optionalNumberColumn,
+  requiredNumberColumn,
+  requiredStringColumn,
+} from "./database-rows";
 
 export const TOKEN_KEYS = ["uncachedInput", "cachedInput", "cacheCreation", "output"] as const;
 const TIME_ZONE_OFFSET_STEP_MS = 15 * 60 * 1000;
@@ -22,6 +30,46 @@ export function usageCollectionStartedAt(connection: DatabaseSync): string {
   const row = databaseRow(connection.prepare("SELECT applied_at FROM schema_migrations WHERE version = 15").get());
   if (!row) throw new Error("Analytics schema is unavailable.");
   return requiredStringColumn(row, "applied_at");
+}
+
+export function readMemberMessageStats(connection: DatabaseSync): Map<string, SentMessageStats> {
+  const rows = databaseRows(
+    connection
+      .prepare(`SELECT json_extract(message_json, '$.senderMember.id') AS sender_id,
+      MIN(created_at) AS first_sent_at, COUNT(*) AS sent_count
+    FROM projection_thread_messages
+    WHERE author = 'user' AND COALESCE(item_type, '') NOT IN ('routine', 'agent_welcome')
+      AND thread_id NOT IN (SELECT thread_id FROM projection_channel_contexts)
+      AND thread_id NOT IN (SELECT thread_id FROM projection_messaging_threads)
+      AND json_type(message_json, '$.senderMember.id') = 'text'
+      AND COALESCE(json_extract(message_json, '$.source'), 'user') = 'user'
+    GROUP BY sender_id`)
+      .all(),
+  );
+  return new Map(
+    rows.map((row) => [
+      requiredStringColumn(row, "sender_id"),
+      {
+        firstSentAt: requiredStringColumn(row, "first_sent_at"),
+        sentCount: requiredNumberColumn(row, "sent_count"),
+      },
+    ]),
+  );
+}
+
+export function memberMessageStats(
+  totals: ReadonlyMap<string, SentMessageStats>,
+  senderIds: readonly string[],
+): SentMessageStats {
+  let firstSentAt: string | null = null;
+  let sentCount = 0;
+  for (const id of new Set(senderIds)) {
+    const stats = totals.get(id);
+    if (!stats) continue;
+    sentCount += stats.sentCount;
+    if (stats.firstSentAt && (!firstSentAt || stats.firstSentAt < firstSentAt)) firstSentAt = stats.firstSentAt;
+  }
+  return { firstSentAt, sentCount };
 }
 
 export function readUsageReport(connection: DatabaseSync, raw: HostAnalyticsInput): HostAnalytics {
@@ -74,10 +122,11 @@ export function readUsageReport(connection: DatabaseSync, raw: HostAnalyticsInpu
       agentEntry = bucket();
       agents.set(agentId, agentEntry);
     }
-    const cellKey = JSON.stringify([date, provider]);
+    const cellProvider = usageProviderOf(provider, model);
+    const cellKey = JSON.stringify([date, cellProvider]);
     let cell = providerDays.get(cellKey);
     if (!cell) {
-      cell = { date, provider, processedTokens: 0, cachedInput: null, estimatedCostUsd: null };
+      cell = { date, provider: cellProvider, processedTokens: 0, cachedInput: null, estimatedCostUsd: null };
       providerDays.set(cellKey, cell);
     }
     return { targets: [totals, day, entry.bucket, agentEntry], cell };
@@ -205,17 +254,18 @@ function bucket(): Bucket {
   return { values: emptyAnalyticsTotals(), sessions: new Set(), turns: new Set(), usageTurns: new Set() };
 }
 export function recordCost(row: DynamicRecord, tokens: UsageTokens): number | null {
-  return (
-    optionalNumberColumn(row, "estimated_cost_usd") ??
-    estimateUsageCost(
-      requiredStringColumn(row, "provider"),
-      requiredStringColumn(row, "model"),
-      tokens,
-      null,
-      null,
-      requiredStringColumn(row, "occurred_at"),
-    ).cost
-  );
+  const stored = optionalNumberColumn(row, "estimated_cost_usd");
+  const provider = requiredStringColumn(row, "provider");
+  if (stored !== null && !(stored === 0 && provider === "opencode")) return stored;
+  const estimate = estimateUsageCost(
+    provider,
+    requiredStringColumn(row, "model"),
+    tokens,
+    null,
+    null,
+    requiredStringColumn(row, "occurred_at"),
+  ).cost;
+  return estimate ?? stored;
 }
 function finish(item: Bucket): AnalyticsTotals {
   return {

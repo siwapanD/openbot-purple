@@ -37,6 +37,12 @@ const PRICES: Readonly<Record<string, Price>> = {
     short: { input: 10, cached: 1, cacheWrite: 12.5, output: 50 },
     long: { from: OPENAI_LONG, input: 20, cached: 2, cacheWrite: 25, output: 75 },
   },
+  "codex:gpt-6.3-astra": {
+    source: OPENAI,
+    verified: "2026-12-12",
+    short: { input: 8, cached: 0.4, cacheWrite: 10, output: 40 },
+    long: { from: OPENAI_LONG, input: 16, cached: 0.8, cacheWrite: 20, output: 60 },
+  },
   "codex:gpt-6.2-astra": {
     source: OPENAI,
     verified: "2026-11-17",
@@ -155,6 +161,21 @@ function priceOf(provider: string, model: string): Price | undefined {
   return effort ? PRICES[`${provider}:${model.slice(0, effort.index)}`] : undefined;
 }
 
+const ROUTED_MODEL_PROVIDERS = ["claude", "codex", "antigravity", "grok"] as const;
+
+function routedModelPrice(model: string): Price | undefined {
+  const name = model.slice(model.lastIndexOf("/") + 1);
+  for (const provider of ROUTED_MODEL_PROVIDERS) {
+    const price = priceOf(provider, name);
+    if (price) return price;
+  }
+  return undefined;
+}
+
+function usagePriceOf(provider: string, model: string): Price | undefined {
+  return priceOf(provider, model) ?? (provider === "opencode" ? routedModelPrice(model) : undefined);
+}
+
 export function inputPrice(provider: string, model: string): number | null {
   return priceOf(provider, model)?.short.input ?? null;
 }
@@ -210,7 +231,7 @@ export function estimateUsageCost(
   requests: readonly UsageTokens[] | null = null,
   occurredAt: string = new Date().toISOString(),
 ): UsageCostEstimate {
-  const price = priceOf(provider, model);
+  const price = usagePriceOf(provider, model);
   if (
     !price ||
     tokens.uncachedInput === null ||
@@ -226,9 +247,10 @@ export function estimateUsageCost(
     requests !== null &&
     requests.length > 0 &&
     requests.every((request) => (requestInput(request) ?? 0) >= long.from);
-  const context =
+  const measured =
     !long || input < long.from ? "short" : input === lastRequestInputTokens || allRequestsLong ? "long" : null;
-  if (context === null && requests) return estimateEachRequest(provider, model, tokens, requests, occurredAt);
+  if (measured === null && requests) return estimateEachRequest(provider, model, tokens, requests, occurredAt);
+  const context = measured ?? (provider === "opencode" && !priceOf(provider, model) ? "short" : null);
   const changed = price.change && occurredAt >= price.change.on ? price.change : null;
   const rates = context === "short" ? (changed?.short ?? price.short) : context === "long" ? long : null;
   if (!rates || (tokens.cacheCreation !== 0 && rates.cacheWrite === undefined)) return { cost: null, basis: null };

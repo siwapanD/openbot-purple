@@ -17,7 +17,7 @@ import { createPageHeaderFrame } from "./page-header-frame";
 import { SettingsPage } from "./SettingsPage";
 import { type SettingsKind, useWindowPage } from "./window-page-context";
 
-export function WindowPageView() {
+export function WindowPageView(props: { onFollowUps: (() => void) | undefined }) {
   const { t } = useText();
   const windowPage = useWindowPage();
   const usage = useUsage();
@@ -47,7 +47,7 @@ export function WindowPageView() {
           when={settingsKind() ? null : usage.state.serverId}
           fallback={
             <Show when={settingsKind()} keyed fallback={<SkillsMarketplace />}>
-              {(kind) => <SettingsPage kind={kind} />}
+              {(kind) => <SettingsPage kind={kind} onFollowUps={props.onFollowUps} />}
             </Show>
           }
         >

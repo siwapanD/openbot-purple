@@ -1,5 +1,6 @@
 import { ACCOUNT_BOOKMARK_HEADER, isAccountBookmark } from "@openbot/contracts/account-bookmark";
 import type { FirstTouch } from "@openbot/contracts/first-touch";
+import { isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
 import { type AvatarColor, isAvatarColor } from "@openbot/contracts/ipc";
 import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
 import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
@@ -11,6 +12,8 @@ import {
   ONE_TIME_CODE_LENGTH,
   validateProfileName,
 } from "@openbot/contracts/validation";
+import { sourceText } from "@openbot/i18n/source";
+import { analyticsOnByDefault } from "@openbot/telemetry/analytics-region";
 import { Context, Effect, Layer, Result, Schema } from "effect";
 import {
   type AccessTokenCheck,
@@ -23,8 +26,12 @@ import { type AccountAnalytics, type AccountSurface, NO_ACCOUNT_ANALYTICS } from
 import type { AccountAttribution } from "./account-attribution";
 import { randomToken, sha256 } from "./crypto";
 import { AuthStoreError } from "./d1-auth-repository";
+import { acceptEveryMailDomain, type MailDomainCheck } from "./mail-domain";
+import { allowEveryRecipient, type MailGuard, type MailPurpose } from "./mail-guard";
+import { mailDomainTypo } from "./mail-typo";
 import type { Referrals } from "./referrals";
 import type { RemoteFailure } from "./remote-control-plane";
+import { requestCountry } from "./request-country";
 import { PERSISTENT_SESSION_EXPIRES_AT } from "./session-policy";
 import {
   AMBIGUOUS_DELIVERY_ERRORS,
@@ -38,6 +45,7 @@ import {
   type SourceIpAllowances,
 } from "./source-ip-rate-limit";
 import type {
+  AnalyticsSetting,
   AuthRepository,
   AuthUser,
   EmailChallengeRecord,
@@ -70,6 +78,8 @@ interface AuthServiceOptions {
   attribution?: AccountAttribution;
   referrals?: Referrals;
   usesCompanySignIn?: (email: string) => Effect.Effect<boolean, AuthOperationError>;
+  receivesMail?: MailDomainCheck | undefined;
+  mailGuard?: MailGuard | undefined;
   accessTokenSecret?: string | undefined;
   accessTokenLifetimeMs?: number;
   sourceIpAllowances?: Pick<SourceIpAllowances, "signIn" | "ticket">;
@@ -108,6 +118,8 @@ class AuthDependencies extends Context.Service<
     attribution: AccountAttribution | null;
     referrals: Referrals | null;
     usesCompanySignIn: (email: string) => Effect.Effect<boolean, AuthOperationError>;
+    receivesMail: MailDomainCheck;
+    mailGuard: MailGuard;
     accessTokenSecret: string | null;
     accessTokenLifetimeMs: number;
     sourceIpAllowances: Pick<SourceIpAllowances, "signIn" | "ticket">;
@@ -127,12 +139,26 @@ export function readAnalyticsAnswer(body: DynamicRecord): AnalyticsAnswer | null
     : null;
 }
 
+const UNKNOWN_REQUEST_COUNTRIES = new Set(["XX", "T1"]);
+
+export function analyticsRegionDefault(request: Request, body: DynamicRecord): boolean | null {
+  const country = requestCountry(request)?.toUpperCase();
+  const knownCountry = country !== undefined && /^[A-Z]{2}$/.test(country) && !UNKNOWN_REQUEST_COUNTRIES.has(country);
+  const timeZone = isString(body.timeZone) && body.timeZone.length <= 64 ? body.timeZone : undefined;
+  const onByDefault = analyticsOnByDefault(knownCountry ? country : undefined, timeZone);
+  return knownCountry || !onByDefault ? onByDefault : null;
+}
+
 export function readChatColor(body: DynamicRecord): AvatarColor | null | undefined {
   if (body.chatColor === null) return null;
   return isAvatarColor(body.chatColor) ? body.chatColor : undefined;
 }
 
-const STRICT_ACCOUNT_PATHS = [/^\/v1\/me\/(?:billing|license|credits)(?:\/|$)/u, /\/checkout(?:\/|$)/u];
+const STRICT_ACCOUNT_PATHS = [
+  /^\/v1\/me\/(?:billing|license|credits)(?:\/|$)/u,
+  /^\/v1\/me\/(?:deletion|follow-ups)$/u,
+  /\/checkout(?:\/|$)/u,
+];
 
 export function isStrictAccountWrite(method: string, pathname: string): boolean {
   if (method === "GET" || method === "HEAD") return false;
@@ -165,6 +191,8 @@ export class AuthService {
       attribution: options.attribution ?? null,
       referrals: options.referrals ?? null,
       usesCompanySignIn: options.usesCompanySignIn ?? (() => Effect.succeed(false)),
+      receivesMail: options.receivesMail ?? acceptEveryMailDomain,
+      mailGuard: options.mailGuard ?? allowEveryRecipient,
       accessTokenSecret: options.accessTokenSecret || null,
       accessTokenLifetimeMs: options.accessTokenLifetimeMs ?? DEFAULT_ACCESS_TOKEN_LIFETIME_MS,
       sourceIpAllowances: options.sourceIpAllowances ?? { signIn: allowEverySourceIp, ticket: allowEverySourceIp },
@@ -238,8 +266,12 @@ export class AuthService {
         );
       }
 
-      const resend = latestChallenge !== null && latestChallenge > now - CHALLENGE_TTL_MS;
       const storeReviewCode = storeReviewCodeFor(dependencies.storeReviewSignIn, email);
+      if (!storeReviewCode && (yield* admitRecipient(dependencies, email, now, "sign_in"))) {
+        yield* this.#enforceRateLimit(`start:new-address:ip:${normalizeSourceIp(sourceIp)}`, 5, now).pipe(
+          Effect.tapError(() => dependencies.mailGuard.releaseRecipient(email, now)),
+        );
+      }
       const code =
         storeReviewCode ??
         (dependencies.exposeDevelopmentCode ? yield* developmentOneTimeCode(challengeId) : generateOneTimeCode());
@@ -263,7 +295,7 @@ export class AuthService {
       const delivery = dependencies.delivery;
       const deliveryResult = yield* Effect.result(
         delivery && storeReviewCode === null
-          ? delivery.send({ email, code, expiresAt }, { resend }).pipe(Effect.mapError(safeDeliveryError))
+          ? delivery.send({ email, code, expiresAt }).pipe(Effect.mapError(safeDeliveryError))
           : Effect.void,
       );
       if (Result.isFailure(deliveryResult)) {
@@ -282,6 +314,7 @@ export class AuthService {
           );
         }
         yield* dependencies.repository.completeEmailChallengeDelivery(challengeHash, "failed", dependencies.now());
+        yield* dependencies.mailGuard.releaseRecipient(email, now);
         return yield* emailDeliveryFailure(deliveryError, "OpenBot could not send the sign-in code.");
       }
       yield* dependencies.repository.completeEmailChallengeDelivery(challengeHash, "sent", dependencies.now());
@@ -557,6 +590,38 @@ export class AuthService {
     (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
   ).bind(this);
 
+  readonly readAnalytics = Effect.fn("AuthService.readAnalytics")(
+    function* (
+      this: AuthService,
+      sessionToken: string,
+    ): Effect.fn.Return<AnalyticsSetting, AuthWorkflowFailure, AuthDependencies> {
+      const dependencies = yield* AuthDependencies;
+      const user = yield* this.authenticate(sessionToken);
+      if (!user) return yield* new AuthServiceError(401, "unauthorized", "The session is invalid.");
+      const analytics = yield* dependencies.repository.readUserAnalytics(user.id);
+      if (!analytics) return yield* new AuthServiceError(401, "unauthorized", "The session is invalid.");
+      return analytics;
+    },
+    (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
+  ).bind(this);
+
+  readonly recordAnalyticsRegion = Effect.fn("AuthService.recordAnalyticsRegion")(
+    function* (
+      this: AuthService,
+      sessionToken: string,
+      onByDefault: boolean | null,
+    ): Effect.fn.Return<AnalyticsSetting, AuthWorkflowFailure, AuthDependencies> {
+      const dependencies = yield* AuthDependencies;
+      const user = yield* this.authenticate(sessionToken);
+      if (!user) return yield* new AuthServiceError(401, "unauthorized", "The session is invalid.");
+      if (onByDefault !== null) yield* dependencies.repository.recordUserAnalyticsRegion(user.id, onByDefault);
+      const analytics = yield* dependencies.repository.readUserAnalytics(user.id);
+      if (!analytics) return yield* new AuthServiceError(401, "unauthorized", "The session is invalid.");
+      return analytics;
+    },
+    (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
+  ).bind(this);
+
   readonly updateChatColor = Effect.fn("AuthService.updateChatColor")(
     function* (
       this: AuthService,
@@ -572,6 +637,30 @@ export class AuthService {
       if (user.chatColor !== updated.chatColor) {
         yield* dependencies.profileChanged(user.id).pipe(Effect.catch(() => Effect.void));
       }
+      return updated;
+    },
+    (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
+  ).bind(this);
+
+  readonly updateFollowUpPreferences = Effect.fn("AuthService.updateFollowUpPreferences")(
+    function* (
+      this: AuthService,
+      user: AuthUser,
+      body: DynamicRecord,
+    ): Effect.fn.Return<AuthUser, AuthWorkflowFailure, AuthDependencies> {
+      if (Object.keys(body).length !== 1 || !isFollowUpPreferences(body.preferences))
+        return yield* new AuthServiceError(
+          400,
+          "invalid_follow_up_preferences",
+          sourceText("error.agent.followUpsChange"),
+        );
+      const dependencies = yield* AuthDependencies;
+      const now = dependencies.now();
+      yield* this.#enforceRateLimit(`profile:user:${user.id}`, 20, now);
+      const updated = yield* dependencies.repository.updateUserFollowUpPreferences(user.id, body.preferences, now);
+      if (!updated)
+        return yield* new AuthServiceError(409, "follow_ups_stale", sourceText("error.agent.followUpsStale"));
+      yield* dependencies.profileChanged(user.id).pipe(Effect.catch(() => Effect.void));
       return updated;
     },
     (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
@@ -620,6 +709,24 @@ export class AuthService {
     },
     (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
   ).bind(this);
+
+  readonly admitInviteRecipient = Effect.fn("AuthService.admitInviteRecipient")(
+    function* (recipientEmail: string): Effect.fn.Return<void, AuthWorkflowFailure, AuthDependencies> {
+      const dependencies = yield* AuthDependencies;
+      const email = yield* authValidate(() => normalizeEmail(recipientEmail));
+      yield* admitRecipient(dependencies, email, dependencies.now(), "invitation");
+    },
+    (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
+  );
+
+  readonly releaseInviteRecipient = Effect.fn("AuthService.releaseInviteRecipient")(
+    function* (recipientEmail: string): Effect.fn.Return<void, AuthWorkflowFailure, AuthDependencies> {
+      const dependencies = yield* AuthDependencies;
+      const email = yield* authValidate(() => normalizeEmail(recipientEmail));
+      yield* dependencies.mailGuard.releaseRecipient(email, dependencies.now());
+    },
+    (operation) => operation.pipe(Effect.mapError(authFailure), Effect.provide(this.#layer)),
+  );
 
   readonly enforceTeamTunnelRateLimit = Effect.fn("AuthService.enforceTeamTunnelRateLimit")(
     function* (
@@ -987,6 +1094,13 @@ export class AuthService {
           );
         }
       }
+      if (yield* dependencies.repository.isPoolServerSession(user.id, sessionId)) {
+        return yield* new AuthServiceError(
+          409,
+          "hosted_server_session_protected",
+          sourceText("error.auth.hostedServerSessionProtected"),
+        );
+      }
       yield* dependencies.repository.revokeAccountSession(user.id, sessionId, dependencies.now());
       yield* dependencies.flushSessionRevocations();
     },
@@ -1045,6 +1159,39 @@ export class AuthService {
   });
 }
 
+const ensureMailDomain = Effect.fn("AuthService.ensureMailDomain")(function* (
+  dependencies: Pick<AuthDependencies["Service"], "receivesMail">,
+  email: string,
+) {
+  const typo = mailDomainTypo(email);
+  if (typo?.known) return yield* invalidEmail(typo.suggestion);
+  if (!(yield* dependencies.receivesMail(email))) return yield* invalidEmail(typo?.suggestion);
+});
+
+const admitRecipient = Effect.fn("AuthService.admitRecipient")(function* (
+  dependencies: Pick<AuthDependencies["Service"], "receivesMail" | "mailGuard">,
+  email: string,
+  now: number,
+  purpose: MailPurpose,
+) {
+  yield* ensureMailDomain(dependencies, email);
+  const admission = yield* dependencies.mailGuard.admitRecipient(email, now, purpose);
+  if (admission.kind === "suppressed") return yield* undeliverableEmail();
+  if (admission.kind === "daily_limit") {
+    return yield* new AuthServiceError(
+      429,
+      "rate_limited",
+      admission.newAddress
+        ? sourceText("error.team.newAddressSignInLimit")
+        : sourceText("error.team.tooManySignInAttempts"),
+      admission.retryAfterSeconds,
+      undefined,
+      admission.humanCheckToken ?? undefined,
+    );
+  }
+  return admission.newAddress;
+});
+
 const enforceSourceIpLimit = Effect.fn("AuthService.enforceSourceIpLimit")(function* (
   allow: SourceIpAllowance,
   key: string,
@@ -1083,9 +1230,18 @@ export class AuthServiceError extends Schema.TaggedError<AuthServiceError>()("Au
   code: Schema.String,
   message: Schema.String,
   retryAfterSeconds: Schema.optional(Schema.Number),
+  suggestion: Schema.optional(Schema.String),
+  humanCheckToken: Schema.optional(Schema.String),
 }) {
-  constructor(status: number, code: string, message: string, retryAfterSeconds?: number) {
-    super({ status, code, message, retryAfterSeconds });
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    retryAfterSeconds?: number,
+    suggestion?: string,
+    humanCheckToken?: string,
+  ) {
+    super({ status, code, message, retryAfterSeconds, suggestion, humanCheckToken });
   }
 }
 
@@ -1155,11 +1311,17 @@ function normalizeOneTimeCode(value: string): string {
   return normalized;
 }
 
+function invalidEmail(suggestion?: string): AuthServiceError {
+  return new AuthServiceError(400, "invalid_email", "Enter a valid email address.", undefined, suggestion);
+}
+
+function undeliverableEmail(): AuthServiceError {
+  return new AuthServiceError(422, "email_undeliverable", sourceText("error.auth.emailUndeliverable"));
+}
+
 export function normalizeEmail(value: string): string {
   const normalized = normalizeEmailAddress(value);
-  if (!normalized) {
-    throw new AuthServiceError(400, "invalid_email", "Enter a valid email address.");
-  }
+  if (!normalized) throw invalidEmail();
   return normalized;
 }
 

@@ -43,6 +43,7 @@ const STOP_TIMEOUT_MS = {
   "whisper-turbo": 30_000,
   "parakeet-ultra": 8_000,
   "zipformer-thai": 8_000,
+  "lomasub-open": 15_000,
   "sense-voice": 8_000,
   elevenlabs: 12_000,
   "voice-server": 125_000,
@@ -127,9 +128,20 @@ function joinRecording(chunks: readonly string[]): Uint8Array {
   return pcm;
 }
 
+const LEGACY_LANGUAGE_CODES: Readonly<Record<string, string>> = { iw: "he", nb: "no", cmn: "zh" };
+
 function voiceServerLanguage(): string | null {
   const chosen = useDictationLanguage.getState().value;
-  return chosen === AUTOMATIC_DICTATION_LANGUAGE ? null : (chosen.split(/[-_]/)[0]?.toLowerCase() ?? null);
+  if (chosen === AUTOMATIC_DICTATION_LANGUAGE) return null;
+  const language = chosen.split(/[-_]/)[0]?.toLowerCase();
+  return language ? (LEGACY_LANGUAGE_CODES[language] ?? language) : null;
+}
+
+const SCRIBE_LANGUAGE_CODES: Readonly<Record<string, string>> = { jw: "jv" };
+
+function scribeLanguage(): string | null {
+  const language = voiceServerLanguage();
+  return language ? (SCRIBE_LANGUAGE_CODES[language] ?? language) : null;
 }
 
 export function showNotice(notice: DictationNotice, error?: unknown): void {
@@ -408,6 +420,7 @@ export function useModelDictation({
             if (!stillCurrent()) return;
             current.scribe = new ScribeRealtimeSession({
               token,
+              language: scribeLanguage(),
               onText: (text) => {
                 if (session.current === current) showText(current, text);
               },

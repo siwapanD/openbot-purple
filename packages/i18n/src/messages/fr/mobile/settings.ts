@@ -38,7 +38,24 @@ export const messages = {
   "mobile.settings.billing.status.pastDue": "Échec du paiement",
   "mobile.settings.billing.status.unpaid": "Impayé",
   "mobile.settings.billing.status.paused": "En pause",
+  "mobile.settings.credits.title": "Crédits",
   "mobile.settings.credits.useLoadFailed": "Impossible de charger les réglages de crédits de ce serveur.",
+  "mobile.settings.credits.balances": "Soldes des serveurs",
+  "mobile.settings.credits.search": "Rechercher un serveur",
+  "mobile.settings.credits.noMatches": "Aucun serveur correspondant",
+  "mobile.settings.credits.current": "Ce serveur",
+  "mobile.settings.credits.switch": "Passer à ce serveur",
+  "mobile.settings.credits.settings": "Paramètres des crédits",
+  "mobile.settings.credits.viewAll": "Voir tous les soldes",
+  "mobile.settings.credits.onServers": {
+    one: "{amount} serveur a des crédits",
+    other: "{amount} serveurs ont des crédits",
+  },
+  "mobile.settings.credits.yours": "Compte personnel",
+  "mobile.settings.credits.move.serverHas": { one: "{name} a {amount} crédit", other: "{name} a {amount} crédits" },
+  "mobile.settings.credits.move.from": "De",
+  "mobile.settings.credits.move.to": "Vers",
+  "mobile.settings.credits.move.swap": "Inverser le sens",
   "mobile.settings.support.help": "Obtenir de l’aide",
   "mobile.settings.support.discord": "Ouvrir un ticket sur Discord",
   "mobile.settings.support.discordHint": "Le moyen le plus rapide d’obtenir de l’aide",
@@ -78,6 +95,8 @@ export const messages = {
   "mobile.settings.sessions.disconnectFailed": "Impossible de déconnecter l’appareil.",
   "mobile.settings.dictation.footer":
     "La langue que vous parlez à la reconnaissance du téléphone, dans une conversation vocale et en dictée. « Automatique » utilise la langue du clavier avec lequel vous écrivez, sinon la première langue des réglages de votre téléphone qu’elle prend en charge.",
+  "mobile.settings.dictation.serviceFooter":
+    "La langue que vous parlez, dans une conversation vocale et en dictée. Avec « Automatique », le service vocal détecte la langue.",
   "mobile.settings.dictation.automatic": "Automatique",
   "mobile.settings.appearance.title": "Apparence",
   "mobile.settings.appearance.footer": "« Système » suit l’apparence de votre appareil.",
@@ -117,7 +136,7 @@ export const messages = {
   "mobile.settings.appearance.messageColorSaturation": "Saturation",
   "mobile.settings.appearance.messageColorLightness": "Luminosité",
   "mobile.settings.appearance.messageColorFooter":
-    "Avec Couleur de l’agent, vos messages dans une discussion avec un agent prennent la couleur de cet agent. Avec Couleur personnalisée, vos messages dans toutes les discussions prennent la couleur choisie. La couleur du texte change pour rester lisible.",
+    "Avec Couleur de l’agent, vos messages dans une discussion avec un agent prennent la couleur de cet agent. Avec Couleur personnalisée, vos messages dans toutes les discussions prennent la couleur choisie. La couleur personnalisée est la couleur de discussion de votre compte : vos autres appareils et les personnes de vos serveurs la voient aussi. La couleur du texte change pour rester lisible.",
   "mobile.settings.appearance.bubbleStyle": "Style des bulles",
   "mobile.settings.appearance.bubbleStyleSolid": "Plein",
   "mobile.settings.appearance.bubbleStyleTint": "Teinte",
@@ -276,6 +295,9 @@ export const messages = {
   "mobile.settings.notificationRules.kind.channelHint": "Un nouveau message dans un canal que vous avez rejoint.",
   "mobile.settings.notificationRules.kind.thread": "Réponses dans les fils",
   "mobile.settings.notificationRules.kind.threadHint": "Une réponse dans un fil secondaire que vous suivez.",
+  "mobile.settings.notificationRules.onlyMyAgents": "Mes agents seulement",
+  "mobile.settings.notificationRules.onlyMyAgentsFooter":
+    "Coupe les agents qu'un rôle donne seulement à d'autres membres. Cela coupe aussi leurs questions et validations.",
   "mobile.settings.notificationRules.exceptionsTitle": "Exceptions",
   "mobile.settings.notificationRules.exceptionsFooter":
     "Un agent, un serveur ou un canal peut avoir ses propres types, appareils et mise en sourdine.",
@@ -518,6 +540,8 @@ export const messages = {
   "mobile.settings.voice.languages.title": "Langues préférées",
   "mobile.settings.voice.languages.rowFooter":
     "Les modèles qui connaissent bien ces langues s’affichent en premier sur les pages des modèles, comme suggestions.",
+  "mobile.settings.voice.languages.rowFooterDictation":
+    "Les modèles qui connaissent bien ces langues s’affichent en premier sur les pages des modèles, comme suggestions. Pour choisir la langue que vous parlez, utilisez « Langue de dictée ».",
   "mobile.settings.voice.languages.search": "Rechercher des langues",
   "mobile.settings.voice.languages.chosen": "Vos langues",
   "mobile.settings.voice.languages.all": "Toutes les langues",
@@ -582,9 +606,11 @@ export const messages = {
   "mobile.settings.voice.models.description.parakeetUltra":
     "Moins d’erreurs que Parakeet v3, dans les mêmes 25 langues européennes.",
   "mobile.settings.voice.models.description.zipformerThai": "Thaï uniquement. Petit et rapide.",
+  "mobile.settings.voice.models.description.lomasubOpen": "Thaï uniquement. Moins d’erreurs que Zipformer Thai.",
   "mobile.settings.voice.models.description.senseVoice": "Chinois, cantonais, japonais, coréen et anglais. Rapide.",
   "mobile.settings.voice.recognition.parakeetUltra": "Parakeet Ultra",
   "mobile.settings.voice.recognition.zipformerThai": "Zipformer Thai",
+  "mobile.settings.voice.recognition.lomasubOpen": "Lomasub-open",
   "mobile.settings.voice.recognition.senseVoice": "SenseVoice Small",
   "mobile.settings.voice.models.description.scribe": "Plus de 90 langues. Envoie votre voix à ElevenLabs.",
   "mobile.settings.voice.models.description.serverListen":
@@ -640,14 +666,9 @@ export const messages = {
   "mobile.settings.voice.server.removeFailed": "Impossible de retirer le serveur vocal.",
   "mobile.settings.voice.elevenLabs.recognitionFooter":
     "Friday envoie votre voix en continu à ElevenLabs avec un jeton à usage unique, et ElevenLabs le facture sur votre compte. La clé reste sur ce téléphone.",
-  "mobile.settings.agents.title": "Agents",
-  "mobile.settings.agents.serversFooter":
-    "Choisissez un serveur. Seuls les serveurs dont vous êtes propriétaire ou administrateur s’affichent ici.",
   "mobile.settings.agents.offline": "Connectez-vous à ce serveur pour modifier les réglages de ses agents.",
   "mobile.settings.agents.loadFailed": "Impossible de lire les agents.",
   "mobile.settings.agents.defaults": "Valeurs par défaut",
-  "mobile.settings.agents.defaultsFooter": "Les agents suivent ces valeurs, sauf si vous les modifiez pour un agent.",
-  "mobile.settings.agents.value": "Par défaut : {value}",
   "mobile.settings.agents.on": "Activé",
   "mobile.settings.agents.off": "Désactivé",
   "mobile.settings.agents.count": "Activé pour {on} sur {total}",

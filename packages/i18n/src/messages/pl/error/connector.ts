@@ -12,6 +12,8 @@ export const messages = {
   "error.connector.githubOffline":
     "Friday nie może połączyć się z GitHub. Sprawdź połączenie z internetem i ustawienia DNS komputera lub serwera, na którym działa Friday, a potem spróbuj ponownie.",
   "error.connector.githubExpired": "Połączenie z GitHub wygasło. Połącz GitHub ponownie.",
+  "error.connector.githubTooManyAccounts":
+    "Friday może połączyć najwyżej {limit} kont GitHub. Najpierw usuń jedno konto.",
   "error.connector.githubFileUnreadable": "Nie można odczytać pliku połączenia z GitHub.",
   "error.connector.githubFileTooLarge": "Plik połączenia z GitHub jest za duży.",
   "error.connector.nearSignIn": "Zaloguj się do Friday, aby korzystać z portfela kryptowalut.",

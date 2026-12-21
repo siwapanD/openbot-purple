@@ -5,6 +5,8 @@ export const messages = {
   "startup.failedTitle": "تعذّر بدء تشغيل Friday",
   "startup.failedBody":
     "{message}\n\nلم تُعَد تعيين بياناتك المحلية ولم يُكتب فوقها. راجع دليل استكشاف الأخطاء وإصلاحها لمعرفة خطوات الاسترداد.",
+  "startup.damagedDataBody":
+    "بيانات Friday على هذا الكمبيوتر تالفة، ولا يستطيع Friday فتحها. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.\n\nلا تحذف مجلد بيانات Friday. أنشئ نسخة منه قبل أن تعيد المحاولة. إذا لم يُفتح Friday بعد عدة محاولات، فسيعرض نافذة الاسترداد. هناك يمكنك تصدير بيانات التشخيص وإرسال الملف مع بلاغك.",
   "startup.archiveChangedTitle": "تم تغيير ملفات Friday",
   "startup.archiveChangedBody":
     "غيّر برنامج آخر ملف Friday المسمى app.asar. يعمل Friday الآن، لكنه لن يفتح بعد إنهائه.\n\nلإصلاح Friday، ثبّته من جديد. تبقى بياناتك المحلية.",
@@ -23,6 +25,11 @@ export const messages = {
   "startup.newerDataLoopBody":
     "حفظ إصدار أحدث من Friday بياناتك، ولا يستطيع هذا الإصدار ({version}) فتحها. توقف Friday {loopVersion} قبل أن يُفتح عدة مرات متتالية، لذلك لن يُثبَّت مرة أخرى.\n\nثبّت إصدارًا أحدث من {loopVersion} عندما يتوفر. للحصول على المساعدة، افتح الدليل.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
   "startup.newerDataReleases": "عرض الإصدارات",
+  "startup.windowBlockedTitle": "تعذّر على Friday فتح نافذته",
+  "startup.windowBlockedBody":
+    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة Friday. ثبّت أحدث إصدار من Friday، ثم شغّله مرة أخرى. إذا لم يفتح Friday بعد ذلك، فأضف Friday.exe كتطبيق موثوق في برنامج الحماية. لا يحتوي التحكم الذكي في التطبيقات في أمان Windows على إعداد لذلك.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+  "startup.windowBlockedUpdatingBody":
+    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة Friday. يثبّت Friday أحدث إصدار ثم يفتح مرة أخرى.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
   "startup.recoveryWindowTitle": "استرداد Friday",
   "startup.recoveryTitle": "لم يُفتح Friday",
   "startup.recoveryBody": {
@@ -38,6 +45,8 @@ export const messages = {
     "أعد المحاولة، أو ثبّت آخر إصدار فُتح. للحصول على المساعدة، صدّر بيانات التشخيص وأرسل الملف مع بلاغك.",
   "startup.recoveryHintLatest":
     "لم يجد Friday إصدارًا سابقًا يستطيع فتح بياناتك. أعد المحاولة، أو ثبّت أحدث إصدار. للحصول على المساعدة، صدّر بيانات التشخيص وأرسل الملف مع بلاغك.",
+  "startup.recoveryHintDamagedData":
+    "بيانات Friday على هذا الكمبيوتر تالفة. لا يستطيع إصدار آخر من Friday فتحها. لا تحذف مجلد البيانات: افتحه وأنشئ نسخة منه. ثم صدّر بيانات التشخيص وأرسل الملف مع بلاغك.",
   "startup.recoveryRetry": "إعادة المحاولة",
   "startup.recoveryPreviousVersion": "تنزيل الإصدار السابق",
   "startup.recoveryLatestVersion": "تنزيل أحدث إصدار",
