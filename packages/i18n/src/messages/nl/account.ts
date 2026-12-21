@@ -26,6 +26,8 @@ export const messages = {
   "account.usage.resetCards.outcomeCheck": "Controleer 9Router voordat je het opnieuw probeert",
   "account.usage.resetCards.outcomeMissed": "Gemist: Friday was niet op tijd open",
   "account.usage.resetCards.outcomeFailed": "Resetten mislukt",
+  "account.usage.resetCards.autoUse":
+    "Friday gebruikt een kaart automatisch 15 minuten voordat deze verloopt. Friday moet op deze computer geopend zijn.",
   "account.usage.resetCards.help": "Verlopen reset het quotum niet. 9Router kiest de kaart van het account.",
   "account.usage.resetCards.keep": "Volgende kaart: {name}",
   "account.usage.resetCards.summary": "Kaarten: {count} · Verlopen binnen 24 uur: {soon}",
