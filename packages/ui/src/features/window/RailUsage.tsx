@@ -134,6 +134,7 @@ function UsageRing(props: { group: ProviderUsage; pace: Pace; now: number }) {
                       class="window-rail-usage-arc"
                       data-usage-tone={reading().tone}
                       data-weekly={reading().durationMins === 10_080 ? "true" : undefined}
+                      data-window={rings().length > 1 ? (index === 0 ? "second" : "first") : undefined}
                       cx={RING.center}
                       cy={RING.center}
                       r={radius()}

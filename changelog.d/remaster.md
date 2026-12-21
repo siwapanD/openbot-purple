@@ -18,3 +18,6 @@
   with your plans" counts a 9Router Claude model under the Claude plan and a 9Router GPT model under
   the ChatGPT plan, and the chart shows this usage as Claude and Codex. 9Router GPT turns that read
   more than 272K input tokens in total also get an estimated cost now. Before, they had no cost.
+- The two usage rings of a provider in the rail have contrasting colors: the 5-hour ring is green and the
+  weekly ring is blue, the same colors as the bars in its usage card. Before, Claude and Codex used one
+  brand color for both rings.
