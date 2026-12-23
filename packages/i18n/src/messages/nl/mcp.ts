@@ -157,4 +157,23 @@ export const messages = {
   "mcp.signIn.relaySend": "Versturen",
   "mcp.panel.callbackUrlRelayed":
     "De inlogpagina opent in je browser, en Friday op je computer stuurt de login naar {host}. Voeg precies deze URL toe aan de toegestane redirect-URL’s van de app.",
+  "mcp.installLink.title": "MCP-server toevoegen via een link",
+  "mcp.installLink.refusedTitle": "Friday kan deze MCP-link niet gebruiken",
+  "mcp.installLink.description":
+    "Een app buiten Friday stuurde deze link. Friday vult het formulier in. Er wordt niets opgeslagen tot je de waarden controleert en Opslaan kiest.",
+  "mcp.installLink.noServer":
+    "Je kunt geen MCP-servers toevoegen op je Friday-servers. Vraag een beheerder van de server om toegang.",
+  "mcp.installLink.server": "Server om aan toe te voegen",
+  "mcp.installLink.noticeTitle": "Deze waarden komen uit een link",
+  "mcp.installLink.notice":
+    "Een app buiten Friday stuurde deze naam en dit adres. Controleer ze voordat je opslaat. Voeg alleen servers toe die je vertrouwt.",
+  "mcp.installLink.refused.config": "De link is beschadigd of onvolledig.",
+  "mcp.installLink.refused.name": "De naam in de link ontbreekt, is te lang of wordt al door Friday gebruikt.",
+  "mcp.installLink.refused.stdio":
+    "De link vraagt Friday een opdracht uit te voeren. Friday voegt via een link alleen HTTP-MCP-servers toe.",
+  "mcp.installLink.refused.transport":
+    "De server gebruikt SSE. Friday maakt alleen verbinding met Streamable HTTP-MCP-servers.",
+  "mcp.installLink.refused.credentials":
+    "De link bevat headers of omgevingsvariabelen. Friday neemt geen sleutels uit een link over. De server moet inloggen gebruiken.",
+  "mcp.installLink.refused.url": "Het serveradres in de link is geen geldig http- of https-adres.",
 } as const satisfies PartialTranslation<typeof source>;

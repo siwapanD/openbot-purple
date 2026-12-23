@@ -353,6 +353,7 @@ export const messages = {
     "Bir WhatsApp numarasını bu sunucuya bağlayın. WhatsApp Düzenleyicisi doğru ajana sorar ve yanıtlar.",
   "connector.whatsapp.statusConnected": "Bağlandı",
   "connector.whatsapp.statusAttention": "Dikkat gerekiyor",
+  "connector.whatsapp.statusReconnecting": "Yeniden bağlanıyor",
   "connector.whatsapp.summaryConnected": {
     one: "{count} numara · WhatsApp Düzenleyicisi yanıtlıyor",
     other: "{count} numara · WhatsApp Düzenleyicisi yanıtlıyor",
@@ -361,6 +362,7 @@ export const messages = {
     one: "{count} numara · Henüz yanıt veren bir ajan yok",
     other: "{count} numara · Henüz yanıt veren bir ajan yok",
   },
+  "connector.whatsapp.summaryReconnecting": "Friday WhatsApp'a yeniden bağlanıyor",
   "connector.whatsapp.attentionTitle": {
     one: "{count} numara için işlem gerekiyor",
     other: "{count} numara için işlem gerekiyor",
@@ -378,6 +380,8 @@ export const messages = {
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp bu sunucuyu bağlı cihazlardan kaldırdı. Numarayı yeniden bağlayın.",
   "connector.whatsapp.helpError":
     "Friday bu numarada WhatsApp'a ulaşamıyor. Yeniden bağlanın veya numaranın bağlantısını kesin.",
+  "connector.whatsapp.helpReconnecting":
+    "Friday'un WhatsApp bağlantısı koptu ve kendiliğinden yeniden bağlanıyor. Ajan gönderileri birkaç dakika bekler.",
   "connector.whatsapp.helpKeysUnreadable":
     "Friday bu numaranın kayıtlı anahtarlarını okuyamıyor. Numarayı yeniden bağlayın.",
   "connector.whatsapp.retryAt": "WhatsApp Friday'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
@@ -401,6 +405,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "Durum tepkileri",
   "connector.whatsapp.statusReactionsDescription":
     "Friday bir mesaj geldiğinde 👀, yanıt hazır olduğunda ✅ tepkisi verir. Hiç tepki göndermemek için kapatın.",
+  "connector.whatsapp.privateGroupFailures": "Grup hata bildirimlerini özel olarak gönder",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "Friday bildirimi, grup adını ve saati “Kendine mesaj gönder” sohbetine gönderir. Gruba bildirim veya ❌ tepkisi gönderilmez.",
+  "connector.whatsapp.failureLanguage": "Bildirim dili",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Düzenleyicisi",
   "connector.whatsapp.orchestratorDescription":
     "Bu ajan bağlı tüm numaralarınızdan Friday'a gelen mesajları alır. Kısa olanları kendisi yanıtlar, diğer işleri doğru ajana iletir ve WhatsApp'ta yanıt verir.",

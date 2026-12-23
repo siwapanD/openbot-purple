@@ -6,6 +6,7 @@ import { Loading, Match, Show, Switch } from "solid-js";
 import { useLayout } from "../../layout";
 import { AgentUsagePanel, CrmPage, DashboardPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
+import type { FollowUpSearch } from "../follow-ups/FollowUps";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
@@ -17,7 +18,7 @@ import { createPageHeaderFrame } from "./page-header-frame";
 import { SettingsPage } from "./SettingsPage";
 import { type SettingsKind, useWindowPage } from "./window-page-context";
 
-export function WindowPageView(props: { onFollowUps: (() => void) | undefined }) {
+export function WindowPageView(props: { followUps: FollowUpSearch | undefined }) {
   const { t } = useText();
   const windowPage = useWindowPage();
   const usage = useUsage();
@@ -47,7 +48,7 @@ export function WindowPageView(props: { onFollowUps: (() => void) | undefined })
           when={settingsKind() ? null : usage.state.serverId}
           fallback={
             <Show when={settingsKind()} keyed fallback={<SkillsMarketplace />}>
-              {(kind) => <SettingsPage kind={kind} onFollowUps={props.onFollowUps} />}
+              {(kind) => <SettingsPage kind={kind} followUps={props.followUps} />}
             </Show>
           }
         >

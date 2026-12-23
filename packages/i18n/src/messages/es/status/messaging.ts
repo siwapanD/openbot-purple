@@ -61,6 +61,7 @@ export const messages = {
     "Friday no pudo conectar este grupo. Causas posibles: el enlace caducó, el servidor de Friday tiene el número máximo de chats u otra cuenta de Friday está conectada a este grupo. En Friday, ve a Marketplace → Apps → Telegram y selecciona otra vez «Añadir a un grupo».",
   "status.messaging.telegramOrchestratorName": "Orquestador de Telegram",
   "status.messaging.telegramOrchestratorTitle": "Responde en Telegram y consulta al equipo",
+  "status.messaging.whatsappGroupFailed": "No pude completar tu solicitud.",
   "status.messaging.whatsappNoAgent":
     "Aún no hay ningún agente que pueda responder aquí. Añade el Orquestador de WhatsApp en Friday.",
   "status.messaging.whatsappApprovalMenu": "Responde 1 para aprobar o 2 para rechazar.",

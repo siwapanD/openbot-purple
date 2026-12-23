@@ -59,6 +59,7 @@ export const messages = defineMessages("status.messaging", {
     "Friday could not connect this group. Possible causes: the link expired, the Friday server has the maximum number of chats, or a different Friday account is connected to this group. In Friday, go to Marketplace → Apps → Telegram and select Add to a group again.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Answers in Telegram and asks the team",
+  "status.messaging.whatsappGroupFailed": "I could not complete your request.",
   "status.messaging.whatsappNoAgent": "No agent can answer here yet. Add the WhatsApp Orchestrator in Friday.",
   "status.messaging.whatsappApprovalMenu": "Reply 1 to approve or 2 to deny.",
   "status.messaging.whatsappStopMenu": "Reply stop to stop.",

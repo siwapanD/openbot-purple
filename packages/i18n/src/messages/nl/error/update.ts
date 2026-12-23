@@ -19,6 +19,8 @@ export const messages = {
   "error.update.downloadFailed": "Kan de update niet downloaden. Probeer het opnieuw.",
   "error.update.signatureNotConfirmed":
     "Friday kan de update niet verifiëren. Probeer het opnieuw. Blijft deze fout terugkomen, download Friday dan via openbot.run/download.",
+  "error.update.macSignatureRejected":
+    "macOS kon de handtekening van de update niet verifiëren. Download Friday van openbot.run/download en installeer het handmatig.",
   "error.update.checkFailed": "Kan niet controleren op updates. Probeer het opnieuw.",
   "error.update.checkStalled": "De controle op updates reageert niet meer. Probeer het opnieuw.",
   "error.update.checkOffline":

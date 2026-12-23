@@ -1,4 +1,4 @@
-import { type ChatWindowTarget, sidebarFolderAncestors, sidebarFolderParents } from "@openbot/contracts/ipc";
+import type { ChatWindowTarget } from "@openbot/contracts/ipc";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
 import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@openbot/contracts/team-protocol/conversation-unread-from-v1";
 import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/current";
@@ -9,7 +9,7 @@ import { SidebarChromeExtensionCard } from "@openbot/ui/features/sidebar/Sidebar
 import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
 import { SidebarMobileAppCard } from "@openbot/ui/features/sidebar/SidebarMobileAppCard";
 import { type SidebarPromoCard, SidebarPromoDeck } from "@openbot/ui/features/sidebar/SidebarPromoDeck";
-import { sidebarAgentOrder, sidebarSectionResolver } from "@openbot/ui/features/sidebar/sidebar-agent-order";
+import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
 import { sidebarChannelWaits } from "@openbot/ui/features/sidebar/sidebar-agent-states";
 import { teamMemberName } from "@openbot/ui/features/team/TeamPersonAvatar";
 import { WrappedPromoCard } from "@openbot/ui/features/wrapped/WrappedEntry";
@@ -40,6 +40,7 @@ import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import { useConversation } from "../conversation/conversation-context";
 import { useDirectMessages } from "../conversation/direct-messages-context";
+import { useSetup } from "../onboarding/onboarding-context";
 import { useServerActions } from "../servers/server-actions";
 import { serverCanAdminister, serverRoleCanAdminister } from "../servers/server-capabilities";
 import { useServerScope } from "../servers/server-scope";
@@ -50,7 +51,7 @@ import { useSettings } from "../settings/settings-context";
 import { usePresence } from "../team/team-context";
 import { SidebarUpdateIsland } from "../updates/SidebarUpdateIsland";
 import { useWindowPage } from "../window/window-page-context";
-import { createNumberedShortcuts } from "../window/workspace-shortcuts";
+import { createNeighborAgentShortcuts, createNumberedShortcuts } from "../window/workspace-shortcuts";
 import { useWrapped } from "../wrapped/wrapped-context";
 import { createCommunityCardVisibility } from "./community-card";
 import { DevWorktreeLabel } from "./DevWorktreeLabel";
@@ -212,6 +213,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     ),
   };
   const wrapped = useWrapped();
+  const setup = useSetup();
   const wrappedPromoCard: SidebarPromoCard = {
     id: "wrapped",
     get label() {
@@ -233,6 +235,14 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const chromeExtensionCardShown = createMemo(
     () => centralAuth().status === "signed_in" && !chromeExtensionDismissed(),
   );
+  const firstChatOpen = () => {
+    const target = setup.firstChat();
+    const auth = centralAuth();
+    if (target?.serverId !== activeServerId() || auth.status !== "signed_in" || auth.user.id !== target.accountId)
+      return false;
+    return !agentListSettled() || agentList().some((agent) => agent.id === target.agentId);
+  };
+  const promoted = () => !platform.landingPreview && !alertCards.shown() && !firstChatOpen();
   const promoCards = createMemo(() => [
     ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
     ...(chromeExtensionCardShown() ? [chromeExtensionCard] : []),
@@ -273,25 +283,24 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
             sidebarAgentStates()[agentId],
           )?.id,
     );
-  const agentJumpOrder = () => {
-    const layout = sidebarLayout();
-    const collapsed = new Set(collapsedSidebarSectionIds());
-    const parents = sidebarFolderParents(layout);
-    const sectionOf = sidebarSectionResolver(layout);
-    const pinned = new Set(pinnedSidebarItems().flatMap((item) => (item.kind === "agent" ? [item.id] : [])));
-    const folderClosed = (sectionId: string) =>
-      layout.sections.length > 0 &&
-      [sectionId, ...sidebarFolderAncestors(parents, sectionId)].some((id) => collapsed.has(id));
-    return orderedAgents().flatMap((agent) =>
-      pinned.has(agent.id) || !folderClosed(sectionOf(agent.id)) ? [agent.id] : [],
-    );
-  };
+  const agentJumpOrder = () =>
+    sidebarAgentJumpOrder(orderedAgents(), {
+      layout: sidebarLayout(),
+      pinnedItems: pinnedSidebarItems(),
+      collapsedSectionIds: collapsedSidebarSectionIds(),
+    });
   createNumberedShortcuts("switchAgent", (index) => {
     if (platform.landingPreview || !platform.appInfo()) return false;
     const agentId = agentJumpOrder()[index];
     if (!agentId) return false;
     openAgent(agentId);
     return true;
+  });
+  createNeighborAgentShortcuts({
+    order: agentJumpOrder,
+    activeId: activeAgentId,
+    open: openAgent,
+    enabled: () => !platform.landingPreview && Boolean(platform.appInfo()),
   });
   const sideThreads = createMemo(() =>
     platform.secondaryWindow
@@ -444,17 +453,10 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
               members={teamPresence().members}
               onOpenStorage={(serverId) => openServerSettings(serverId, null, "storage")}
             />
-            <Show when={!platform.landingPreview && !alertCards.shown()}>
+            <Show when={promoted()}>
               <SidebarPromoDeck cards={promoCards()} />
             </Show>
-            <Show
-              when={
-                !platform.landingPreview &&
-                !alertCards.shown() &&
-                promoCards().length === 0 &&
-                !communityCard.dismissed()
-              }
-            >
+            <Show when={promoted() && promoCards().length === 0 && !communityCard.dismissed()}>
               <SidebarCommunityCard
                 onJoinDiscord={() => void appPort().openExternal("discord")}
                 onFollowX={() => void appPort().openExternal("x")}

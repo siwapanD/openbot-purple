@@ -56,6 +56,7 @@ export const messages = {
     "تعذّر على Friday ربط هذه المجموعة. الأسباب المحتملة: انتهت صلاحية الرابط، أو وصل خادم Friday إلى الحد الأقصى للدردشات، أو أن حساب Friday آخر متصل بهذه المجموعة. في Friday، انتقل إلى المتجر ← التطبيقات ← Telegram واختر «إضافة إلى مجموعة» مرة أخرى.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "يجيب في Telegram ويسأل الفريق",
+  "status.messaging.whatsappGroupFailed": "تعذّر عليّ إكمال طلبك.",
   "status.messaging.whatsappNoAgent": "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف WhatsApp Orchestrator في Friday.",
   "status.messaging.whatsappApprovalMenu": "أرسل 1 للموافقة أو 2 للرفض.",
   "status.messaging.whatsappStopMenu": "أرسل stop للإيقاف.",

@@ -46,4 +46,24 @@ export const messages = {
   "mobile.link.template.error.loadFailed": "تعذّرت قراءة الوكيل المشترك. أعد المحاولة.",
   "mobile.link.template.error.unsupported":
     "لا يمكن لهذا الخادم إضافة وكلاء مشتركين. حدّث Friday على الحاسوب الذي يشغّل الخادم.",
+  "mobile.link.mcpInstall.signInTitle": "سجّل الدخول لإضافة خادم MCP هذا",
+  "mobile.link.mcpInstall.signInDescription":
+    "امسح رمز QR في Friday على حاسوبك. بعد ذلك يمكنك مراجعة خادم MCP قبل إضافته.",
+  "mobile.link.mcpInstall.description": "يطلب رابط خارجي إضافة خادم MCP ‏{name} على العنوان {url}.",
+  "mobile.link.mcpInstall.notSaved":
+    "لا يحفظ Friday أي شيء حتى تراجع التفاصيل وتضغط إضافة في الصفحة التالية. تابع فقط إذا كنت تثق بهذا الرابط.",
+  "mobile.link.mcpInstall.server.title": "إضافة إلى الخادم",
+  "mobile.link.mcpInstall.server.footer": "تظهر فقط الخوادم التي يمكنك فيها إدارة خوادم MCP.",
+  "mobile.link.mcpInstall.server.none":
+    "لا يمكنك إضافة خوادم MCP على خوادمك. اطلب ذلك من مالك أو مشرف، أو حدّث Friday على الخادم.",
+  "mobile.link.mcpInstall.refused.title": "تعذّرت إضافة خادم MCP هذا",
+  "mobile.link.mcpInstall.refused.config": "هذا الرابط تالف أو بتنسيق لا يستطيع Friday قراءته.",
+  "mobile.link.mcpInstall.refused.name": "لا يحتوي هذا الرابط على اسم خادم صالح.",
+  "mobile.link.mcpInstall.refused.stdio":
+    "يطلب هذا الرابط تشغيل أمر. يمكن للروابط إضافة خوادم MCP البعيدة (HTTP) فقط. لإضافة أمر، أضف الخادم يدويًا في إعدادات الخادم.",
+  "mobile.link.mcpInstall.refused.transport":
+    "يستخدم هذا الرابط نقل SSE. يمكن للروابط إضافة خوادم MCP التي تستخدم Streamable HTTP فقط.",
+  "mobile.link.mcpInstall.refused.credentials":
+    "يحتوي هذا الرابط على ترويسات أو قيم بيئة، مثل المفاتيح. لا يأخذها Friday من رابط. أضف الخادم يدويًا.",
+  "mobile.link.mcpInstall.refused.url": "لا يحتوي هذا الرابط على عنوان خادم http أو https صالح.",
 } as const satisfies PartialTranslation<typeof source>;

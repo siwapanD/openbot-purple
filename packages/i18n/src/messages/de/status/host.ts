@@ -7,6 +7,14 @@ export const messages = {
   "status.host.identityUpdated": "Serveridentität aktualisiert.",
   "status.host.starting": "WebRTC-Host wird gestartet…",
   "status.host.ready": "Dieser Friday ist für WebRTC-Verbindungen bereit.",
+  "status.host.readyEmailSubject": "Dein Friday-Server ist bereit",
+  "status.host.readyEmailTitle": "Dein Server ist bereit",
+  "status.host.readyEmailInstructions":
+    "Melde dich mit dieser E-Mail-Adresse bei Friday an. Wähle dann {name} aus deiner Serverliste aus.",
+  "status.host.readyEmailOpen": "Zu Friday",
+  "status.host.readyEmailHelp": "Brauchst du Hilfe? Antworte auf diese E-Mail.",
+  "status.host.readyEmailFooter":
+    "Du erhältst diese E-Mail, weil du einen individuell konfigurierten Server bestellt hast.",
   "status.host.signalLost": "Andere Geräte erreichen diesen Friday gerade nicht. Er verbindet sich erneut.",
   "status.host.stopping": "Dieser Friday wird auf privat gesetzt…",
   "status.host.private": "Dieser Friday ist privat.",

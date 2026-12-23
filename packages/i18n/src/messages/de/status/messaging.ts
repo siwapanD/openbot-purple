@@ -61,6 +61,7 @@ export const messages = {
     "Friday konnte diese Gruppe nicht verbinden. Mögliche Ursachen: Der Link ist abgelaufen, der Friday-Server hat die maximale Anzahl an Chats, oder ein anderes Friday-Konto ist mit dieser Gruppe verbunden. Gehe in Friday zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“.",
   "status.messaging.telegramOrchestratorName": "Telegram-Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Antwortet in Telegram und fragt das Team",
+  "status.messaging.whatsappGroupFailed": "Ich konnte deine Anfrage nicht abschließen.",
   "status.messaging.whatsappNoAgent":
     "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in Friday hinzu.",
   "status.messaging.whatsappApprovalMenu": "Antworte 1 zum Genehmigen oder 2 zum Ablehnen.",

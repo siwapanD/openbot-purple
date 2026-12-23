@@ -139,4 +139,18 @@ export const messages = {
   "mcp.signIn.relaySend": "ส่ง",
   "mcp.panel.callbackUrlRelayed":
     "หน้าลงชื่อเข้าใช้จะเปิดในเบราว์เซอร์ของคุณ และ Friday บนคอมพิวเตอร์ของคุณจะส่งการลงชื่อเข้าใช้ไปยัง {host} เพิ่ม URL นี้ตามที่แสดงทุกตัวอักษรลงใน URL เปลี่ยนเส้นทางที่อนุญาตของแอป",
+  "mcp.installLink.title": "เพิ่มเซิร์ฟเวอร์ MCP จากลิงก์",
+  "mcp.installLink.refusedTitle": "Friday ใช้ลิงก์ MCP นี้ไม่ได้",
+  "mcp.installLink.description":
+    "แอปภายนอก Friday ส่งลิงก์นี้มา Friday จะกรอกแบบฟอร์มให้ และจะไม่บันทึกอะไรจนกว่าคุณจะตรวจสอบค่าและเลือกบันทึก",
+  "mcp.installLink.noServer": "คุณเพิ่มเซิร์ฟเวอร์ MCP บนเซิร์ฟเวอร์ Friday ของคุณไม่ได้ โปรดขอสิทธิ์จากผู้ดูแลเซิร์ฟเวอร์",
+  "mcp.installLink.server": "เซิร์ฟเวอร์ที่จะเพิ่ม",
+  "mcp.installLink.noticeTitle": "ค่าเหล่านี้มาจากลิงก์",
+  "mcp.installLink.notice": "แอปภายนอก Friday ส่งชื่อและที่อยู่นี้มา โปรดตรวจสอบก่อนบันทึก และเพิ่มเฉพาะเซิร์ฟเวอร์ที่คุณเชื่อถือ",
+  "mcp.installLink.refused.config": "ลิงก์เสียหายหรือไม่สมบูรณ์",
+  "mcp.installLink.refused.name": "ชื่อในลิงก์ไม่มี ยาวเกินไป หรือ Friday ใช้อยู่แล้ว",
+  "mcp.installLink.refused.stdio": "ลิงก์ขอให้ Friday เรียกใช้คำสั่ง Friday เพิ่มจากลิงก์ได้เฉพาะเซิร์ฟเวอร์ MCP แบบ HTTP",
+  "mcp.installLink.refused.transport": "เซิร์ฟเวอร์ใช้ SSE Friday เชื่อมต่อได้เฉพาะเซิร์ฟเวอร์ MCP แบบ Streamable HTTP",
+  "mcp.installLink.refused.credentials": "ลิงก์มีส่วนหัวหรือตัวแปรสภาพแวดล้อม Friday ไม่รับคีย์จากลิงก์ เซิร์ฟเวอร์ต้องใช้การลงชื่อเข้าใช้",
+  "mcp.installLink.refused.url": "ที่อยู่เซิร์ฟเวอร์ในลิงก์ไม่ใช่ที่อยู่ http หรือ https ที่ถูกต้อง",
 } as const satisfies PartialTranslation<typeof source>;

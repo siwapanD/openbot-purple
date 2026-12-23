@@ -18,6 +18,8 @@ export const messages = {
   "error.update.downloadFailed": "Не удалось скачать обновление. Повторите попытку.",
   "error.update.signatureNotConfirmed":
     "Friday не удалось проверить обновление. Повторите попытку. Если ошибка повторяется, скачайте Friday на openbot.run/download.",
+  "error.update.macSignatureRejected":
+    "macOS не удалось проверить подпись обновления. Скачайте Friday с сайта openbot.run/download и установите его вручную.",
   "error.update.checkFailed": "Не удалось проверить наличие обновлений. Повторите попытку.",
   "error.update.checkStalled": "Проверка обновлений зависла. Попробуйте ещё раз.",
   "error.update.checkOffline":

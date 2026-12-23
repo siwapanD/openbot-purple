@@ -38,8 +38,9 @@ import { desktopAnalytics } from "./analytics";
 import { appPort } from "./app-port";
 import { ProviderSignInDialogs } from "./components/ProviderSignInDialogs";
 import { useAuth } from "./features/account/account-context";
-import { ExtensionSignInPrompt } from "./features/account/ExtensionSignInPrompt";
+import { ExtensionSignInPrompt, type ExtensionSignInPromptCalls } from "./features/account/ExtensionSignInPrompt";
 import { useAgents } from "./features/agents/agents-context";
+import { listAgentsWithAccounts } from "./features/agents/host-provider-accounts";
 import { desktopBrowserProfileCalls } from "./features/browser/browser-profiles-port";
 import { createBrowserProfilesStore } from "./features/browser/stores/browser-profiles-store";
 import { useConnectors } from "./features/connectors/connectors-context";
@@ -72,6 +73,7 @@ import type { ServerCopyOptions } from "./features/servers/ServerTransferPanel";
 import { useServerActions } from "./features/servers/server-actions";
 import {
   serverCanAdminister,
+  serverCanManageMcp,
   serverRotatesHostKey,
   serverSupportsCapability,
 } from "./features/servers/server-capabilities";
@@ -80,6 +82,7 @@ import { useServerSettings } from "./features/servers/server-settings";
 import { useServerSwitch } from "./features/servers/server-switch";
 import { useServers } from "./features/servers/servers-context";
 import { serversPort } from "./features/servers/servers-port";
+import { McpInstallLinkPrompt } from "./features/settings/McpInstallLinkPrompt";
 import type { HostProviderSettings } from "./features/settings/ProviderSettingsSection";
 import { useSettings } from "./features/settings/settings-context";
 import { settingsPort } from "./features/settings/settings-port";
@@ -111,12 +114,17 @@ import {
   SharedAgentInstallOverlay,
 } from "./WorkspaceOverlayViews";
 
-const EXTENSION_SIGN_IN_FOCUS_RELOAD_MS = 60_000;
 const EXTENSION_SIGN_IN_SNOOZE_CALLS = {
   snoozedUntil: () =>
     appPort()
       .auth.listExtensionSignInRequests()
       .then((listed) => listed.snoozedUntil),
+  unsnooze: () => appPort().auth.unsnoozeExtensionSignIn(),
+};
+const EXTENSION_SIGN_IN_PROMPT_CALLS: ExtensionSignInPromptCalls = {
+  list: () => appPort().auth.listExtensionSignInRequests(),
+  answer: (id, number) => appPort().auth.answerExtensionSignInRequest({ id, number }),
+  deny: (id, snooze) => appPort().auth.denyExtensionSignInRequest({ id, snooze }),
   unsnooze: () => appPort().auth.unsnoozeExtensionSignIn(),
 };
 
@@ -135,6 +143,7 @@ export function WorkspaceOverlays(props: AccountProps) {
   return (
     <>
       <SharedAgentInstall />
+      <McpInstallLink />
       <JoinServer account={props.account} />
       <AddServer />
       <CreateLocalServer />
@@ -200,7 +209,7 @@ function ExtensionSignIns(props: AccountProps) {
   };
   const unsubscribe = appPort().auth.onExtensionSignInRequestsChanged(reload);
   const focus = () => {
-    if (Date.now() - reloadedAt >= EXTENSION_SIGN_IN_FOCUS_RELOAD_MS) reload();
+    if (Date.now() - reloadedAt >= REMOTE_ACCOUNT_CHECK_INTERVAL_MS) reload();
   };
   window.addEventListener("focus", focus);
   onCleanup(() => {
@@ -210,12 +219,7 @@ function ExtensionSignIns(props: AccountProps) {
   return (
     <Show when={!platform.secondaryWindow}>
       <ExtensionSignInPrompt
-        calls={{
-          list: () => appPort().auth.listExtensionSignInRequests(),
-          answer: (id, number) => appPort().auth.answerExtensionSignInRequest({ id, number }),
-          deny: (id, snooze) => appPort().auth.denyExtensionSignInRequest({ id, snooze }),
-          unsnooze: () => appPort().auth.unsnoozeExtensionSignIn(),
-        }}
+        calls={EXTENSION_SIGN_IN_PROMPT_CALLS}
         email={props.account().email}
         reloadKey={reloadRequest()}
       />
@@ -266,6 +270,8 @@ export function SkillsMarketplace() {
     setPendingPluginConnect,
     pendingMarketplaceListing,
     setPendingMarketplaceListing,
+    pendingMcpInstallServer,
+    setPendingMcpInstallServer,
     pendingMcpSignIn,
     setPendingMcpSignIn,
     setMcpSignIns,
@@ -310,6 +316,8 @@ export function SkillsMarketplace() {
       }}
       marketplaceListing={pendingMarketplaceListing()}
       onMarketplaceListingConsumed={() => setPendingMarketplaceListing(null)}
+      mcpInstall={pendingMcpInstallServer()}
+      onMcpInstallConsumed={() => setPendingMcpInstallServer(null)}
       connectors={connectors.active}
       macOS={platform.appInfo() ? platform.appInfo()?.platform === "darwin" : undefined}
       mcpToolRuntimeNote={mcpRuntimeNote()}
@@ -330,6 +338,51 @@ function PlanReminder() {
         planDeletesAt={callbacks.planDeletesAt}
         onRenew={callbacks.onRenewPlan}
       />
+    </Show>
+  );
+}
+
+function McpInstallLink() {
+  const {
+    pendingMcpInstallRequest,
+    setPendingMcpInstallRequest,
+    setPendingMcpInstallServer,
+    setSkillsMarketplaceOpen,
+  } = useSettings();
+  const { servers, serversLoaded, activeServer } = useServers();
+  const { selectServer } = useServerSelection();
+  const targetsKnown = () =>
+    serversLoaded() &&
+    !servers().some(
+      (server) =>
+        server.kind === "remote" && server.state === "connecting" && !server.compatibility?.capabilities.length,
+    );
+  const switchServer = (serverId: string) =>
+    selectServer(serverId).catch((error: unknown) => {
+      const text = currentText();
+      actionToast.error(text.t("server.select.failedTitle"), {
+        description: text.errorMessage(error, text.t("server.select.failedDescription")),
+        report: { operation: "other", source: "action", cause_code: classifyFailure(error) },
+      });
+      return false;
+    });
+  return (
+    <Show when={targetsKnown() ? pendingMcpInstallRequest() : null} keyed>
+      {(request) => (
+        <McpInstallLinkPrompt
+          request={request}
+          servers={servers()}
+          canAdd={serverCanManageMcp}
+          activeServerId={untrack(activeServer)?.id}
+          selectServer={switchServer}
+          onOpen={(server) => {
+            setPendingMcpInstallRequest(null);
+            setPendingMcpInstallServer(server);
+            setSkillsMarketplaceOpen(true);
+          }}
+          onClose={() => setPendingMcpInstallRequest(null)}
+        />
+      )}
     </Show>
   );
 }
@@ -617,6 +670,12 @@ function ServerSettings() {
     customAgentsServerId,
     hostCustomAgents,
   } = useProviders();
+  const listModelAgents = (serverId: string) =>
+    listAgentsWithAccounts(
+      servers().find((candidate) => candidate.id === serverId),
+      () => appPort().agent.listAgents(serverId),
+      appPort().providerAdmin.accounts,
+    );
   const localEndpoints = useCustomProviders();
   const localAgents = useCustomAgents();
   const detection = useProviderDetection();
@@ -1107,7 +1166,18 @@ function ServerSettings() {
           openbotMcp={appPort().agent}
           linkServers={servers}
           serverAudit={{ listAgents: () => appPort().agent.listAgents(server().id) }}
-          agentDefaults={{ listAgents: () => appPort().agent.listAgents(server().id) }}
+          agentDefaults={{
+            listAgents: () => listModelAgents(server().id),
+            models: {
+              calls: { ...appPort().agent, listAgents: listModelAgents },
+              get agentStatus() {
+                return providerSettings(server())?.agentStatus;
+              },
+              get customProviders() {
+                return providerSettings(server())?.customProviders;
+              },
+            },
+          }}
           initialSection={serverSettingsSection()}
           initialSectionRequest={serverSettingsOpenRequest()}
           onSectionChange={setServerSettingsShownSection}
@@ -1384,28 +1454,42 @@ function RemoteDesktop() {
     selectRemoteDesktopDisplay,
   } = useRemoteDesktop();
 
+  const target = () => (platform.landingPreview ? undefined : remoteDesktopWorkspaceServer()?.id);
+  const viewerPlatform = () => platform.appInfo()?.platform ?? "darwin";
+  const actions = {
+    onHide: hideRemoteDesktopWorkspace,
+    onDisconnect: () => disconnectRemoteDesktopWorkspace(),
+    onRetry: retryRemoteDesktopWorkspace,
+    onSelectDisplay: selectRemoteDesktopDisplay,
+  };
+
+  function viewer(id: string) {
+    const initial = untrack(remoteDesktopWorkspaceServer);
+    if (!initial || initial.id !== id) return null;
+    const server = createMemo<ServerSummary>((last) => {
+      const current = remoteDesktopWorkspaceServer();
+      return current?.id === id ? current : (last ?? initial);
+    });
+    return (
+      <Loading>
+        <RemoteDesktopWorkspace
+          {...actions}
+          server={server()}
+          session={remoteDesktopWorkspaceSession()}
+          platform={viewerPlatform()}
+          visible={remoteDesktopWorkspaceVisible()}
+          connecting={id === remoteDesktopConnectingServerId()}
+          connectionErrorCode={remoteDesktopConnectionErrorCode()}
+          connectionError={remoteDesktopConnectionError()}
+          onViewerState={(state) => reportRemoteDesktopViewerFailed(state === "error")}
+        />
+      </Loading>
+    );
+  }
+
   return (
-    <Show when={!platform.landingPreview && remoteDesktopWorkspaceServer()?.id} keyed>
-      <Show when={remoteDesktopWorkspaceServer()}>
-        {(server) => (
-          <Loading>
-            <RemoteDesktopWorkspace
-              visible={remoteDesktopWorkspaceVisible()}
-              platform={platform.appInfo()?.platform ?? "darwin"}
-              server={server()}
-              session={remoteDesktopWorkspaceSession()}
-              connecting={remoteDesktopConnectingServerId() === server().id}
-              connectionError={remoteDesktopConnectionError()}
-              connectionErrorCode={remoteDesktopConnectionErrorCode()}
-              onHide={hideRemoteDesktopWorkspace}
-              onViewerState={(state) => reportRemoteDesktopViewerFailed(state === "error")}
-              onDisconnect={() => disconnectRemoteDesktopWorkspace()}
-              onRetry={retryRemoteDesktopWorkspace}
-              onSelectDisplay={selectRemoteDesktopDisplay}
-            />
-          </Loading>
-        )}
-      </Show>
+    <Show keyed when={target()}>
+      {viewer}
     </Show>
   );
 }

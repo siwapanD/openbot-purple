@@ -61,6 +61,7 @@ export const messages = {
     "Friday не удалось подключить эту группу. Возможные причины: срок действия ссылки истёк, на сервере Friday уже максимальное число чатов, или к этой группе подключён другой аккаунт Friday. В Friday перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу».",
   "status.messaging.telegramOrchestratorName": "Оркестратор Telegram",
   "status.messaging.telegramOrchestratorTitle": "Отвечает в Telegram и обращается к команде",
+  "status.messaging.whatsappGroupFailed": "Мне не удалось выполнить ваш запрос.",
   "status.messaging.whatsappNoAgent":
     "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора WhatsApp в Friday.",
   "status.messaging.whatsappApprovalMenu": "Ответьте 1, чтобы одобрить, или 2, чтобы отклонить.",

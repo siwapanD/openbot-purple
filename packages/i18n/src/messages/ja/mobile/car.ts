@@ -38,8 +38,14 @@ export const messages = {
   "mobile.car.voice.sending": "送信中",
   "mobile.car.voice.unavailable": "Friday で音声会話が設定されていません。",
   "mobile.car.voice.needsVoiceMatch":
-    "車内で話すには、スマートフォンの設定 > {section} > {page} で {setting} をオンにしてください。",
-  "mobile.car.voice.needsVoiceMatchShort": "スマートフォンで {setting} をオンにしてください",
+    "車内で話すには、スマートフォンで Friday を開き、設定 > {section} > {page} で {setting} をオンにしてください。",
+  "mobile.car.voice.needsVoiceMatchShort": "スマートフォンの Friday で {setting} をオンにしてください",
+  "mobile.car.voice.needsReplyVoice":
+    "スマートフォンの Friday で返信の音声を選んでください: 設定 > {section} > {setting}",
+  "mobile.car.voice.needsReplyVoiceShort": "スマートフォンの Friday で返信の音声を選んでください",
+  "mobile.car.voice.needsVoiceModel":
+    "スマートフォンの Friday で音声モデルをダウンロードしてください: 設定 > {section} > {setting}",
+  "mobile.car.voice.needsVoiceModelShort": "スマートフォンの Friday で音声モデルをダウンロードしてください",
   "mobile.car.voice.ok": "OK",
   "mobile.car.action.mute": "ミュート",
   "mobile.car.action.unmute": "ミュート解除",

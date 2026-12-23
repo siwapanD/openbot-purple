@@ -164,4 +164,20 @@ export const messages = {
   "mcp.signIn.relaySend": "إرسال",
   "mcp.panel.callbackUrlRelayed":
     "تُفتح صفحة تسجيل الدخول في متصفحك، ويرسل Friday على حاسوبك تسجيل الدخول إلى {host}. أضف هذا URL بالضبط إلى عناوين URL المسموح بإعادة التوجيه إليها في التطبيق.",
+  "mcp.installLink.title": "إضافة خادم MCP من رابط",
+  "mcp.installLink.refusedTitle": "لا يمكن لـ Friday استخدام رابط MCP هذا",
+  "mcp.installLink.description":
+    "أرسل هذا الرابط تطبيق من خارج Friday. يملأ Friday النموذج. لا يُحفظ شيء حتى تتحقق من القيم وتختار حفظ.",
+  "mcp.installLink.noServer": "لا يمكنك إضافة خوادم MCP على خوادم Friday الخاصة بك. اطلب الوصول من مسؤول الخادم.",
+  "mcp.installLink.server": "الخادم الذي ستضيفه إليه",
+  "mcp.installLink.noticeTitle": "هذه القيم جاءت من رابط",
+  "mcp.installLink.notice":
+    "أرسل هذا الاسم والعنوان تطبيق من خارج Friday. تحقق منهما قبل الحفظ. أضف فقط الخوادم التي تثق بها.",
+  "mcp.installLink.refused.config": "الرابط تالف أو غير مكتمل.",
+  "mcp.installLink.refused.name": "الاسم في الرابط مفقود أو طويل جدًا، أو يستخدمه Friday بالفعل.",
+  "mcp.installLink.refused.stdio": "يطلب الرابط من Friday تشغيل أمر. يضيف Friday من الرابط خوادم MCP عبر HTTP فقط.",
+  "mcp.installLink.refused.transport": "يستخدم الخادم SSE. يتصل Friday فقط بخوادم MCP من نوع Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "يحتوي الرابط على ترويسات أو متغيرات بيئة. لا يقبل Friday مفاتيح من رابط. يجب أن يستخدم الخادم تسجيل الدخول.",
+  "mcp.installLink.refused.url": "عنوان الخادم في الرابط ليس عنوان http أو https صالحًا.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -61,6 +61,7 @@ export const messages = {
     "Friday bu grubu bağlayamadı. Olası nedenler: bağlantının süresi doldu, Friday sunucusu en fazla sohbet sayısına ulaştı veya bu gruba başka bir Friday hesabı bağlı. Friday'ta Pazaryeri → Uygulamalar → Telegram'a gidin ve yeniden \"Bir gruba ekle\" seçeneğini seçin.",
   "status.messaging.telegramOrchestratorName": "Telegram Düzenleyicisi",
   "status.messaging.telegramOrchestratorTitle": "Telegram'da yanıt verir ve ekibe sorar",
+  "status.messaging.whatsappGroupFailed": "İsteğinizi tamamlayamadım.",
   "status.messaging.whatsappNoAgent":
     "Henüz burada yanıt verebilecek bir ajan yok. Friday'ta WhatsApp Düzenleyicisini ekleyin.",
   "status.messaging.whatsappApprovalMenu": "Onaylamak için 1, reddetmek için 2 yazın.",

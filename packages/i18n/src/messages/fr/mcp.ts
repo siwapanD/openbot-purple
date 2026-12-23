@@ -158,4 +158,23 @@ export const messages = {
   "mcp.signIn.relaySend": "Envoyer",
   "mcp.panel.callbackUrlRelayed":
     "La page de connexion s’ouvre dans votre navigateur, et Friday sur votre ordinateur envoie la connexion à {host}. Ajoutez exactement cette URL aux URL de redirection autorisées de l’app.",
+  "mcp.installLink.title": "Ajouter un serveur MCP depuis un lien",
+  "mcp.installLink.refusedTitle": "Friday ne peut pas utiliser ce lien MCP",
+  "mcp.installLink.description":
+    "Une app extérieure à Friday a envoyé ce lien. Friday remplit le formulaire. Rien n’est enregistré tant que tu n’as pas vérifié les valeurs et choisi Enregistrer.",
+  "mcp.installLink.noServer":
+    "Tu ne peux pas ajouter de serveurs MCP sur tes serveurs Friday. Demande l’accès à un admin du serveur.",
+  "mcp.installLink.server": "Serveur où l’ajouter",
+  "mcp.installLink.noticeTitle": "Ces valeurs viennent d’un lien",
+  "mcp.installLink.notice":
+    "Une app extérieure à Friday a envoyé ce nom et cette adresse. Vérifie-les avant d’enregistrer. N’ajoute que des serveurs de confiance.",
+  "mcp.installLink.refused.config": "Le lien est endommagé ou incomplet.",
+  "mcp.installLink.refused.name": "Le nom dans le lien manque, est trop long ou est déjà utilisé par Friday.",
+  "mcp.installLink.refused.stdio":
+    "Le lien demande à Friday d’exécuter une commande. Friday n’ajoute que des serveurs MCP HTTP depuis un lien.",
+  "mcp.installLink.refused.transport":
+    "Le serveur utilise SSE. Friday se connecte uniquement aux serveurs MCP Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "Le lien contient des en-têtes ou des variables d’environnement. Friday n’accepte pas de clés depuis un lien. Le serveur doit utiliser une connexion.",
+  "mcp.installLink.refused.url": "L’adresse du serveur dans le lien n’est pas une adresse http ou https valide.",
 } as const satisfies PartialTranslation<typeof source>;

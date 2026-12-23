@@ -38,8 +38,14 @@ export const messages = {
   "mobile.car.voice.sending": "Sendet",
   "mobile.car.voice.unavailable": "Sprachgespräche sind in Friday nicht eingerichtet.",
   "mobile.car.voice.needsVoiceMatch":
-    "Um im Auto zu sprechen, schalte „{setting}“ auf deinem Telefon unter Einstellungen > {section} > {page} ein.",
-  "mobile.car.voice.needsVoiceMatchShort": "Schalte „{setting}“ auf dem Telefon ein",
+    "Um im Auto zu sprechen, öffne Friday auf deinem Telefon und schalte „{setting}“ unter Einstellungen > {section} > {page} ein.",
+  "mobile.car.voice.needsVoiceMatchShort": "Schalte „{setting}“ in Friday auf dem Telefon ein",
+  "mobile.car.voice.needsReplyVoice":
+    "Wähle in Friday auf deinem Telefon eine Antwortstimme: Einstellungen > {section} > {setting}.",
+  "mobile.car.voice.needsReplyVoiceShort": "Wähle in Friday auf dem Telefon eine Antwortstimme",
+  "mobile.car.voice.needsVoiceModel":
+    "Lade in Friday auf deinem Telefon das Sprachmodell: Einstellungen > {section} > {setting}.",
+  "mobile.car.voice.needsVoiceModelShort": "Lade in Friday auf dem Telefon das Sprachmodell",
   "mobile.car.voice.ok": "OK",
   "mobile.car.action.mute": "Stumm",
   "mobile.car.action.unmute": "Ton an",

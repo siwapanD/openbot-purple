@@ -156,4 +156,22 @@ export const messages = defineMessages("mcp", {
   "mcp.signIn.relaySend": "Send",
   "mcp.panel.callbackUrlRelayed":
     "The sign-in page opens in your browser, and Friday on your computer sends the sign-in to {host}. Add this exact URL to the allowed redirect URLs of the app.",
+  "mcp.installLink.title": "Add an MCP server from a link",
+  "mcp.installLink.refusedTitle": "Friday cannot use this MCP link",
+  "mcp.installLink.description":
+    "An app outside Friday sent this link. Friday fills in the form. It saves nothing until you check the values and select Save.",
+  "mcp.installLink.noServer":
+    "You cannot add MCP servers on your Friday servers. Ask an admin of the server for access.",
+  "mcp.installLink.server": "Server to add it to",
+  "mcp.installLink.noticeTitle": "These values came from a link",
+  "mcp.installLink.notice":
+    "An app outside Friday sent this name and address. Check them before you save. Add only servers that you trust.",
+  "mcp.installLink.refused.config": "The link is damaged or incomplete.",
+  "mcp.installLink.refused.name": "The name in the link is missing or too long, or Friday already uses it.",
+  "mcp.installLink.refused.stdio":
+    "The link asks Friday to run a command. Friday adds only HTTP MCP servers from a link.",
+  "mcp.installLink.refused.transport": "The server uses SSE. Friday connects only to Streamable HTTP MCP servers.",
+  "mcp.installLink.refused.credentials":
+    "The link contains headers or environment variables. Friday does not take keys from a link. The server must use sign-in.",
+  "mcp.installLink.refused.url": "The server address in the link is not a valid http or https address.",
 });

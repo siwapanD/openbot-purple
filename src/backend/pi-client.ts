@@ -15,6 +15,7 @@ import { withoutTurnContext } from "./agent/developer-instructions";
 import { secretElicitationField } from "./agent/prompts";
 import { isContextTooSmallFailure, isPiCompactionNoOp } from "./agent/provider-diagnostics";
 import { waitForSuccessfulProcess } from "./agent/provider-status";
+import { toolActivity, toolProgressText } from "./agent/thread-items";
 import { TurnContext } from "./agent/turn-context";
 import {
   type AgentClient,
@@ -62,7 +63,7 @@ import {
 import { piMessageItems, piPrompt, piShellCommand, piText } from "./pi-messages";
 import { PI_REQUEST_TIMEOUT_MS, PiProcessClosedError, PiRpc } from "./pi-rpc";
 import { piWindowsShellArguments } from "./pi-windows-shell";
-import type { SpawnTarget } from "./process-confinement";
+import { piAgentDirectory, type SpawnTarget } from "./process-confinement";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -144,6 +145,25 @@ const removeStaleSuggestionFolders = Effect.fn("PiAgentClient.removeStaleSuggest
 const PI_DIALOG_METHODS = ["confirm", "select", "input", "editor"];
 
 const PI_CATALOG_REFRESH_TIMEOUT_MS = 4_000;
+const PI_CATALOG_REFRESH_REUSE_MS = 10 * 60_000;
+const PI_MODEL_LISTING_REUSE_MS = 60_000;
+const PI_LISTING_FILES = ["auth.json", "models.json", "settings.json"];
+
+interface PiListedModel {
+  id: string;
+  model: string;
+  displayName: string;
+  defaultReasoningEffort?: string;
+  supportedReasoningEfforts: { reasoningEffort: string }[];
+  reasoningEffortConfigurable: boolean;
+}
+
+interface KeptPiModelListing {
+  inputs: string;
+  catalogRefreshes: number;
+  listedAt: number;
+  models: PiListedModel[];
+}
 
 const PI_CATALOG_KEY_VARIABLES: Record<KeyOnlyProviderId, string | null> = {
   inception: null,
@@ -229,6 +249,7 @@ interface PiTurn {
   failure: string | null;
   failureCause: CauseCode | null;
   finishing: boolean;
+  writesFileChange: boolean;
   lastActivityAt: number;
   openTools: Set<string>;
   waitingOnUser: number;
@@ -238,6 +259,7 @@ interface PiTurn {
 }
 interface PiThread {
   id: string;
+  modelsAtStart: readonly PiListedModel[] | undefined;
   cwd: string;
   params: unknown;
   rpc: PiRpc;
@@ -282,6 +304,9 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
   readonly #mcpValues = new Set<string>();
   readonly #opening = Semaphore.makeUnsafe(1);
   readonly #starting = new Set<PiRpc>();
+  #keptModelListing: KeptPiModelListing | null = null;
+  #catalogRefreshes = 0;
+  #catalogRefresh: { inputs: string; refreshedAt: number } | null = null;
   #scope = Scope.makeUnsafe();
   #running = false;
   constructor(
@@ -444,7 +469,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     if (thread.configured) this.#released.set(thread.id, thread.params);
     this.#threads.delete(thread.id);
     if (thread.turn)
-      yield* error instanceof PiProcessClosedError
+      yield* thread.turn.stopped || error instanceof PiProcessClosedError
         ? this.#endAfterExit(thread)
         : this.#finish(thread, "failed", error.message, "provider_exited");
     yield* this.#close(thread);
@@ -506,7 +531,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
         break;
       }
       case "model/list": {
-        yield* this.#refreshCatalog();
+        if (!isRecord(params) || params.localPiModels !== true) yield* this.#refreshCatalog();
         const fullRead = (timeoutMs ?? PI_REQUEST_TIMEOUT_MS) >= this.#requestTimeoutMs();
         const startMs = fullRead ? Math.max(timeoutMs ?? 0, this.#startTimeoutMs()) : timeoutMs;
         response = { data: yield* this.#models(timeoutMs, startMs) };
@@ -549,6 +574,22 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       case "turn/start":
       case "turn/steer": {
         const id = yield* providerSync(() => requiredString(params, "threadId"));
+        const live = this.#threads.get(id);
+        const model = getString(params, "model");
+        if (
+          method === "turn/start" &&
+          this.provider === "pi" &&
+          live?.configured &&
+          !live.turn &&
+          model &&
+          (this.options.confine || this.#keptModelListing?.models !== live.modelsAtStart) &&
+          !live.modelsAtStart?.some((entry) => entry.model === model)
+        ) {
+          const listed = this.options.confine
+            ? yield* this.#models(this.#requestTimeoutMs()).pipe(Effect.orElseSucceed(() => []))
+            : this.#keptModelListing?.models;
+          if (listed?.some((entry) => entry.model === model)) yield* this.#releaseIdle(live);
+        }
         const thread = yield* this.#thread(id, params);
         response = yield* thread.gate.withPermit(
           method === "turn/steer" ? this.#steer(thread, params) : this.#prompt(thread, params),
@@ -610,7 +651,15 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       )
         rpc.send({ type: "extension_ui_response", id: record.id, cancelled: true });
     });
-    const listing = Effect.acquireUseRelease(
+    const inputs = yield* this.#modelListingInputs();
+    const kept = this.#keptModelListing;
+    const reusable =
+      kept !== null &&
+      kept.inputs === inputs &&
+      kept.catalogRefreshes === this.#catalogRefreshes &&
+      Date.now() - kept.listedAt < PI_MODEL_LISTING_REUSE_MS;
+    const catalogRefreshes = this.#catalogRefreshes;
+    const fresh = Effect.acquireUseRelease(
       Effect.gen({ self: this }, function* () {
         const keyExtension = yield* this.#keyExtension();
         yield* providerSync(() =>
@@ -629,7 +678,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
             .request({ type: "get_state" }, startMs)
             .pipe(Effect.mapError(toPiStartTimeout(agentProviderName(this.provider))));
           const listed = yield* connection.request({ type: "get_available_models" }, timeoutMs);
-          const models = [];
+          const models: PiListedModel[] = [];
           for (const model of getArray(listed, "models")) {
             const provider = getString(model, "provider");
             const id = getString(model, "id");
@@ -654,7 +703,14 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
         connection
           .stop()
           .pipe(Effect.ensuring(keyExtension ? keyExtension.close().pipe(Effect.orDie) : Effect.void), Effect.orDie),
+    ).pipe(
+      Effect.tap((models) =>
+        Effect.sync(() => {
+          if (models.length > 0) this.#keptModelListing = { inputs, catalogRefreshes, listedAt: Date.now(), models };
+        }),
+      ),
     );
+    const listing = reusable ? Effect.succeed(kept.models) : fresh;
     const [models, serviceTiers] = yield* Effect.all(
       [listing, this.options.serviceTiers?.() ?? Effect.succeed<ModelServiceTiers>(new Map())],
       { concurrency: "unbounded" },
@@ -674,6 +730,9 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       if (!variable || !key) return;
       environment[variable] = key;
     }
+    const inputs = JSON.stringify([environment, this.options.extraEnv?.() ?? {}, this.cli.executable]);
+    const previous = this.#catalogRefresh;
+    if (previous?.inputs === inputs && Date.now() - previous.refreshedAt < PI_CATALOG_REFRESH_REUSE_MS) return;
     const target = cliSpawnTarget(this.cli.executable, ["update", "--models"]);
     const env = { ...process.env, ...cliPathEnvironment(this.cli), ...this.options.extraEnv?.(), ...environment };
     yield* Effect.scoped(
@@ -694,6 +753,12 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
         yield* waitForSuccessfulProcess(child, PI_CATALOG_REFRESH_TIMEOUT_MS, "Pi model catalog refresh");
       }),
     ).pipe(
+      Effect.tap(() =>
+        Effect.sync(() => {
+          this.#catalogRefresh = { inputs, refreshedAt: Date.now() };
+          this.#catalogRefreshes += 1;
+        }),
+      ),
       Effect.catchCause((cause) =>
         Effect.sync(() =>
           logger.warn("Pi could not refresh its model catalog.", {
@@ -721,6 +786,29 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     return extension;
   });
 
+  readonly #modelListingInputs = Effect.fn("PiAgentClient.modelListingInputs")(function* (this: PiAgentClient) {
+    const keyProvider = this.options.keyProvider;
+    const extraEnv = this.options.extraEnv?.() ?? {};
+    const directory = piAgentDirectory({ ...process.env, ...extraEnv });
+    const piFiles = yield* Effect.forEach(PI_LISTING_FILES, (name) =>
+      Effect.promise(() =>
+        stat(join(directory, name)).then(
+          (stats) => `${stats.ino}:${stats.mtimeMs}:${stats.size}`,
+          () => "missing",
+        ),
+      ),
+    );
+    return JSON.stringify([
+      keyProvider?.id ?? null,
+      keyProvider?.apiKey() ?? null,
+      keyProvider ? null : (this.options.customEndpoints?.() ?? []),
+      this.options.discoveryCwd?.() ?? process.cwd(),
+      extraEnv,
+      this.cli.executable,
+      piFiles,
+    ]);
+  });
+
   #environment(): Record<string, string> {
     const extra = this.options.extraEnv?.() ?? {};
     for (const value of Object.values(extra)) this.#secrets.add(value);
@@ -731,7 +819,8 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
 
   #spawn(rpc: PiRpc, cwd: string, args: string[], environment: Record<string, string>): void {
     const target = cliSpawnTarget(this.cli.executable, ["--mode", "rpc", ...args]);
-    rpc.start(this.options.confine?.(target) ?? target, cwd, { ...this.#environment(), ...environment });
+    const confined = this.options.confine?.(target);
+    rpc.start(confined ?? target, cwd, { ...this.#environment(), ...environment }, confined !== undefined);
   }
 
   readonly #open = Effect.fn("PiAgentClient.openThread")(function* (
@@ -823,15 +912,11 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       );
       if (!this.options.profileGeneration && process.platform === "win32")
         args.push(...(yield* piWindowsShellArguments(cwd, this.#environment())));
-      const instructions = getString(params, "developerInstructions");
-      if (instructions) {
-        const path = join(dirname(extension.path), "instructions.md");
-        yield* providerCall(() => writeFile(path, instructions, { mode: 0o600 }));
-        args.push("--append-system-prompt", path);
-      }
+      args.push(...(yield* piInstructionArguments(extension.path, getString(params, "developerInstructions"))));
       if (!this.#running) return yield* providerFailure(new Error(sourceText("error.provider.piStopped")));
       const environment = { ...extension?.environment, ...keyExtension?.environment };
       const sessionArgs = startsOnSession && requestedId ? ["--session", requestedId] : [];
+      const modelsAtStart = this.#keptModelListing?.models;
       yield* providerSync(() => this.#spawn(rpc, cwd, [...sessionArgs, ...args], environment));
       if (switchesSession) {
         const loaded = yield* rpc.request({ type: "switch_session", sessionPath: requestedId }, PI_START_TIMEOUT_MS);
@@ -855,6 +940,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       mcp.setThreadId(id);
       thread = {
         id,
+        modelsAtStart,
         cwd,
         params,
         rpc,
@@ -1047,7 +1133,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     const fail = (failure: ProviderClientOperationError) =>
       thread.turn !== turn
         ? Effect.void
-        : failure.cause instanceof PiProcessClosedError
+        : turn.stopped || failure.cause instanceof PiProcessClosedError
           ? this.#endAfterExit(thread)
           : this.#finish(thread, "failed", this.#redact(String(failure.cause)), classifyFailure(failure.cause));
     let answered = false;
@@ -1107,6 +1193,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       failure: null,
       failureCause: null,
       finishing: false,
+      writesFileChange: false,
       lastActivityAt: Date.now(),
       openTools: new Set(),
       waitingOnUser: 0,
@@ -1217,6 +1304,15 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     });
   }
 
+  #showFileChangeBeingWritten(thread: PiThread, turn: PiTurn, tool: string | null): void {
+    if (tool !== "write" && tool !== "edit") return;
+    const item = { type: "dynamicToolCall", tool };
+    const detail = toolProgressText(item, false);
+    if (!detail) return;
+    turn.writesFileChange = true;
+    this.#notify("openbot/turn-progress", thread, { detail, activity: toolActivity(item, false), running: true });
+  }
+
   #completeUnendedText(thread: PiThread, turn: PiTurn): void {
     const unended = `${turn.id}:message:${turn.messageIndex}:`;
     for (const [id, item] of turn.items) {
@@ -1306,6 +1402,10 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     } else if (record.type === "message_update") {
       const update = getRecord(record, "assistantMessageEvent");
       const kind = getString(update, "type");
+      if (kind === "toolcall_start") {
+        this.#showFileChangeBeingWritten(thread, turn, getString(update, "toolName"));
+        return;
+      }
       if (kind !== "text_delta" && kind !== "thinking_delta") return;
       const delta = getString(update, "delta") ?? "";
       const index = isRecord(update) && typeof update.contentIndex === "number" ? update.contentIndex : 0;
@@ -1331,6 +1431,9 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
       for (const key of turn.items.keys()) if (key.startsWith(`${id}:`)) turn.items.delete(key);
       const stop = getString(message, "stopReason");
       const toolsWillRun = stop !== "error" && stop !== "aborted";
+      if (turn.writesFileChange && !toolsWillRun)
+        this.#notify("openbot/turn-progress", thread, { detail: sourceText("status.messaging.working") });
+      turn.writesFileChange = false;
       for (const item of piMessageItems(message, id)) {
         if (item.id) turn.items.set(item.id, item);
         if (toolsWillRun && item.type === "dynamicToolCall") continue;
@@ -1782,6 +1885,16 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
     });
   }
 }
+
+const piInstructionArguments = Effect.fn("PiAgentClient.instructionArguments")(function* (
+  extensionPath: string,
+  content: string | null,
+) {
+  if (!content) return [];
+  const file = join(dirname(extensionPath), "instructions.md");
+  yield* providerCall(() => writeFile(file, content, { mode: 0o600 }));
+  return ["--append-system-prompt", file];
+});
 
 function withJsonForms(values: readonly string[]): string[] {
   return values.flatMap((value) => [value, JSON.stringify(value).slice(1, -1)]);

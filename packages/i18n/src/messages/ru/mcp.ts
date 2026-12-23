@@ -162,4 +162,23 @@ export const messages = {
   "mcp.signIn.relaySend": "Отправить",
   "mcp.panel.callbackUrlRelayed":
     "Страница входа открывается в вашем браузере, а Friday на вашем компьютере отправляет вход на {host}. Добавьте именно этот URL в разрешённые URL перенаправления приложения.",
+  "mcp.installLink.title": "Добавить MCP-сервер по ссылке",
+  "mcp.installLink.refusedTitle": "Friday не может использовать эту MCP-ссылку",
+  "mcp.installLink.description":
+    "Эту ссылку отправило приложение вне Friday. Friday заполняет форму. Ничего не сохраняется, пока вы не проверите значения и не выберете «Сохранить».",
+  "mcp.installLink.noServer":
+    "Вы не можете добавлять MCP-серверы на своих серверах Friday. Попросите доступ у администратора сервера.",
+  "mcp.installLink.server": "Сервер, на который добавить",
+  "mcp.installLink.noticeTitle": "Эти значения пришли из ссылки",
+  "mcp.installLink.notice":
+    "Это имя и адрес отправило приложение вне Friday. Проверьте их перед сохранением. Добавляйте только серверы, которым доверяете.",
+  "mcp.installLink.refused.config": "Ссылка повреждена или неполна.",
+  "mcp.installLink.refused.name": "В ссылке нет имени, оно слишком длинное или уже используется Friday.",
+  "mcp.installLink.refused.stdio":
+    "Ссылка просит Friday выполнить команду. По ссылке Friday добавляет только HTTP MCP-серверы.",
+  "mcp.installLink.refused.transport":
+    "Сервер использует SSE. Friday подключается только к MCP-серверам Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "Ссылка содержит заголовки или переменные окружения. Friday не принимает ключи из ссылки. Сервер должен использовать вход.",
+  "mcp.installLink.refused.url": "Адрес сервера в ссылке не является допустимым адресом http или https.",
 } as const satisfies PartialTranslation<typeof source>;

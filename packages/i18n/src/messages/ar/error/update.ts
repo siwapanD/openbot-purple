@@ -15,6 +15,8 @@ export const messages = {
   "error.update.downloadFailed": "تعذّر تنزيل التحديث. حاول مرة أخرى.",
   "error.update.signatureNotConfirmed":
     "تعذّر على Friday التحقق من التحديث. حاول مرة أخرى. إذا استمر هذا الخطأ، نزّل Friday من openbot.run/download.",
+  "error.update.macSignatureRejected":
+    "تعذّر على macOS التحقق من توقيع التحديث. نزّل Friday من openbot.run/download وثبّته يدويًا.",
   "error.update.checkFailed": "تعذّر التحقق من وجود تحديثات. حاول مرة أخرى.",
   "error.update.checkStalled": "توقف التحقق من التحديثات عن الاستجابة. حاول مرة أخرى.",
   "error.update.checkOffline": "تعذّر الوصول إلى خدمة التحديث. تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى.",

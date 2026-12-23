@@ -8,18 +8,22 @@ import {
   followUpInstant,
   followUpLocalDate,
   followUpMailAgent,
+  followUpMailboxes,
+  followUpSourceStatus,
   followUpSummary,
   removesScope,
   removeUnusedSources,
   toggleChoice,
+  unavailableReason,
 } from "@openbot/team-client/follow-ups";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useCSSVariable, useUniwind } from "uniwind";
 import { RoutineDatePicker, RoutineTimePicker } from "@/features/agents/components/routine-schedule-time";
-import type { FollowUpsScreenState, usePersonalFollowUps } from "@/features/servers/model/use-follow-ups";
+import { ServerAvatar } from "@/features/servers/components/server-avatar";
+import type { FollowUpsScreenState, PersonalFollowUps } from "@/features/servers/model/use-follow-ups";
 import {
   SettingsContent,
   SettingsNote,
@@ -34,7 +38,7 @@ import { useText } from "@/shared/lib/text";
 import { useDiscardGuard } from "@/shared/lib/use-discard-guard";
 import { Check } from "@/shared/ui/icons";
 
-function useFinish(dirty: boolean, pending: boolean) {
+export function useFinish(dirty: boolean, pending: boolean) {
   const [finished, setFinished] = useState(false);
   useDiscardGuard(!finished && (dirty || pending), { busy: () => pending });
   useEffect(() => {
@@ -45,7 +49,7 @@ function useFinish(dirty: boolean, pending: boolean) {
   };
 }
 
-function FollowUpToggle({
+export function FollowUpToggle({
   value,
   disabled,
   label,
@@ -88,7 +92,7 @@ function selectionOption(pending: boolean, accent: string) {
   };
 }
 
-function ReloadSettings({ reload }: { reload: () => void }) {
+export function ReloadSettings({ reload }: { reload: () => void }) {
   const { t } = useText();
   return (
     <SettingsSection>
@@ -130,73 +134,58 @@ function ConfirmChange({
   );
 }
 
-export function PersonalFollowUpSettings({
-  state,
-  children,
-}: {
-  state: ReturnType<typeof usePersonalFollowUps>;
-  children: ReactNode;
-}) {
+export function FollowUpSourceList({ state }: { state: PersonalFollowUps }) {
   const { t, format } = useText();
-  const { preferences, groups, pending, failure, retry, change } = state;
-  const date = (value: string) => format.date(new Date(value), followUpDateFormat(value, preferences.timezone));
-  const summary = followUpSummary(groups);
-  const usage =
-    groups.length === 1
-      ? t("followUps.usage", { used: format.number(summary.used), limit: format.number(FOLLOW_UP_LIMITS.dailyReviews) })
-      : t("followUps.total", { used: format.number(summary.used) });
-  const checks = [
-    usage,
-    summary.last && t("followUps.checked", { time: date(summary.last) }),
-    summary.next && t("followUps.next", { time: date(summary.next) }),
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const { preferences, groups, pending, retry, change } = state;
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  const next = followUpSummary(groups).next;
   return (
-    <SettingsContent>
-      <SaveError failure={failure} />
-      {groups.map((server) => {
-        const snapshot = server.snapshot;
-        if (!server.online)
+    <>
+      {groups.map((group) => {
+        const { id, name, online, failed, snapshot } = group;
+        const leading = <ServerAvatar server={group.server} size={28} showStatus={false} />;
+        if (online && failed)
           return (
-            <SettingsNote key={server.id}>
-              {server.name} · {t("followUps.offline")}
-            </SettingsNote>
-          );
-        if (server.failed)
-          return (
-            <SettingsSection key={server.id} title={server.name}>
+            <SettingsSection key={id}>
               <SettingsRow
+                leading={leading}
                 disabled={pending}
                 supportingText={t("error.agent.followUpsRead")}
+                value={t("common.retry")}
                 disclosure={false}
                 onPress={retry}
               >
-                <Typography.Paragraph>{t("common.retry")}</Typography.Paragraph>
+                <Typography.Paragraph>{name}</Typography.Paragraph>
               </SettingsRow>
             </SettingsSection>
           );
-        if (!snapshot)
+        if (!online || !snapshot)
           return (
-            <SettingsNote key={server.id}>
-              {server.name} · {t("common.loading")}
-            </SettingsNote>
+            <SettingsSection key={id}>
+              <SettingsRow leading={leading} supportingText={t(online ? "common.loading" : unavailableReason(group))}>
+                <Typography.Paragraph>{name}</Typography.Paragraph>
+              </SettingsRow>
+            </SettingsSection>
           );
         return (
-          <SettingsSection key={server.id} title={server.name}>
+          <SettingsSection key={id}>
             <SettingsRow
+              leading={leading}
+              supportingText={followUpSourceStatus(group, t, format, now) ?? undefined}
               disabled={pending}
-              onPress={() =>
-                router.push({ pathname: "/settings/proactivity-sources", params: { serverId: server.id } })
-              }
+              onPress={() => router.push({ pathname: "/settings/proactivity-sources", params: { serverId: id } })}
             >
-              <Typography.Paragraph>{t("followUps.sources")}</Typography.Paragraph>
+              <Typography.Paragraph>{name}</Typography.Paragraph>
             </SettingsRow>
             {preferences.enabled && snapshot.settings.enabled ? (
               <SettingsRow
                 disclosure={false}
                 disabled={pending || snapshot.reviewing}
-                onPress={() => void change(server.id, { kind: "review" })}
+                onPress={() => void change(id, { kind: "review" })}
               >
                 <Typography.Paragraph>
                   {t(snapshot.reviewing ? "followUps.reviewing" : "followUps.review")}
@@ -206,10 +195,13 @@ export function PersonalFollowUpSettings({
           </SettingsSection>
         );
       })}
-      <SettingsNote>{checks}</SettingsNote>
-      <SettingsNote>{t("followUps.use")}</SettingsNote>
-      {children}
-    </SettingsContent>
+      {next ? (
+        <SettingsNote>
+          {t("followUps.next", { time: format.date(new Date(next), followUpDateFormat(next, preferences.timezone)) })}
+        </SettingsNote>
+      ) : null}
+      <SettingsNote>{t("followUps.sourceNotice")}</SettingsNote>
+    </>
   );
 }
 
@@ -222,7 +214,7 @@ export function FollowUpSettings({
   serverName,
   clear,
 }: FollowUpsScreenState) {
-  const { t } = useText();
+  const { t, format } = useText();
   const { theme } = useUniwind();
   const dark = theme === "dark";
   const accent = String(useCSSVariable("--openbot-accent"));
@@ -351,7 +343,7 @@ export function FollowUpSettings({
                 dark={dark}
                 options={[
                   { value: "", label: t("followUps.off") },
-                  ...snapshot.mailboxes.map((box) => ({ value: box.id, label: box.address })),
+                  ...followUpMailboxes(snapshot, t, format).map((box) => ({ value: box.id, label: box.name })),
                 ]}
                 onChange={(id: string) => patch({ mailboxId: id || null })}
               />
@@ -359,6 +351,24 @@ export function FollowUpSettings({
           >
             <Typography.Paragraph>{t("followUps.mailbox")}</Typography.Paragraph>
           </SettingsRow>
+          {draft.mailboxId && agents.length > 1 ? (
+            <SettingsRow
+              trailing={
+                <SettingsPicker
+                  label={t("followUps.mailAgent")}
+                  dark={dark}
+                  value={selected.id}
+                  enabled={!pending}
+                  options={agents
+                    .filter((agent) => !draft.agentIds || draft.agentIds.includes(agent.id))
+                    .map((agent) => ({ value: agent.id, label: agent.name }))}
+                  onChange={(mailAgentId: string) => patch({ mailAgentId })}
+                />
+              }
+            >
+              <Typography.Paragraph>{t("followUps.mailAgent")}</Typography.Paragraph>
+            </SettingsRow>
+          ) : null}
         </SettingsSection>
       ) : null}
       {(draft.topics.includes("waiting") || base.settings.github) && snapshot.githubAvailable ? (
@@ -372,11 +382,11 @@ export function FollowUpSettings({
         </SettingsSection>
       ) : null}
       {settings.enabled && (snapshot.preferences?.enabled ?? true) ? (
-        <SettingsSection footer={t("followUps.use")}>
+        <SettingsSection footer={t("followUps.sourceNotice")}>
           <FollowUpToggle value={recent} label={t("followUps.reviewRecent")} disabled={pending} onChange={setRecent} />
         </SettingsSection>
       ) : (
-        <SettingsNote>{t("followUps.use")}</SettingsNote>
+        <SettingsNote>{t("followUps.sourceNotice")}</SettingsNote>
       )}
       <SaveError failure={failure} />
       {base.revision > 0 || snapshot.items.length > 0 || snapshot.pending > 0 || snapshot.watches.length > 0 ? (

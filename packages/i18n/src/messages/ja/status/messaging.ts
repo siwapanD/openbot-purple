@@ -61,6 +61,7 @@ export const messages = {
     "Friday はこのグループを接続できませんでした。考えられる原因: リンクの期限切れ、Friday サーバーのチャット数が上限に達している、または別の Friday アカウントがこのグループに接続されている。Friday でマーケットプレイス → アプリ → Telegram を開き、もう一度「グループに追加」を選択してください。",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Telegram で回答し、チームに依頼します",
+  "status.messaging.whatsappGroupFailed": "リクエストを完了できませんでした。",
   "status.messaging.whatsappNoAgent":
     "ここで回答できるエージェントはまだいません。Friday で WhatsApp Orchestrator を追加してください。",
   "status.messaging.whatsappApprovalMenu": "承認する場合は 1、拒否する場合は 2 と返信してください。",

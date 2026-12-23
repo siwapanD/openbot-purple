@@ -66,6 +66,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.incomingMcp.resourceIdsHint": "Separate the IDs with commas.",
   "mobile.server.incomingMcp.address": "Address",
   "mobile.server.incomingMcp.publicKey": "Use the public HTTPS address for this key",
+  "mobile.server.incomingMcp.relayHint": "Requests and replies pass through Friday. Friday does not store them.",
   "mobile.server.incomingMcp.redirect": "OAuth redirect URI",
   "mobile.server.incomingMcp.redirectPlaceholder": "https://app.example.com/oauth/callback",
   "mobile.server.incomingMcp.create": "Create connection",
@@ -483,7 +484,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.settings.leave": "Leave server",
   "mobile.server.settings.removeTitle": "Remove {name}?",
   "mobile.server.settings.removeBody":
-    "This removes the server from the account service for all members. Files and chats on its computer stay. To use it again, register it from that computer.",
+    "This removes the server from your account on all your devices and for all members. Files and chats on its computer stay. To use it again, turn on Publish this server in Server settings > Members in the Friday app on that computer. If that computer has no Friday window, run openbot mobile-connect there. Other members need a new invitation.",
   "mobile.server.settings.remove": "Remove server",
   "mobile.server.settings.hide": "Hide server",
   "mobile.server.settings.show": "Show server",
@@ -1350,6 +1351,8 @@ export const messages = defineMessages("mobile.server", {
     "WhatsApp removed this server from the linked devices. Link the number again.",
   "mobile.server.connectors.whatsapp.helpError":
     "Friday cannot reach WhatsApp on this number. Reconnect, or disconnect the number.",
+  "mobile.server.connectors.whatsapp.helpReconnecting":
+    "Friday lost the connection to WhatsApp and connects again by itself. Agent posts wait a few minutes for it.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
     "Friday cannot read the saved keys of this number. Link the number again.",
   "mobile.server.connectors.whatsapp.retryAt": "WhatsApp asked Friday to wait. It tries again at {time}.",
@@ -1363,6 +1366,10 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.whatsapp.statusReactions": "Status reactions",
   "mobile.server.connectors.whatsapp.statusReactionsDescription":
     "Friday reacts with 👀 when a message arrives and with ✅ when the answer is ready. Turn off to send no reactions.",
+  "mobile.server.connectors.whatsapp.privateGroupFailures": "Send group failure notices privately",
+  "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
+    "Friday sends the notice, group name and time to “Message yourself”. The group gets no notice or ❌ reaction.",
+  "mobile.server.connectors.whatsapp.failureLanguage": "Notice language",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
     "This agent receives the messages for Friday from all your linked numbers. It answers short ones itself, gives other work to the right agent, and answers in WhatsApp.",
@@ -1666,6 +1673,8 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.providers.disconnectTitle": "Disconnect {name}?",
   "mobile.server.providers.disconnectBody":
     "Friday signs {provider} out on the server. Its agents wait until you connect {provider} again.",
+  "mobile.server.providers.disconnectUsesKeyBody":
+    "Friday signs {provider} out on the server. Its agents then use the saved API key, and Anthropic bills the key's API credit.",
   "mobile.server.providers.resetUsage": "Reset usage",
   "mobile.server.providers.resettingUsage": "Resetting…",
   "mobile.server.providers.resetUsageTitle": "Reset the usage of {name}?",
@@ -1690,11 +1699,14 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.providers.geminiKeyInUse":
     "Gemini uses this key, not your Google AI plan. The plan's usage is not shown.",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic bills the key's API credit, not your Claude plan. Select the API key account in an agent's model menu. When Claude is not signed in, all agents use the key.",
+    "Anthropic bills the key's API credit, not your Claude plan. Select the API key account in an agent's model menu. If you never signed in to Claude, or you disconnect it, all agents use the key. If your Claude sign-in expires, agents on that account stop until you sign in again.",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT uses this key, not your ChatGPT plan. OpenAI bills each request to the key. The plan's usage is not shown.",
   "mobile.server.providers.codexKeyAlternative":
     "Or log in with an OpenAI API key. OpenAI bills each request to the key.",
+  "mobile.server.providers.claudeKeyAlternative":
+    "Or use an Anthropic API key. It works without a Claude plan. Anthropic bills each request to the key.",
+  "mobile.server.providers.claudePlanHint": "A Claude sign-in needs a Claude plan that includes Claude Code.",
   "mobile.server.providers.museKeyInUse": "Muse uses this key, not your sign-in. To use your sign-in, remove the key.",
   "mobile.server.providers.sectionUse": "Use",
   "mobile.server.providers.useProvider": "Use {name}",
@@ -1849,8 +1861,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.customProviders.addModel": "Add model",
   "mobile.server.customProviders.modelIdRequired": "Enter a model ID.",
   "mobile.server.customProviders.modelIdDuplicate": "This provider already lists {id}.",
-  "mobile.server.customProviders.modelIdInvalid":
-    "This model ID cannot be used. Remove spaces, quotes and other punctuation.",
+  "mobile.server.customProviders.modelIdInvalid": "This model ID cannot be used. Remove quotes and other punctuation.",
   "mobile.server.customProviders.headers": "Headers",
   "mobile.server.customProviders.headersHint": "Optional. The server sends them with each request to the endpoint.",
   "mobile.server.customProviders.headersKeptHint":
@@ -1880,6 +1891,8 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.mcp.gone": "This MCP server is no longer on this server.",
   "mobile.server.mcp.addTitle": "Add MCP server",
   "mobile.server.mcp.addConfirm": "Add",
+  "mobile.server.mcp.fromLink":
+    "These values come from an external link. Check the name and the address before you add the server.",
   "mobile.server.mcp.name": "Name",
   "mobile.server.mcp.namePlaceholder": "MCP server name",
   "mobile.server.mcp.nameReserved": "Friday already uses the name {name}.",
@@ -1937,6 +1950,32 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.mcp.signInHere": "This MCP server asks you to sign in. Tap Sign in, then test again.",
   "mobile.server.mcp.signInNotOffered":
     "This server does not let Friday sign in. A server that accepts a key in its address or headers does not need a sign-in: tap Test connection to see if it finds the tools. If it finds no tools, use another way to connect, such as a local MCP server.",
+  "mobile.server.mcp.signInApp.needed":
+    "The sign-in server cannot register Friday as an app. Your account is not the cause. Open Sign-in app on this page, add your own app, then tap Sign in.",
+  "mobile.server.mcp.signInApp.neededSaveFirst":
+    "The sign-in server cannot register Friday as an app. Your account is not the cause. Save this server first. Then open it again, tap Test connection, and add a sign-in app.",
+  "mobile.server.mcp.signInApp.neededOnComputer":
+    "The sign-in server cannot register Friday as an app. Your account is not the cause. In Friday on a computer, open this server in Marketplace, Apps, click Test connection, and add a sign-in app. Then sign in here.",
+  "mobile.server.mcp.signInApp.title": "Sign-in app",
+  "mobile.server.mcp.signInApp.description":
+    "Use an OAuth app that you registered with the server’s provider. Friday uses it when the server cannot register Friday by itself. Leave it empty to let Friday register.",
+  "mobile.server.mcp.signInApp.loadFailed": "Could not read the sign-in app.",
+  "mobile.server.mcp.signInApp.callbackUrl": "Callback URL",
+  "mobile.server.mcp.signInApp.callbackUrlHint": "Add this exact URL to the allowed redirect URLs of the app.",
+  "mobile.server.mcp.signInApp.callbackUrlUnavailable": "No callback URL is available.",
+  "mobile.server.mcp.signInApp.copyCallbackUrl": "Copy callback URL",
+  "mobile.server.mcp.signInApp.clientId": "Client ID",
+  "mobile.server.mcp.signInApp.clientSecret": "Client secret",
+  "mobile.server.mcp.signInApp.clientSecretHint": "Optional. Only for an app that has a secret.",
+  "mobile.server.mcp.signInApp.clientSecretSaved": "Secret saved. Enter a new secret to replace it.",
+  "mobile.server.mcp.signInApp.clientSecretRemoved": "The secret is removed when you save the app.",
+  "mobile.server.mcp.signInApp.removeClientSecret": "Remove secret",
+  "mobile.server.mcp.signInApp.scopes": "Scopes",
+  "mobile.server.mcp.signInApp.scopesHint": "Optional. Separate scopes with spaces.",
+  "mobile.server.mcp.signInApp.save": "Save app",
+  "mobile.server.mcp.signInApp.remove": "Remove app",
+  "mobile.server.mcp.signInApp.removeTitle": "Remove the sign-in app?",
+  "mobile.server.mcp.signInApp.removeBody": "This also signs Friday out of this MCP server.",
   "mobile.server.mcp.signedInDescription": "{server} is signed in to this MCP server.",
   "mobile.server.mcp.signOut": "Sign out",
   "mobile.server.mcp.saveFailed": "Could not save the change. Try again.",
@@ -2111,6 +2150,11 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.sites.openFailed": "Could not open the site.",
   "mobile.server.sites.unsupported": "Update Friday on this server to see its sites here.",
   "mobile.server.sites.offline": "Connect to this server to see its sites.",
+  "mobile.server.settings.experimentalSection": "Experimental",
+  "mobile.server.route.experimental": "Experimental",
+  "mobile.server.experimental.email": "Email",
+  "mobile.server.experimental.footer": "These features are not complete. They can change or go away.",
+  "mobile.server.experimental.empty": "This server has no experimental features for the phone.",
   "mobile.server.route.roles": "Permissions",
   "mobile.server.route.role": "Role",
   "mobile.server.roles.description": "Choose the agents that members can use. Owners and admins can use all agents.",
@@ -2285,7 +2329,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.transfer.loading": "Reading the agents…",
   "mobile.server.transfer.loadFailed": "Could not read the agents of this server.",
   "mobile.server.transfer.contains": "What the file contains",
-  "mobile.server.transfer.filesSize": "{size} of files",
+  "mobile.server.transfer.filesSize": "{size} of workspace files",
   "mobile.server.transfer.noFiles": "No files",
   "mobile.server.transfer.settings": "Server settings",
   "mobile.server.transfer.noSettings": "No server settings",
@@ -2411,6 +2455,11 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.dashboard.autoUpdate": "Updates automatically",
   "mobile.server.dashboard.autoUpdateFailed": "The last automatic update failed",
   "mobile.server.dashboard.source": "{agent} · “{request}”",
+  "mobile.server.dashboard.updatedNow": "Updated just now",
+  "mobile.server.dashboard.updatedMinutes": { one: "Updated {count} minute ago", other: "Updated {count} minutes ago" },
+  "mobile.server.dashboard.updatedHours": { one: "Updated {count} hour ago", other: "Updated {count} hours ago" },
+  "mobile.server.dashboard.updatedDays": { one: "Updated {count} day ago", other: "Updated {count} days ago" },
+  "mobile.server.dashboard.updatedOn": "Updated {date}",
   "mobile.server.dashboard.askUpdatePrompt": "Update the Dashboard card “{title}” (ID {id}) with current data.",
   "mobile.server.dashboard.changeFailed": "The Dashboard change was not saved.",
   "mobile.server.dashboard.tryAgain": "Try again.",
