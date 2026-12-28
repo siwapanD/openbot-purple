@@ -11,7 +11,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { SHARED_NOTES_WRITE_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
 import { resolveLocale, translateFor } from "@openbot/i18n";
-import { type Browser, chromium, type Page } from "playwright-core";
+import { type BrowserContext, chromium, type Page } from "playwright-core";
 import { argument, ChannelClient, connectChannelE2e, SHORT_PROMPT, waitFor, writeReport } from "./channel-e2e-support";
 import { literal, signInDevHost } from "./remote-perf-support";
 
@@ -19,6 +19,8 @@ const NAME = "tasks-notes-clients-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
 mkdirSync(OUT, { recursive: true });
 const UI_WAIT_MS = 30_000;
+const english = translateFor("en");
+const onlyClient = argument("client");
 const WORK_WAIT_MS = 300_000;
 const tag = `e2e${crypto.randomUUID().slice(0, 8)}`;
 const provider = argument("provider");
@@ -46,12 +48,21 @@ const host = await connectChannelE2e(NAME);
 const joined = await connectChannelE2e(NAME, "test-client");
 const channels = new ChannelClient(host.page);
 const agents: ClientAgentSummary[] = [];
-let browser: Browser | null = null;
+let browser: BrowserContext | null = null;
 
 const step = (label: string) => {
   report.steps.push(label);
   process.stdout.write(`ok ${label}\n`);
 };
+
+async function openWebClient(page: Page, api: string): Promise<void> {
+  await page.goto(`${api}/app`);
+  const rail = page.getByRole("button", { name: new RegExp(`^${literal(english("app.rail.tasks"))}`) }).first();
+  const email = page.getByRole("textbox", { name: english("account.login.email"), exact: true });
+  await rail.or(email).first().waitFor({ timeout: UI_WAIT_MS });
+  if (await email.isVisible()) await signInDevHost(page, api, OUT);
+  await rail.waitFor({ timeout: UI_WAIT_MS });
+}
 
 async function screenshot(page: Page, name: string): Promise<void> {
   const path = resolve(OUT, `${name}.png`);
@@ -155,6 +166,43 @@ async function useNotes(page: Page, client: string): Promise<void> {
   step(`${client}: a save does not replace a change that an agent made in the meantime`);
 }
 
+async function useSkills(page: Page, client: string): Promise<void> {
+  const text = translateFor(resolveLocale("system", await page.evaluate(() => document.documentElement.lang)));
+  const name = `Skill ${client} ${tag}`;
+  const hub = page.locator(".tasks-page");
+  const editor = hub.locator(".shared-notes-editor");
+  await hub.getByRole("tab", { name: text("conversation.skillHub.title"), exact: true }).click();
+  await hub
+    .getByRole("button", { name: text("conversation.skillHub.new"), exact: true })
+    .first()
+    .click();
+  const field = (key: "name" | "description" | "instructions") =>
+    editor.getByRole("textbox", { name: text(`conversation.skillHub.${key}`), exact: true });
+  await field("name").fill(name);
+  await field("description").fill("Write one sentence about a river.");
+  await field("instructions").fill(`Read [[First ${client} ${tag}]] first.\n`);
+  await editor.getByRole("button", { name: text("common.save"), exact: true }).click();
+  await hub.getByRole("heading", { name, exact: true }).waitFor({ timeout: UI_WAIT_MS });
+  const saved = async () =>
+    (await host.page.evaluate(() => window.openbot.agent.listSkillHub())).skills.find((skill) => skill.name === name);
+  const skill = await saved();
+  assert.ok(skill);
+  assert.equal(skill.automatic, true);
+  step(`${client}: create a skill that links to a note`);
+
+  await hub.getByRole("switch", { name: text("conversation.skillHub.automatic"), exact: true }).press("Space");
+  await waitFor(host.page, "the skill is off", saved, (current) => current?.automatic === false, UI_WAIT_MS);
+  await screenshot(page, `${client}-skill`);
+  step(`${client}: turn off a skill for the agents`);
+
+  await hub
+    .locator(".message-markdown")
+    .getByRole("button", { name: `First ${client} ${tag}` })
+    .click();
+  await hub.getByRole("heading", { name: `First ${client} ${tag}`, exact: true }).waitFor({ timeout: UI_WAIT_MS });
+  step(`${client}: the link in a skill opens the note`);
+}
+
 async function useBoard(page: Page, client: string, channelName: string, channelId: string): Promise<void> {
   const text = translateFor(resolveLocale("system", await page.evaluate(() => document.documentElement.lang)));
   const board = page.locator(".tasks-page");
@@ -172,12 +220,20 @@ async function useBoard(page: Page, client: string, channelName: string, channel
     .first()
     .click();
   await board.waitFor({ timeout: UI_WAIT_MS });
-  await board.getByRole("tab", { name: text("conversation.tasks.title"), exact: true }).click();
+  await board.getByRole("tab", { name: text("conversation.tasks.tab.board"), exact: true }).click();
   await page.evaluate(() => {
     for (const layer of document.querySelectorAll<HTMLElement>(".ui-toast-layer")) layer.style.display = "none";
   });
-  await board.getByRole("button", { name: new RegExp(`^${literal(text("conversation.tasks.team.show"))}`) }).click();
-  await page.getByRole("option", { name: channelName, exact: true }).click();
+  const teamTab = board.locator(".tasks-team-tabs").getByRole("tab", { name: channelName, exact: true });
+  const teamPicker = board.getByRole("button", {
+    name: new RegExp(`^${literal(text("conversation.tasks.team.show"))}`),
+  });
+  await teamTab.or(teamPicker).first().waitFor({ timeout: UI_WAIT_MS });
+  if (await teamTab.count()) await teamTab.click();
+  else {
+    await teamPicker.click();
+    await page.getByRole("option", { name: channelName, exact: true }).click();
+  }
   await board.locator(".tasks-page-composer").getByRole("textbox").first().click();
   await page.keyboard.insertText(`Reply with one short sentence about rivers. Do not use tools. (${title})`);
   await page.getByRole("button", { name: text("conversation.tasks.page.start"), exact: true }).click();
@@ -192,6 +248,20 @@ async function useBoard(page: Page, client: string, channelName: string, channel
   assert.equal(done?.channelId, channelId);
   await card("needsYou").waitFor({ timeout: UI_WAIT_MS });
   await screenshot(page, `${client}-board`);
+  await card("needsYou")
+    .getByRole("button", { name: new RegExp(literal(title)) })
+    .first()
+    .click();
+  const detail = page.getByRole("dialog", { name: new RegExp(literal(title)) });
+  await detail
+    .getByRole("region", { name: text("conversation.tasks.detail.result"), exact: true })
+    .getByText(/river/i)
+    .first()
+    .waitFor({ timeout: UI_WAIT_MS });
+  await screenshot(page, `${client}-detail`);
+  await detail.getByRole("button", { name: text("common.close"), exact: true }).click();
+  await detail.waitFor({ state: "detached", timeout: UI_WAIT_MS });
+  step(`${client}: the card shows the result of the team`);
   await card("needsYou")
     .getByRole("button", { name: text("conversation.tasks.review.pass"), exact: true })
     .click();
@@ -210,20 +280,30 @@ try {
   const helper = await createAgent(`Helper ${tag}`);
   const channel = await channels.create(`Team ${tag}`, [lead.id, helper.id], lead.id);
 
-  browser = await chromium.launch(browserExecutable ? { executablePath: browserExecutable } : { channel: "chrome" });
-  const web = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  browser = await chromium.launchPersistentContext(resolve(OUT, "web-profile"), {
+    ...(browserExecutable ? { executablePath: browserExecutable } : { channel: "chrome" }),
+    viewport: { width: 1280, height: 860 },
+  });
+  const web = await browser.newPage();
   for (const page of [host.page, joined.page, web])
     page.on("pageerror", (error) => report.pageErrors.push(error.stack ?? error.message));
-  await signInDevHost(web, authApi, OUT);
+  await openWebClient(web, authApi).catch(async (error: unknown) => {
+    await screenshot(web, "web-failure").catch(() => undefined);
+    throw error;
+  });
 
   for (const [page, client] of [
     [joined.page, "joined"],
     [web, "web"],
   ] as const) {
+    if (onlyClient && onlyClient !== client) continue;
     try {
       await useBoard(page, client, channel.name, channel.id);
       if (client === "joined" && !canAdministerServer(server.role)) await readOnlyNotes(page);
-      else await useNotes(page, client);
+      else {
+        await useNotes(page, client);
+        await useSkills(page, client);
+      }
     } catch (error) {
       await screenshot(page, `${client}-failure`).catch(() => undefined);
       throw error;

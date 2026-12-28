@@ -39,7 +39,7 @@ export function TaskReview(props: {
         <div class="tasks-card-actions">
           <Button
             type="button"
-            size="sm"
+            class="work-accent"
             aria-describedby={props.titleId}
             disabled={review.busy}
             onClick={() => void run(props.onPass)}
@@ -50,7 +50,6 @@ export function TaskReview(props: {
           <Button
             type="button"
             variant="secondary"
-            size="sm"
             aria-describedby={props.titleId}
             disabled={review.busy}
             onClick={() => revise(true)}
@@ -101,10 +100,10 @@ export function TaskReview(props: {
           }
         />
         <div class="tasks-card-actions">
-          <Button type="submit" size="sm" disabled={review.busy || review.feedback.trim() === ""}>
+          <Button type="submit" class="work-accent" disabled={review.busy || review.feedback.trim() === ""}>
             {t("conversation.tasks.review.send")}
           </Button>
-          <Button type="button" variant="ghost" size="sm" disabled={review.busy} onClick={() => revise(false)}>
+          <Button type="button" variant="ghost" disabled={review.busy} onClick={() => revise(false)}>
             {t("common.cancel")}
           </Button>
         </div>

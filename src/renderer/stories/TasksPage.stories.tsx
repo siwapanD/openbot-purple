@@ -4,6 +4,8 @@ import type {
   ChannelBoardTask,
   ChannelSummary,
   ConversationSnapshot,
+  HubSkill,
+  WorkReport,
 } from "@openbot/contracts/ipc";
 import type { AgentProfile } from "@openbot/ui/data";
 import { onCleanup } from "solid-js";
@@ -255,6 +257,65 @@ const TEAM_TASKS: ChannelBoardTask[] = [
   },
 ];
 
+const SKILLS: (HubSkill & { instructions: string })[] = [
+  {
+    id: "skill-plan",
+    slug: "launch-plan",
+    name: "Launch plan",
+    description: "Write a launch plan with owners, dates and risks.",
+    revision: 3,
+    updatedAt: ago(300),
+    automatic: true,
+    agentIds: ["chief", "research"],
+    uses: 14,
+    instructions:
+      "Use this skill to plan a launch.\n\n1. Read [[Office move]] for the dates.\n2. Give each part one owner.\n3. List the three largest risks.",
+  },
+  {
+    id: "skill-press",
+    slug: "press-list",
+    name: "Press list",
+    description: "Find journalists who write about a product area.",
+    revision: 1,
+    updatedAt: ago(900),
+    automatic: false,
+    agentIds: [],
+    uses: 2,
+    instructions: "Search for recent articles. Keep the name, the outlet and the link.",
+  },
+];
+
+const REPORTS: Record<string, WorkReport> = {
+  "team-launch-plan": {
+    result: {
+      agentId: "chief",
+      text: "The launch plan is ready. See [[Office move]] for the dates.\n\n- **Plan**: six weeks, three owners.\n- **Press list**: 14 journalists.\n- **Email**: two versions, 120 words each.",
+      truncated: false,
+    },
+    steps: [
+      { id: "plan", agentId: "chief", title: "Launch plan", state: "completed", text: "Six weeks with three owners." },
+      { id: "press", agentId: "research", title: "Press list", state: "completed", text: "14 journalists." },
+      { id: "email", agentId: "sales", title: "Customer email", state: "completed", text: "Two versions." },
+    ],
+    skills: [{ name: "launch-plan", agentIds: ["chief"] }],
+    notes: ["Office move.md"],
+  },
+  "task-hiring-loops": {
+    result: { agentId: "chief", text: "There are three open loops for the design lead role.", truncated: false },
+    steps: [
+      {
+        id: "ask",
+        agentId: "chief",
+        title: "Summarise the open hiring loops for the design lead role",
+        state: "completed",
+        text: "There are three open loops.",
+      },
+    ],
+    skills: [],
+    notes: [],
+  },
+};
+
 function TasksPageStory(props: {
   teams?: ChannelSummary[];
   teamTasks?: ChannelBoardTask[];
@@ -272,6 +333,8 @@ function TasksPageStory(props: {
     tasks,
     sharedNotes: props.sharedNotes ?? NOTES,
     channelBoard: props.teamTasks ?? [],
+    hubSkills: SKILLS,
+    workReports: REPORTS,
     taskConversations: Object.fromEntries(props.tasks.map((task) => [task.id, conversationOf(task)])),
   });
   if (props.startFails) {
@@ -299,6 +362,17 @@ function TasksPageStory(props: {
             writable: () => true,
             save: (note, serverId) => window.openbot.agent.saveSharedNote(note, serverId),
             openFolder: fn(),
+          }}
+          skills={{
+            available: () => true,
+            list: (serverId) => window.openbot.agent.listSkillHub(serverId),
+            read: (skillId, serverId) => window.openbot.agent.readHubSkill({ skillId }, serverId),
+            setAutomatic: (input, serverId) => window.openbot.agent.setHubSkillAutomatic(input, serverId),
+            save: (input, serverId) => window.openbot.agent.saveHubSkill(input, serverId),
+          }}
+          reports={{
+            available: () => true,
+            read: (input, serverId) => window.openbot.agent.readWorkReport(input, serverId),
           }}
           teams={{
             available: () => true,

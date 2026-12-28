@@ -307,7 +307,7 @@ function sharedNotesInstructions(sharedRoot: string): string {
 }
 
 const SKILL_HUB_INSTRUCTIONS =
-  " All agents share the user's Skill Hub. Before you start a task that takes more than a quick answer, call openbot.find_skills with a short description of the task. When a skill fits, call openbot.use_skill and follow its instructions. When none fits, continue without one, and do not tell the user about the search.";
+  " All agents share the user's Skill Hub. When the user asks you to make, write, check, plan or change something, call openbot.find_skills with a short description of the task as your first step, also for a small task. Call it also before you say that you do not know the user's format, template or way of working. Skip it only for small talk and for a question that you can answer at once. When a skill fits, call openbot.use_skill and follow its instructions. When none fits, continue without one, and do not tell the user about the search.";
 
 function sectionTeammateInstructions(section: SectionTeammates): string[] {
   return [

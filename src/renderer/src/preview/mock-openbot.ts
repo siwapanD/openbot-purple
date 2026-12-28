@@ -4183,7 +4183,11 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       saveHubSkill: async ({ skillId, expectedRevision, name, description, instructions }) => {
         const updatedAt = new Date().toISOString();
         if (skillId === null) {
-          const created = { id: crypto.randomUUID(), revision: 1, automatic: true, agentIds: [], uses: 0 };
+          const slug = name
+            .trim()
+            .toLowerCase()
+            .replaceAll(/[^\p{L}\p{N}]+/gu, "-");
+          const created = { id: crypto.randomUUID(), slug, revision: 1, automatic: true, agentIds: [], uses: 0 };
           const skill = { ...created, name, description, instructions, updatedAt };
           hubSkills.unshift(skill);
           return clone(skill);

@@ -193,6 +193,7 @@ function hubSkill(
 ): HubSkill {
   return {
     id: detail.id,
+    slug: detail.slug,
     name: detail.name,
     description: detail.description,
     revision: detail.version,

@@ -50,6 +50,14 @@ const row = (scope: ReturnType<typeof section>) => scope.getByRole("button", { n
 
 const card = () => section("needsYou").getByRole("article", { name: new RegExp(literal(tag)) });
 
+const detail = page.getByRole("dialog", { name: new RegExp(literal(tag)) });
+
+async function openConversation(): Promise<void> {
+  await detail.waitFor({ timeout: UI_WAIT_MS });
+  await detail.getByRole("button", { name: text("conversation.tasks.detail.conversation"), exact: true }).click();
+  await detail.waitFor({ state: "detached", timeout: UI_WAIT_MS });
+}
+
 async function step(label: string, action: () => Promise<void>): Promise<void> {
   await action();
   report.steps.push(label);
@@ -94,7 +102,7 @@ try {
       .first()
       .click();
     await tasksPage.waitFor({ timeout: UI_WAIT_MS });
-    await tasksPage.getByRole("tab", { name: text("conversation.tasks.title"), exact: true }).click();
+    await tasksPage.getByRole("tab", { name: text("conversation.tasks.tab.board"), exact: true }).click();
   });
 
   await step("start the task from the page composer", async () => {
@@ -115,6 +123,7 @@ try {
     });
     await screenshot("1-undo-line");
     await tasksPage.getByRole("button", { name: text("common.open"), exact: true }).click();
+    await openConversation();
     const started = await waitFor(
       page,
       "the task reaches the host",
@@ -178,11 +187,24 @@ try {
     });
   });
 
-  await step("Escape closes the panel, and the row opens it again", async () => {
+  await step("Escape closes the panel, and the card shows the result, the steps and the stage", async () => {
     await panel.getByRole("heading").first().click();
     await page.keyboard.press("Escape");
     await panel.waitFor({ state: "detached", timeout: UI_WAIT_MS });
     await row(section("needsYou")).click();
+    await detail
+      .getByRole("region", { name: text("conversation.tasks.detail.result"), exact: true })
+      .getByText(/ready/i)
+      .first()
+      .waitFor({ timeout: UI_WAIT_MS });
+    await detail
+      .getByRole("region", { name: text("conversation.tasks.detail.steps"), exact: true })
+      .getByText(agent.name)
+      .first()
+      .waitFor({ timeout: UI_WAIT_MS });
+    assert.equal(await detail.locator("[aria-current=step]").innerText(), SECTIONS.needsYou);
+    await screenshot("5-detail");
+    await openConversation();
     await panel.waitFor({ timeout: UI_WAIT_MS });
   });
 
@@ -194,7 +216,7 @@ try {
       .getByRole("tablist", { name: text("conversation.threads.open") })
       .getByRole("tab", { name: new RegExp(`^${literal(title)}`), selected: true })
       .waitFor({ timeout: UI_WAIT_MS });
-    await screenshot("5-open-in-chat");
+    await screenshot("6-open-in-chat");
   });
 
   assert.deepEqual(report.pageErrors, [], "The renderer threw.");

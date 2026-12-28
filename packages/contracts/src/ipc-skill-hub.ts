@@ -9,6 +9,7 @@ export const SKILL_HUB_INSTRUCTIONS_LIMIT = 100_000;
 
 export interface HubSkill {
   id: string;
+  slug: string;
   name: string;
   description: string;
   revision: number;
@@ -50,6 +51,7 @@ export function isHubSkill(value: unknown): value is HubSkill {
   return (
     isDynamicRecord(value) &&
     isIdentifier(value.id) &&
+    isBoundedString(value.slug, SKILL_HUB_NAME_LIMIT) &&
     isBoundedString(value.name, SKILL_HUB_NAME_LIMIT) &&
     isBoundedString(value.description, SKILL_HUB_DESCRIPTION_LIMIT) &&
     isRevision(value.revision) &&

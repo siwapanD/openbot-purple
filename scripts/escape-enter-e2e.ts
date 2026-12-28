@@ -27,7 +27,11 @@ async function thread(page: Page) {
   await page.goto(`${storybook}/iframe.html?id=tasks-tasks-page--default&viewMode=story`);
   const task = page.getByRole("button", { name: /^Summarise the open hiring loops/ });
   const field = page.getByRole("textbox", { name: /Message Chief in this thread/ });
-  await task.click();
+  const open = async () => {
+    await task.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Open conversation", exact: true }).click();
+  };
+  await open();
   const sent = await page.evaluateHandle(() => {
     const agent = window.openbot.agent;
     const messages: string[] = [];
@@ -42,7 +46,7 @@ async function thread(page: Page) {
   await closeAndPressEnter(page);
   await field.waitFor({ state: "hidden" });
   assert.deepEqual(await sent.jsonValue(), []);
-  await task.click();
+  await open();
   await field.fill("Follow up");
   await page.keyboard.press("Enter");
   await page.waitForFunction((messages) => messages.length > 0, sent);

@@ -1,15 +1,12 @@
 import type { SharedNote, SharedNoteContent, SharedNotesSnapshot } from "@openbot/contracts/ipc";
-import { replaceSharedNoteLinks, sharedNoteFinder, sharedNoteTitle } from "@openbot/contracts/shared-note-links";
+import { sharedNoteFinder, sharedNoteTitle } from "@openbot/contracts/shared-note-links";
 import { ArrowLeft, Button, FileText, FolderOpen, IconButton, Input, Pencil, Plus, SlidingTabs } from "@openbot/ui";
 import type { AgentProfile } from "@openbot/ui/data";
-import { MarkdownMessageText } from "@openbot/ui/features/conversation/MarkdownMessageText";
 import { useText } from "@openbot/ui/text";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { LinkedMarkdown } from "./LinkedMarkdown";
 import { type SharedNoteEditing, SharedNoteEditor } from "./SharedNoteEditor";
 import { SharedNotesGraph } from "./SharedNotesGraph";
-
-const NOTE_LINK_ROOT = "~/OpenBot/Shared/Notes/";
-const NOTES_FOLDER = /^.*(?:^|\/)Shared\/Notes\//u;
 
 interface SharedNotesProps {
   snapshot: SharedNotesSnapshot | null;
@@ -94,7 +91,7 @@ function NewNoteButton(props: { onCreate?: (() => void) | undefined }) {
   return (
     <Show when={props.onCreate}>
       {(create) => (
-        <Button type="button" variant="secondary" size="sm" onClick={() => create()()}>
+        <Button type="button" class="work-accent" onClick={() => create()()}>
           <Plus aria-hidden="true" />
           {t("conversation.notes.new")}
         </Button>
@@ -214,23 +211,11 @@ function SharedNoteArticle(props: SharedNotesProps) {
   const notes = () => props.snapshot?.notes ?? [];
   const find = createMemo(() => sharedNoteFinder(notes()));
   const content = () => (props.content?.path === props.selectedPath ? props.content : null);
-  const body = createMemo(() =>
-    replaceSharedNoteLinks(content()?.body ?? "", (target, label) => linked(target, label)),
-  );
   const backlinks = createMemo(() => {
     const path = props.selectedPath;
     if (!path) return [];
     return notes().filter((note) => note.path !== path && note.links.some((link) => find()(link)?.path === path));
   });
-  function linked(target: string, label: string): string {
-    const note = find()(target);
-    const text = label.replace(/[\\`*_[\]<>]/gu, "\\$&");
-    return note ? `[${text}](<${NOTE_LINK_ROOT}${encodeURI(note.path)}>)` : text;
-  }
-  function open(path: string): void {
-    const note = find()(decoded(path.replaceAll("\\", "/").replace(NOTES_FOLDER, "")));
-    if (note) props.onSelect(note.path);
-  }
   return (
     <Show
       when={props.selectedPath}
@@ -269,22 +254,13 @@ function SharedNoteArticle(props: SharedNotesProps) {
           >
             {(shown) => (
               <>
-                <div class="message-markdown">
-                  <MarkdownMessageText
-                    document
-                    imagesAsLinks
-                    body={body()}
-                    agents={props.agents}
-                    attachments={[]}
-                    citations={[]}
-                    showCitationFooter={false}
-                    onSelectAgent={() => undefined}
-                    onOpenLink={props.onOpenLink}
-                    onOpenSharedFile={open}
-                    onOpenWorkspaceFile={open}
-                    remoteContent={false}
-                  />
-                </div>
+                <LinkedMarkdown
+                  body={shown().body}
+                  notes={notes()}
+                  agents={props.agents}
+                  onOpenNote={props.onSelect}
+                  onOpenLink={props.onOpenLink}
+                />
                 <Show when={shown().truncated}>
                   <p class="shared-notes-status">{t("conversation.notes.cut")}</p>
                 </Show>
@@ -309,12 +285,4 @@ function SharedNoteArticle(props: SharedNotesProps) {
       )}
     </Show>
   );
-}
-
-function decoded(path: string): string {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path;
-  }
 }

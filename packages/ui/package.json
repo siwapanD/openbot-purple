@@ -486,6 +486,8 @@
     "./features/tasks/TaskPanel": "./src/features/tasks/TaskPanel.tsx",
     "./features/tasks/SharedNoteEditor": "./src/features/tasks/SharedNoteEditor.tsx",
     "./features/tasks/SharedNotes": "./src/features/tasks/SharedNotes.tsx",
+    "./features/tasks/SkillHub": "./src/features/tasks/SkillHub.tsx",
+    "./features/tasks/WorkDetailDialog": "./src/features/tasks/WorkDetailDialog.tsx",
     "./features/tasks/TasksPage": "./src/features/tasks/TasksPage.tsx",
     "./features/team/TeamPersonAvatar": "./src/features/team/TeamPersonAvatar.tsx",
     "./features/updates/HelpMenu": "./src/features/updates/HelpMenu.tsx",

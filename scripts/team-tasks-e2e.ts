@@ -58,7 +58,18 @@ async function openBoard(): Promise<void> {
     .first()
     .click();
   await tasksPage.waitFor({ timeout: UI_WAIT_MS });
-  await tasksPage.getByRole("tab", { name: text("conversation.tasks.title"), exact: true }).click();
+  await tasksPage.getByRole("tab", { name: text("conversation.tasks.tab.board"), exact: true }).click();
+}
+
+async function chooseTeam(name: string): Promise<void> {
+  const tab = tasksPage.locator(".tasks-team-tabs").getByRole("tab", { name, exact: true });
+  const picker = tasksPage.getByRole("button", {
+    name: new RegExp(`^${literal(text("conversation.tasks.team.show"))}`),
+  });
+  await tab.or(picker).first().waitFor({ timeout: UI_WAIT_MS });
+  if (await tab.count()) return tab.click();
+  await picker.click();
+  await page.getByRole("option", { name, exact: true }).click();
 }
 
 async function readCard(title: string): Promise<ChannelBoardTask | undefined> {
@@ -95,10 +106,7 @@ try {
 
   await step("choose the team on the board", async () => {
     await openBoard();
-    await tasksPage
-      .getByRole("button", { name: new RegExp(`^${literal(text("conversation.tasks.team.show"))}`) })
-      .click();
-    await page.getByRole("option", { name: channel.name, exact: true }).click();
+    await chooseTeam(channel.name);
     await tasksPage
       .getByRole("button", {
         name: `${text("conversation.tasks.team.assign")}: ${channel.name}`,
@@ -166,17 +174,25 @@ try {
     await screenshot("3-lead-divided");
   });
 
-  await step("the card opens the channel", async () => {
+  await step("the card shows who did what, and its dialog opens the channel", async () => {
     await card("needsYou", `${tag}-lead`)
       .getByRole("button", { name: new RegExp(literal(`${tag}-lead`)) })
       .first()
       .click();
+    const detail = page.getByRole("dialog", { name: new RegExp(literal(`${tag}-lead`)) });
+    await detail
+      .getByRole("region", { name: text("conversation.tasks.detail.result"), exact: true })
+      .waitFor({ timeout: UI_WAIT_MS });
+    const steps = detail.getByRole("region", { name: text("conversation.tasks.detail.steps"), exact: true });
+    await steps.getByRole("listitem").first().waitFor({ timeout: UI_WAIT_MS });
+    await screenshot("4-detail");
+    await detail.getByRole("button", { name: text("conversation.tasks.detail.conversation"), exact: true }).click();
     await tasksPage.waitFor({ state: "detached", timeout: UI_WAIT_MS });
     await page
       .getByText(new RegExp(literal(`${tag}-lead`)))
       .first()
       .waitFor({ timeout: UI_WAIT_MS });
-    await screenshot("4-channel");
+    await screenshot("5-channel");
   });
 
   assert.deepEqual(report.pageErrors, []);

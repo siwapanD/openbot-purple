@@ -1937,7 +1937,7 @@ export function agentIpcHandlers({
       setHubSkillAutomatic: scopedHandler(parseSetHubSkillAutomatic, {
         local: (input) => runCauseEffect(skills.hub.setAutomatic(input)),
         remote: async (input, serverId) => {
-          await remoteSkillHub(serverId, SKILL_HUB_ROUTES.setAutomatic, decodeVoid, input);
+          await remoteSkillHub(serverId, SKILL_HUB_ROUTES.setAutomatic, () => undefined, input);
         },
       }),
       saveHubSkill: scopedHandler(parseSaveHubSkill, {

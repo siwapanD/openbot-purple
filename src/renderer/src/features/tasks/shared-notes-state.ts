@@ -46,9 +46,8 @@ function dropDraft(key: string): void {
 export function createSharedNotes(deps: {
   source: () => SharedNotesSource | undefined;
   serverId: () => string;
-  focused: () => boolean;
+  needed: () => boolean;
 }) {
-  const [open, setOpen] = createSignal(false);
   const [snapshot, setSnapshot] = createSignal<SharedNotesSnapshot | null>(null);
   const [error, setError] = createSignal<string | null>(null);
   const [selectedPath, setSelectedPath] = createSignal<string | null>(null);
@@ -60,7 +59,7 @@ export function createSharedNotes(deps: {
   let disposed = false;
 
   const available = () => deps.source()?.available() === true;
-  const shown = () => open() && available();
+  const active = () => (available() && deps.needed() ? deps.source() : undefined);
 
   async function load(source: SharedNotesSource, serverId: string): Promise<void> {
     const request = ++listRequest;
@@ -104,7 +103,7 @@ export function createSharedNotes(deps: {
   });
 
   createEffect(
-    () => ({ source: shown() && deps.focused() ? deps.source() : undefined, serverId: deps.serverId() }),
+    () => ({ source: active(), serverId: deps.serverId() }),
     ({ source, serverId }) => {
       if (source) void load(source, serverId);
     },
@@ -112,7 +111,7 @@ export function createSharedNotes(deps: {
 
   createEffect(
     () => ({
-      source: shown() && deps.focused() ? deps.source() : undefined,
+      source: active(),
       path: selectedPath(),
       serverId: deps.serverId(),
       listed: snapshot(),
@@ -182,8 +181,6 @@ export function createSharedNotes(deps: {
 
   return {
     available,
-    shown,
-    setOpen,
     snapshot,
     error,
     selectedPath,

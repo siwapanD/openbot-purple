@@ -282,7 +282,7 @@ export const messages = {
   "conversation.notes.fit": "แสดงโน้ตทั้งหมด",
   "conversation.notes.error.save": "บันทึกโน้ตไม่สำเร็จ",
   "conversation.tasks.tab.board": "กระดาน",
-  "conversation.tasks.page.doing": "{name}กำลังทำ {work}",
+  "conversation.tasks.page.doing": "{name} กำลังทำ {work}",
   "conversation.tasks.detail.result": "ผลงาน",
   "conversation.tasks.detail.noResult": "ยังไม่มีผลงาน",
   "conversation.tasks.detail.cut": "ผลงานนี้ยาวเกินกว่าจะแสดงทั้งหมด",

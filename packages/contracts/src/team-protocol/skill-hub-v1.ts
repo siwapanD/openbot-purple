@@ -30,6 +30,7 @@ export const SKILL_HUB_ROUTES = {
 
 const skill = fields({
   id: identifier,
+  slug: string(SKILL_HUB_NAME_LIMIT),
   name: string(SKILL_HUB_NAME_LIMIT),
   description: string(SKILL_HUB_DESCRIPTION_LIMIT),
   revision: count,

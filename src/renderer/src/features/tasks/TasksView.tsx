@@ -31,8 +31,16 @@ import type { MediaApprovalControls } from "@openbot/ui/features/conversation/Me
 import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
 import { AgentThreadView, type AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
 import { SharedNotes } from "@openbot/ui/features/tasks/SharedNotes";
+import { SkillHub } from "@openbot/ui/features/tasks/SkillHub";
 import { TaskAnswerCard, TaskPanel } from "@openbot/ui/features/tasks/TaskPanel";
-import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@openbot/ui/features/tasks/TasksPage";
+import {
+  TASKS_SIDE_DEFAULT,
+  TASKS_SIDE_MIN,
+  TasksPage,
+  type TasksTab,
+  type TasksVoice,
+} from "@openbot/ui/features/tasks/TasksPage";
+import type { WorkLinks } from "@openbot/ui/features/tasks/WorkDetailDialog";
 import { currentText } from "@openbot/ui/text";
 import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
 import type { JSX } from "@solidjs/web";
@@ -67,8 +75,10 @@ import { useTurnTrace } from "../conversation/turn-trace";
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { createPageHeaderFrame } from "../window/page-header-frame";
 import { createSharedNotes, type SharedNotesSource } from "./shared-notes-state";
+import { createSkillHub, type SkillHubSource } from "./skill-hub-state";
 import type { TaskEvent, TasksSource } from "./tasks-port";
 import { createTeamTasks, type TeamTasksSource } from "./team-tasks-state";
+import { createWorkReport, type WorkReportSource } from "./work-report-state";
 
 const UNDO_MS = 6_000;
 const TASK_AGENT_STORAGE_KEY = "openbot:task-agent:v1";
@@ -109,6 +119,8 @@ interface TasksViewProps {
   source: TasksSource;
   notes?: SharedNotesSource | undefined;
   teams?: TeamTasksSource | undefined;
+  skills?: SkillHubSource | undefined;
+  reports?: WorkReportSource | undefined;
   agents: AgentProfile[];
   voice?: ((controls: TasksVoiceControls) => TasksVoiceAdapter) | undefined;
   onOpenLink: (url: string) => void;
@@ -150,6 +162,8 @@ interface TasksViewState {
   startError: string | null;
   took: { taskId: string; pending: boolean } | null;
   selectedId: string | null;
+  detailId: string | null;
+  tab: TasksTab;
   sideWidth: number;
   focusRequests: Record<string, number>;
 }
@@ -179,6 +193,8 @@ export function TasksView(props: TasksViewProps) {
     startError: null,
     took: null,
     selectedId: null,
+    detailId: null,
+    tab: "board",
     focusRequests: {},
     sideWidth: readPanelWidth(
       TASK_PANEL_WIDTH_STORAGE_KEY,
@@ -318,6 +334,7 @@ export function TasksView(props: TasksViewProps) {
         delete draft.conversations[id];
         delete draft.drafts[id];
         if (draft.selectedId === id) draft.selectedId = null;
+        if (draft.detailId === id) draft.detailId = null;
         if (draft.took?.taskId === id) draft.took = null;
       }
     });
@@ -432,6 +449,7 @@ export function TasksView(props: TasksViewProps) {
         if (draft.pending?.id === start.task.id) draft.pending = null;
         if (draft.took?.taskId === start.task.id) draft.took = { taskId: task.id, pending: false };
         if (draft.selectedId === start.task.id) draft.selectedId = task.id;
+        if (draft.detailId === start.task.id) draft.detailId = task.id;
       });
       return task;
     } catch (error) {
@@ -445,6 +463,7 @@ export function TasksView(props: TasksViewProps) {
         if (draft.pending?.id === start.task.id) draft.pending = null;
         if (draft.took?.taskId === start.task.id) draft.took = null;
         if (draft.selectedId === start.task.id) draft.selectedId = null;
+        if (draft.detailId === start.task.id) draft.detailId = null;
         if (!draft.draft.trim()) {
           draft.draft = start.text;
           draft.agentId = start.task.agentId;
@@ -571,6 +590,7 @@ export function TasksView(props: TasksViewProps) {
       draft.pending = null;
       draft.took = null;
       if (draft.selectedId === start.task.id) draft.selectedId = null;
+      if (draft.detailId === start.task.id) draft.detailId = null;
       draft.draft = draft.draft.trim() ? `${start.text}\n\n${draft.draft}` : start.text;
       draft.agentId = start.task.agentId;
       draft.focusRequest += 1;
@@ -583,6 +603,20 @@ export function TasksView(props: TasksViewProps) {
       draft.selectedId = taskId;
     });
     if (taskId && taskId === pending?.task.id) void commit();
+  }
+
+  function showDetail(taskId: string | null): void {
+    setState((draft) => {
+      draft.detailId = taskId;
+    });
+    if (taskId && taskId === pending?.task.id) void commit();
+  }
+
+  function openTab(tab: TasksTab): void {
+    setState((draft) => {
+      draft.tab = tab;
+      draft.detailId = null;
+    });
   }
 
   async function runAction(action: () => Promise<unknown>, fallback: AppTextKey): Promise<boolean> {
@@ -601,6 +635,14 @@ export function TasksView(props: TasksViewProps) {
     return runAction(
       () => props.source.close({ agentId: task.agentId, taskId: task.id }, serverId),
       "conversation.tasks.error.pass",
+    );
+  }
+
+  function reopenTask(task: AgentTask): Promise<boolean> {
+    const serverId = untrack(() => props.serverId);
+    return runAction(
+      () => props.source.reopen({ agentId: task.agentId, taskId: task.id }, serverId),
+      "conversation.threads.error.restore",
     );
   }
 
@@ -763,6 +805,7 @@ export function TasksView(props: TasksViewProps) {
         draft.files = {};
         draft.pending = null;
         draft.selectedId = null;
+        draft.detailId = null;
         draft.took = null;
         draft.agentId = "";
         draft.teamId = null;
@@ -983,18 +1026,83 @@ export function TasksView(props: TasksViewProps) {
   };
 
   const headerFrame = createPageHeaderFrame();
+  const tabs = (): TasksTab[] => [
+    "board",
+    ...(props.notes?.available() ? (["notes"] as const) : []),
+    ...(props.skills?.available() ? (["skills"] as const) : []),
+  ];
+  const tab = (): TasksTab => (tabs().includes(state.tab) ? state.tab : "board");
   const notes = createSharedNotes({
     source: () => props.notes,
     serverId: () => props.serverId,
-    focused: appFocused,
+    needed: () => appFocused() && (tab() !== "board" || state.detailId !== null),
   });
+  const skills = createSkillHub({
+    source: () => props.skills,
+    serverId: () => props.serverId,
+    needed: () => appFocused() && (tab() === "skills" || state.detailId !== null),
+  });
+  const report = createWorkReport({
+    source: () => props.reports,
+    serverId: () => props.serverId,
+    target: () => {
+      const id = state.detailId;
+      if (!id || id.startsWith("pending:")) return null;
+      const task = taskOf(id);
+      if (task)
+        return {
+          input: { kind: "agent", agentId: task.agentId, taskId: id },
+          version: `${task.state}${task.updatedAt}`,
+        };
+      const work = teams.tasks().find((candidate) => candidate.id === id);
+      return work
+        ? { input: { kind: "channel", channelId: work.channelId, taskId: id }, version: JSON.stringify(work) }
+        : null;
+    },
+  });
+  const links: WorkLinks = {
+    get notes() {
+      return notes.snapshot()?.notes ?? [];
+    },
+    onOpenNote: (path) => {
+      notes.select(path);
+      openTab("notes");
+    },
+    get skills() {
+      return skills.snapshot()?.skills ?? [];
+    },
+    onOpenSkill: (skillId) => {
+      skills.select(skillId);
+      openTab("skills");
+    },
+    onOpenLink: (url) => props.onOpenLink(url),
+  };
   return (
     <TasksPage
       hostName={props.hostName}
       onBack={props.onBack}
       frame={headerFrame()}
-      notesOpen={notes.shown()}
-      onNotesOpenChange={notes.available() ? notes.setOpen : undefined}
+      tab={tab()}
+      tabs={tabs()}
+      onTabChange={openTab}
+      detailId={state.detailId}
+      onDetailChange={showDetail}
+      report={report()}
+      links={links}
+      skills={
+        <SkillHub
+          snapshot={skills.snapshot()}
+          error={skills.error()}
+          selectedId={skills.selectedId()}
+          content={skills.content()}
+          contentError={skills.contentError()}
+          agents={props.agents}
+          links={links}
+          editing={skills.editing()}
+          onSelect={skills.select}
+          onAutomaticChange={skills.setAutomatic}
+        />
+      }
       notes={
         <SharedNotes
           snapshot={notes.snapshot()}
@@ -1077,7 +1185,7 @@ export function TasksView(props: TasksViewProps) {
       onUndo={undo}
       onOpenTook={() => {
         const current = state.took;
-        if (current) select(current.taskId);
+        if (current) showDetail(current.taskId);
       }}
       onDismissTook={() =>
         setState((draft) => {
@@ -1091,6 +1199,7 @@ export function TasksView(props: TasksViewProps) {
       onSelect={select}
       onPass={passTask}
       onRevise={reviseTask}
+      onReopen={reopenTask}
       panel={panel}
       sideWidth={state.sideWidth}
       onSideResize={(width) =>

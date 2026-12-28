@@ -1,6 +1,8 @@
 import { type AgentApproval, canAdministerServer, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
 import { SHARED_NOTES_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import { SHARED_NOTES_WRITE_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
+import { SKILL_HUB_CAPABILITY } from "@openbot/contracts/team-protocol/skill-hub-v1";
+import { WORK_REPORT_CAPABILITY } from "@openbot/contracts/team-protocol/work-report-v1";
 import { currentText } from "@openbot/ui/text";
 import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
 import { createEffect, createSignal, onCleanup } from "solid-js";
@@ -27,8 +29,10 @@ import { createServerResponseStyle } from "../servers/server-personality";
 import { useServers } from "../servers/servers-context";
 import { useDesktopTeamTasks } from "./desktop-team-tasks";
 import type { SharedNotesSource } from "./shared-notes-state";
+import type { SkillHubSource } from "./skill-hub-state";
 import { TasksView, type TasksVoiceAdapter, type TasksVoiceControls } from "./TasksView";
 import { desktopTasksSource } from "./tasks-port";
+import type { WorkReportSource } from "./work-report-state";
 
 const NOTES_FOLDER_PATH = "~/OpenBot/Shared/Notes";
 
@@ -84,14 +88,26 @@ export function TasksPanel(props: TasksPanelProps) {
   });
 
   const teams = useDesktopTeamTasks();
+  const administers = () => canAdministerServer(servers().find((server) => server.id === props.serverId)?.role);
+  const reports: WorkReportSource = {
+    available: () => props.serverId === LOCAL_SERVER_ID || activeServerSupportsCapability(WORK_REPORT_CAPABILITY),
+    read: (input, serverId) => window.openbot.agent.readWorkReport(input, serverId),
+  };
+  const skills: SkillHubSource = {
+    available: () =>
+      props.serverId === LOCAL_SERVER_ID || (activeServerSupportsCapability(SKILL_HUB_CAPABILITY) && administers()),
+    list: (serverId) => window.openbot.agent.listSkillHub(serverId),
+    read: (skillId, serverId) => window.openbot.agent.readHubSkill({ skillId }, serverId),
+    setAutomatic: (input, serverId) => window.openbot.agent.setHubSkillAutomatic(input, serverId),
+    save: (input, serverId) => window.openbot.agent.saveHubSkill(input, serverId),
+  };
   const notes: SharedNotesSource = {
     available: () => props.serverId === LOCAL_SERVER_ID || activeServerSupportsCapability(SHARED_NOTES_CAPABILITY),
     list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
     read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
     writable: () =>
       props.serverId === LOCAL_SERVER_ID ||
-      (activeServerSupportsCapability(SHARED_NOTES_WRITE_CAPABILITY) &&
-        canAdministerServer(servers().find((server) => server.id === props.serverId)?.role)),
+      (activeServerSupportsCapability(SHARED_NOTES_WRITE_CAPABILITY) && administers()),
     save: (note, serverId) => window.openbot.agent.saveSharedNote(note, serverId),
     get openFolder() {
       return props.serverId === LOCAL_SERVER_ID ? openNotesFolder : undefined;
@@ -112,6 +128,8 @@ export function TasksPanel(props: TasksPanelProps) {
       source={desktopTasksSource()}
       notes={notes}
       teams={teams}
+      skills={skills}
+      reports={reports}
       failureText={props.serverId === LOCAL_SERVER_ID ? undefined : remoteAgentError}
       agents={agentList()}
       mediaApproval={mediaApproval}
