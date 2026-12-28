@@ -41,7 +41,7 @@ export const messages = {
     "Dilewati karena pelaksanaan terakhir menunggu batas penggunaan berakhir",
   "status.agent.routineSkippedRunWaitsSignIn": "Dilewati karena pelaksanaan terakhir menunggu Anda masuk ke penyedia",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Dilewati karena pelaksanaan terakhir menunggu kapasitas kosong di komputer yang menjalankan Friday",
+    "Dilewati karena pelaksanaan terakhir menunggu kapasitas kosong di komputer yang menjalankan Maverick",
   "status.agent.routineSkippedRunWaitsProvider": "Dilewati karena pelaksanaan terakhir menunggu penyedia dimulai",
   "status.agent.routineSkippedUsageLimit": "Dilewati karena batas penggunaan tercapai",
   "status.agent.modelSwitchedForError": "Kesalahan penyedia. Beralih ke {model}.",
@@ -75,7 +75,7 @@ export const messages = {
   "status.agent.creditsHoldBalance": "Tindakan ini menggunakan {credits} kredit. Saldo saat ini {balance} kredit.",
   "status.agent.creditsHoldAgentsOff": "Agen di server ini tidak dapat menggunakan kredit.",
   "status.agent.screenCapturePermissionNext":
-    "Setelah itu, macOS dapat meminta Anda mengizinkan Perekaman Layar untuk Friday.",
+    "Setelah itu, macOS dapat meminta Anda mengizinkan Perekaman Layar untuk Maverick.",
   "status.agent.screenCaptureDisplay": "Ambil tangkapan layar {name} dan kirim gambarnya ke model agen.",
   "status.agent.screenCaptureWindow": "Ambil tangkapan jendela {name} dan kirim gambarnya ke model agen.",
   "status.agent.screenCaptureRegion":
@@ -92,30 +92,30 @@ export const messages = {
   "status.agent.feedbackRecentErrors": "Kesalahan terbaru di obrolan:",
   "status.agent.feedbackSameAs": "Menambahkan ke isu #{issue}",
   "status.agent.feedbackError":
-    "Tim dukungan Friday menanyakan isu #{issue}. Kesalahan apa yang Anda lihat? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Kesalahan apa yang Anda lihat? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackFrequency":
-    "Tim dukungan Friday menanyakan isu #{issue}. Seberapa sering ini terjadi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Seberapa sering ini terjadi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackRecovery":
-    "Tim dukungan Friday menanyakan isu #{issue}. Apa yang terjadi saat Anda mencoba melanjutkan? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Apa yang terjadi saat Anda mencoba melanjutkan? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackRegression":
-    "Tim dukungan Friday menanyakan isu #{issue}. Di versi berapa fitur ini terakhir berfungsi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Di versi berapa fitur ini terakhir berfungsi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackSteps":
-    "Tim dukungan Friday menanyakan isu #{issue}. Apa yang Anda lakukan tepat sebelum masalah terjadi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Apa yang Anda lakukan tepat sebelum masalah terjadi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackSurface":
-    "Tim dukungan Friday menanyakan isu #{issue}. Apakah ini terjadi di aplikasi desktop, di web, atau di ponsel Anda? Balas di sini untuk menambahkan detail.",
-  "status.agent.feedbackSent": "Dikirim ke tim Friday: {title}",
+    "Tim dukungan Maverick menanyakan isu #{issue}. Apakah ini terjadi di aplikasi desktop, di web, atau di ponsel Anda? Balas di sini untuk menambahkan detail.",
+  "status.agent.feedbackSent": "Dikirim ke tim Maverick: {title}",
   "status.agent.feedbackWithdrawn": "Dihapus dari GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Hapus laporan #{issue} dari GitHub",
   "status.agent.feedbackWithdrawReason":
     "Semua orang akan kehilangan akses ke laporan ini di GitHub. Tindakan ini tidak dapat dibatalkan. Jika ada kesalahan, agen dapat mengirim laporan yang sudah diperbaiki.",
   "status.agent.feedbackWithdrawing": "Menghapus laporan Anda dari GitHub…",
   "status.agent.serverInstallCommand":
-    "Buat perintah sekali pakai untuk menginstal Friday di komputer lain sebagai server {name} dan menghubungkannya ke akun Anda. Agen menjalankannya di sana.",
+    "Buat perintah sekali pakai untuk menginstal Maverick di komputer lain sebagai server {name} dan menghubungkannya ke akun Anda. Agen menjalankannya di sana.",
   "status.agent.serverInstallCard": "Perintah instalasi untuk server {name}",
   "status.agent.browserProfileNamed":
     "Pindahkan {agents} ke profil browser {profile}. Mereka akan mendapatkan data masuk dan cookie profil itu. Tab mereka yang terbuka akan ditutup.",
-  "status.agent.commitCoAuthorOff": "Berhenti menambahkan Friday sebagai rekan penulis pada commit semua agen.",
-  "status.agent.commitCoAuthorOn": "Tambahkan kembali Friday sebagai rekan penulis pada commit semua agen.",
+  "status.agent.commitCoAuthorOff": "Berhenti menambahkan Maverick sebagai rekan penulis pada commit semua agen.",
+  "status.agent.commitCoAuthorOn": "Tambahkan kembali Maverick sebagai rekan penulis pada commit semua agen.",
   "status.agent.browserProfileNew":
     "Buat profil browser baru {profile} dan pindahkan {agents} ke sana. Profil ini belum memiliki data masuk. Tab mereka yang terbuka akan ditutup.",
   "status.agent.browserProfileShared":
@@ -125,29 +125,29 @@ export const messages = {
   "status.agent.addFolders": "Izinkan {agent} mengubah file di {folders}.",
   "status.agent.newAgentFolders": "Buat agen {agent} dan izinkan agen mengubah file di {folders}.",
   "status.agent.feedbackPreparing": "Menyiapkan masukan Anda…",
-  "status.agent.feedbackSending": "Mengirim masukan Anda ke tim Friday…",
+  "status.agent.feedbackSending": "Mengirim masukan Anda ke tim Maverick…",
   "status.agent.workflowDelete":
     "Hapus alur kerja {title} beserta riwayat pelaksanaan dan versinya. Langkah yang masih berjalan akan berhenti.",
   "status.agent.deleteAgents": "Hapus {agents} beserta obrolan dan filenya. Tindakan ini tidak dapat dibatalkan.",
   "status.agent.vaultCardFillFrames": "Kolom kartu berada dalam bingkai dari {origins}.",
   "status.agent.linkCardFill":
     "Isi data kartu Link sekali pakai {card} di {site}. Anda menyetujui pembayaran ini di Link untuk {merchant}.",
-  "status.agent.nearSignatureReceived": "Friday telah menerima tanda tangan. Anda dapat menutup tab ini.",
-  "status.agent.nearSignatureUnknown": "Friday tidak sedang menunggu tanda tangan ini. Mulai lagi di Friday.",
+  "status.agent.nearSignatureReceived": "Maverick telah menerima tanda tangan. Anda dapat menutup tab ini.",
+  "status.agent.nearSignatureUnknown": "Maverick tidak sedang menunggu tanda tangan ini. Mulai lagi di Maverick.",
   "status.agent.nearPayment": "Bayar {amount} {symbol} kepada {recipient} dari dompet kripto untuk {domain}: {reason}",
   "status.agent.nearPaymentSending": "Membayar {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentPaid": "Sudah dibayar {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Belum dibayar: {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Belum dikonfirmasi: {amount} untuk {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Total pembayaran semua agen dapat mencapai {amount} USD per hari. Anda dapat mengubahnya nanti di Friday.",
+    "Total pembayaran semua agen dapat mencapai {amount} USD per hari. Anda dapat mengubahnya nanti di Maverick.",
   "status.agent.nearSummaryGrant":
-    "Izinkan aplikasi Friday ini membayar dari dompet selama {days} hari sesuai aturan Anda.",
+    "Izinkan aplikasi Maverick ini membayar dari dompet selama {days} hari sesuai aturan Anda.",
   "status.agent.nearSummaryBudget": "Ubah anggaran harian dompet menjadi {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Izinkan Friday membayar tanpa tanda tangan Anda jika aturan pembayaran mengizinkannya. Pembayaran lain tetap memerlukan persetujuan Anda di obrolan.",
+    "Izinkan Maverick membayar tanpa tanda tangan Anda jika aturan pembayaran mengizinkannya. Pembayaran lain tetap memerlukan persetujuan Anda di obrolan.",
   "status.agent.nearSummaryManualPay":
-    "Tidak ada aturan pembayaran yang tersisa. Friday kembali meminta tanda tangan Anda untuk setiap pembayaran.",
+    "Tidak ada aturan pembayaran yang tersisa. Maverick kembali meminta tanda tangan Anda untuk setiap pembayaran.",
   "status.agent.nearSummaryPayment": "Setujui pembayaran {amount} kepada {recipient}.",
   "status.agent.nearSummaryFreeze": "Agen tidak dapat membayar dari dompet ini hingga Anda melanjutkan pembayaran.",
   "status.agent.nearSummaryUnfreeze": "Agen dapat kembali membayar dari dompet ini sesuai aturan Anda.",
@@ -183,10 +183,10 @@ export const messages = {
   "status.agent.meetMakingSheet": "Saya sedang membuat spreadsheet…",
   "status.agent.meetWritingDocument": "Saya sedang menulis dokumen…",
   "status.agent.meetSearchClarify": "Sebutkan kata kunci pencarian publik dalam permintaan Anda.",
-  "status.agent.meetSearchFailed": "Saya gagal mencari di web. Periksa penyedia pencarian di Friday.",
+  "status.agent.meetSearchFailed": "Saya gagal mencari di web. Periksa penyedia pencarian di Maverick.",
   "status.agent.meetSources": "Riset publik untuk “{query}”\n{text}",
   "status.agent.meetFile": "File Google Meet {id} ({mode}) — {name}",
-  "status.agent.meetFileSaved": "Saya menyimpan {name} di utas rapat Friday.",
+  "status.agent.meetFileSaved": "Saya menyimpan {name} di utas rapat Maverick.",
   "status.agent.meetFileLimit": "Saya telah mencapai batas 12 file untuk panggilan ini.",
   "status.agent.meetFileKept": "File Google Meet {id} tetap pribadi.",
   "status.agent.meetFilePublished": "File Google Meet {id} dipublikasikan.",
@@ -210,13 +210,14 @@ export const messages = {
   "status.agent.meetModelUnavailable":
     "Model ucapan ini tidak tersedia. Periksa model dan kunci penyedia di pengaturan Suara.",
   "status.agent.meetJoined":
-    "Terhubung ke Google Meet. Ucapkan “Friday” atau nama agen sebelum bertanya agar mendapat balasan di obrolan Meet. Gunakan /meet leave untuk berhenti.",
+    "Terhubung ke Google Meet. Ucapkan “Maverick” atau nama agen sebelum bertanya agar mendapat balasan di obrolan Meet. Gunakan /meet leave untuk berhenti.",
   "status.agent.meetLeaving": "Keluar dari Google Meet…",
   "status.agent.meetEnded": "Transkrip Google Meet telah berakhir.",
   "status.agent.meetDeclined":
     "Google Meet menolak akses tamu. Minta penyelenggara mengizinkan tamu sebelum mencoba lagi.",
   "status.agent.meetFailed": "Google Meet berhenti. Periksa tautan, akses tamu, dan model ucapan lokal.",
-  "status.agent.meetInterrupted": "Friday dimulai ulang selama panggilan ini. Hubungkan kembali untuk bergabung lagi.",
+  "status.agent.meetInterrupted":
+    "Maverick dimulai ulang selama panggilan ini. Hubungkan kembali untuk bergabung lagi.",
   "status.agent.meetMissing": "Panggilan ini tidak tersedia. Kirim ulang tautan Google Meet.",
   "status.agent.meetUsage":
     "Kirim tautan Google Meet saja atau setelah /meet. Gunakan /meet leave untuk berhenti atau /meet reconnect untuk bergabung lagi.",
@@ -278,9 +279,9 @@ export const messages = {
   "status.agent.memoryChangesWithConflicts":
     "Memori: {saved} disimpan, {updated} diperbarui, {forgotten} dilupakan, {notChanged} tidak diubah karena utas lain lebih dahulu mengubahnya.",
   "status.agent.mcpServerAdd":
-    "Tambahkan server MCP {name}: {target}. Semua agen di server ini mendapatkan alatnya. Friday akan terhubung ke server MCP untuk mengujinya.",
+    "Tambahkan server MCP {name}: {target}. Semua agen di server ini mendapatkan alatnya. Maverick akan terhubung ke server MCP untuk mengujinya.",
   "status.agent.mcpServerChange":
-    "Ubah server MCP {name} menjadi {target}. Semua agen di server ini mendapatkan alatnya. Friday akan terhubung ke server MCP untuk mengujinya.",
+    "Ubah server MCP {name} menjadi {target}. Semua agen di server ini mendapatkan alatnya. Maverick akan terhubung ke server MCP untuk mengujinya.",
   "status.agent.mcpServerHeaders": "Header berikut juga berubah: {names}.",
   "status.agent.mcpServerEnable": "Aktifkan server MCP {name} untuk semua agen di server ini.",
   "status.agent.mcpServerDisable": "Nonaktifkan server MCP {name} untuk semua agen di server ini.",
@@ -331,8 +332,8 @@ export const messages = {
   "status.agent.planStopped":
     "Agen berhenti saat masih ada langkah yang belum selesai dalam rencananya. Kirim pesan untuk melanjutkan.",
   "status.agent.turnStopped": "Agen berhenti.",
-  "status.agent.restartStopped": "Friday dimulai ulang sebelum agen selesai. Kirim pesan untuk melanjutkan.",
-  "status.agent.restartContinues": "Friday dimulai ulang sebelum agen selesai. Agen melanjutkan pekerjaan.",
+  "status.agent.restartStopped": "Maverick dimulai ulang sebelum agen selesai. Kirim pesan untuk melanjutkan.",
+  "status.agent.restartContinues": "Maverick dimulai ulang sebelum agen selesai. Agen melanjutkan pekerjaan.",
   "status.agent.continuationLimitReached":
     "Agen berhenti sebelum permintaan selesai. Agen tidak dapat melanjutkan sendiri lagi. Kirim pesan untuk melanjutkan.",
   "status.agent.compactionContinues": "Koneksi terputus saat agen memadatkan konteksnya. Agen melanjutkan pekerjaan.",

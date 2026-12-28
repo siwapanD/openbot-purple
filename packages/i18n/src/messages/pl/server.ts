@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/server";
 
 export const messages = {
-  "server.mcp.relayHint": "Żądania i odpowiedzi przechodzą przez Friday. Friday ich nie przechowuje.",
+  "server.mcp.relayHint": "Żądania i odpowiedzi przechodzą przez Maverick. Maverick ich nie przechowuje.",
   "server.connection.planEnded": "Plan serwera {name} wygasł",
   "server.connection.wakeFailed": "Nie udało się uruchomić: {name}",
   "server.connection.startTimeout": "{name} nie uruchomił się na czas",
@@ -11,14 +11,14 @@ export const messages = {
   "server.connection.moving": "Przenoszenie {name} na {plan}",
   "server.connection.startProgress": "{step} · {time}",
   "server.connection.providerLimit":
-    "Dostawca chmury ogranicza teraz nowe uruchomienia. Friday wkrótce spróbuje ponownie.",
+    "Dostawca chmury ogranicza teraz nowe uruchomienia. Maverick wkrótce spróbuje ponownie.",
   "server.connection.updating": "Aktualizowanie: {name}",
   "server.connection.loading": "Wczytywanie: {name}",
   "server.connection.connecting": "Łączenie z: {name}",
   "server.connection.reconnecting": "Ponowne łączenie z: {name}",
   "server.connection.unreachable": "Nie można połączyć się z: {name}",
   "server.connection.unreachableHint":
-    "Sprawdź, czy jego komputer jest włączony, a Friday otwarty. Jeśli tak, spróbuj innej sieci.",
+    "Sprawdź, czy jego komputer jest włączony, a Maverick otwarty. Jeśli tak, spróbuj innej sieci.",
   "server.connection.blocked": "{name} wymaga twojej uwagi",
   "server.connection.nextRetry": "Następna próba za {seconds} s.",
   "server.connection.wakeHint": "Użyj tego obszaru roboczego lub wybierz „Ponów”, aby uruchomić serwer.",
@@ -27,7 +27,7 @@ export const messages = {
   "server.connection.cachedHint":
     "Wczytana zawartość i wersje robocze są zachowane. Działania serwera wznowią się po ponownym połączeniu.",
   "server.connection.computerOffline":
-    "{name} jest offline. Sprawdź, czy jego komputer jest włączony, Friday jest otwarty, a opcja Opublikuj ten serwer jest włączona w Ustawienia serwera > Członkowie.",
+    "{name} jest offline. Sprawdź, czy jego komputer jest włączony, Maverick jest otwarty, a opcja Opublikuj ten serwer jest włączona w Ustawienia serwera > Członkowie.",
   "server.connection.conversationFailed": "Nie udało się wczytać rozmowy. Spróbuj ponownie.",
   "server.connection.panelsFailed": "Nie udało się wczytać niektórych paneli obszaru roboczego. Spróbuj ponownie.",
   "server.connection.retry": "Ponów",
@@ -36,14 +36,14 @@ export const messages = {
   "server.connection.details": "Szczegóły",
 
   "server.status.steps": "Kroki połączenia",
-  "server.status.updateCause": "{name} uruchamia się ponownie, aby zainstalować Friday {version}.",
-  "server.status.updateCauseNoVersion": "{name} uruchamia się ponownie, aby zainstalować aktualizację Friday.",
-  "server.status.wakeCause": "{name} był zatrzymany. Friday uruchamia go ponownie.",
+  "server.status.updateCause": "{name} uruchamia się ponownie, aby zainstalować Maverick {version}.",
+  "server.status.updateCauseNoVersion": "{name} uruchamia się ponownie, aby zainstalować aktualizację Maverick.",
+  "server.status.wakeCause": "{name} był zatrzymany. Maverick uruchamia go ponownie.",
   "server.status.connectCause": "Ta aplikacja łączy się z serwerem {name}.",
   "server.status.connectionCause":
     "Ta aplikacja utraciła połączenie z serwerem {name}. Połączy się ponownie automatycznie.",
   "server.status.stepUpdate": "Zainstaluj aktualizację",
-  "server.status.stepUpdateDetail": "Friday zatrzymuje się, instaluje aktualizację i uruchamia się ponownie.",
+  "server.status.stepUpdateDetail": "Maverick zatrzymuje się, instaluje aktualizację i uruchamia się ponownie.",
   "server.status.stepWake": "Uruchom serwer",
   "server.status.stepWakeDetail": "To może potrwać kilka minut.",
   "server.status.stepConnect": "Połącz",
@@ -52,8 +52,8 @@ export const messages = {
   "server.status.stepLoadDetail": "Agenci i czaty wczytują się z serwera.",
   "server.status.elapsed": "Upłynęło: {time}",
 
-  "server.compatibility.updateClientTitle": "Zaktualizuj tę aplikację Friday",
-  "server.compatibility.updateHostTitle": "Zaktualizuj Friday na serwerze {name}",
+  "server.compatibility.updateClientTitle": "Zaktualizuj tę aplikację Maverick",
+  "server.compatibility.updateHostTitle": "Zaktualizuj Maverick na serwerze {name}",
   "server.compatibility.unsafeDataTitle": "Host zwrócił niebezpieczne dane",
   "server.compatibility.cannotConnectTitle": "Nie można połączyć się z: {name}",
   "server.compatibility.safeModeTitle": "{name} się nie uruchamia",
@@ -62,7 +62,7 @@ export const messages = {
   "server.compatibility.updateHostDescription":
     "Host obsługuje tylko starsze protokoły niż ta aplikacja. Zaktualizuj hosta i spróbuj ponownie.",
   "server.compatibility.unsafeDataDescription":
-    "Friday przerwał to połączenie, ponieważ znany ładunek był nieprawidłowy. Dane bieżącego obszaru roboczego nie zostały zmienione.",
+    "Maverick przerwał to połączenie, ponieważ znany ładunek był nieprawidłowy. Dane bieżącego obszaru roboczego nie zostały zmienione.",
   "server.compatibility.clientVersion": "Wersja klienta",
   "server.compatibility.hostVersion": "Wersja hosta",
   "server.compatibility.negotiatedProtocol": "Uzgodniony protokół",
@@ -89,9 +89,9 @@ export const messages = {
   "server.join.account": "Konto",
   "server.join.emailBound": "To zaproszenie działa tylko dla adresata wiadomości e-mail.",
   "server.join.unknownDate": "Nieznana",
-  "server.add.title": "Uruchom Friday 24/7 na zewnętrznym serwerze",
+  "server.add.title": "Uruchom Maverick 24/7 na zewnętrznym serwerze",
   "server.add.description":
-    "Serwery Friday utrzymują działanie twoich agentów i rutyn, nawet gdy komputer jest wyłączony. Zajmujemy się infrastrukturą i utrzymaniem, więc serwer jest gotowy do użycia bez konfiguracji technicznej.",
+    "Serwery Maverick utrzymują działanie twoich agentów i rutyn, nawet gdy komputer jest wyłączony. Zajmujemy się infrastrukturą i utrzymaniem, więc serwer jest gotowy do użycia bez konfiguracji technicznej.",
   "server.add.billing.label": "Okres rozliczeniowy",
   "server.add.currency.label": "Waluta",
   "server.add.billing.monthly": "Miesięcznie",
@@ -128,13 +128,14 @@ export const messages = {
   "server.local.creating": "Tworzenie serwera…",
   "server.local.createFailed": "Nie udało się utworzyć serwera.",
   "server.local.createFailedRetry":
-    "Coś poszło nie tak. Spróbuj ponownie. Jeśli to się powtórzy, uruchom ponownie Friday.",
+    "Coś poszło nie tak. Spróbuj ponownie. Jeśli to się powtórzy, uruchom ponownie Maverick.",
   "server.local.limitReached":
     "Na tym komputerze możesz mieć najwyżej {limit} serwerów. Skasuj jeden, aby utworzyć kolejny.",
   "server.local.deleteConfirmTitle": "Skasować: {name}?",
-  "server.local.deleteConfirmDescription": "Friday zatrzyma serwer i przeniesie jego agentów, czaty i pliki do kosza.",
+  "server.local.deleteConfirmDescription":
+    "Maverick zatrzyma serwer i przeniesie jego agentów, czaty i pliki do kosza.",
   "server.local.deleteDefaultDescription":
-    "Friday uruchomi się ponownie. Zachowa bazę danych, czaty i foldery agentów przez 30 dni, a potem przeniesie je do kosza systemowego. Pliki udostępnione, pobrane pliki i inne serwery pozostaną na miejscu.",
+    "Maverick uruchomi się ponownie. Zachowa bazę danych, czaty i foldery agentów przez 30 dni, a potem przeniesie je do kosza systemowego. Pliki udostępnione, pobrane pliki i inne serwery pozostaną na miejscu.",
   "server.local.pairingHost": "Mobile Connect korzysta z serwera {name}.",
   "server.local.pairingUnavailable":
     "Aby sparować telefon, wybierz serwer, którego jesteś właścicielem, lub zaloguj się na telefonie.",
@@ -142,17 +143,17 @@ export const messages = {
   "server.local.retention": "Serwer możesz przywrócić przez 30 dni od usunięcia.",
   "server.local.restore": "Przywróć serwer",
   "server.local.restoreDescription":
-    "Friday przywróci pliki lokalne i uruchomi się ponownie. Może być konieczne ponowne zaproszenie członków.",
+    "Maverick przywróci pliki lokalne i uruchomi się ponownie. Może być konieczne ponowne zaproszenie członków.",
   "server.local.discard": "Przenieś do kosza",
   "server.local.discardDescription":
-    "Friday przeniesie teraz pliki do kosza systemowego. Nie będzie można przywrócić tego serwera w Friday.",
+    "Maverick przeniesie teraz pliki do kosza systemowego. Nie będzie można przywrócić tego serwera w Maverick.",
   "server.local.deleting": "Kasowanie serwera…",
   "server.local.deletedTitle": "Skasowano: {name}",
   "server.install.title": "Nowy serwer na innym komputerze",
   "server.install.description":
-    "Uruchom to polecenie na komputerze z Linuksem lub serwerze VPS, który należy do Ciebie. Polecenie instaluje Friday i dodaje serwer do tego konta.",
+    "Uruchom to polecenie na komputerze z Linuksem lub serwerze VPS, który należy do Ciebie. Polecenie instaluje Maverick i dodaje serwer do tego konta.",
   "server.install.making": "Tworzenie polecenia dla tego konta…",
-  "server.install.failed": "Friday nie może utworzyć polecenia. Sprawdź połączenie z internetem.",
+  "server.install.failed": "Maverick nie może utworzyć polecenia. Sprawdź połączenie z internetem.",
   "server.install.copyForAgent": "Kopiuj dla agenta AI",
   "server.install.expiresIn": "Działa raz. Wygasa za {time}.",
   "server.install.newCommand": "Nowe polecenie",
@@ -162,10 +163,10 @@ export const messages = {
   "server.install.offline": "{name} jest offline.",
   "server.install.expired": "To polecenie wygasło. Utwórz nowe.",
   "server.install.agentPrompt":
-    'Zainstaluj Friday na tym serwerze z Linuksem i zaloguj go do mojego konta Friday.\nUruchom to polecenie jako root. Nie zadaje pytań i trwa kilka minut:\n\n{command}\n\nKończy się wierszem "Friday is connected to your account." i kodem wyjścia 0.\nPolecenie działa raz, przez 15 minut. Nigdzie go nie zapisuj.',
+    'Zainstaluj Maverick na tym serwerze z Linuksem i zaloguj go do mojego konta Maverick.\nUruchom to polecenie jako root. Nie zadaje pytań i trwa kilka minut:\n\n{command}\n\nKończy się wierszem "Maverick is connected to your account." i kodem wyjścia 0.\nPolecenie działa raz, przez 15 minut. Nigdzie go nie zapisuj.',
   "server.install.setUpWithAgent": "Skonfiguruj z agentem",
   "server.install.sshAgentPrompt":
-    "Połącz się przez SSH z moim serwerem z Linuksem i zainstaluj na nim Friday jako serwer.\n\nAdres SSH (user@host):",
+    "Połącz się przez SSH z moim serwerem z Linuksem i zainstaluj na nim Maverick jako serwer.\n\nAdres SSH (user@host):",
   "server.add.limit.title": "To konto ma maksymalną liczbę serwerów",
   "server.add.limit.description": {
     one: "Konto może mieć {count} płatny serwer. Aby dodać serwer, najpierw usuń jeden z istniejących.",
@@ -187,17 +188,17 @@ export const messages = {
   "server.hosted.defaultName": "Serwer w chmurze",
   "server.hosted.defaultNameNumbered": "Serwer w chmurze {number}",
   "server.hosted.step.create": "Tworzenie maszyny",
-  "server.hosted.step.start": "Uruchamianie Friday",
+  "server.hosted.step.start": "Uruchamianie Maverick",
   "server.hosted.step.connect": "Łączenie z twoim kontem",
   "server.hosted.detail.create.reserve": "Rezerwowanie prywatnej maszyny",
-  "server.hosted.detail.create.copy": "Kopiowanie Friday na maszynę",
+  "server.hosted.detail.create.copy": "Kopiowanie Maverick na maszynę",
   "server.hosted.detail.create.key": "Dodawanie jednorazowego klucza logowania",
   "server.hosted.detail.start.boot": "Włączanie maszyny",
   "server.hosted.detail.start.restore": "Przywracanie danych",
   "server.hosted.detail.start.moveSave": "Zapisywanie danych",
   "server.hosted.detail.start.moveCopy": "Kopiowanie danych na nową maszynę",
-  "server.hosted.detail.start.app": "Uruchamianie Friday",
-  "server.hosted.detail.start.wait": "Oczekiwanie na odpowiedź Friday",
+  "server.hosted.detail.start.app": "Uruchamianie Maverick",
+  "server.hosted.detail.start.wait": "Oczekiwanie na odpowiedź Maverick",
   "server.hosted.detail.connect.signIn": "Logowanie na twoje konto",
   "server.hosted.detail.connect.publish": "Dodawanie serwera do twojego konta",
   "server.hosted.detail.connect.check": "Sprawdzanie połączenia",
@@ -268,7 +269,7 @@ export const messages = {
   "server.plan.deletedOn": "Usunięcie {date}",
   "server.plan.dialogTitle": "Nie pozwól odejść swoim agentom",
   "server.plan.dialogDescription":
-    "Serwer {name} zatrzymał się, bo jego plan się zakończył. {date} Friday usunie jego agentów razem ze wszystkimi czatami i plikami.",
+    "Serwer {name} zatrzymał się, bo jego plan się zakończył. {date} Maverick usunie jego agentów razem ze wszystkimi czatami i plikami.",
   "server.plan.dialogDaysLeft": {
     one: "Został {count} dzień",
     few: "Zostały {count} dni",
@@ -305,13 +306,13 @@ export const messages = {
   "server.settings.loadFailed": "Nie udało się wczytać ustawień serwera.",
   "server.settings.identityLocalOnly": "Nazwę i logo tego serwera można zmienić tylko na komputerze, na którym działa.",
   "server.settings.publicationLocalOnly": "Tylko serwer lokalny może zmienić publikację.",
-  "server.compatibility.versionMismatchTitle": "Różne wersje Friday na serwerze {name}",
+  "server.compatibility.versionMismatchTitle": "Różne wersje Maverick na serwerze {name}",
   "server.compatibility.versionMismatchDescription":
     "Połączenie używa protokołu {protocol}. Niektóre nowsze funkcje mogą być niedostępne. Klient {clientVersion}; host {hostVersion}.",
   "server.compatibility.versionMismatchUpdateHostDescription":
-    "Zaktualizuj Friday na serwerze {name}, aby używać wszystkich funkcji. Połączenie używa protokołu {protocol}. Klient {clientVersion}; host {hostVersion}.",
+    "Zaktualizuj Maverick na serwerze {name}, aby używać wszystkich funkcji. Połączenie używa protokołu {protocol}. Klient {clientVersion}; host {hostVersion}.",
   "server.compatibility.versionMismatchUpdateClientDescription":
-    "Zaktualizuj tę aplikację Friday, aby używać wszystkich funkcji. Połączenie używa protokołu {protocol}. Klient {clientVersion}; host {hostVersion}.",
+    "Zaktualizuj tę aplikację Maverick, aby używać wszystkich funkcji. Połączenie używa protokołu {protocol}. Klient {clientVersion}; host {hostVersion}.",
   "server.connection.failedTitle": "Połączenie nie powiodło się",
   "server.connection.failedDescription":
     "Nie udało się połączyć z tym serwerem. Sprawdź, czy host jest online, i spróbuj ponownie.",
@@ -332,7 +333,7 @@ export const messages = {
   "server.settings.desktopTitle": "Zdalny pulpit",
   "server.settings.desktopDescription": "Skonfiguruj pulpit tego serwera lub połącz się z nim.",
   "server.settings.storageTitle": "Pamięć dyskowa",
-  "server.settings.storageDescription": "Zobacz, co Friday przechowuje na dysku tego serwera, i zwolnij miejsce.",
+  "server.settings.storageDescription": "Zobacz, co Maverick przechowuje na dysku tego serwera, i zwolnij miejsce.",
   "server.settings.hostedSitesTitle": "Witryny",
   "server.settings.hostedSitesDescription": "Statyczne witryny, które agenci tego serwera opublikowali w openbot.site.",
   "server.settings.importTitle": "Import",
@@ -368,9 +369,9 @@ export const messages = {
   "server.settings.nameTooLong": "Maksymalna liczba znaków: {limit}.",
   "server.settings.actionFailedTitle": "Działanie serwera nie powiodło się",
   "server.settings.actionFailed": "Działanie serwera nie powiodło się.",
-  "server.settings.imageReadFailed": "Friday nie może odczytać tego obrazu.",
+  "server.settings.imageReadFailed": "Maverick nie może odczytać tego obrazu.",
   "server.settings.copyFailedTitle": "Kopiowanie nie powiodło się",
-  "server.settings.copyFailed": "Friday nie może skopiować tej wartości.",
+  "server.settings.copyFailed": "Maverick nie może skopiować tej wartości.",
   "server.settings.unavailableTitle": "Ustawienia serwera są niedostępne",
   "server.settings.reset": "Resetuj",
   "server.settings.unsavedChanges": "Niezapisane zmiany",
@@ -423,7 +424,7 @@ export const messages = {
   "server.settings.appearanceColorOption": "Kolor serwera: {color}",
   "server.settings.appearanceReset": "Resetuj kształt i kolor",
   "server.settings.access": "Dostęp",
-  "server.companySignIn.desktopOnly": "Skonfiguruj logowanie jednokrotne w aplikacji Friday na komputer.",
+  "server.companySignIn.desktopOnly": "Skonfiguruj logowanie jednokrotne w aplikacji Maverick na komputer.",
   "server.settings.publish": "Opublikuj ten serwer",
   "server.settings.published": "Serwer jest opublikowany",
   "server.settings.setUpDesktopTitle": "Skonfiguruj zdalny pulpit",
@@ -485,7 +486,7 @@ export const messages = {
   },
   "server.settings.agentLimitDefault": "Domyślnie ({count})",
   "server.settings.agentLimitOldApps":
-    "Gdy ten serwer ma więcej niż {count} agentów, nieaktualne aplikacje Friday nie mogą się z nim połączyć, dopóki nie zostaną zaktualizowane.",
+    "Gdy ten serwer ma więcej niż {count} agentów, nieaktualne aplikacje Maverick nie mogą się z nim połączyć, dopóki nie zostaną zaktualizowane.",
   "server.settings.agentLimitLoadFailed": "Nie udało się wczytać limitu agentów tego serwera.",
   "server.settings.mediaApprovalCredits": "Pytaj przed wydaniem ponad",
   "server.settings.mediaApprovalCreditsUnit": "kredytów",
@@ -543,11 +544,11 @@ export const messages = {
     "Usuń ten serwer z usługi kont dla wszystkich członków. Użyj tej opcji, gdy jego komputer nie jest już dostępny.",
   "server.settings.removeConfirmTitle": "Usunąć: {name}?",
   "server.settings.removeConfirmDescription":
-    "Serwer zostanie usunięty z twojego konta na wszystkich twoich urządzeniach i dla wszystkich członków, a zdalny dostęp się zakończy. Pliki i czaty na jego komputerze pozostaną nienaruszone. Aby użyć go ponownie, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji Friday na tamtym komputerze. Jeśli tamten komputer nie ma okna Friday, uruchom na nim openbot mobile-connect. Pozostali członkowie potrzebują nowego zaproszenia.",
+    "Serwer zostanie usunięty z twojego konta na wszystkich twoich urządzeniach i dla wszystkich członków, a zdalny dostęp się zakończy. Pliki i czaty na jego komputerze pozostaną nienaruszone. Aby użyć go ponownie, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji Maverick na tamtym komputerze. Jeśli tamten komputer nie ma okna Maverick, uruchom na nim openbot mobile-connect. Pozostali członkowie potrzebują nowego zaproszenia.",
   "server.settings.removing": "Usuwanie…",
   "server.settings.removedTitle": "Usunięto: {name}",
   "server.settings.removedDescription":
-    "Aby użyć go ponownie, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji Friday na jego komputerze. Jeśli tamten komputer nie ma okna Friday, uruchom na nim openbot mobile-connect.",
+    "Aby użyć go ponownie, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji Maverick na jego komputerze. Jeśli tamten komputer nie ma okna Maverick, uruchom na nim openbot mobile-connect.",
   "server.settings.leaveTitle": "Opuść serwer",
   "server.settings.leaveDescription":
     "Usuń ten serwer ze swojej listy serwerów. Serwer i jego pozostali członkowie pozostaną.",
@@ -562,7 +563,7 @@ export const messages = {
   "server.settings.restartTitle": "Uruchom ponownie",
   "server.settings.restarting": "Restartowanie…",
   "server.settings.restartedTitle": "{name} uruchamia się ponownie",
-  "server.settings.restartHiddenDescription": "Friday połączy się ponownie automatycznie, gdy serwer wróci.",
+  "server.settings.restartHiddenDescription": "Maverick połączy się ponownie automatycznie, gdy serwer wróci.",
   "server.settings.restartHide": "Ukryj",
   "server.settings.restartProgressTitle": "Ponowne uruchamianie serwera {name}",
   "server.settings.restartProgressDescription": "{time} · zwykle około minuty. Możesz ukryć to okno.",
@@ -684,14 +685,14 @@ export const messages = {
     other: "Ten serwer ma maksymalną liczbę członków ({count}). Usuń członka, aby zaprosić nową osobę.",
   },
   "server.invite.qrLabel": "Kod QR zaproszenia",
-  "server.invite.qrDescription": "Zeskanuj ten kod w Friday Mobile, aby dołączyć do tego serwera.",
+  "server.invite.qrDescription": "Zeskanuj ten kod w Maverick Mobile, aby dołączyć do tego serwera.",
   "server.invite.accepted": "Zaproszenie przyjęte",
   "server.invite.expired": "Zaproszenie wygasło",
   "server.invite.sent": "Zaproszenie wysłane",
   "server.invite.linkReady": "Link z zaproszeniem gotowy",
   "server.invite.acceptedDescription": "Członek dołączył do tego serwera. Utwórz nowy link, aby zaprosić kogoś innego.",
   "server.invite.expiredDescription": "Utwórz nowy link, aby kogoś zaprosić.",
-  "server.invite.linkReadyDescription": "Udostępnij link lub zeskanuj kod QR w Friday Mobile.",
+  "server.invite.linkReadyDescription": "Udostępnij link lub zeskanuj kod QR w Maverick Mobile.",
   "server.invite.pendingTitle": "Oczekujące zaproszenia",
   "server.invite.pendingCount": "Oczekujące: {total}",
   "server.invite.noPending": "Brak oczekujących zaproszeń.",
@@ -722,7 +723,7 @@ export const messages = {
   "server.desktop.connectionUnavailable": "Połączenie niedostępne",
   "server.desktop.hostOffline": "Host jest offline",
   "server.desktop.hostOfflineDescription": "Połącz się ponownie z hostem, zanim otworzysz jego pulpit.",
-  "server.desktop.hostUpdateDescription": "Zaktualizuj Friday na hoście, aby używać zdalnego sterowania.",
+  "server.desktop.hostUpdateDescription": "Zaktualizuj Maverick na hoście, aby używać zdalnego sterowania.",
   "server.desktop.serviceAvailable": "Usługa dostępna",
   "server.desktop.serviceNotReady": "Usługa nie jest gotowa",
   "server.desktop.serviceNotReadyDescription":
@@ -736,7 +737,7 @@ export const messages = {
   "server.desktop.accessMembers": "Wszyscy członkowie",
   "server.desktop.askLabel": "Pytaj na tym komputerze",
   "server.desktop.askDescription":
-    "Każda sesja czeka, aż osoba przy tym komputerze na nią zezwoli. Bez odpowiedzi w ciągu 30 sekund Friday ją odrzuci.",
+    "Każda sesja czeka, aż osoba przy tym komputerze na nią zezwoli. Bez odpowiedzi w ciągu 30 sekund Maverick ją odrzuci.",
   "server.desktop.activeTitle": "Aktywne sesje pulpitu zdalnego: {active}",
   "server.desktop.activeDescription": "Od razu kończy każdą sesję. Członkowie mogą poprosić ponownie.",
   "server.desktop.stopAll": "Zatrzymaj całe zdalne sterowanie",
@@ -748,9 +749,9 @@ export const messages = {
   "server.settings.providersSwitchNote": "Przełącz na serwer {name}, aby zarządzać jego dostawcami AI.",
   "server.settings.providersSwitch": "Przełącz na ten serwer",
   "server.settings.updatesTitle": "Aktualizacje",
-  "server.settings.updatesDescription": "Zaktualizuj Friday na komputerze, na którym działa ten serwer.",
-  "server.update.hostTitle": "Friday na serwerze {name}",
-  "server.update.version": "Friday {version}",
+  "server.settings.updatesDescription": "Zaktualizuj Maverick na komputerze, na którym działa ten serwer.",
+  "server.update.hostTitle": "Maverick na serwerze {name}",
+  "server.update.version": "Maverick {version}",
   "server.update.status.idle": "Sprawdź aktualizacje, aby znaleźć najnowsze wydanie.",
   "server.update.status.checking": "Sprawdzanie aktualizacji…",
   "server.update.status.available": "Dostępna jest wersja {version}.",
@@ -758,28 +759,28 @@ export const messages = {
   "server.update.status.downloadingUnknown": "Pobieranie {version}…",
   "server.update.status.ready": "Pobrano wersję {version}.",
   "server.update.status.installing": "{name} uruchamia się ponownie, aby zainstalować aktualizację.",
-  "server.update.status.upToDate": "Friday na serwerze {name} jest aktualny.",
+  "server.update.status.upToDate": "Maverick na serwerze {name} jest aktualny.",
   "server.update.status.checkFailed": "{name}: nie udało się sprawdzić aktualizacji. Spróbuj ponownie.",
   "server.update.status.downloadFailed": "{name}: nie udało się pobrać aktualizacji. Spróbuj ponownie.",
   "server.update.status.installFailed":
-    "{name}: nie udało się zainstalować aktualizacji. Upewnij się, że żaden inny użytkownik tego komputera nie uruchamia Friday, i spróbuj ponownie.",
+    "{name}: nie udało się zainstalować aktualizacji. Upewnij się, że żaden inny użytkownik tego komputera nie uruchamia Maverick, i spróbuj ponownie.",
   "server.update.releaseCheckFailed":
     "{name}: nie udało się odczytać kanału wydań. Sprawdź połączenie sieciowe hosta i spróbuj ponownie.",
   "server.update.releaseUnavailable":
     "Sprawdzanie wydań jest niedostępne dla tej kompilacji. Poproś administratora hosta o sprawdzenie zgodnego wydania.",
   "server.update.externalTitle": "Instalacją zarządza host",
   "server.update.path.hostManager":
-    "Friday Host Manager instaluje aktualizacje, gdy wszyscy użytkownicy są bezczynni. Jeśli aktualizacja się nie zaczyna, poproś administratora hosta o sprawdzenie stanu Host Managera.",
+    "Maverick Host Manager instaluje aktualizacje, gdy wszyscy użytkownicy są bezczynni. Jeśli aktualizacja się nie zaczyna, poproś administratora hosta o sprawdzenie stanu Host Managera.",
   "server.update.path.hosted":
     "Usługa hostingu pobiera aktualizacje w tle. Pobrana aktualizacja zostanie zastosowana przy następnym uruchomieniu serwera. Poczekaj na zakończenie aktywnej pracy, zanim zatrzymasz i wznowisz serwer. Jeśli serwer pozostaje na starej wersji, skontaktuj się z administratorem hosta.",
   "server.update.path.system":
-    "Na hoście uruchom sudo openbot update, aby zainstalować najnowsze wydanie. To polecenie zatrzymuje Friday. Najpierw poczekaj na zakończenie aktywnej pracy. Automatycznie pobrane aktualizacje instalują się przy następnym rozruchu.",
+    "Na hoście uruchom sudo openbot update, aby zainstalować najnowsze wydanie. To polecenie zatrzymuje Maverick. Najpierw poczekaj na zakończenie aktywnej pracy. Automatycznie pobrane aktualizacje instalują się przy następnym rozruchu.",
   "server.update.path.container":
-    "Na hoście Docker pobierz nowy obraz Friday i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
+    "Na hoście Docker pobierz nowy obraz Maverick i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
   "server.update.path.manual":
-    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/openbot-hub/openbot/releases. Zachowaj istniejące dane Friday.",
+    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/openbot-hub/openbot/releases. Zachowaj istniejące dane Maverick.",
   "server.update.path.unavailable":
-    "To jest kompilacja deweloperska. Użyj zainstalowanego wydania Friday, aby sprawdzać aktualizacje.",
+    "To jest kompilacja deweloperska. Użyj zainstalowanego wydania Maverick, aby sprawdzać aktualizacje.",
   "server.update.check": "Sprawdź aktualizacje",
   "server.update.start": "Zaktualizuj, gdy bezczynny",
   "server.update.restartNow": "Uruchom ponownie teraz",
@@ -789,7 +790,7 @@ export const messages = {
   "server.update.requestedBy": "O tę aktualizację prosi: {member}.",
   "server.update.automatic": "{name} instaluje aktualizacje automatycznie.",
   "server.update.autoDownloadTitle": "Pobieraj aktualizacje automatycznie",
-  "server.update.autoDownloadDescription": "{name} pobiera każdą nową wersję Friday, gdy tylko się ukaże.",
+  "server.update.autoDownloadDescription": "{name} pobiera każdą nową wersję Maverick, gdy tylko się ukaże.",
   "server.update.autoInstallTitle": "Instaluj aktualizacje automatycznie",
   "server.update.autoInstallDescription":
     "{name} uruchamia się ponownie z pobraną aktualizacją, gdy agenci są bezczynni. Członkowie zostają na chwilę rozłączeni i łączą się ponownie automatycznie.",
@@ -800,31 +801,31 @@ export const messages = {
   "server.update.waitingFor": "Oczekiwanie na: {reasons}.",
   "server.update.disabledTitle": "Zdalne aktualizacje są wyłączone",
   "server.update.disabledDescription":
-    "Użytkownik serwera {name} wyłączył aktualizacje od członków serwera. Poproś go o zaktualizowanie Friday lub o otwarcie sekcji Ustawienia > Aktualizacje na jego komputerze i włączenie „Zezwalaj członkom serwera na aktualizacje”.",
+    "Użytkownik serwera {name} wyłączył aktualizacje od członków serwera. Poproś go o zaktualizowanie Maverick lub o otwarcie sekcji Ustawienia > Aktualizacje na jego komputerze i włączenie „Zezwalaj członkom serwera na aktualizacje”.",
   "server.update.managedTitle": "Aktualizacjami zarządza Host Manager",
   "server.update.managedDescription":
-    "Friday Host Manager aktualizuje serwer {name}. Skontaktuj się z administratorem hosta.",
+    "Maverick Host Manager aktualizuje serwer {name}. Skontaktuj się z administratorem hosta.",
   "server.update.unsupportedTitle": "{name} nie może się sam zaktualizować",
   "server.update.unsupportedDescription":
-    "Ta kompilacja Friday nie ma aktualizatora. Zainstaluj nową wersję na serwerze {name}.",
+    "Ta kompilacja Maverick nie ma aktualizatora. Zainstaluj nową wersję na serwerze {name}.",
   "server.update.restarting": "Restartowanie…",
   "server.update.loadFailed": "Nie udało się wczytać stanu aktualizacji serwera {name}.",
   "server.update.hostAction": "Zaktualizuj hosta",
-  "server.update.dialog.offerTitle": "Zaktualizuj serwer {name} do Friday {version}",
+  "server.update.dialog.offerTitle": "Zaktualizuj serwer {name} do Maverick {version}",
   "server.update.dialog.offerDescription":
-    "{name} używa Friday {current}. Najpierw pobierze aktualizację, a potem uruchomi się ponownie.",
+    "{name} używa Maverick {current}. Najpierw pobierze aktualizację, a potem uruchomi się ponownie.",
   "server.update.dialog.offerReadyDescription":
-    "{name} używa Friday {current}. Aktualizacja jest pobrana. {name} uruchomi się ponownie, aby ją zainstalować.",
+    "{name} używa Maverick {current}. Aktualizacja jest pobrana. {name} uruchomi się ponownie, aby ją zainstalować.",
   "server.update.dialog.progressTitle": "Aktualizowanie serwera {name}",
   "server.update.dialog.progressDescription": "{time} · Możesz ukryć to okno.",
-  "server.update.dialog.doneTitle": "{name} używa Friday {version}",
+  "server.update.dialog.doneTitle": "{name} używa Maverick {version}",
   "server.update.dialog.doneDescription": "Aktualizacja trwała {time}.",
   "server.update.dialog.failedTitle": "Nie udało się zaktualizować serwera {name}",
   "server.update.dialog.restartFailed": "{name} nadal nie jest online. Sprawdź hosta, a potem spróbuj ponownie.",
   "server.update.dialog.notInstalled":
-    "{name} uruchomił się ponownie z Friday {current}. Spróbuj zaktualizować jeszcze raz.",
+    "{name} uruchomił się ponownie z Maverick {current}. Spróbuj zaktualizować jeszcze raz.",
   "server.update.dialog.steps": "Kroki aktualizacji",
-  "server.update.dialog.downloadStep": "Pobierz Friday {version}",
+  "server.update.dialog.downloadStep": "Pobierz Maverick {version}",
   "server.update.dialog.downloadPending": "Agenci pracują dalej podczas pobierania.",
   "server.update.dialog.downloadPreparing": "Przygotowywanie pobierania…",
   "server.update.dialog.downloadRunning": "{progress} · Agenci pracują dalej.",
@@ -833,10 +834,10 @@ export const messages = {
   "server.update.dialog.restartPending": "Członkowie stracą połączenie na około minutę.",
   "server.update.dialog.restartWaiting": "Restart czeka na: {reasons}.",
   "server.update.dialog.restartSoon": "Restart rozpocznie się za chwilę.",
-  "server.update.dialog.restartRunning": "Uruchamianie Friday {version}…",
+  "server.update.dialog.restartRunning": "Uruchamianie Maverick {version}…",
   "server.update.dialog.onlineStep": "Ponownie online",
   "server.update.dialog.onlinePending": "Członkowie połączą się ponownie automatycznie.",
-  "server.update.dialog.onlineDone": "Friday {version} działa po {time}.",
+  "server.update.dialog.onlineDone": "Maverick {version} działa po {time}.",
   "server.update.dialog.waitIdle": "Poczekaj, aż agenci będą bezczynni",
   "server.update.dialog.waitIdleDescription": "Restart czeka, aż zakończą się tury agentów i uruchomienia rutyn.",
   "server.update.dialog.updateNow": "Zaktualizuj teraz",
@@ -861,15 +862,15 @@ export const messages = {
   "server.update.reason.fileTransfer": "transfer pliku",
   "server.update.reason.browserControl": "sterowanie przeglądarką przez agenta",
   "server.update.reason.updateOperation": "inny krok aktualizacji",
-  "server.update.reason.initialization": "uruchomienie Friday",
+  "server.update.reason.initialization": "uruchomienie Maverick",
   "server.update.reason.openQuestion": "odpowiedź na pytanie agenta",
   "server.update.reason.other": "inną pracę",
   "server.restartNotice.waitingTitle": "{name} uruchomi się ponownie, aby zainstalować aktualizację",
-  "server.restartNotice.waitingVersionTitle": "{name} uruchomi się ponownie, aby zainstalować Friday {version}",
+  "server.restartNotice.waitingVersionTitle": "{name} uruchomi się ponownie, aby zainstalować Maverick {version}",
   "server.restartNotice.waitingDescription":
-    "Restart nastąpi, gdy agenci będą bezczynni. Połączenie zostanie na chwilę przerwane, a potem Friday połączy się ponownie automatycznie.",
+    "Restart nastąpi, gdy agenci będą bezczynni. Połączenie zostanie na chwilę przerwane, a potem Maverick połączy się ponownie automatycznie.",
   "server.restartNotice.restartingTitle": "{name} uruchamia się ponownie, aby zainstalować aktualizację",
-  "server.restartNotice.restartingDescription": "Friday połączy się ponownie automatycznie, gdy {name} wróci.",
+  "server.restartNotice.restartingDescription": "Maverick połączy się ponownie automatycznie, gdy {name} wróci.",
   "server.restartNotice.backTitle": "{name} jest znów online",
   "server.settings.personalityTitle": "Osobowość",
   "server.settings.personalityDescription": "Wybierz, jak agenci na tym serwerze z Tobą rozmawiają.",
@@ -915,7 +916,7 @@ export const messages = {
   "server.ownerTransfer.incomingStays":
     "Logowania u dostawców, zapisane klucze, loginy w Vault, logowania w przeglądarce i połączone aplikacje na serwerze zostają tam i możesz z nich korzystać.",
   "server.ownerTransfer.incomingMachine":
-    "Każdy, kto nadal może zalogować się na komputerze, na którym działa serwer, może używać twojego konta Friday. Zmień na nim hasła i klucze SSH.",
+    "Każdy, kto nadal może zalogować się na komputerze, na którym działa serwer, może używać twojego konta Maverick. Zmień na nim hasła i klucze SSH.",
   "server.ownerTransfer.later": "Później",
   "server.ownerTransfer.decline": "Odrzuć",
   "server.ownerTransfer.accept": "Akceptuj",
@@ -929,14 +930,14 @@ export const messages = {
   "server.settings.computerAccessTitle": "Twój komputer",
   "server.settings.computerAccess": "Udostępniaj ten komputer agentom",
   "server.settings.computerAccessDescription":
-    "Agenci na tym serwerze mogą wtedy uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony i robić zrzuty ekranu na tym komputerze, gdy ich o to poprosisz. Mogą z tego korzystać tylko twoje własne wiadomości i tylko wtedy, gdy Friday jest tu otwarty.",
+    "Agenci na tym serwerze mogą wtedy uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony i robić zrzuty ekranu na tym komputerze, gdy ich o to poprosisz. Mogą z tego korzystać tylko twoje własne wiadomości i tylko wtedy, gdy Maverick jest tu otwarty.",
   "server.settings.computerAccessComputerUseDescription":
-    "Agenci na tym serwerze mogą wtedy na tym komputerze uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony, robić zrzuty ekranu i obsługiwać Twoje aplikacje myszą i klawiaturą przez Computer Use, gdy ich o to poprosisz. Mogą z tego korzystać tylko Twoje własne wiadomości i tylko wtedy, gdy Friday jest tu otwarty.",
+    "Agenci na tym serwerze mogą wtedy na tym komputerze uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony, robić zrzuty ekranu i obsługiwać Twoje aplikacje myszą i klawiaturą przez Computer Use, gdy ich o to poprosisz. Mogą z tego korzystać tylko Twoje własne wiadomości i tylko wtedy, gdy Maverick jest tu otwarty.",
   "server.settings.computerAccessMode": "Zatwierdzanie",
   "server.settings.computerAccessAsk": "Pytaj za każdym razem",
   "server.settings.computerAccessFull": "Pełny dostęp",
   "server.settings.computerAccessAskDescription":
-    "Friday pyta cię przed każdą akcją. Możesz zawsze zezwalać agentowi, dopóki nie wyłączysz udostępniania lub nie zamkniesz Friday.",
+    "Maverick pyta cię przed każdą akcją. Możesz zawsze zezwalać agentowi, dopóki nie wyłączysz udostępniania lub nie zamkniesz Maverick.",
   "server.settings.computerAccessFullDescription":
     "Agenci wykonują akcje bez pytania. Używaj tego tylko na serwerze, któremu ufasz: osoby, które nim sterują, mogą wtedy sterować też tym komputerem.",
   "server.settings.computerAccessLoadFailed": "Nie udało się wczytać ustawienia udostępniania komputera.",

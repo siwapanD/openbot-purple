@@ -9,10 +9,10 @@ export const messages = defineMessages("mcp", {
   "mcp.connect.useKey": "Use an API key instead",
   "mcp.connect.useSignIn": "Sign in instead",
   "mcp.connect.keyDescription":
-    "Paste a credential from your {name} account. Friday connects with it and keeps it on {host}.",
+    "Paste a credential from your {name} account. Maverick connects with it and keeps it on {host}.",
   "mcp.connect.thisComputer": "this computer",
   "mcp.connect.noCredentialDescription":
-    "{name} asks for no credential. Friday connects once to see which tools it offers.",
+    "{name} asks for no credential. Maverick connects once to see which tools it offers.",
   "mcp.connect.connect": "Connect",
   "mcp.connect.required": "Required.",
   "mcp.connect.keptOn": "Kept on {host}.",
@@ -23,7 +23,7 @@ export const messages = defineMessages("mcp", {
   "mcp.local.address": "Address",
   "mcp.local.docs": "Setup guide",
   "mcp.signIn.description":
-    "Sign in to your {name} account. Friday gets the tools that account can reach, and no password.",
+    "Sign in to your {name} account. Maverick gets the tools that account can reach, and no password.",
   "mcp.signIn.waiting": "Waiting for the browser…",
   "mcp.signIn.continue": "Continue to {name}",
   "mcp.signIn.pageDescription": "This page is open in the browser on {host}. Sign in here.",
@@ -61,7 +61,7 @@ export const messages = defineMessages("mcp", {
   "mcp.panel.editTitle": "Edit MCP server",
   "mcp.panel.enable": "Enable {name}",
   "mcp.panel.detailsTitle": "Details",
-  "mcp.panel.detailsDescription": "Name this server and choose how Friday reaches it.",
+  "mcp.panel.detailsDescription": "Name this server and choose how Maverick reaches it.",
   "mcp.panel.transport": "Transport",
   "mcp.panel.name": "Name",
   "mcp.panel.namePlaceholder": "MCP server name",
@@ -109,16 +109,16 @@ export const messages = defineMessages("mcp", {
   "mcp.panel.signInTo": "Sign in to {name}",
   "mcp.panel.noSignInNeeded": "{name} does not need a sign-in. It works as it is.",
   "mcp.panel.signInWaiting": {
-    one: "Finish the sign-in in your browser. Friday stops waiting after {count} minute.",
-    other: "Finish the sign-in in your browser. Friday stops waiting after {count} minutes.",
+    one: "Finish the sign-in in your browser. Maverick stops waiting after {count} minute.",
+    other: "Finish the sign-in in your browser. Maverick stops waiting after {count} minutes.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Opening the sign-in page on {host}. Friday stops waiting after {count} minute.",
-    other: "Opening the sign-in page on {host}. Friday stops waiting after {count} minutes.",
+    one: "Opening the sign-in page on {host}. Maverick stops waiting after {count} minute.",
+    other: "Opening the sign-in page on {host}. Maverick stops waiting after {count} minutes.",
   },
   "mcp.panel.appTitle": "Sign-in app",
   "mcp.panel.appDescription":
-    "Use an OAuth app that you registered with the server’s provider. Friday uses it when the server cannot register Friday by itself. Leave it empty to let Friday register.",
+    "Use an OAuth app that you registered with the server’s provider. Maverick uses it when the server cannot register Maverick by itself. Leave it empty to let Maverick register.",
   "mcp.panel.appSaveFirst": "Save this server first. Then you can add a sign-in app.",
   "mcp.panel.appUrlChanged": "Save the new server URL first. The sign-in app belongs to the saved URL.",
   "mcp.panel.appLoadFailed": "Could not read the sign-in app.",
@@ -141,37 +141,37 @@ export const messages = defineMessages("mcp", {
   "mcp.panel.appSaved": "App saved. Sign in to use it.",
   "mcp.panel.appRemoved": "App removed.",
   "mcp.signIn.relayDescription":
-    "Sign in on {page} in your browser. When you finish, Friday sends the sign-in to {host}.",
+    "Sign in on {page} in your browser. When you finish, Maverick sends the sign-in to {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Sign in on {page} in your browser. When you finish, paste the address that the browser shows here. Friday then sends the sign-in to {host}.",
+    "Sign in on {page} in your browser. When you finish, paste the address that the browser shows here. Maverick then sends the sign-in to {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Sign in on {page} in your browser and finish there. {host} sees the sign-in by itself.",
   "mcp.signIn.relayOpen": "Open sign-in page",
   "mcp.signIn.relayCopy": "Copy link",
   "mcp.signIn.relayPasteHint":
-    "If the browser does not come back to Friday, copy the address that it shows and paste it here.",
+    "If the browser does not come back to Maverick, copy the address that it shows and paste it here.",
   "mcp.signIn.relayPasteRequired":
-    "Friday cannot get the sign-in from the browser by itself. When you finish, copy the address that the browser shows and paste it here.",
+    "Maverick cannot get the sign-in from the browser by itself. When you finish, copy the address that the browser shows and paste it here.",
   "mcp.signIn.relayAddress": "Browser address",
   "mcp.signIn.relaySend": "Send",
   "mcp.panel.callbackUrlRelayed":
-    "The sign-in page opens in your browser, and Friday on your computer sends the sign-in to {host}. Add this exact URL to the allowed redirect URLs of the app.",
+    "The sign-in page opens in your browser, and Maverick on your computer sends the sign-in to {host}. Add this exact URL to the allowed redirect URLs of the app.",
   "mcp.installLink.title": "Add an MCP server from a link",
-  "mcp.installLink.refusedTitle": "Friday cannot use this MCP link",
+  "mcp.installLink.refusedTitle": "Maverick cannot use this MCP link",
   "mcp.installLink.description":
-    "An app outside Friday sent this link. Friday fills in the form. It saves nothing until you check the values and select Save.",
+    "An app outside Maverick sent this link. Maverick fills in the form. It saves nothing until you check the values and select Save.",
   "mcp.installLink.noServer":
-    "You cannot add MCP servers on your Friday servers. Ask an admin of the server for access.",
+    "You cannot add MCP servers on your Maverick servers. Ask an admin of the server for access.",
   "mcp.installLink.server": "Server to add it to",
   "mcp.installLink.noticeTitle": "These values came from a link",
   "mcp.installLink.notice":
-    "An app outside Friday sent this name and address. Check them before you save. Add only servers that you trust.",
+    "An app outside Maverick sent this name and address. Check them before you save. Add only servers that you trust.",
   "mcp.installLink.refused.config": "The link is damaged or incomplete.",
-  "mcp.installLink.refused.name": "The name in the link is missing or too long, or Friday already uses it.",
+  "mcp.installLink.refused.name": "The name in the link is missing or too long, or Maverick already uses it.",
   "mcp.installLink.refused.stdio":
-    "The link asks Friday to run a command. Friday adds only HTTP MCP servers from a link.",
-  "mcp.installLink.refused.transport": "The server uses SSE. Friday connects only to Streamable HTTP MCP servers.",
+    "The link asks Maverick to run a command. Maverick adds only HTTP MCP servers from a link.",
+  "mcp.installLink.refused.transport": "The server uses SSE. Maverick connects only to Streamable HTTP MCP servers.",
   "mcp.installLink.refused.credentials":
-    "The link contains headers or environment variables. Friday does not take keys from a link. The server must use sign-in.",
+    "The link contains headers or environment variables. Maverick does not take keys from a link. The server must use sign-in.",
   "mcp.installLink.refused.url": "The server address in the link is not a valid http or https address.",
 });

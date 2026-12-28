@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Wybierz bezwzględną ścieżkę katalogu witryny.",
   "error.site.rootSymlink": "Dowiązania symboliczne nie są dozwolone w hostowanych witrynach.",
   "error.site.notDirectory": "Źródło witryny musi być katalogiem.",
-  "error.site.outsideWorkspace": "Witryna musi znajdować się w obszarze roboczym tego agenta lub w Friday Shared.",
+  "error.site.outsideWorkspace": "Witryna musi znajdować się w obszarze roboczym tego agenta lub w Maverick Shared.",
   "error.site.packageJsonInvalid": "Plik package.json witryny jest nieprawidłowy.",
   "error.site.astroServerOutput": "Astro musi używać wyjścia statycznego.",
   "error.site.astroAdapter": "Adaptery serwerowe Astro i integracja React nie są dozwolone.",
@@ -27,9 +27,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Pliki witryny muszą pozostać w katalogu źródłowym: {path}",
   "error.site.fileTooLarge": "Plik przekracza limit 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday zwolnił miejsce na stronę. Przy kolejnej publikacji przesyłanie rozpocznie się od nowa. {reason}",
+    "Maverick zwolnił miejsce na stronę. Przy kolejnej publikacji przesyłanie rozpocznie się od nowa. {reason}",
   "error.site.uploadUnconfirmed":
-    "Sprawdź listę stron. Jeśli strony nie ma na liście, spróbuj wznowić tę samą publikację tam, gdzie została rozpoczęta, bez ponownego uruchamiania Friday. Niedokończone przesyłanie może zajmować miejsce przez maksymalnie {minutes} min. Inna publikacja może je wykorzystać wcześniej. {reason}",
+    "Sprawdź listę stron. Jeśli strony nie ma na liście, spróbuj wznowić tę samą publikację tam, gdzie została rozpoczęta, bez ponownego uruchamiania Maverick. Niedokończone przesyłanie może zajmować miejsce przez maksymalnie {minutes} min. Inna publikacja może je wykorzystać wcześniej. {reason}",
   "error.site.hiddenUploadLimit":
     "Niedokończone przesyłanie zajmuje miejsce przez maksymalnie {minutes} min i nie widać go na liście stron. Aby je dokończyć, opublikuj ponownie te same pliki. {reason}",
   "error.site.serverLimit": {

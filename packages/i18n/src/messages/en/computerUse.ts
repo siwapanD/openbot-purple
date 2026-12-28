@@ -2,18 +2,18 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("computerUse", {
   "computerUse.permission.screenRecording.title": "Screen Recording",
-  "computerUse.permission.screenRecording.description": "Lets Friday see app windows.",
+  "computerUse.permission.screenRecording.description": "Lets Maverick see app windows.",
   "computerUse.permission.screenRecording.stillMissing":
-    "If the switch is already on, remove Friday from Screen & System Audio Recording with − and add it again. Then restart Friday.",
+    "If the switch is already on, remove Maverick from Screen & System Audio Recording with − and add it again. Then restart Maverick.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "Accessibility",
-  "computerUse.permission.accessibility.description": "Lets Friday click and type.",
+  "computerUse.permission.accessibility.description": "Lets Maverick click and type.",
   "computerUse.permission.accessibility.stillMissing":
-    "If the switch is already on, remove Friday from Accessibility with − and add it again.",
+    "If the switch is already on, remove Maverick from Accessibility with − and add it again.",
   "computerUse.permission.accessibility.pane": "Accessibility",
-  "computerUse.error.check": "Friday could not check Computer Use.",
-  "computerUse.error.openSettings": "Friday could not open System Settings.",
-  "computerUse.error.startDriver": "Friday could not start the Computer Use driver.",
+  "computerUse.error.check": "Maverick could not check Computer Use.",
+  "computerUse.error.openSettings": "Maverick could not open System Settings.",
+  "computerUse.error.startDriver": "Maverick could not start the Computer Use driver.",
   "computerUse.checkAgain": "Check again",
   "computerUse.checking": "Checking Computer Use",
   "computerUse.unavailable.title": "Computer Use isn’t available yet",
@@ -24,15 +24,15 @@ export const messages = defineMessages("computerUse", {
     "All agents with Computer Use on this computer can use remote debugging to access your accounts in Chrome and other supported browsers. Changing this setting restarts Computer Use.",
   "computerUse.ready.title": "Computer Use is ready",
   "computerUse.ready.description":
-    "Friday can see and interact with apps on this computer. This system asks for no extra permission.",
+    "Maverick can see and interact with apps on this computer. This system asks for no extra permission.",
   "computerUse.limited.title": "Computer Use is limited on this desktop",
   "computerUse.openSettingsFailed.title": "Couldn’t open System Settings",
   "computerUse.restartRequired.title": "Restart needed",
   "computerUse.restartRequired.description":
-    "macOS still blocks clicks and typing. If this comes back after a restart, remove Friday from Accessibility and add it again.",
-  "computerUse.restartRequired.action": "Restart Friday",
+    "macOS still blocks clicks and typing. If this comes back after a restart, remove Maverick from Accessibility and add it again.",
+  "computerUse.restartRequired.action": "Restart Maverick",
   "computerUse.compact.title": "Enable Computer Use",
-  "computerUse.compact.description": "Let Friday see and interact with apps on this computer.",
+  "computerUse.compact.description": "Let Maverick see and interact with apps on this computer.",
   "computerUse.granted": "Granted",
   "computerUse.opening": "Opening…",
   "computerUse.manage": "Manage",
@@ -49,5 +49,5 @@ export const messages = defineMessages("computerUse", {
   "computerUse.help.showInFinder": "Show in Finder",
   "computerUse.help.revealFailed": "The application could not be shown in Finder.",
   "computerUse.help.dragFailed": "The application could not be dragged.",
-  "computerUse.highlight.working": "Friday is working in {title}",
+  "computerUse.highlight.working": "Maverick is working in {title}",
 });

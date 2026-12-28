@@ -79,12 +79,12 @@ export const messages = {
   "composer.voice.transcribing": "Sesli istem metne dökülüyor",
   "composer.voice.start": "İstemi sesle oluştur",
   "composer.voice.blocked":
-    "Mikrofon erişimi engellenmiş. Sistem ayarlarından Friday'un mikrofonu kullanmasına izin verin.",
+    "Mikrofon erişimi engellenmiş. Sistem ayarlarından Maverick'in mikrofonu kullanmasına izin verin.",
   "composer.voice.noMicrophone": "Mikrofon bulunamadı.",
-  "composer.voice.startFailed": "Ses kaydı Friday tarafından başlatılamadı.",
+  "composer.voice.startFailed": "Ses kaydı Maverick tarafından başlatılamadı.",
   "composer.voice.microphoneUnavailable":
-    "Friday mikrofonu açamadı. Mikrofonu kullanan diğer uygulamaları kapatın, bağlı olduğundan ve sistem ayarlarında izin verildiğinden emin olun, sonra tekrar deneyin.",
-  "composer.voice.transcribeFailed": "Friday bu kaydı metne dökemedi.",
+    "Maverick mikrofonu açamadı. Mikrofonu kullanan diğer uygulamaları kapatın, bağlı olduğundan ve sistem ayarlarında izin verildiğinden emin olun, sonra tekrar deneyin.",
+  "composer.voice.transcribeFailed": "Maverick bu kaydı metne dökemedi.",
   "composer.reply.toYou": "Mesajınız yanıtlanıyor",
   "composer.reply.toAgent": "Ajanı yanıtlıyorsunuz",
   "composer.reply.attachment": "Ek",

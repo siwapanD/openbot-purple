@@ -20,13 +20,13 @@ export const messages = defineMessages("status.provider", {
   "status.provider.modelRetryRateLimited":
     "The model provider limits the number of requests. {provider} tries again: attempt {attempt}.",
   "status.provider.endpointRetryNotFound":
-    'Friday cannot find {host}, the address of "{provider}". It tries again: attempt {attempt}.',
+    'Maverick cannot find {host}, the address of "{provider}". It tries again: attempt {attempt}.',
   "status.provider.endpointRetryRefused":
-    '"{provider}" at {host} does not accept the connection. Friday tries again: attempt {attempt}.',
+    '"{provider}" at {host} does not accept the connection. Maverick tries again: attempt {attempt}.',
   "status.provider.endpointRetryCertificate":
-    'The security certificate of "{provider}" at {host} is not trusted. Friday tries again: attempt {attempt}.',
+    'The security certificate of "{provider}" at {host} is not trusted. Maverick tries again: attempt {attempt}.',
   "status.provider.endpointRetryUnreachable":
-    'Friday cannot connect to "{provider}" at {host}. It tries again: attempt {attempt}.',
+    'Maverick cannot connect to "{provider}" at {host}. It tries again: attempt {attempt}.',
   "status.provider.modelRetryRecovered": "The model provider answers again.",
   "status.provider.modelAttemptRetried": "The model stopped before it finished. {provider} tried again.",
   "status.provider.retryRecovered": "{provider} gets answers from its server again.",
@@ -43,7 +43,7 @@ export const messages = defineMessages("status.provider", {
   "status.provider.claudeFastModeUnavailable":
     "Claude answered at the standard speed. Claude Code could not use fast mode for this turn.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code is set to use an Anthropic API key. Anthropic bills each request to the key's API credit, not to your Claude plan. To use your plan, remove the key from the Claude Code settings or the environment variables, then restart Friday.",
+    "Claude Code is set to use an Anthropic API key. Anthropic bills each request to the key's API credit, not to your Claude plan. To use your plan, remove the key from the Claude Code settings or the environment variables, then restart Maverick.",
   "status.provider.accountRemovesAfterTurn":
-    "Friday removes this account when the running turns end. Its agents then use other accounts.",
+    "Maverick removes this account when the running turns end. Its agents then use other accounts.",
 });

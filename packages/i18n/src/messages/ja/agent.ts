@@ -67,12 +67,12 @@ export const messages = {
   "agent.screenAsk.cover": "詳細を隠す",
   "agent.screenAsk.shortcut": "キーをクリックして、どのアプリでも使えるショートカットを設定します。",
   "agent.screenAsk.taken": "{shortcut} は使えません。別のショートカットを試してください。",
-  "agent.screenAsk.takenNotice.title": "{shortcut} で Friday が開きません",
+  "agent.screenAsk.takenNotice.title": "{shortcut} で Maverick が開きません",
   "agent.screenAsk.takenNotice.description":
     "別のアプリが {shortcut} を使っています。画面について質問する別のショートカットを選んでください。",
   "agent.screenAsk.takenNotice.action": "ショートカットを選ぶ",
   "agent.screenAsk.permission":
-    "システム設定で Friday に画面収録を許可してください。その後、Friday を終了して再度開いてください。",
+    "システム設定で Maverick に画面収録を許可してください。その後、Maverick を終了して再度開いてください。",
   "agent.dock.label": "エージェントドック",
   "agent.dock.chatWith": "{name} とチャット",
   "agent.dock.add": "ドックに追加",

@@ -6,19 +6,20 @@ export const messages = {
   "error.workflow.versionMissing": "İş akışının bu sürümü artık yok.",
   "error.workflow.annotation": "Metinler, notlar ve şekiller bağlantı içeremez.",
   "error.workflow.port": "Bir adım bu tür girdiyi alamaz.",
-  "error.workflow.unknownValue": "Bu Friday bir adımın ayarını bilmiyor. Friday’u güncelleyin, sonra yeniden deneyin.",
+  "error.workflow.unknownValue":
+    "Bu Maverick bir adımın ayarını bilmiyor. Maverick’i güncelleyin, sonra yeniden deneyin.",
   "error.workflow.branch": "Yalnızca bir koşul evet ve hayır bağlantılarına sahip olabilir.",
   "error.workflow.conditionBranch": "Bir koşuldan çıkan her bağlantı evet veya hayır olmalıdır.",
   "error.workflow.duplicateEdge": "Bu iki adımda bu bağlantı zaten var.",
   "error.workflow.serverTooOld":
-    "Bu sunucu iş akışlarını desteklemiyor. Friday'u sunucuyu çalıştıran bilgisayarda güncelleyin.",
+    "Bu sunucu iş akışlarını desteklemiyor. Maverick'i sunucuyu çalıştıran bilgisayarda güncelleyin.",
   "error.workflow.newerSteps":
-    "Bu iş akışında daha yeni bir Friday sürümünden adımlar var. Değiştirmek için Friday'u güncelleyin.",
-  "error.workflow.nodeUnsupported": "Friday'un bu sürümü görsel, dosya ve mesaj adımlarını henüz çalıştıramaz.",
+    "Bu iş akışında daha yeni bir Maverick sürümünden adımlar var. Değiştirmek için Maverick'i güncelleyin.",
+  "error.workflow.nodeUnsupported": "Maverick'in bu sürümü görsel, dosya ve mesaj adımlarını henüz çalıştıramaz.",
   "error.workflow.approvalAlone": "Onay adımı tek başına çalışamaz. İş akışını çalıştırın veya bu adımdan başlatın.",
-  "error.workflow.interrupted": "Bu adım çalışırken Friday durdu. Adımı yeniden çalıştırın.",
+  "error.workflow.interrupted": "Bu adım çalışırken Maverick durdu. Adımı yeniden çalıştırın.",
   "error.workflow.agentMissing": "Bu adım için bir ajan seçin.",
-  "error.workflow.handoffFailed": "Friday bu adımı ajanına gönderemedi.",
+  "error.workflow.handoffFailed": "Maverick bu adımı ajanına gönderemedi.",
   "error.workflow.agentStepEnded": "Ajana giden mesaj, ajan yanıt vermeden kaldırıldı.",
   "error.workflow.agentStepStopped": "Ajan bu adımı yanıtlamadan durdu. Adımı yeniden çalıştırın.",
   "error.workflow.conditionUnclear": "Model evet ya da hayır yanıtı vermedi.",
@@ -44,7 +45,7 @@ export const messages = {
   "error.workflow.modelUnavailable": "Bu adımın modeli kullanılamıyor. Bu adım için başka bir model seçin.",
   "error.workflow.providerBusy": "Sağlayıcı meşgul. Birkaç dakika bekleyin, sonra adımı yeniden çalıştırın.",
   "error.workflow.providerOffline":
-    "Friday sağlayıcıya ulaşamadı. İnternet bağlantısını kontrol edin, sonra adımı yeniden çalıştırın.",
+    "Maverick sağlayıcıya ulaşamadı. İnternet bağlantısını kontrol edin, sonra adımı yeniden çalıştırın.",
   "error.workflow.providerBilling":
     "Hesapta kredi yok ya da plan bu modeli içermiyor. Planı kontrol edin ya da başka bir model seçin.",
   "error.workflow.modelRefused": "Sağlayıcı bu hesap için bu modele izin vermiyor. Başka bir model seçin.",
@@ -80,7 +81,7 @@ export const messages = {
   "error.workflow.noDecision": "Bu adım bir karar beklemiyor.",
   "error.workflow.outputPlaceMissing": "Bu çıktı için bir mesajlaşma yeri seçin.",
   "error.workflow.outputChannelMissing": "Bu çıktı için bir kanal seçin.",
-  "error.workflow.outputChannelFailed": "Friday sonucu kanalda paylaşamadı. Adımı yeniden çalıştırın.",
+  "error.workflow.outputChannelFailed": "Maverick sonucu kanalda paylaşamadı. Adımı yeniden çalıştırın.",
   "error.workflow.discordNoMessage":
     "Bu çıktı, çalıştırmayı başlatan Discord mesajı üzerinde çalışır. Çalıştırmayı bir Discord anmasından başlatın veya Kanala gönder'i seçin.",
   "error.workflow.slackNoMessage":
@@ -93,7 +94,7 @@ export const messages = {
   "error.workflow.emailNoSubject": "E-posta için bir konu ekleyin.",
   "error.workflow.emailMailboxGone": "Bu çıktının posta kutusu kaldırılmış. Yeniden bir posta kutusu seçin.",
   "error.workflow.emailOff":
-    "Friday şu anda posta kutusuna bağlanamıyor. Posta kutusunu E-posta'da kontrol edin, ardından yeniden deneyin.",
+    "Maverick şu anda posta kutusuna bağlanamıyor. Posta kutusunu E-posta'da kontrol edin, ardından yeniden deneyin.",
   "error.workflow.emailRefused": "Posta sunucusu e-postayı reddetti. Adresleri ve e-postanın boyutunu kontrol edin.",
   "error.workflow.emailUncertain":
     "E-posta yolda durdu. Gönderilmiş olabilir. Yeniden denemeden önce Gönderilen klasörüne bakın.",
@@ -102,7 +103,7 @@ export const messages = {
   "error.workflow.outputConnectionOff":
     "Bu çıktının mesajlaşma bağlantısı kapalı ya da kaldırılmış. Yeniden bir yer seçin.",
   "error.workflow.outputNotRunning": "Mesajlaşma bağlantısı şu anda çalışmıyor. Çalıştığında yeniden deneyin.",
-  "error.workflow.outputRefused": "Yer gönderiyi reddetti. Friday'un orada gönderi yapabildiğinden emin olun.",
+  "error.workflow.outputRefused": "Yer gönderiyi reddetti. Maverick'in orada gönderi yapabildiğinden emin olun.",
   "error.workflow.outputUncertain":
     "Gönderi yolda durdu. Bir kısmı yerde olabilir. Yeniden denemeden önce kontrol edin.",
   "error.workflow.tooLarge":
@@ -123,12 +124,12 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Model bu depodan hiçbir etiket veya kişi seçmedi.",
   "error.workflow.githubNotConnected": "Bu iş akışını çalıştıran bilgisayarda GitHub'ı bağlayın.",
   "error.workflow.githubNoAccess":
-    "Friday GitHub Uygulaması bu depoyu veya öğeyi göremiyor. GitHub'ı açın ve uygulamaya erişim verin.",
+    "Maverick GitHub Uygulaması bu depoyu veya öğeyi göremiyor. GitHub'ı açın ve uygulamaya erişim verin.",
   "error.workflow.githubNoWrite":
-    "Friday GitHub Uygulaması bu depoyu değiştiremiyor. GitHub'ı açın ve uygulamaya erişim verin.",
+    "Maverick GitHub Uygulaması bu depoyu değiştiremiyor. GitHub'ı açın ve uygulamaya erişim verin.",
   "error.workflow.githubLocked": "Bu konuşma GitHub'da kilitli.",
   "error.workflow.githubRefused": "GitHub değişikliği reddetti: {detail}",
-  "error.workflow.githubUnreachable": "Friday GitHub'a ulaşamadı. Adımı yeniden çalıştırın.",
+  "error.workflow.githubUnreachable": "Maverick GitHub'a ulaşamadı. Adımı yeniden çalıştırın.",
   "error.workflow.githubUncertain":
     "Değişiklik yolda durdu. GitHub'da olabilir. Adımı yeniden çalıştırmadan önce orayı kontrol edin.",
   "error.workflow.githubNoEvent": "GitHub'da bu tetikleyicinin başladığı bir sorun veya çekme isteği yok.",
@@ -141,7 +142,7 @@ export const messages = {
     "Sunra giriş resimlerini yalnızca kişisel hesapla kullanır. Sunra'da kişisel hesabınızı seçin veya resim bağlantılarını kaldırın.",
   "error.workflow.sunraFailed": "Sunra dosyayı oluşturamadı: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra dosyayı zamanında bitirmedi. Adımı yeniden çalıştırmadan önce sunra.ai üzerindeki Friday projesine bakın.",
+    "Sunra dosyayı zamanında bitirmedi. Adımı yeniden çalıştırmadan önce sunra.ai üzerindeki Maverick projesine bakın.",
   "error.workflow.higgsfieldSignIn": "Higgsfield modellerini kullanmak için Uygulamalar'da Higgsfield'a giriş yapın.",
   "error.workflow.higgsfieldNoCredits":
     "Higgsfield hesabınızda yeterli kredi yok. higgsfield.ai/pricing adresinden kredi ekleyin, ardından adımı yeniden çalıştırın.",

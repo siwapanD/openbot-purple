@@ -6,7 +6,7 @@ export const messages = {
   "error.site.absolutePath": "請選擇網站目錄的絕對路徑。",
   "error.site.rootSymlink": "託管網站中不允許使用符號連結。",
   "error.site.notDirectory": "網站源必須是目錄。",
-  "error.site.outsideWorkspace": "網站必須位於該助手的工作區或 Friday Shared 內。",
+  "error.site.outsideWorkspace": "網站必須位於該助手的工作區或 Maverick Shared 內。",
   "error.site.packageJsonInvalid": "該網站的 package.json 無效。",
   "error.site.astroServerOutput": "Astro 需要使用靜態輸出。",
   "error.site.astroAdapter": "不允許使用 Astro 伺服器介面卡和 React 整合。",
@@ -27,9 +27,9 @@ export const messages = {
   "error.site.fileType": "不允許使用此檔案型別：{path}",
   "error.site.fileOutsideRoot": "網站檔案必須位於源根目錄內：{path}",
   "error.site.fileTooLarge": "有檔案超過 1 MB 的上限：{path}",
-  "error.site.uploadReleased": "Friday 已釋放網站名額。下次發布時將重新上傳。{reason}",
+  "error.site.uploadReleased": "Maverick 已釋放網站名額。下次發布時將重新上傳。{reason}",
   "error.site.uploadUnconfirmed":
-    "請檢查網站清單。如果找不到該網站，請勿重新啟動 Friday，嘗試在發起發布的裝置上繼續同一次發布。未完成的上傳最多可佔用一個名額 {minutes} 分鐘。其他發布操作可能會更早使用該名額。{reason}",
+    "請檢查網站清單。如果找不到該網站，請勿重新啟動 Maverick，嘗試在發起發布的裝置上繼續同一次發布。未完成的上傳最多可佔用一個名額 {minutes} 分鐘。其他發布操作可能會更早使用該名額。{reason}",
   "error.site.hiddenUploadLimit":
     "有一個未完成的上傳最多會佔用一個名額 {minutes} 分鐘，且不會顯示在網站清單中。要完成上傳，請再次發布相同的檔案。{reason}",
   "error.site.serverLimit": {

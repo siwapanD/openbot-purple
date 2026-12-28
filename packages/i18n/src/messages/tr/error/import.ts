@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} içeriği geçerli JSON değil.",
-  "error.import.notAgentExport": "{manifest} bir Friday ajanı dışa aktarım dosyası değil.",
+  "error.import.notAgentExport": "{manifest} bir Maverick ajanı dışa aktarım dosyası değil.",
   "error.import.newerExportSkill":
-    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. Friday'u güncelleyip tekrar deneyin.",
+    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. Maverick'i güncelleyip tekrar deneyin.",
   "error.import.noAgents": "Dışa aktarımda hiç ajan yok.",
   "error.import.tooManyAgents": "Dışa aktarım {limit} üzerinde ajan içeriyor.",
   "error.import.tooManyChannels": "Dışa aktarım {limit} üzerinde kanal içeriyor.",
@@ -48,16 +48,16 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Dışa aktarım sunucuda {size} GB boş disk alanı gerektiriyor ve {free} GB boş. Sunucuda yer açın, ardından dışa aktarımı yeniden seçin.",
   "error.import.remoteZipTooLargeOldHost":
-    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki Friday'u güncelleyin.",
+    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki Maverick'i güncelleyin.",
   "error.import.skillKept":
     "{name}: sunucuda “{skill}” becerisi zaten var, bu yüzden ajan o beceriyi kullanır. Bir yöneticiden onu güncellemesini isteyin.",
   "error.import.skillRenamed":
     '{name}: "{skill}" becerisinin adı başka bir becerinin adına çok benziyor, bu yüzden "{renamed}" olarak kaydedildi.',
   "error.import.transferRemoteTooLarge":
     "Katılınan bir sunucu için aktarım dosyası 100 MB'tan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
-  "error.import.transferNotFile": "Bu dosya bir Friday aktarım dosyası değil.",
+  "error.import.transferNotFile": "Bu dosya bir Maverick aktarım dosyası değil.",
   "error.import.transferNewer":
-    "Bu dosyayı Friday'un daha yeni bir sürümü oluşturdu. Friday'u güncelleyin ve tekrar deneyin.",
+    "Bu dosyayı Maverick'in daha yeni bir sürümü oluşturdu. Maverick'i güncelleyin ve tekrar deneyin.",
   "error.import.transferEmpty": "Dosyada hiç ajan ve ayar yok.",
   "error.import.transferTooLarge":
     "Bir aktarım dosyası 2 GB'tan ve 50.000 dosyadan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
@@ -92,7 +92,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Başka bir program “{item}” öğesini kullanıyor, bu yüzden dışa aktarma onu okuyamıyor. O programı kapatın ve yeniden deneyin.",
   "error.import.transferFileNoAccess":
-    "Friday'un “{item}” öğesini okuma izni yok. İzinleri değiştirin ve yeniden deneyin.",
+    "Maverick'in “{item}” öğesini okuma izni yok. İzinleri değiştirin ve yeniden deneyin.",
   "error.import.transferFilePathLong":
     "“{item}” yolu çok uzun, bu yüzden dışa aktarma onu okuyamıyor. Yolu kısaltmak için taşıyın veya yeniden adlandırın, sonra yeniden deneyin.",
   "error.import.transferFileUnreadable":

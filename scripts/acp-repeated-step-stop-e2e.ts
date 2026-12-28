@@ -13,8 +13,8 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeAgy = join(root, "antigravity", "1.5.15", "bin", "antigravity");
 const noUpdateLog = join(root, "no-update.jsonl");
-const REPEAT_STOP = "repeated the same step many times, so Friday stopped this turn";
-const FAILURE_STOP = "repeated a failed step many times, so Friday stopped this turn";
+const REPEAT_STOP = "repeated the same step many times, so Maverick stopped this turn";
+const FAILURE_STOP = "repeated a failed step many times, so Maverick stopped this turn";
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");

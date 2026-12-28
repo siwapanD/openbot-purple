@@ -49,7 +49,7 @@ export const messages = {
   "error.skill.ownSkillExists":
     "Agen ini sudah memiliki keahlian sendiri bernama {slug}. Minta agen mengganti nama atau menghapus keahlian itu, lalu tambahkan keahlian ini lagi.",
   "error.skill.managedSlug":
-    "Friday memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
+    "Maverick memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
   "error.skill.templateMarkdownTooLarge":
     "{name}: ukuran SKILL.md melebihi 64 KB. Persingkat isinya sebelum memublikasikan.",
   "error.skill.localNoRevisions": "Keahlian lokal belum memiliki revisi yang dipublikasikan.",
@@ -71,11 +71,12 @@ export const messages = {
   "error.skill.pathSymlink": "Jalur keahlian tidak boleh berisi tautan simbolis.",
   "error.skill.folderNotRead": "{provider} tidak membaca {folder}. Salin folder ini ke {target}.",
   "error.skill.githubLinkInvalid": "Tempelkan tautan ke repositori atau folder GitHub.",
-  "error.skill.githubNotFound": "Friday tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
+  "error.skill.githubNotFound":
+    "Maverick tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
   "error.skill.githubNoSkills": "Tidak ada SKILL.md di {folder}.",
-  "error.skill.githubUnavailable": "Friday belum dapat membaca GitHub. Coba lagi nanti.",
-  "error.skill.githubRateLimited": "GitHub membatasi frekuensi akses Friday tanpa akun. Coba lagi dalam satu jam.",
-  "error.skill.githubTooLarge": "Friday tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
+  "error.skill.githubUnavailable": "Maverick belum dapat membaca GitHub. Coba lagi nanti.",
+  "error.skill.githubRateLimited": "GitHub membatasi frekuensi akses Maverick tanpa akun. Coba lagi dalam satu jam.",
+  "error.skill.githubTooLarge": "Maverick tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
   "error.skill.githubHostTooOld": "Perbarui server ini untuk menambahkan keahlian dari GitHub.",
   "error.skill.publishGithub": "{name} berasal dari GitHub. Anda hanya dapat memublikasikan keahlian yang Anda buat.",
 } as const satisfies PartialTranslation<typeof source>;

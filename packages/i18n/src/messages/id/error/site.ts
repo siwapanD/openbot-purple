@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Pilih jalur absolut direktori situs.",
   "error.site.rootSymlink": "Tautan simbolis tidak diizinkan di situs yang dihosting.",
   "error.site.notDirectory": "Sumber situs harus berupa direktori.",
-  "error.site.outsideWorkspace": "Situs harus berada di ruang kerja agen ini atau di Friday Shared.",
+  "error.site.outsideWorkspace": "Situs harus berada di ruang kerja agen ini atau di Maverick Shared.",
   "error.site.packageJsonInvalid": "File package.json situs tidak valid.",
   "error.site.astroServerOutput": "Astro harus menggunakan keluaran statis.",
   "error.site.astroAdapter": "Adaptor server Astro dan integrasi React tidak diizinkan.",
@@ -28,9 +28,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "File situs harus tetap berada di dalam direktori utama sumber: {path}",
   "error.site.fileTooLarge": "Ukuran file melebihi batas 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday telah membebaskan slot situs. Saat Anda menerbitkan lagi, unggahan akan dimulai dari awal. {reason}",
+    "Maverick telah membebaskan slot situs. Saat Anda menerbitkan lagi, unggahan akan dimulai dari awal. {reason}",
   "error.site.uploadUnconfirmed":
-    "Periksa daftar situs. Jika situs tidak ada, biarkan Friday tetap berjalan dan coba lagi di komputer atau server yang sama dengan file dan pengaturan yang sama. Unggahan dapat dilanjutkan. Unggahan yang belum selesai dapat memakai slot hingga {minutes} menit tanpa muncul di daftar. Situs lain dapat memakai slot itu lebih cepat. {reason}",
+    "Periksa daftar situs. Jika situs tidak ada, biarkan Maverick tetap berjalan dan coba lagi di komputer atau server yang sama dengan file dan pengaturan yang sama. Unggahan dapat dilanjutkan. Unggahan yang belum selesai dapat memakai slot hingga {minutes} menit tanpa muncul di daftar. Situs lain dapat memakai slot itu lebih cepat. {reason}",
   "error.site.hiddenUploadLimit":
     "Unggahan yang belum selesai memakai slot hingga {minutes} menit dan tidak ada di daftar situs. Untuk menyelesaikannya, terbitkan lagi file yang sama. {reason}",
   "error.site.serverLimit": {

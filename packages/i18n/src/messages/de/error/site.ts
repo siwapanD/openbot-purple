@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Wähle einen absoluten Pfad zum Website-Verzeichnis.",
   "error.site.rootSymlink": "In gehosteten Websites sind keine symbolischen Links erlaubt.",
   "error.site.notDirectory": "Die Website-Quelle muss ein Verzeichnis sein.",
-  "error.site.outsideWorkspace": "Die Website muss im Arbeitsbereich dieses Agenten oder in Friday Shared liegen.",
+  "error.site.outsideWorkspace": "Die Website muss im Arbeitsbereich dieses Agenten oder in Maverick Shared liegen.",
   "error.site.packageJsonInvalid": "Die package.json der Website ist ungültig.",
   "error.site.astroServerOutput": "Astro muss statische Ausgabe verwenden.",
   "error.site.astroAdapter": "Astro-Serveradapter und die React-Integration sind nicht erlaubt.",
@@ -28,9 +28,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Website-Dateien müssen innerhalb des Quellverzeichnisses bleiben: {path}",
   "error.site.fileTooLarge": "Eine Datei überschreitet die Grenze von 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday hat den Platz für die Website freigegeben. Bei der nächsten Veröffentlichung beginnt der Upload von vorn. {reason}",
+    "Maverick hat den Platz für die Website freigegeben. Bei der nächsten Veröffentlichung beginnt der Upload von vorn. {reason}",
   "error.site.uploadUnconfirmed":
-    "Prüfe die Liste der Websites. Fehlt die Website, versuche, die Veröffentlichung am selben Ort fortzusetzen, ohne Friday neu zu starten. Ein unfertiger Upload kann bis zu {minutes} Min. einen Platz belegen. Eine andere Veröffentlichung kann ihn früher nutzen. {reason}",
+    "Prüfe die Liste der Websites. Fehlt die Website, versuche, die Veröffentlichung am selben Ort fortzusetzen, ohne Maverick neu zu starten. Ein unfertiger Upload kann bis zu {minutes} Min. einen Platz belegen. Eine andere Veröffentlichung kann ihn früher nutzen. {reason}",
   "error.site.hiddenUploadLimit":
     "Ein unfertiger Upload belegt bis zu {minutes} Min. einen Platz und steht nicht in der Liste der Websites. Veröffentliche dieselben Dateien erneut, um ihn abzuschließen. {reason}",
   "error.site.serverLimit": {

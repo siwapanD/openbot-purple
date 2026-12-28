@@ -68,12 +68,12 @@ export const messages = {
   "agent.screenAsk.cover": "Ocultar detalles",
   "agent.screenAsk.shortcut": "Haz clic en las teclas para configurar un atajo que funcione en cualquier app.",
   "agent.screenAsk.taken": "{shortcut} no está disponible. Prueba otro atajo.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} no abre Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} no abre Maverick",
   "agent.screenAsk.takenNotice.description":
     "Otra app usa {shortcut}. Elige otro atajo para preguntar sobre la pantalla.",
   "agent.screenAsk.takenNotice.action": "Elegir atajo",
   "agent.screenAsk.permission":
-    "Permite que Friday grabe la pantalla en Ajustes del Sistema. Luego cierra Friday y vuelve a abrirlo.",
+    "Permite que Maverick grabe la pantalla en Ajustes del Sistema. Luego cierra Maverick y vuelve a abrirlo.",
   "agent.dock.label": "Dock de agentes",
   "agent.dock.chatWith": "Chatear con {name}",
   "agent.dock.add": "Añadir al dock",

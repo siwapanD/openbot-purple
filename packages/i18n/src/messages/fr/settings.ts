@@ -3,7 +3,7 @@ import type { messages as source } from "../en/settings";
 
 export const messages = {
   "settings.language.title": "Langue",
-  "settings.language.description": "Friday affiche les menus, les boutons et les messages dans cette langue.",
+  "settings.language.description": "Maverick affiche les menus, les boutons et les messages dans cette langue.",
   "settings.language.system": "Langue du système",
   "settings.appearance.title": "Apparence",
   "settings.appearance.theme.title": "Thème",
@@ -16,7 +16,7 @@ export const messages = {
   "settings.appearance.transparentWindow.description":
     "Affiche le bureau flouté derrière la fenêtre. Les sites et les menus suivent alors le thème de l’app.",
   "settings.interfaceSize.title": "Taille de l’interface",
-  "settings.interfaceSize.description": "La taille du texte et des commandes dans Friday.",
+  "settings.interfaceSize.description": "La taille du texte et des commandes dans Maverick.",
   "settings.interfaceFont.title": "Police de l’interface",
   "settings.interfaceFont.description": "La police des menus, des discussions et des réglages.",
   "settings.interfaceFont.default": "Par défaut (Inter)",
@@ -55,7 +55,7 @@ export const messages = {
   "settings.iconAnimations.title": "Animation des icônes",
   "settings.iconAnimations.description": "Les icônes rebondissent au survol des commandes.",
   "settings.startupAnimation.title": "Animation de démarrage",
-  "settings.startupAnimation.description": "Affiche une animation pendant l’ouverture d’Friday.",
+  "settings.startupAnimation.description": "Affiche une animation pendant l’ouverture d’Maverick.",
   "settings.logoColor.title": "Couleur du logo",
   "settings.logoColor.description": "Affichée dans le Dock, la barre des tâches et l’îlot dynamique.",
   "settings.logoColor.buildNote":
@@ -118,15 +118,15 @@ export const messages = {
   "settings.bubbleStyle.classic": "Classique",
   "settings.appBehavior.title": "Comportement de l’application",
   "settings.conversations.title": "Conversations",
-  "settings.launchAtLogin.title": "Lancer Friday à l’ouverture de session",
+  "settings.launchAtLogin.title": "Lancer Maverick à l’ouverture de session",
   "settings.launchAtLogin.description": "Ouvrir l’application lorsque vous vous connectez à cet ordinateur.",
-  "settings.keepRunning.title": "Garder Friday actif en arrière-plan",
+  "settings.keepRunning.title": "Garder Maverick actif en arrière-plan",
   "settings.keepRunning.description": "Poursuivre les tâches en cours après la fermeture de la fenêtre.",
-  "settings.menuBar.title": "Afficher Friday dans la barre des menus",
-  "settings.menuBar.description": "Posez une question sur l’écran ou ouvrez Friday depuis la barre des menus.",
-  "settings.showInDock.title": "Afficher Friday dans le Dock",
+  "settings.menuBar.title": "Afficher Maverick dans la barre des menus",
+  "settings.menuBar.description": "Posez une question sur l’écran ou ouvrez Maverick depuis la barre des menus.",
+  "settings.showInDock.title": "Afficher Maverick dans le Dock",
   "settings.showInDock.description":
-    "Si cette option est désactivée, l’icône du Dock n’apparaît que lorsqu’une fenêtre Friday est ouverte.",
+    "Si cette option est désactivée, l’icône du Dock n’apparaît que lorsqu’une fenêtre Maverick est ouverte.",
   "settings.keepAwake.title": "Empêcher la mise en veille",
   "settings.keepAwake.description":
     "Les routines s’exécutent à l’heure tant que l’ordinateur est branché. L’écran peut quand même s’éteindre.",
@@ -146,13 +146,13 @@ export const messages = {
     "Désactivez-la si l’îlot dynamique ou le dock des agents affiche des taches noires. Les animations sont moins fluides sans elle.",
   "settings.useGpu.restartTitle": "Redémarrage nécessaire",
   "settings.useGpu.restartDescription":
-    "Friday applique ce choix après un redémarrage. Il redémarre quand les agents sont inactifs.",
-  "settings.useGpu.restart": "Redémarrer Friday",
+    "Maverick applique ce choix après un redémarrage. Il redémarre quand les agents sont inactifs.",
+  "settings.useGpu.restart": "Redémarrer Maverick",
   "settings.externalLinks.title": "Ouvrir les liens externes dans",
   "settings.externalLinks.description":
-    "Les liens des discussions, des pages de connexion et de facturation s’ouvrent ici. Avec Friday, seuls les liens des discussions de la fenêtre principale avec des agents de cet ordinateur s’ouvrent dans Friday. Les autres liens s’ouvrent dans le navigateur par défaut.",
+    "Les liens des discussions, des pages de connexion et de facturation s’ouvrent ici. Avec Maverick, seuls les liens des discussions de la fenêtre principale avec des agents de cet ordinateur s’ouvrent dans Maverick. Les autres liens s’ouvrent dans le navigateur par défaut.",
   "settings.externalLinks.defaultBrowser": "Navigateur par défaut",
-  "settings.externalLinks.openbot": "Friday",
+  "settings.externalLinks.openbot": "Maverick",
   "settings.externalLinks.defaultBrowserNamed": "Navigateur par défaut ({name})",
   "settings.externalLinks.otherApp": "Autre app…",
   "settings.externalLinks.command": "Commande…",
@@ -243,9 +243,9 @@ export const messages = {
   },
   "settings.agentModels.loadFailed": "Impossible de lire les modèles.",
   "settings.commitCoAuthor.sectionTitle": "Commits Git",
-  "settings.commitCoAuthor.title": "Créditer Friday dans les commits",
+  "settings.commitCoAuthor.title": "Créditer Maverick dans les commits",
   "settings.commitCoAuthor.description":
-    "Les agents ajoutent Friday comme coauteur de leurs commits. Vous restez l’auteur.",
+    "Les agents ajoutent Maverick comme coauteur de leurs commits. Vous restez l’auteur.",
   "settings.planStart.title": "Démarrer le travail",
   "settings.planStart.wait": "Quand j’appuie sur Démarrer",
   "settings.planStart.after": "Après {time}",
@@ -270,7 +270,7 @@ export const messages = {
     "Le nombre maximal de messages et d’exécutions de routines que les scripts locaux peuvent envoyer à chaque agent en une heure.",
   "settings.backgroundProcesses.title": "Processus en arrière-plan",
   "settings.backgroundProcesses.description":
-    "Programmes que les agents ont lancés et laissés en marche, comme des serveurs de développement. Ils continuent après la fin du chat et quand vous quittez Friday.",
+    "Programmes que les agents ont lancés et laissés en marche, comme des serveurs de développement. Ils continuent après la fin du chat et quand vous quittez Maverick.",
   "settings.backgroundProcesses.empty": "Aucun programme d’agent n’est en marche.",
   "settings.backgroundProcesses.loadFailed": "Impossible de lire les processus en arrière-plan.",
   "settings.backgroundProcesses.noAgent": "Aucun agent",
@@ -281,7 +281,7 @@ export const messages = {
   "settings.backgroundProcesses.stopFailed": "Impossible d’arrêter le processus.",
   "settings.keepRemoteSessions.title": "Connexion rapide aux serveurs",
   "settings.keepRemoteSessions.description":
-    "Conservez la connexion aux serveurs que vous avez rejoints entre deux lancements. Friday démarre environ une seconde plus vite. Quand vous quittez Friday, le service Friday ne ferme pas la connexion.",
+    "Conservez la connexion aux serveurs que vous avez rejoints entre deux lancements. Maverick démarre environ une seconde plus vite. Quand vous quittez Maverick, le service Maverick ne ferme pas la connexion.",
   "settings.permissions.title": "Autorisations",
   "settings.notifications.whatYouHear": "Ce qui vous est signalé",
   "settings.notifications.allDevices": "Tous mes appareils",
@@ -298,7 +298,7 @@ export const messages = {
   "settings.notificationMatrix.offline": "Hors ligne",
   "settings.notificationMatrix.thisComputerOnly": "Cet ordinateur uniquement",
   "settings.notificationMatrix.thisBrowserOnly": "Ce navigateur uniquement",
-  "settings.notificationMatrix.updateServer": "Mettez à jour Friday sur ce serveur pour choisir des agents",
+  "settings.notificationMatrix.updateServer": "Mettez à jour Maverick sur ce serveur pour choisir des agents",
   "settings.notificationMatrix.loading": "Chargement des agents…",
   "settings.notificationMatrix.loadFailed": "Impossible de charger les agents de ce serveur.",
   "settings.notificationRules.defaultsDescription":
@@ -343,7 +343,7 @@ export const messages = {
   "settings.notificationRules.betweenDevices": "Entre appareils",
   "settings.notificationRules.phoneWhenAway": "Envoyer à mon téléphone seulement quand je suis absent",
   "settings.notificationRules.phoneWhenAwayDetail":
-    "Quand vous utilisez Friday sur un ordinateur, votre téléphone et votre montre restent silencieux. Ils reçoivent la notification quand vous êtes absent.",
+    "Quand vous utilisez Maverick sur un ordinateur, votre téléphone et votre montre restent silencieux. Ils reçoivent la notification quand vous êtes absent.",
   "settings.notificationRules.awayAfter": "Absent après",
   "settings.notificationRules.awayAfterDetail": "Temps sans clavier ni souris sur l'ordinateur.",
   "settings.notificationRules.awaySeconds": "{seconds} s",
@@ -385,7 +385,7 @@ export const messages = {
   "settings.notificationRules.noteAgent": "Aussi dans les réglages de l'agent.",
   "settings.notificationRules.removeException": "Supprimer l'exception",
   "settings.notificationRules.olderServers":
-    "Ces serveurs ont besoin d'une mise à jour d'Friday pour les choix ci-dessus.",
+    "Ces serveurs ont besoin d'une mise à jour d'Maverick pour les choix ci-dessus.",
   "settings.desktopNotifications.title": "Notifications de bureau",
   "settings.desktopNotifications.description": "Afficher une notification lorsqu’un agent a besoin de votre attention.",
   "settings.notificationPreview.title": "Afficher l’aperçu du message",
@@ -393,7 +393,7 @@ export const messages = {
     "Afficher dans les notifications le début de la réponse ou de la question de l’agent.",
   "settings.testNotification.title": "Notification de test",
   "settings.testNotification.description":
-    "En afficher une maintenant. Si elle n’apparaît pas, autorisez les notifications d’Friday dans les réglages du système.",
+    "En afficher une maintenant. Si elle n’apparaît pas, autorisez les notifications d’Maverick dans les réglages du système.",
   "settings.testNotification.action": "Envoyer un test",
   "settings.testNotification.failed": "Impossible d’afficher une notification.",
   "settings.testNotification.openSettings": "Ouvrir les réglages du système",
@@ -417,12 +417,12 @@ export const messages = {
     "Afficher l’activité des agents et les éléments nécessitant votre attention en haut de chaque écran.",
   "settings.notch.xwayland.title": "Redémarrage requis",
   "settings.notch.xwayland.description":
-    "Sous Wayland, Friday doit utiliser XWayland pour afficher l’îlot dynamique au-dessus des autres apps. D’ici là, l’îlot ne s’affiche pas.",
+    "Sous Wayland, Maverick doit utiliser XWayland pour afficher l’îlot dynamique au-dessus des autres apps. D’ici là, l’îlot ne s’affiche pas.",
   "settings.notch.xwayland.unsupported":
     "Sur ce bureau Wayland, l’îlot dynamique ne peut pas s’afficher au-dessus des autres apps.",
   "settings.notch.xwayland.restart": "Redémarrer",
   "settings.notch.idle.title": "Afficher l’îlot au repos",
-  "settings.notch.idle.description": "Afficher le logo Friday et un message d’accueil lorsqu’aucun état n’est actif.",
+  "settings.notch.idle.description": "Afficher le logo Maverick et un message d’accueil lorsqu’aucun état n’est actif.",
   "settings.notch.displays.title": "Afficher sur les écrans supplémentaires",
   "settings.notch.displays.description": "Afficher l’îlot dynamique sur les écrans externes connectés.",
   "settings.notch.haptics.title": "Retour haptique",
@@ -443,22 +443,22 @@ export const messages = {
   "settings.agentDock.show.description": "Affiche vos agents sur le bord de l’écran, prêts pour une discussion rapide.",
   "settings.agentDock.placement.title": "Position",
   "settings.agentDock.placement.description":
-    "« Au-dessus des autres apps » garde le dock à l’écran quand Friday est en arrière-plan.",
+    "« Au-dessus des autres apps » garde le dock à l’écran quand Maverick est en arrière-plan.",
   "settings.agentDock.placement.screen": "Au-dessus des autres apps",
-  "settings.agentDock.placement.window": "Dans la fenêtre Friday",
+  "settings.agentDock.placement.window": "Dans la fenêtre Maverick",
   "settings.agentDock.xwayland.title": "Redémarrage requis",
   "settings.agentDock.xwayland.description":
-    "Sous Wayland, Friday doit utiliser XWayland pour afficher le dock au-dessus des autres apps. D’ici là, le dock s’affiche dans la fenêtre Friday.",
+    "Sous Wayland, Maverick doit utiliser XWayland pour afficher le dock au-dessus des autres apps. D’ici là, le dock s’affiche dans la fenêtre Maverick.",
   "settings.agentDock.xwayland.unsupported":
-    "Sur ce bureau Wayland, le dock ne peut pas s’afficher au-dessus des autres apps. Il s’affiche dans la fenêtre Friday.",
+    "Sur ce bureau Wayland, le dock ne peut pas s’afficher au-dessus des autres apps. Il s’affiche dans la fenêtre Maverick.",
   "settings.agentDock.xwayland.restart": "Redémarrer",
-  "settings.agentDock.noCompositor.title": "Dans la fenêtre Friday",
+  "settings.agentDock.noCompositor.title": "Dans la fenêtre Maverick",
   "settings.agentDock.noCompositor.description":
-    "Votre bureau ne peut pas afficher de fenêtres transparentes : le dock s’affiche donc dans la fenêtre Friday. Pour l’afficher au-dessus des autres apps, activez les effets de bureau (un compositeur) dans les réglages du système, puis redémarrez Friday.",
+    "Votre bureau ne peut pas afficher de fenêtres transparentes : le dock s’affiche donc dans la fenêtre Maverick. Pour l’afficher au-dessus des autres apps, activez les effets de bureau (un compositeur) dans les réglages du système, puis redémarrez Maverick.",
   "settings.agentDock.display.title": "Écran",
   "settings.agentDock.display.description":
-    "Si cet écran n’est pas connecté, le dock passe sur l’écran de la fenêtre Friday.",
-  "settings.agentDock.display.window": "Avec la fenêtre Friday",
+    "Si cet écran n’est pas connecté, le dock passe sur l’écran de la fenêtre Maverick.",
+  "settings.agentDock.display.window": "Avec la fenêtre Maverick",
   "settings.agentDock.display.primary": "Écran principal",
   "settings.agentDock.display.all": "Tous les écrans",
   "settings.agentDock.display.unnamed": "Écran {number}",
@@ -486,31 +486,31 @@ export const messages = {
   "settings.agentDock.agents.empty": "Ce serveur n’a pas encore d’agents.",
   "settings.analytics.title": "Lier les données analytiques à mon compte",
   "settings.analytics.description":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’Friday avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’Maverick avec l’identifiant et l’e-mail de votre compte, ainsi que les sites web que vous et vos agents visitez, l’utilisation des outils et un résumé quotidien de votre configuration. Désactivé : seule l’utilisation de base, comme les tours et le nombre de tokens, est envoyée avec un identifiant d’installation aléatoire. Les conversations, fichiers et prompts ne sont jamais envoyés.",
   "settings.analytics.webDescription":
-    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’Friday avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
+    "Activé : les métadonnées d’utilisation et de fiabilité sont envoyées aux services analytiques auto-hébergés d’Maverick avec l’identifiant et l’e-mail de votre compte. Désactivé : les mêmes métadonnées sont envoyées avec un identifiant d’installation aléatoire uniquement. Les conversations, fichiers et prompts ne sont jamais envoyés. Ce réglage s’applique à ce navigateur.",
   "settings.telemetryOff.title": "Désactiver toute la télémétrie",
   "settings.telemetryOff.description":
-    "Cette app et le serveur de cet ordinateur n’envoient aucune donnée d’utilisation ni aucun rapport d’erreur. Friday supprime l’ID d’installation aléatoire.",
+    "Cette app et le serveur de cet ordinateur n’envoient aucune donnée d’utilisation ni aucun rapport d’erreur. Maverick supprime l’ID d’installation aléatoire.",
   "settings.telemetryOff.confirmTitle": "Désactiver toute la télémétrie ?",
   "settings.telemetryOff.confirmDescription":
-    "Friday n’envoie plus de données d’utilisation ni de rapports d’erreur depuis cette app et le serveur de cet ordinateur. Si un problème survient, nous ne le verrons pas et le corrigerons moins vite.",
+    "Maverick n’envoie plus de données d’utilisation ni de rapports d’erreur depuis cette app et le serveur de cet ordinateur. Si un problème survient, nous ne le verrons pas et le corrigerons moins vite.",
   "settings.telemetryOff.confirm": "Désactiver",
   "settings.tab.general.title": "Général",
-  "settings.tab.general.description": "Choisir le fonctionnement des discussions et ce qu’Friday partage.",
+  "settings.tab.general.description": "Choisir le fonctionnement des discussions et ce qu’Maverick partage.",
   "settings.tab.agents.title": "Agents",
   "settings.tab.agents.description":
     "Choisir ce que les agents de cet ordinateur peuvent faire quand vous ne le réglez pas pour un agent.",
   "settings.tab.notifications.title": "Notifications",
-  "settings.tab.notifications.description": "Choisir comment Friday vous alerte.",
+  "settings.tab.notifications.description": "Choisir comment Maverick vous alerte.",
   "settings.tab.voice.title": "Voix",
   "settings.tab.voice.description":
     "Dictée dans la zone de message. Les modèles locaux s’exécutent sur cet ordinateur ; ElevenLabs et Groq s’exécutent dans le cloud.",
   "settings.tab.computerUse.title": "Computer Use",
   "settings.tab.computerUse.description":
-    "Autoriser les agents de l'Friday de cet ordinateur à voir et utiliser ses apps. Les agents d'un autre serveur utilisent l'ordinateur de ce serveur.",
+    "Autoriser les agents de l'Maverick de cet ordinateur à voir et utiliser ses apps. Les agents d'un autre serveur utilisent l'ordinateur de ce serveur.",
   "settings.tab.profile.title": "Profil",
-  "settings.tab.profile.description": "Gérer votre apparence dans Friday.",
+  "settings.tab.profile.description": "Gérer votre apparence dans Maverick.",
   "settings.tab.mobileConnect.title": "Appli mobile",
   "settings.tab.mobileConnect.description": "Se connecter en toute sécurité depuis votre téléphone.",
   "settings.tab.dynamicIsland.title": "Îlot dynamique",
@@ -518,14 +518,14 @@ export const messages = {
   "settings.tab.agentDock.title": "Dock des agents",
   "settings.tab.agentDock.description": "Choisissez où le dock s’affiche et quels agents il contient.",
   "settings.tab.updates.title": "Mises à jour",
-  "settings.tab.updates.description": "Garder Friday à jour sur cet ordinateur.",
+  "settings.tab.updates.description": "Garder Maverick à jour sur cet ordinateur.",
   "settings.tab.billing.title": "Facturation",
   "settings.tab.billing.description": "Licence, offres des serveurs, moyen de paiement et factures.",
   "settings.tab.hostedServers.title": "Serveurs hébergés",
   "settings.tab.hostedServers.description":
-    "Créer des serveurs Friday qui fonctionnent quand cet ordinateur est éteint.",
+    "Créer des serveurs Maverick qui fonctionnent quand cet ordinateur est éteint.",
   "settings.tab.appearance.description": "Choisir le thème, les couleurs, la langue et les polices.",
-  "settings.tab.appBehavior.description": "Choisir comment Friday démarre et fonctionne sur cet ordinateur.",
+  "settings.tab.appBehavior.description": "Choisir comment Maverick démarre et fonctionne sur cet ordinateur.",
   "settings.appearance.colorsTitle": "Couleurs",
   "settings.appearance.textTitle": "Langue et texte",
   "settings.appBehavior.startTitle": "Démarrage et sortie",
@@ -542,28 +542,28 @@ export const messages = {
   "settings.disconnect.action": "Déconnecter",
   "settings.disconnect.pending": "Déconnexion…",
   "settings.mobileConnect.phones.title": "Vos téléphones",
-  "settings.mobileConnect.phones.description": "Téléphones qui utilisent Friday avec ce compte.",
+  "settings.mobileConnect.phones.description": "Téléphones qui utilisent Maverick avec ce compte.",
   "settings.mobileConnect.phones.add": "Ajouter un téléphone",
   "settings.mobileConnect.phones.empty.title": "Aucun téléphone pour l’instant",
   "settings.mobileConnect.phones.empty.description":
     "Discutez avec vos agents et suivez leur travail depuis votre téléphone.",
   "settings.mobileConnect.devices.lastActive": "Dernière activité : {time}",
   "settings.mobileConnect.add.title": "Ajouter un téléphone",
-  "settings.mobileConnect.add.question": "Friday est-il installé sur le téléphone ?",
+  "settings.mobileConnect.add.question": "Maverick est-il installé sur le téléphone ?",
   "settings.mobileConnect.add.signIn.title": "Oui, se connecter",
   "settings.mobileConnect.add.signIn.hint": "Afficher un code à usage unique",
   "settings.mobileConnect.add.install.title": "Non, obtenir l’appli",
   "settings.mobileConnect.add.install.hint": "iPhone ou Android",
   "settings.mobileConnect.add.install.heading": "Obtenir l’appli",
   "settings.mobileConnect.add.install.note":
-    "Pointez l’appareil photo du téléphone vers le code, installez Friday, puis continuez.",
+    "Pointez l’appareil photo du téléphone vers le code, installez Maverick, puis continuez.",
   "settings.mobileConnect.add.continue": "Continuer vers la connexion",
   "settings.mobileConnect.qr.appStore": "Ouvre l’App Store",
   "settings.mobileConnect.qr.playStore": "Ouvre Google Play",
-  "settings.mobileConnect.qr.signIn": "À scanner dans l’appli Friday",
+  "settings.mobileConnect.qr.signIn": "À scanner dans l’appli Maverick",
   "settings.mobileConnect.qr.permanent": "Code permanent",
   "settings.mobileConnect.qr.connected": "{name} connecté",
-  "settings.mobileConnect.step.open": "Ouvrez Friday sur votre téléphone.",
+  "settings.mobileConnect.step.open": "Ouvrez Maverick sur votre téléphone.",
   "settings.mobileConnect.step.scan": "Touchez « Scanner le code QR ».",
   "settings.mobileConnect.step.point": "Pointez l’appareil photo vers cet écran.",
   "settings.mobileConnect.code.expired": "Code expiré",
@@ -615,14 +615,14 @@ export const messages = {
   "settings.mobileConnect.route.description":
     "Pour les téléphones, autres ordinateurs et membres de l’équipe qui se connectent à cet ordinateur.",
   "settings.mobileConnect.route.chipLabel": "Connexion des appareils : {route}",
-  "settings.mobileConnect.route.openbot.title": "Via Friday",
+  "settings.mobileConnect.route.openbot.title": "Via Maverick",
   "settings.mobileConnect.route.openbot.badge": "Recommandé",
   "settings.mobileConnect.route.openbot.description":
     "Fonctionne sur tout réseau. Les chats et fichiers sont chiffrés entre vos appareils.",
   "settings.mobileConnect.route.private.title": "Réseau privé",
   "settings.mobileConnect.route.private.tailscale": "Tailscale détecté",
   "settings.mobileConnect.route.private.description":
-    "Tailscale ou ce Wi-Fi. Les appareils se connectent toujours avec Friday. Les chats et fichiers ne passent jamais par les serveurs Friday, et les appareils se connectent uniquement sur ce réseau.",
+    "Tailscale ou ce Wi-Fi. Les appareils se connectent toujours avec Maverick. Les chats et fichiers ne passent jamais par les serveurs Maverick, et les appareils se connectent uniquement sur ce réseau.",
   "settings.mobileConnect.route.error.load": "Impossible de charger la connexion des appareils.",
   "settings.mobileConnect.route.error.save": "Impossible de modifier la connexion des appareils.",
   "settings.mobileConnect.disconnectInfo.description":
@@ -658,14 +658,14 @@ export const messages = {
   "settings.profile.edit.title": "Modifier le profil",
   "settings.profile.share.action": "Partager",
   "settings.profile.share.title": "Partager votre activité",
-  "settings.profile.share.imageAlt": "Votre activité Friday des six derniers mois",
+  "settings.profile.share.imageAlt": "Votre activité Maverick des six derniers mois",
   "settings.profile.share.copy": "Copier l’image",
   "settings.profile.share.save": "Enregistrer l’image",
   "settings.profile.share.copied": "Image copiée",
   "settings.profile.share.copyFailed": "Impossible de copier l’image.",
   "settings.profile.share.createFailed": "Impossible de créer l’image.",
   "settings.profile.share.fileName": "openbot-activity.png",
-  "settings.profile.share.caption": "Mes six derniers mois avec Friday",
+  "settings.profile.share.caption": "Mes six derniers mois avec Maverick",
   "settings.profile.activity.title": "Activité sur cet ordinateur",
   "settings.profile.activity.serverTitle": "Activité sur {server}",
   "settings.profile.activity.activeDays": {
@@ -704,10 +704,10 @@ export const messages = {
   "settings.profile.models.title": "Utilisation des modèles",
   "settings.profile.account.title": "Compte",
   "settings.profile.email.title": "E-mail",
-  "settings.profile.email.description": "Utilisé pour vous connecter à Friday.",
+  "settings.profile.email.description": "Utilisé pour vous connecter à Maverick.",
   "settings.profile.deletion.title": "Supprimer le compte",
   "settings.profile.deletion.description":
-    "Friday supprime votre compte {days} jours après votre confirmation. Vous pouvez annuler la suppression d’ici là.",
+    "Maverick supprime votre compte {days} jours après votre confirmation. Vous pouvez annuler la suppression d’ici là.",
   "settings.profile.deletion.paidPlans": {
     one: "Vous payez {count} offre. Résiliez-la dans « Facturation », puis attendez la fin de sa période payée.",
     other: "Vous payez {count} offres. Résiliez-les dans « Facturation », puis attendez la fin de leur période payée.",
@@ -721,9 +721,9 @@ export const messages = {
   "settings.profile.deletion.action": "Supprimer le compte",
   "settings.profile.deletion.scheduledTitle": "Suppression planifiée",
   "settings.profile.deletion.daysLeft": { one: "Dans {count} jour", other: "Dans {count} jours" },
-  "settings.profile.deletion.scheduledDescription": "Friday supprimera votre compte le {date}.",
+  "settings.profile.deletion.scheduledDescription": "Maverick supprimera votre compte le {date}.",
   "settings.profile.deletion.scheduledBlocked":
-    "Si, à cette date, vous payez encore une offre ou possédez un serveur que d’autres personnes utilisent, Friday annule la suppression.",
+    "Si, à cette date, vous payez encore une offre ou possédez un serveur que d’autres personnes utilisent, Maverick annule la suppression.",
   "settings.profile.deletion.cancel": "Annuler la suppression",
   "settings.profile.deletion.cancelled": "La suppression du compte est annulée. Votre compte est conservé.",
   "settings.profile.deletion.loadFailed": "Impossible de charger l’état de la suppression du compte.",
@@ -733,18 +733,18 @@ export const messages = {
   "settings.profile.deletion.cancelFailed": "Impossible d’annuler la suppression du compte. Veuillez réessayer.",
   "settings.profile.deletion.dialog.title": "Supprimer votre compte ?",
   "settings.profile.deletion.dialog.description":
-    "Friday supprime votre compte {days} jours après votre confirmation. D’ici là, vous pouvez annuler la suppression.",
+    "Maverick supprime votre compte {days} jours après votre confirmation. D’ici là, vous pouvez annuler la suppression.",
   "settings.profile.deletion.dialog.timeline": "Ce qui se passe",
   "settings.profile.deletion.dialog.today": "Aujourd’hui",
   "settings.profile.deletion.dialog.todayDetail":
     "La suppression est planifiée. Vous restez connecté et pouvez l’annuler dans Réglages.",
   "settings.profile.deletion.dialog.endDetail":
-    "Friday supprime le compte. Après cette date, vous ne pourrez plus le récupérer.",
+    "Maverick supprime le compte. Après cette date, vous ne pourrez plus le récupérer.",
   "settings.profile.deletion.dialog.deleted": "Supprimé",
   "settings.profile.deletion.dialog.deletedProfile": "Votre profil, votre nom et votre photo",
   "settings.profile.deletion.dialog.deletedSessions": "Vos connexions sur tous les ordinateurs et téléphones",
   "settings.profile.deletion.dialog.deletedServers":
-    "La connexion de vos serveurs à Friday, vos adhésions et vos invitations en attente",
+    "La connexion de vos serveurs à Maverick, vos adhésions et vos invitations en attente",
   "settings.profile.deletion.dialog.kept": "Conservé",
   "settings.profile.deletion.dialog.keptLocal":
     "Les agents, discussions et fichiers sur vos ordinateurs et serveurs. Ils ne les ont jamais quittés.",
@@ -770,10 +770,10 @@ export const messages = {
   "settings.profile.sessions.disconnectConfirm.title": "Déconnecter cette session ?",
   "settings.profile.sessions.disconnectConfirm.description":
     "Cet appareil est déconnecté de votre compte. Il doit se connecter à nouveau pour accéder au compte.",
-  "settings.updates.title": "Mises à jour d’Friday",
+  "settings.updates.title": "Mises à jour d’Maverick",
   "settings.updates.earlyAccess.title": "Accès anticipé",
   "settings.updates.earlyAccess.description":
-    "Friday reçoit chaque version pendant son déploiement, avant la plupart des ordinateurs.",
+    "Maverick reçoit chaque version pendant son déploiement, avant la plupart des ordinateurs.",
   "settings.updates.version": "Version {version}",
   "settings.updates.versionUnknown": "Inconnue",
   "settings.updates.earlyAccess.unstable": "Peut être instable",
@@ -784,9 +784,9 @@ export const messages = {
   "settings.updates.autoDownload.description": "Télécharger les nouvelles versions dès qu’elles sont disponibles.",
   "settings.updates.managed.title": "Géré par Host Manager",
   "settings.updates.managed.description":
-    "Les mises à jour de ce Mac sont gérées automatiquement par Friday Host Manager. Tous les utilisateurs partagent la même application Friday et sont mis à jour ensemble lorsque les utilisateurs enregistrés sont inactifs.",
-  "settings.updates.target.latest": "La dernière mise à jour d’Friday",
-  "settings.updates.host.upToDate": "À jour. Friday Host Manager maintient ce Mac à jour.",
+    "Les mises à jour de ce Mac sont gérées automatiquement par Maverick Host Manager. Tous les utilisateurs partagent la même application Maverick et sont mis à jour ensemble lorsque les utilisateurs enregistrés sont inactifs.",
+  "settings.updates.target.latest": "La dernière mise à jour d’Maverick",
+  "settings.updates.host.upToDate": "À jour. Maverick Host Manager maintient ce Mac à jour.",
   "settings.updates.host.ready":
     "{target} est téléchargée. En attente de l’inactivité des autres utilisateurs de ce Mac.",
   "settings.updates.host.installing": "Installation de {target}…",
@@ -801,21 +801,21 @@ export const messages = {
   "settings.updates.status.downloadingProgress": "Téléchargement de {target} · {progress}",
   "settings.updates.status.ready": "{target} est prête. Redémarrez pour l’appliquer.",
   "settings.updates.status.installing": "Redémarrage pour appliquer {target}…",
-  "settings.updates.status.upToDate": "Friday est à jour sur le canal Stable.",
-  "settings.updates.status.upToDateEarlyAccess": "Friday est à jour sur le canal Accès anticipé.",
+  "settings.updates.status.upToDate": "Maverick est à jour sur le canal Stable.",
+  "settings.updates.status.upToDateEarlyAccess": "Maverick est à jour sur le canal Accès anticipé.",
   "settings.updates.status.staged":
     "{target} est déployé progressivement. Recherchez les mises à jour pour l'obtenir maintenant.",
-  "settings.updates.status.checkFailed": "Friday n’a pas pu rechercher les mises à jour. Réessayez.",
+  "settings.updates.status.checkFailed": "Maverick n’a pas pu rechercher les mises à jour. Réessayez.",
   "settings.updates.status.unsupported": "Les mises à jour ne sont pas disponibles dans cette version.",
-  "settings.updates.actionFailed": "Impossible de mettre à jour Friday.",
+  "settings.updates.actionFailed": "Impossible de mettre à jour Maverick.",
   "settings.updates.autoInstall.title": "Installer les mises à jour automatiquement",
   "settings.updates.autoInstall.description":
-    "Friday redémarre sur une mise à jour téléchargée quand les agents sont inactifs. Les membres de vos serveurs sont déconnectés brièvement.",
-  "settings.updates.idleRestart.title": "Redémarrer Friday",
+    "Maverick redémarre sur une mise à jour téléchargée quand les agents sont inactifs. Les membres de vos serveurs sont déconnectés brièvement.",
+  "settings.updates.idleRestart.title": "Redémarrer Maverick",
   "settings.updates.idleRestart.relaunchDescription":
-    "Friday redémarre dès qu’aucun agent ne travaille. Les routines continuent de s’exécuter jusque-là.",
+    "Maverick redémarre dès qu’aucun agent ne travaille. Les routines continuent de s’exécuter jusque-là.",
   "settings.updates.idleRestart.updateDescription":
-    "Friday installe {target} dès qu’aucun agent ne travaille. Les routines continuent de s’exécuter jusque-là.",
+    "Maverick installe {target} dès qu’aucun agent ne travaille. Les routines continuent de s’exécuter jusque-là.",
   "settings.updates.idleRestart.relaunch": "Redémarrer si inactif",
   "settings.updates.idleRestart.update": "Installer si inactif",
   "settings.updates.allowRemote.title": "Autoriser les mises à jour par les membres du serveur",
@@ -936,7 +936,7 @@ export const messages = {
   "settings.voice.language.automatic": "Automatique",
   "settings.voice.pause.title": "Pause avant l’envoi",
   "settings.voice.pause.description":
-    "Dans une conversation vocale, Friday envoie vos mots quand vous arrêtez de parler pendant cette durée. Choisissez une pause plus longue si vous parlez lentement ou vous arrêtez pour réfléchir. La voix en direct Codex détecte la fin elle-même.",
+    "Dans une conversation vocale, Maverick envoie vos mots quand vous arrêtez de parler pendant cette durée. Choisissez une pause plus longue si vous parlez lentement ou vous arrêtez pour réfléchir. La voix en direct Codex détecte la fin elle-même.",
   "settings.voice.pause.seconds": "{seconds} s",
   "settings.voice.pause.custom": "Personnalisée",
   "settings.voice.pause.range": "Saisissez une durée de {min} à {max} secondes.",
@@ -995,9 +995,9 @@ export const messages = {
   "settings.shortcuts.fixed.section": "Raccourcis fixes",
   "settings.shortcuts.command.readSelection": "Lire la sélection à voix haute",
   "settings.shortcuts.readSelection.description":
-    "Sélectionnez du texte dans une application et cliquez sur l’icône du haut-parleur. Le raccourci permet aussi de lancer ou d’arrêter la lecture. Friday télécharge Supertonic 3 (145 Mo) si nécessaire.",
+    "Sélectionnez du texte dans une application et cliquez sur l’icône du haut-parleur. Le raccourci permet aussi de lancer ou d’arrêter la lecture. Maverick télécharge Supertonic 3 (145 Mo) si nécessaire.",
   "settings.shortcuts.readSelection.permission":
-    "Autorisez Friday dans Réglages Système > Confidentialité et sécurité > Accessibilité.",
+    "Autorisez Maverick dans Réglages Système > Confidentialité et sécurité > Accessibilité.",
   "settings.shortcuts.readSelection.empty":
     "Sélectionnez du texte dans une application qui autorise l’accès à la sélection, puis réessayez.",
   "settings.shortcuts.readSelection.tooLong": "Sélectionnez au maximum 100 000 caractères à la fois.",
@@ -1066,7 +1066,7 @@ export const messages = {
   "settings.voice.model.noMatches": "Aucun modèle ne correspond à la recherche.",
   "settings.voice.model.noSuggested": "Aucun modèle ici ne connaît bien toutes vos langues.",
   "settings.voice.model.gradeHelp":
-    "Les notes sont l’estimation d’Friday de la façon dont un modèle connaît chacune de vos langues, de A (la meilleure) à C. Avec 3 langues ou plus, la ligne affiche la note la plus faible. Un tiret signifie que le modèle ne prend pas en charge la langue.",
+    "Les notes sont l’estimation d’Maverick de la façon dont un modèle connaît chacune de vos langues, de A (la meilleure) à C. Avec 3 langues ou plus, la ligne affiche la note la plus faible. Un tiret signifie que le modèle ne prend pas en charge la langue.",
   "settings.voice.model.parakeetUltra.description":
     "Moins d’erreurs que Parakeet TDT, dans les mêmes 25 langues européennes. Détecte seul la langue parlée.",
   "settings.voice.model.qwen.description":
@@ -1085,7 +1085,7 @@ export const messages = {
     "Les modèles qui connaissent bien ces langues s’affichent en premier, comme suggestions.",
   "settings.voice.languages.edit": "Modifier les langues préférées",
   "settings.voice.languages.dialogDescription":
-    "Friday suggère les modèles vocaux qui connaissent le mieux ces langues.",
+    "Maverick suggère les modèles vocaux qui connaissent le mieux ces langues.",
   "settings.voice.languages.search": "Rechercher des langues",
   "settings.voice.languages.chosen": "Vos langues",
   "settings.voice.languages.all": "Toutes les langues",
@@ -1163,8 +1163,8 @@ export const messages = {
   "settings.transfer.download.received": "{sent} sur {total} téléchargés",
   "settings.transfer.import.openFailed": "Impossible d’ouvrir le fichier",
   "settings.transfer.import.contains": "Ce fichier contient",
-  "settings.transfer.import.source": "Friday {version} · exporté le {date}",
-  "settings.transfer.import.sourceNoDate": "Friday {version}",
+  "settings.transfer.import.source": "Maverick {version} · exporté le {date}",
+  "settings.transfer.import.sourceNoDate": "Maverick {version}",
   "settings.transfer.import.warnings": "Avant l’import",
   "settings.transfer.import.agentsLabel": "Agents du fichier",
   "settings.transfer.import.nameExists": "Nom déjà utilisé",

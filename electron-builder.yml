@@ -1,8 +1,8 @@
 appId: run.friday.desktop
-productName: Friday
+productName: Maverick
 copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
-  - name: Friday invitations
+  - name: Maverick invitations
     schemes:
       - openbot
 asar: true
@@ -88,7 +88,7 @@ mac:
   minimumSystemVersion: "13.0"
   notarize: true
   hardenedRuntime: true
-  icon: build/friday-icon.icns
+  icon: build/maverick-icon.icns
   extraResources:
     - from: build/icon-production-macos-safe-area.png
       to: icons/icon-production-macos-safe-area.png
@@ -113,16 +113,16 @@ mac:
   darkModeSupport: true
   extendInfo:
     ElectronTeamID: ZTRDTUL87R
-    NSMicrophoneUsageDescription: Friday uses the microphone to transcribe voice prompts locally on this Mac.
-    NSLocationUsageDescription: Friday shares the location of this Mac with a page in the Friday browser only when you allow it.
-    NSLocationWhenInUseUsageDescription: Friday shares the location of this Mac with a page in the Friday browser only when you allow it.
-    NSScreenCaptureUsageDescription: Friday captures the screen so an agent can see the app windows you ask it to control.
-    NSAppleEventsUsageDescription: Friday sends Automation events so an agent can control the apps you ask it to control.
-    NSCalendarsFullAccessUsageDescription: Friday lets the commands that an agent runs read and change your calendar events.
-    NSCalendarsWriteOnlyAccessUsageDescription: Friday lets the commands that an agent runs add events to your calendars.
-    NSCalendarsUsageDescription: Friday lets the commands that an agent runs use your calendars.
-    NSRemindersFullAccessUsageDescription: Friday lets the commands that an agent runs read and change your reminders.
-    NSRemindersUsageDescription: Friday lets the commands that an agent runs use your reminders.
+    NSMicrophoneUsageDescription: Maverick uses the microphone to transcribe voice prompts locally on this Mac.
+    NSLocationUsageDescription: Maverick shares the location of this Mac with a page in the Maverick browser only when you allow it.
+    NSLocationWhenInUseUsageDescription: Maverick shares the location of this Mac with a page in the Maverick browser only when you allow it.
+    NSScreenCaptureUsageDescription: Maverick captures the screen so an agent can see the app windows you ask it to control.
+    NSAppleEventsUsageDescription: Maverick sends Automation events so an agent can control the apps you ask it to control.
+    NSCalendarsFullAccessUsageDescription: Maverick lets the commands that an agent runs read and change your calendar events.
+    NSCalendarsWriteOnlyAccessUsageDescription: Maverick lets the commands that an agent runs add events to your calendars.
+    NSCalendarsUsageDescription: Maverick lets the commands that an agent runs use your calendars.
+    NSRemindersFullAccessUsageDescription: Maverick lets the commands that an agent runs read and change your reminders.
+    NSRemindersUsageDescription: Maverick lets the commands that an agent runs use your reminders.
     NSUserActivityTypes:
       - NSUserActivityTypeBrowsingWeb
   target:

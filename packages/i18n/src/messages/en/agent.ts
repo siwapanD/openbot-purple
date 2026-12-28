@@ -66,11 +66,12 @@ export const messages = defineMessages("agent", {
   "agent.screenAsk.cover": "Hide details",
   "agent.screenAsk.shortcut": "Click the keys to set a shortcut that works in any app.",
   "agent.screenAsk.taken": "{shortcut} is unavailable. Try another shortcut.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} does not open Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} does not open Maverick",
   "agent.screenAsk.takenNotice.description":
     "Another app uses {shortcut}. Choose a different shortcut to ask about the screen.",
   "agent.screenAsk.takenNotice.action": "Choose shortcut",
-  "agent.screenAsk.permission": "Allow Screen Recording for Friday in System Settings. Then quit and reopen Friday.",
+  "agent.screenAsk.permission":
+    "Allow Screen Recording for Maverick in System Settings. Then quit and reopen Maverick.",
   "agent.dock.label": "Agent dock",
   "agent.dock.chatWith": "Chat with {name}",
   "agent.dock.add": "Add to the dock",

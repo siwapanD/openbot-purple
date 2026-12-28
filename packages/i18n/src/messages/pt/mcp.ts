@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Usar uma chave de API em vez disso",
   "mcp.connect.useSignIn": "Entrar em vez disso",
   "mcp.connect.keyDescription":
-    "Cole uma credencial da sua conta do {name}. O Friday se conecta com ela e a mantém em {host}.",
+    "Cole uma credencial da sua conta do {name}. O Maverick se conecta com ela e a mantém em {host}.",
   "mcp.connect.thisComputer": "este computador",
   "mcp.connect.noCredentialDescription":
-    "O {name} não pede credencial. O Friday se conecta uma vez para ver quais ferramentas ele oferece.",
+    "O {name} não pede credencial. O Maverick se conecta uma vez para ver quais ferramentas ele oferece.",
   "mcp.connect.connect": "Conectar",
   "mcp.connect.required": "Campo obrigatório.",
   "mcp.connect.keptOn": "Mantida em {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Endereço",
   "mcp.local.docs": "Tutorial de configuração",
   "mcp.signIn.description":
-    "Entre na sua conta do {name}. O Friday recebe as ferramentas que essa conta alcança, e nenhuma senha.",
+    "Entre na sua conta do {name}. O Maverick recebe as ferramentas que essa conta alcança, e nenhuma senha.",
   "mcp.signIn.waiting": "Esperando o navegador…",
   "mcp.signIn.continue": "Continuar para o {name}",
   "mcp.signIn.pageDescription": "Esta página está aberta no navegador de {host}. Entre aqui.",
@@ -65,7 +65,7 @@ export const messages = {
   "mcp.panel.editTitle": "Editar o servidor MCP",
   "mcp.panel.enable": "Habilitar {name}",
   "mcp.panel.detailsTitle": "Detalhes",
-  "mcp.panel.detailsDescription": "Dê um nome ao servidor e escolha como o Friday chega até ele.",
+  "mcp.panel.detailsDescription": "Dê um nome ao servidor e escolha como o Maverick chega até ele.",
   "mcp.panel.transport": "Transporte",
   "mcp.panel.name": "Nome",
   "mcp.panel.namePlaceholder": "Nome do servidor MCP",
@@ -113,16 +113,16 @@ export const messages = {
   "mcp.panel.signInTo": "Entrar em {name}",
   "mcp.panel.noSignInNeeded": "{name} não precisa de login. Já funciona.",
   "mcp.panel.signInWaiting": {
-    one: "Conclua o login no navegador. O Friday para de esperar após {count} minuto.",
-    other: "Conclua o login no navegador. O Friday para de esperar após {count} minutos.",
+    one: "Conclua o login no navegador. O Maverick para de esperar após {count} minuto.",
+    other: "Conclua o login no navegador. O Maverick para de esperar após {count} minutos.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Abrindo a página de login em {host}. O Friday para de esperar após {count} minuto.",
-    other: "Abrindo a página de login em {host}. O Friday para de esperar após {count} minutos.",
+    one: "Abrindo a página de login em {host}. O Maverick para de esperar após {count} minuto.",
+    other: "Abrindo a página de login em {host}. O Maverick para de esperar após {count} minutos.",
   },
   "mcp.panel.appTitle": "App de login",
   "mcp.panel.appDescription":
-    "Use um app OAuth que você registrou no provedor do servidor. O Friday usa esse app quando o servidor não consegue registrar o Friday sozinho. Deixe em branco para o Friday se registrar.",
+    "Use um app OAuth que você registrou no provedor do servidor. O Maverick usa esse app quando o servidor não consegue registrar o Maverick sozinho. Deixe em branco para o Maverick se registrar.",
   "mcp.panel.appSaveFirst": "Primeiro salve este servidor. Depois você pode adicionar um app de login.",
   "mcp.panel.appUrlChanged": "Primeiro salve a nova URL do servidor. O app de login pertence à URL salva.",
   "mcp.panel.appLoadFailed": "Não foi possível ler o app de login.",
@@ -145,36 +145,36 @@ export const messages = {
   "mcp.panel.appSaved": "App salvo. Entre para usá-lo.",
   "mcp.panel.appRemoved": "App removido.",
   "mcp.signIn.relayDescription":
-    "Faça login em {page} no seu navegador. Quando você terminar, o Friday envia o login para {host}.",
+    "Faça login em {page} no seu navegador. Quando você terminar, o Maverick envia o login para {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Faça login em {page} no seu navegador. Quando terminar, cole aqui o endereço que o navegador mostra. O Friday então envia o login para {host}.",
+    "Faça login em {page} no seu navegador. Quando terminar, cole aqui o endereço que o navegador mostra. O Maverick então envia o login para {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Faça login em {page} no seu navegador e termine lá. {host} detecta o login sozinho.",
   "mcp.signIn.relayOpen": "Abrir página de login",
   "mcp.signIn.relayCopy": "Copiar link",
-  "mcp.signIn.relayPasteHint": "Se o navegador não voltar ao Friday, copie o endereço que ele mostra e cole aqui.",
+  "mcp.signIn.relayPasteHint": "Se o navegador não voltar ao Maverick, copie o endereço que ele mostra e cole aqui.",
   "mcp.signIn.relayPasteRequired":
-    "O Friday não consegue receber o login do navegador sozinho. Quando terminar, copie o endereço que o navegador mostra e cole aqui.",
+    "O Maverick não consegue receber o login do navegador sozinho. Quando terminar, copie o endereço que o navegador mostra e cole aqui.",
   "mcp.signIn.relayAddress": "Endereço do navegador",
   "mcp.signIn.relaySend": "Enviar",
   "mcp.panel.callbackUrlRelayed":
-    "A página de login abre no seu navegador, e o Friday no seu computador envia o login para {host}. Adicione exatamente esta URL às URLs de redirecionamento permitidas do app.",
+    "A página de login abre no seu navegador, e o Maverick no seu computador envia o login para {host}. Adicione exatamente esta URL às URLs de redirecionamento permitidas do app.",
   "mcp.installLink.title": "Adicionar um servidor MCP por um link",
-  "mcp.installLink.refusedTitle": "O Friday não pode usar este link MCP",
+  "mcp.installLink.refusedTitle": "O Maverick não pode usar este link MCP",
   "mcp.installLink.description":
-    "Um app fora do Friday enviou este link. O Friday preenche o formulário. Nada é salvo até você conferir os valores e selecionar Salvar.",
+    "Um app fora do Maverick enviou este link. O Maverick preenche o formulário. Nada é salvo até você conferir os valores e selecionar Salvar.",
   "mcp.installLink.noServer":
-    "Você não pode adicionar servidores MCP nos seus servidores do Friday. Peça acesso a um admin do servidor.",
+    "Você não pode adicionar servidores MCP nos seus servidores do Maverick. Peça acesso a um admin do servidor.",
   "mcp.installLink.server": "Servidor onde adicionar",
   "mcp.installLink.noticeTitle": "Estes valores vieram de um link",
   "mcp.installLink.notice":
-    "Um app fora do Friday enviou este nome e este endereço. Confira-os antes de salvar. Adicione apenas servidores em que você confia.",
+    "Um app fora do Maverick enviou este nome e este endereço. Confira-os antes de salvar. Adicione apenas servidores em que você confia.",
   "mcp.installLink.refused.config": "O link está danificado ou incompleto.",
-  "mcp.installLink.refused.name": "O nome no link está faltando, é longo demais ou já é usado pelo Friday.",
+  "mcp.installLink.refused.name": "O nome no link está faltando, é longo demais ou já é usado pelo Maverick.",
   "mcp.installLink.refused.stdio":
-    "O link pede que o Friday execute um comando. O Friday adiciona por link apenas servidores MCP HTTP.",
-  "mcp.installLink.refused.transport": "O servidor usa SSE. O Friday só se conecta a servidores MCP Streamable HTTP.",
+    "O link pede que o Maverick execute um comando. O Maverick adiciona por link apenas servidores MCP HTTP.",
+  "mcp.installLink.refused.transport": "O servidor usa SSE. O Maverick só se conecta a servidores MCP Streamable HTTP.",
   "mcp.installLink.refused.credentials":
-    "O link contém cabeçalhos ou variáveis de ambiente. O Friday não aceita chaves de um link. O servidor precisa usar login.",
+    "O link contém cabeçalhos ou variáveis de ambiente. O Maverick não aceita chaves de um link. O servidor precisa usar login.",
   "mcp.installLink.refused.url": "O endereço do servidor no link não é um endereço http ou https válido.",
 } as const satisfies PartialTranslation<typeof source>;

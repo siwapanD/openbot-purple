@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "יש לבחור נתיב מוחלט לתיקיית האתר.",
   "error.site.rootSymlink": "קישורים סימבוליים אינם מותרים באתרים מתארחים.",
   "error.site.notDirectory": "מקור האתר חייב להיות תיקייה.",
-  "error.site.outsideWorkspace": "האתר חייב להיות בתוך סביבת העבודה של הסוכן או ב-Friday Shared.",
+  "error.site.outsideWorkspace": "האתר חייב להיות בתוך סביבת העבודה של הסוכן או ב-Maverick Shared.",
   "error.site.packageJsonInvalid": "הקובץ package.json של האתר אינו תקין.",
   "error.site.astroServerOutput": "Astro חייב להשתמש בפלט סטטי.",
   "error.site.astroAdapter": "מתאמי שרת של Astro ושילוב React אינם מותרים.",
@@ -26,9 +26,9 @@ export const messages = {
   "error.site.fileType": "סוג הקובץ הזה אינו מותר: {path}",
   "error.site.fileOutsideRoot": "קבצי האתר חייבים להישאר בתוך שורש המקור: {path}",
   "error.site.fileTooLarge": "קובץ חורג ממגבלת 1 MB: {path}",
-  "error.site.uploadReleased": "Friday פינה את המקום של האתר. בפרסום הבא תתחיל העלאה חדשה. {reason}",
+  "error.site.uploadReleased": "Maverick פינה את המקום של האתר. בפרסום הבא תתחיל העלאה חדשה. {reason}",
   "error.site.uploadUnconfirmed":
-    "בדקו את רשימת האתרים. אם האתר חסר, נסו להמשיך את אותו פרסום במקום שבו התחיל בלי להפעיל מחדש את Friday. העלאה שלא הושלמה עשויה לתפוס מקום למשך עד {minutes} דק׳. פרסום אחר עשוי להשתמש בו מוקדם יותר. {reason}",
+    "בדקו את רשימת האתרים. אם האתר חסר, נסו להמשיך את אותו פרסום במקום שבו התחיל בלי להפעיל מחדש את Maverick. העלאה שלא הושלמה עשויה לתפוס מקום למשך עד {minutes} דק׳. פרסום אחר עשוי להשתמש בו מוקדם יותר. {reason}",
   "error.site.hiddenUploadLimit":
     "העלאה שלא הושלמה תופסת מקום למשך עד {minutes} דק׳ ואינה מופיעה ברשימת האתרים. כדי להשלים אותה, פרסמו שוב את אותם קבצים. {reason}",
   "error.site.serverLimit": {

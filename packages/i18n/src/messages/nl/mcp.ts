@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Liever een API-sleutel",
   "mcp.connect.useSignIn": "Liever inloggen",
   "mcp.connect.keyDescription":
-    "Plak een inloggegeven van je {name}-account. Friday verbindt ermee en bewaart het op {host}.",
+    "Plak een inloggegeven van je {name}-account. Maverick verbindt ermee en bewaart het op {host}.",
   "mcp.connect.thisComputer": "deze computer",
   "mcp.connect.noCredentialDescription":
-    "{name} vraagt geen inloggegevens. Friday verbindt één keer om te zien welke tools het biedt.",
+    "{name} vraagt geen inloggegevens. Maverick verbindt één keer om te zien welke tools het biedt.",
   "mcp.connect.connect": "Verbinden",
   "mcp.connect.required": "Vereist.",
   "mcp.connect.keptOn": "Bewaard op {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Adres",
   "mcp.local.docs": "Installatiegids",
   "mcp.signIn.description":
-    "Log in bij je {name}-account. Friday krijgt de tools die dat account kan bereiken, en geen wachtwoord.",
+    "Log in bij je {name}-account. Maverick krijgt de tools die dat account kan bereiken, en geen wachtwoord.",
   "mcp.signIn.waiting": "Wachten op de browser…",
   "mcp.signIn.continue": "Doorgaan naar {name}",
   "mcp.signIn.pageDescription": "Deze pagina is geopend in de browser op {host}. Log hier in.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "MCP-server bewerken",
   "mcp.panel.enable": "{name} inschakelen",
   "mcp.panel.detailsTitle": "Details",
-  "mcp.panel.detailsDescription": "Geef deze server een naam en kies hoe Friday hem bereikt.",
+  "mcp.panel.detailsDescription": "Geef deze server een naam en kies hoe Maverick hem bereikt.",
   "mcp.panel.transport": "Transport",
   "mcp.panel.name": "Naam",
   "mcp.panel.namePlaceholder": "Naam van MCP-server",
@@ -110,16 +110,16 @@ export const messages = {
   "mcp.panel.signInTo": "Inloggen bij {name}",
   "mcp.panel.noSignInNeeded": "{name} heeft geen inlog nodig. Het werkt al.",
   "mcp.panel.signInWaiting": {
-    one: "Rond het inloggen af in je browser. Friday stopt met wachten na {count} minuut.",
-    other: "Rond het inloggen af in je browser. Friday stopt met wachten na {count} minuten.",
+    one: "Rond het inloggen af in je browser. Maverick stopt met wachten na {count} minuut.",
+    other: "Rond het inloggen af in je browser. Maverick stopt met wachten na {count} minuten.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "De inlogpagina wordt geopend op {host}. Friday stopt met wachten na {count} minuut.",
-    other: "De inlogpagina wordt geopend op {host}. Friday stopt met wachten na {count} minuten.",
+    one: "De inlogpagina wordt geopend op {host}. Maverick stopt met wachten na {count} minuut.",
+    other: "De inlogpagina wordt geopend op {host}. Maverick stopt met wachten na {count} minuten.",
   },
   "mcp.panel.appTitle": "Inlog-app",
   "mcp.panel.appDescription":
-    "Gebruik een OAuth-app die je hebt geregistreerd bij de aanbieder van de server. Friday gebruikt die als de server Friday niet zelf kan registreren. Laat leeg om Friday zelf te laten registreren.",
+    "Gebruik een OAuth-app die je hebt geregistreerd bij de aanbieder van de server. Maverick gebruikt die als de server Maverick niet zelf kan registreren. Laat leeg om Maverick zelf te laten registreren.",
   "mcp.panel.appSaveFirst": "Sla deze server eerst op. Daarna kun je een inlog-app toevoegen.",
   "mcp.panel.appUrlChanged": "Sla eerst de nieuwe server-URL op. De inlog-app hoort bij de opgeslagen URL.",
   "mcp.panel.appLoadFailed": "Kan de inlog-app niet lezen.",
@@ -142,38 +142,38 @@ export const messages = {
   "mcp.panel.appSaved": "App opgeslagen. Log in om hem te gebruiken.",
   "mcp.panel.appRemoved": "App verwijderd.",
   "mcp.signIn.relayDescription":
-    "Log in je browser in op {page}. Als je klaar bent, stuurt Friday de login naar {host}.",
+    "Log in je browser in op {page}. Als je klaar bent, stuurt Maverick de login naar {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Log in je browser in op {page}. Als je klaar bent, plak je hier het adres dat de browser toont. Friday stuurt de login daarna naar {host}.",
+    "Log in je browser in op {page}. Als je klaar bent, plak je hier het adres dat de browser toont. Maverick stuurt de login daarna naar {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Log in je browser in op {page} en rond het daar af. {host} ziet de login vanzelf.",
   "mcp.signIn.relayOpen": "Inlogpagina openen",
   "mcp.signIn.relayCopy": "Link kopiëren",
   "mcp.signIn.relayPasteHint":
-    "Als de browser niet terugkeert naar Friday, kopieer dan het adres dat hij toont en plak het hier.",
+    "Als de browser niet terugkeert naar Maverick, kopieer dan het adres dat hij toont en plak het hier.",
   "mcp.signIn.relayPasteRequired":
-    "Friday kan de login niet zelf uit de browser halen. Als je klaar bent, kopieer je het adres dat de browser toont en plak je het hier.",
+    "Maverick kan de login niet zelf uit de browser halen. Als je klaar bent, kopieer je het adres dat de browser toont en plak je het hier.",
   "mcp.signIn.relayAddress": "Browseradres",
   "mcp.signIn.relaySend": "Versturen",
   "mcp.panel.callbackUrlRelayed":
-    "De inlogpagina opent in je browser, en Friday op je computer stuurt de login naar {host}. Voeg precies deze URL toe aan de toegestane redirect-URL’s van de app.",
+    "De inlogpagina opent in je browser, en Maverick op je computer stuurt de login naar {host}. Voeg precies deze URL toe aan de toegestane redirect-URL’s van de app.",
   "mcp.installLink.title": "MCP-server toevoegen via een link",
-  "mcp.installLink.refusedTitle": "Friday kan deze MCP-link niet gebruiken",
+  "mcp.installLink.refusedTitle": "Maverick kan deze MCP-link niet gebruiken",
   "mcp.installLink.description":
-    "Een app buiten Friday stuurde deze link. Friday vult het formulier in. Er wordt niets opgeslagen tot je de waarden controleert en Opslaan kiest.",
+    "Een app buiten Maverick stuurde deze link. Maverick vult het formulier in. Er wordt niets opgeslagen tot je de waarden controleert en Opslaan kiest.",
   "mcp.installLink.noServer":
-    "Je kunt geen MCP-servers toevoegen op je Friday-servers. Vraag een beheerder van de server om toegang.",
+    "Je kunt geen MCP-servers toevoegen op je Maverick-servers. Vraag een beheerder van de server om toegang.",
   "mcp.installLink.server": "Server om aan toe te voegen",
   "mcp.installLink.noticeTitle": "Deze waarden komen uit een link",
   "mcp.installLink.notice":
-    "Een app buiten Friday stuurde deze naam en dit adres. Controleer ze voordat je opslaat. Voeg alleen servers toe die je vertrouwt.",
+    "Een app buiten Maverick stuurde deze naam en dit adres. Controleer ze voordat je opslaat. Voeg alleen servers toe die je vertrouwt.",
   "mcp.installLink.refused.config": "De link is beschadigd of onvolledig.",
-  "mcp.installLink.refused.name": "De naam in de link ontbreekt, is te lang of wordt al door Friday gebruikt.",
+  "mcp.installLink.refused.name": "De naam in de link ontbreekt, is te lang of wordt al door Maverick gebruikt.",
   "mcp.installLink.refused.stdio":
-    "De link vraagt Friday een opdracht uit te voeren. Friday voegt via een link alleen HTTP-MCP-servers toe.",
+    "De link vraagt Maverick een opdracht uit te voeren. Maverick voegt via een link alleen HTTP-MCP-servers toe.",
   "mcp.installLink.refused.transport":
-    "De server gebruikt SSE. Friday maakt alleen verbinding met Streamable HTTP-MCP-servers.",
+    "De server gebruikt SSE. Maverick maakt alleen verbinding met Streamable HTTP-MCP-servers.",
   "mcp.installLink.refused.credentials":
-    "De link bevat headers of omgevingsvariabelen. Friday neemt geen sleutels uit een link over. De server moet inloggen gebruiken.",
+    "De link bevat headers of omgevingsvariabelen. Maverick neemt geen sleutels uit een link over. De server moet inloggen gebruiken.",
   "mcp.installLink.refused.url": "Het serveradres in de link is geen geldig http- of https-adres.",
 } as const satisfies PartialTranslation<typeof source>;

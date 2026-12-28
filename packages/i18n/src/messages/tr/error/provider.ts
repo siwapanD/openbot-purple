@@ -3,30 +3,30 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "Friday, MCP sunucularını Codex yapılandırmasına kaydedemedi. Codex config.toml dosyanızın geçerli ve yazılabilir olduğunu denetleyin, ardından Friday'u yeniden başlatın.",
+    "Maverick, MCP sunucularını Codex yapılandırmasına kaydedemedi. Codex config.toml dosyanızın geçerli ve yazılabilir olduğunu denetleyin, ardından Maverick'i yeniden başlatın.",
   "error.provider.computerUseConfig":
-    "Friday, Bilgisayar Kullanımını Codex yapılandırmasına kaydedemedi. Codex config.toml dosyanızın geçerli ve yazılabilir olduğunu denetleyin, ardından Friday'u yeniden başlatın. Onsuz devam etmek için ekip arkadaşı ayarlarından Bilgisayar Kullanımını kapatabilirsiniz.",
-  "error.provider.codexUnresponsive": "Codex yanıt vermeyi bıraktı, bu yüzden Friday işlemini sonlandırdı.",
-  "error.provider.acpUnresponsive": "{provider} zamanında yanıt vermedi, bu yüzden Friday işlemini sonlandırdı.",
+    "Maverick, Bilgisayar Kullanımını Codex yapılandırmasına kaydedemedi. Codex config.toml dosyanızın geçerli ve yazılabilir olduğunu denetleyin, ardından Maverick'i yeniden başlatın. Onsuz devam etmek için ekip arkadaşı ayarlarından Bilgisayar Kullanımını kapatabilirsiniz.",
+  "error.provider.codexUnresponsive": "Codex yanıt vermeyi bıraktı, bu yüzden Maverick işlemini sonlandırdı.",
+  "error.provider.acpUnresponsive": "{provider} zamanında yanıt vermedi, bu yüzden Maverick işlemini sonlandırdı.",
   "error.provider.acpSignInLost":
-    "{provider} oturumunu kaybetti, bu yüzden Friday işlemini sonlandırdı. Mesajınızı yeniden gönderin.",
+    "{provider} oturumunu kaybetti, bu yüzden Maverick işlemini sonlandırdı. Mesajınızı yeniden gönderin.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} bir mesajı reddetti, bu yüzden Friday işlemini sonlandırdı. Mesajınızı yeniden gönderin.",
+    "{provider} bir mesajı reddetti, bu yüzden Maverick işlemini sonlandırdı. Mesajınızı yeniden gönderin.",
   "error.provider.acpServerLost": "{provider} bağlantısını kaybetti. Mesajınızı yeniden gönderin.",
-  "error.provider.acpServerLostEnded": "{provider} bağlantısını kaybetti, bu yüzden Friday işlemini sonlandırdı.",
+  "error.provider.acpServerLostEnded": "{provider} bağlantısını kaybetti, bu yüzden Maverick işlemini sonlandırdı.",
   "error.provider.acpSettingsTimedOut": "{provider} zamanında yanıt vermedi. Biraz sonra yeniden deneyin.",
   "error.provider.acpPlanUsedUp":
     "{provider}, planınızın kullanım hakkının bittiğini bildiriyor. Başka bir model seçin veya {provider} planınızı yükseltin.",
   "error.provider.acpMcpNotLoaded":
-    "{provider}, Friday araçlarını yüklemedi; bu yüzden bu ajan onları kullanamıyor ve takım arkadaşlarına ulaşamıyor. Bir {provider} ekip politikası yerel MCP sunucularını engelleyebilir. Ekip yöneticinizden bunlara izin vermesini isteyin, ardından yeniden deneyin.",
+    "{provider}, Maverick araçlarını yüklemedi; bu yüzden bu ajan onları kullanamıyor ve takım arkadaşlarına ulaşamıyor. Bir {provider} ekip politikası yerel MCP sunucularını engelleyebilir. Ekip yöneticinizden bunlara izin vermesini isteyin, ardından yeniden deneyin.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} bu mesajı Friday araçları olmadan çalıştırdı; bu yüzden ajan takım arkadaşlarına ulaşamadı, tarayıcıyı kullanamadı ve dosya ekleyemedi. Yeniden deneyin.",
+    "{provider} bu mesajı Maverick araçları olmadan çalıştırdı; bu yüzden ajan takım arkadaşlarına ulaşamadı, tarayıcıyı kullanamadı ve dosya ekleyemedi. Yeniden deneyin.",
   "error.provider.acpToolsMissingInChat":
-    "{provider} bu sohbette Friday araçlarını yüklemedi; bu yüzden ajan burada takım arkadaşlarına ulaşamaz, tarayıcıyı kullanamaz ve dosya ekleyemez. Araçları yeniden yüklemek için yeni bir sohbet başlatın.",
+    "{provider} bu sohbette Maverick araçlarını yüklemedi; bu yüzden ajan burada takım arkadaşlarına ulaşamaz, tarayıcıyı kullanamaz ve dosya ekleyemez. Araçları yeniden yüklemek için yeni bir sohbet başlatın.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider}, {name} MCP sunucusunu başlatamadı, bu yüzden yanıt durdu. Bu sunucu Friday'ta değil, kendi {provider} ayarlarınızda. Sunucuyu orada kaldırın veya onarın, ardından yeni bir sohbet başlatın.",
+    "{provider}, {name} MCP sunucusunu başlatamadı, bu yüzden yanıt durdu. Bu sunucu Maverick'te değil, kendi {provider} ayarlarınızda. Sunucuyu orada kaldırın veya onarın, ardından yeni bir sohbet başlatın.",
   "error.provider.endpointsReadOnly":
-    "Kayıtlı uç noktalar Friday'un daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Friday'u güncelleyin.",
+    "Kayıtlı uç noktalar Maverick'in daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Maverick'i güncelleyin.",
   "error.provider.endpointNoSecureStorage":
     "Bu bilgisayarda güvenli depolama yok, bu yüzden bir API anahtarı veya üstbilgi kaydedilemez. Onları kaldırın veya kimlik bilgisi gerektirmeyen bir uç nokta kullanın.",
   "error.provider.endpointDuplicate":
@@ -37,14 +37,14 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "Bu bilgisayar kayıtlı API anahtarını ve üstbilgileri okuyamıyor. Hiçbiri kaybolmasın diye API anahtarını ve üstbilgileri yeniden girin.",
   "error.provider.discoveryTimeout": "{host} süresi içinde yanıt vermedi.",
-  "error.provider.discoveryUnreachable": "Friday, {host} ile bağlantı kuramadı.",
+  "error.provider.discoveryUnreachable": "Maverick, {host} ile bağlantı kuramadı.",
   "error.provider.discoveryRedirect": "{host} bir yönlendirme gönderdi. Sunucunun son adresini girin.",
   "error.provider.discoveryRefused": "{host} isteği reddetti. API anahtarını ve üstbilgileri kontrol edin.",
   "error.provider.discoveryHttp": "{host} HTTP {status} koduyla yanıt verdi.",
   "error.provider.discoveryTooLarge": "{host} adresinden gelen model listesi çok büyük.",
   "error.provider.discoveryInvalid": "{host} adresinden OpenAI uyumlu bir model listesi gelmedi.",
   "error.provider.detectionSettingsReadOnly":
-    "Algılama ayarları Friday'un daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Friday'u güncelleyin.",
+    "Algılama ayarları Maverick'in daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Maverick'i güncelleyin.",
   "error.provider.detectionEntryInvalid":
     "Bir adres parolasız bir http:// veya https:// URL'si olmalı, bir klasör ise mutlak bir yol olmalı.",
   "error.provider.detectionEntriesTooMany": "Adres ya da klasör sayısı fazla.",
@@ -52,7 +52,8 @@ export const messages = {
   "error.provider.credentialFileTooLarge": "Sağlayıcının kimlik bilgisi dosyası fazla büyük.",
   "error.provider.environmentNameInvalid":
     "{name} geçerli bir değişken adı değil. Harf, rakam ve _ kullanın ve rakamla başlamayın.",
-  "error.provider.environmentNameReserved": "Friday bu sağlayıcı için {name} değerini ayarlar. Bu değişkeni kaldırın.",
+  "error.provider.environmentNameReserved":
+    "Maverick bu sağlayıcı için {name} değerini ayarlar. Bu değişkeni kaldırın.",
   "error.provider.environmentNameDuplicate": "{name} listede birden fazla kez var.",
   "error.provider.environmentValueTooLong": "{name} değeri çok uzun.",
   "error.provider.environmentTooMany": "Bir sağlayıcının en fazla {limit} değişkeni olabilir.",
@@ -80,36 +81,36 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "Bun lisansı sağlama toplamı uyuşmuyor.",
   "error.provider.bunxDamaged": "Bun paket yöneticisinin çalıştırıcısı yok ya da bozuk.",
   "error.provider.releaseSourcesUnreachable":
-    "Sağlayıcı sürüm kaynaklarına Friday ile ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+    "Sağlayıcı sürüm kaynaklarına Maverick ile ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
   "error.provider.runtimesUnsupported": "Sağlayıcı çalışma zamanları bu platformda desteklenmiyor.",
-  "error.provider.closing": "Friday kapatılıyor.",
+  "error.provider.closing": "Maverick kapatılıyor.",
   "error.provider.removeWhileOn": "İndirmesini kaldırmadan önce sağlayıcıyı kapatın.",
   "error.provider.removeWhileDownloading": "İndirmenin bitmesini bekleyin, sonra kaldırın.",
   "error.provider.removeIncomplete": "Bir program bu CLI'nin dosyalarını kullanıyor. Kapatın ve yeniden deneyin.",
   "error.provider.removeDownloadsFailed": "Şu sağlayıcıların CLI indirmeleri kaldırılamadı: {providers}.",
-  "error.provider.cliOverride": "Friday içinde güncellemeden önce açık CLI yolu geçersiz kılmasını kaldırın.",
+  "error.provider.cliOverride": "Maverick içinde güncellemeden önce açık CLI yolu geçersiz kılmasını kaldırın.",
   "error.provider.runtimeUpdateIncomplete": "Çalışma zamanı güncellemesi bitmedi.",
   "error.provider.downloadHttp": "Çalışma zamanı indirmesi HTTP {status} hatasıyla sonuçlandı.",
   "error.provider.downloadNoData": "Çalışma zamanı indirmesinden veri gelmedi.",
   "error.provider.downloadStalled":
     "Bir dakika boyunca veri gelmediği için indirme durdu. İnternet bağlantısını kontrol edin, ardından yeniden deneyin.",
   "error.provider.downloadUnreachable":
-    "Friday bir çalışma zamanı dosyasını indiremedi. İnternet bağlantısını kontrol edin, ardından yeniden deneyin.",
+    "Maverick bir çalışma zamanı dosyasını indiremedi. İnternet bağlantısını kontrol edin, ardından yeniden deneyin.",
   "error.provider.downloadSize": "Çalışma zamanı indirmesinin boyutu beklenmedik.",
   "error.provider.downloadIntegrity": "Çalışma zamanı indirmesi bütünlük denetiminden geçemedi.",
   "error.provider.runtimeReplacing": "Çalışma zamanı yüklenemedi, çünkü başka bir örnek onu değiştiriyor.",
   "error.provider.runtimeFilesInUse":
     "Çalışma zamanı yüklenemedi, çünkü başka bir program dosyalarını açık tutuyor. Onu kapatıp tekrar deneyin.",
   "error.provider.runtimeInstallFailed":
-    "İndirme tamamlandı, ancak Friday dosyaları yükleyemedi. Virüsten koruma yazılımı veya başka bir program onları engelliyor olabilir. Tekrar deneyin.",
-  "error.provider.runtimeSetupFailed": "Friday kurulumu tamamlayamadı. Tekrar deneyin.",
+    "İndirme tamamlandı, ancak Maverick dosyaları yükleyemedi. Virüsten koruma yazılımı veya başka bir program onları engelliyor olabilir. Tekrar deneyin.",
+  "error.provider.runtimeSetupFailed": "Maverick kurulumu tamamlayamadı. Tekrar deneyin.",
   "error.provider.metadataHttp": "Çalışma zamanı meta verilerinin indirilmesi HTTP {status} ile başarısız oldu.",
   "error.provider.metadataIntegrity": "Çalışma zamanı meta verileri bütünlük denetiminden geçemedi.",
   "error.provider.diskSpace": "Bu sağlayıcıya yetecek kadar boş disk alanı yok.",
   "error.provider.unexpectedVersion": "Sağlayıcı çalışma zamanı beklenmedik bir sürüm bildirdi.",
   "error.provider.metadataNoData": "Çalışma zamanı meta verilerinin indirilmesi veri döndürmedi.",
   "error.provider.metadataTooLarge": "Çalışma zamanı meta verileri fazla büyük.",
-  "error.provider.requestFailed": "Friday {url} adresini indiremedi. {reason}",
+  "error.provider.requestFailed": "Maverick {url} adresini indiremedi. {reason}",
   "error.provider.installRecordMismatch": "Çalışma zamanı yükleme kaydı eşleşmiyor.",
   "error.provider.runtimeChecksum": "Sağlayıcı çalışma zamanı sağlama toplamı uyuşmuyor.",
   "error.provider.codexReleaseShape": "Codex sürümünün biçimi beklenmedik.",
@@ -153,28 +154,29 @@ export const messages = {
   "error.provider.noModel": "Seçtiğiniz sağlayıcının erişilebilir bir modeli yok.",
   "error.provider.noModelNamed": "{provider} sağlayıcısında erişilebilir model yok.",
   "error.provider.acpModelsNotLoaded": "{provider} modellerini yükleyemedi. Mesajınızı yeniden gönderin.",
-  "error.provider.acpNoModels": "ACP CLI hiçbir ACP modeli duyurmadı. Friday yedek bir model tahmin etmez.",
+  "error.provider.acpNoModels": "ACP CLI hiçbir ACP modeli duyurmadı. Maverick yedek bir model tahmin etmez.",
   "error.provider.endpointRemoveBusy": "Bu uç noktayı kaldırmak için önce etkin turun ve kuyruğun bitmesini bekleyin.",
-  "error.provider.codexOutdated": "Codex CLI {version} çok eski. Friday 0.156.0 veya daha yenisini gerektirir.",
+  "error.provider.codexOutdated": "Codex CLI {version} çok eski. Maverick 0.156.0 veya daha yenisini gerektirir.",
   "error.provider.codexNotStarted": "Codex CLI bulundu ama başlatılamadı.",
   "error.provider.codexNotStartedHint":
     "Codex CLI bulundu ama başlatılamadı. Yeni bir terminalde `codex --version` çalıştırın.",
-  "error.provider.codexManagedNotStarted": "ChatGPT indirildi ancak başlatılamadı. Friday içinde yeniden indirin.",
-  "error.provider.codexMissing": "ChatGPT indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.codexManagedNotStarted": "ChatGPT indirildi ancak başlatılamadı. Maverick içinde yeniden indirin.",
+  "error.provider.codexMissing": "ChatGPT indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.claudeOutdated":
-    "Claude Code {version} eski kalmış. Friday için 2.1.232 ya da daha yeni bir sürüm gerekir.",
+    "Claude Code {version} eski kalmış. Maverick için 2.1.232 ya da daha yeni bir sürüm gerekir.",
   "error.provider.claudeNotStarted": "Claude CLI bulundu ama başlatılamadı.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI bulundu ama başlatılamadı. Yeni bir terminalde `claude --version` çalıştırın.",
-  "error.provider.claudeManagedNotStarted": "Claude indirildi ancak başlatılamadı. Friday içinde yeniden indirin.",
-  "error.provider.claudeMissing": "Claude indirilmemiş. Devam etmek için Friday'ta indirin.",
-  "error.provider.grokOutdated": "Grok CLI {version} eski kalmış. Friday için 1.0.5 ya da daha yeni bir sürüm gerekir.",
+  "error.provider.claudeManagedNotStarted": "Claude indirildi ancak başlatılamadı. Maverick içinde yeniden indirin.",
+  "error.provider.claudeMissing": "Claude indirilmemiş. Devam etmek için Maverick'te indirin.",
+  "error.provider.grokOutdated":
+    "Grok CLI {version} eski kalmış. Maverick için 1.0.5 ya da daha yeni bir sürüm gerekir.",
   "error.provider.grokNotStarted": "Grok CLI bulundu ama başlatılamadı.",
   "error.provider.grokNotStartedHint":
     "Grok CLI bulundu ama başlatılamadı. Yeni bir terminalde `grok --version` çalıştırın.",
-  "error.provider.grokMissing": "Grok indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.grokMissing": "Grok indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.opencodeNotStarted": "OpenCode başlatılamadı. Bir terminalde `opencode --version` çalıştırın.",
-  "error.provider.opencodeMissing": "OpenCode indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.opencodeMissing": "OpenCode indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.codexVersionUnreadable": "Codex CLI sürümü okunamadı.",
   "error.provider.claudeVersionUnreadable": "Claude CLI sürümü okunamadı.",
   "error.provider.grokVersionUnreadable": "Grok CLI sürümü okunamadı.",
@@ -183,18 +185,18 @@ export const messages = {
   "error.provider.connectBeforeProfile": "Profil oluşturmadan önce seçilen sağlayıcıya bağlanın.",
   "error.provider.cliNotReady": "{provider} CLI hazır değil ya da oturum açılmamış.",
   "error.provider.cliTimedOut":
-    "{provider} süresi içinde yanıt vermedi. Bilgisayar yoğun olabilir. Friday yeniden deneyecek.",
+    "{provider} süresi içinde yanıt vermedi. Bilgisayar yoğun olabilir. Maverick yeniden deneyecek.",
   "error.provider.cliTimedOutRefresh":
     "{provider} süresi içinde yanıt vermedi. Bilgisayar yoğun olabilir. Yeniden denemek için sağlayıcıları yenileyin.",
   "error.provider.stoppedBeforeStart": "{provider}, bu mesaj başlamadan önce durdu. Mesajı yeniden gönderin.",
   "error.provider.sessionStartTimedOut":
-    "{provider} yeni bir sohbeti zamanında açamadı, bu yüzden bu mesaj başlamadı. Friday'u çalıştıran bilgisayarda Sağlayıcılar sayfasını açın, {provider} öğesini seçin ve Yeniden başlat'a tıklayın. Sonra tekrar deneyin.",
+    "{provider} yeni bir sohbeti zamanında açamadı, bu yüzden bu mesaj başlamadı. Maverick'i çalıştıran bilgisayarda Sağlayıcılar sayfasını açın, {provider} öğesini seçin ve Yeniden başlat'a tıklayın. Sonra tekrar deneyin.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} bu sohbeti zamanında açamadı, bu yüzden bu mesaj başlamadı. Friday'u çalıştıran bilgisayarda Sağlayıcılar sayfasını açın, {provider} öğesini seçin ve Yeniden başlat'a tıklayın. Sonra tekrar deneyin.",
+    "{provider} bu sohbeti zamanında açamadı, bu yüzden bu mesaj başlamadı. Maverick'i çalıştıran bilgisayarda Sağlayıcılar sayfasını açın, {provider} öğesini seçin ve Yeniden başlat'a tıklayın. Sonra tekrar deneyin.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} bu sohbeti zamanında açamadı, bu yüzden bu mesaj başlamadı. Mesajı yeniden gönderin.",
   "error.provider.serviceUnreachable":
-    "{provider} hizmetine bağlanamıyor. İnternet bağlantınızı kontrol edin. Friday tekrar deneyecek.",
+    "{provider} hizmetine bağlanamıyor. İnternet bağlantınızı kontrol edin. Maverick tekrar deneyecek.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} hizmetine bağlanamıyor. İnternet bağlantınızı kontrol edin, ardından sağlayıcıları yenileyin.",
   "error.provider.serviceUnreachableTryAgain":
@@ -204,9 +206,9 @@ export const messages = {
   "error.provider.acpModelsTimedOut":
     "{provider} {seconds} sn içinde modellerini listelemedi. Bilgisayar meşgul olabilir.",
   "error.provider.startStopped":
-    "{provider} art arda birkaç kez başlamadı, bu yüzden Friday denemeyi bıraktı. Tekrar denemek için sağlayıcıları yenileyin.",
+    "{provider} art arda birkaç kez başlamadı, bu yüzden Maverick denemeyi bıraktı. Tekrar denemek için sağlayıcıları yenileyin.",
   "error.provider.startPaused":
-    "{provider} art arda birkaç kez başlamadı. Friday bir sonraki mesajda veya rutinde yeniden deneyecek. Şimdi denemek için sağlayıcıları yenileyin.",
+    "{provider} art arda birkaç kez başlamadı. Maverick bir sonraki mesajda veya rutinde yeniden deneyecek. Şimdi denemek için sağlayıcıları yenileyin.",
   "error.provider.tempDiskSpace":
     "{provider} başlamak için en az 1 GB boş disk alanı gerektirir. Yer açın, ardından sağlayıcıları yenileyin.",
   "error.provider.noCodeSignIn": "{provider} için kodla oturum açılamaz.",
@@ -219,17 +221,17 @@ export const messages = {
   "error.provider.codeLoginUnsupported":
     "Bu sunucu yapıştırılan kodla oturum açamıyor. Sunucu bilgisayarında, onun tarayıcısında oturum açın.",
   "error.provider.claudeLoginNotSaved":
-    "Claude oturum açma bilgisini Mac'e kaydedemedi. Friday'un çalıştığı Mac'i yeniden başlatın, sonra Claude'u tekrar bağlayın.",
+    "Claude oturum açma bilgisini Mac'e kaydedemedi. Maverick'in çalıştığı Mac'i yeniden başlatın, sonra Claude'u tekrar bağlayın.",
   "error.provider.cliBusyRetry": "{provider} CLI bir tur üzerinde çalışıyor. Bitmesini bekleyip tekrar deneyin.",
   "error.provider.cliSigningIn":
     "{provider} CLI oturum açıyor. Oturum açmayı bitirin veya iptal edin, sonra güncelleyin.",
   "error.provider.cliBusyUpdate": "{provider} CLI bir tur üzerinde çalışıyor. Bitmesini bekleyip güncelleyin.",
-  "error.provider.cliSelectFailed": "Friday yüklü yönetilen CLI'ı seçemedi.",
+  "error.provider.cliSelectFailed": "Maverick yüklü yönetilen CLI'ı seçemedi.",
   "error.provider.noAuthenticatedAccount": "{provider} oturumu açık bir hesap bildirmedi.",
   "error.provider.codexModelProvider":
     "Bu bilgisayardaki Codex başka bir model sağlayıcısı kullanıyor ve bu sağlayıcı ChatGPT oturumu veya OpenAI API anahtarı kullanmıyor. ChatGPT ajanları bu sağlayıcıyı şimdi kullanabilir. ChatGPT hesabınızı kullanmak için Codex model sağlayıcısını yeniden OpenAI olarak ayarlayın.",
   "error.provider.signInExpired": "{provider} oturumunuzun süresi doldu. Devam etmek için yeniden oturum açın.",
-  "error.provider.cliActivateFailed": "Friday yönetilen CLI'ı etkinleştiremedi.",
+  "error.provider.cliActivateFailed": "Maverick yönetilen CLI'ı etkinleştiremedi.",
   "error.provider.noMainlandChinaSignIn": "{provider} için Çin anakarası oturum açma yok.",
   "error.provider.cliNewVersionNotStarted": "Yeni sürüm başlamadı.",
   "error.provider.cliBusyReconnect": "{provider} CLI bir tur üzerinde çalışıyor. Bitmesini bekleyip yeniden bağlanın.",
@@ -258,19 +260,19 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     '"{provider}" uç noktası bu modelin akıl yürütme eforunu reddetti. Sunucu ayarları → Sağlayıcılar bölümünde "{provider}" öğesini düzenleyin. Efor altında yalnızca bu modelin kabul ettiği düzeyleri bırakın veya Akıl yürütme yok seçeneğini seçin. Ardından tekrar deneyin.',
   "error.provider.customEndpointNotFound":
-    "Friday, \"{provider}\" uç noktasının adresi olan {host} adresini bulamıyor. Sunucu ayarları → Sağlayıcılar bölümünde Temel URL'sini kontrol edin. Adres doğruysa Friday'u çalıştıran bilgisayarın ağ bağlantısını kontrol edin. Ardından tekrar deneyin.\n{detail}",
+    "Maverick, \"{provider}\" uç noktasının adresi olan {host} adresini bulamıyor. Sunucu ayarları → Sağlayıcılar bölümünde Temel URL'sini kontrol edin. Adres doğruysa Maverick'i çalıştıran bilgisayarın ağ bağlantısını kontrol edin. Ardından tekrar deneyin.\n{detail}",
   "error.provider.customEndpointRefused":
     '{host} adresindeki "{provider}" uç noktası bağlantıyı kabul etmedi veya kapattı. Sunucusunun çalıştığından ve bir güvenlik duvarının ya da proxy\'nin onu engellemediğinden emin olun. Ardından tekrar deneyin.\n{detail}',
   "error.provider.customEndpointCertificate":
-    'Friday\'u çalıştıran bilgisayar, {host} adresindeki "{provider}" uç noktasının güvenlik sertifikasına güvenmiyor. Sunucu ayarları → Sağlayıcılar bölümünde güvenilir sertifikası olan bir adres kullanın veya sertifikayı o bilgisayara ekleyin. Ardından tekrar deneyin.\n{detail}',
+    'Maverick\'i çalıştıran bilgisayar, {host} adresindeki "{provider}" uç noktasının güvenlik sertifikasına güvenmiyor. Sunucu ayarları → Sağlayıcılar bölümünde güvenilir sertifikası olan bir adres kullanın veya sertifikayı o bilgisayara ekleyin. Ardından tekrar deneyin.\n{detail}',
   "error.provider.customEndpointUnreachable":
-    "Friday, {host} adresindeki \"{provider}\" uç noktasına bağlanamadı. Sunucu ayarları → Sağlayıcılar bölümünde Temel URL'sini ve Friday'u çalıştıran bilgisayarın ağ bağlantısını kontrol edin. Ardından tekrar deneyin.\n{detail}",
+    "Maverick, {host} adresindeki \"{provider}\" uç noktasına bağlanamadı. Sunucu ayarları → Sağlayıcılar bölümünde Temel URL'sini ve Maverick'i çalıştıran bilgisayarın ağ bağlantısını kontrol edin. Ardından tekrar deneyin.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "OpenCode API anahtarınızın süresi doldu. OpenCode Console'da yeni bir anahtar oluşturun, OpenCode ayarlarına yapıştırın, ardından tekrar deneyin.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go kayıtlı API anahtarınızı reddetti. Anahtarın süresi dolmuş olabilir. OpenCode Console'da yeni bir anahtar oluşturun, OpenCode ayarlarına yapıştırın, ardından tekrar deneyin.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode, Friday'a kaydettiğiniz anahtarı kullanmadı. OpenCode'un kendisinin sakladığı başka bir OpenCode Go anahtarını kullandı ve OpenCode Go bu anahtarı reddetti. Bu anahtarı kaldırmak için ajanı çalıştıran bilgisayarda bir terminalde `opencode auth logout opencode-go` komutunu çalıştırın ve anahtarı seçin. Ardından yeniden deneyin.",
+    "OpenCode, Maverick'e kaydettiğiniz anahtarı kullanmadı. OpenCode'un kendisinin sakladığı başka bir OpenCode Go anahtarını kullandı ve OpenCode Go bu anahtarı reddetti. Bu anahtarı kaldırmak için ajanı çalıştıran bilgisayarda bir terminalde `opencode auth logout opencode-go` komutunu çalıştırın ve anahtarı seçin. Ardından yeniden deneyin.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go isteği reddetti. Yeni bir API anahtarı bunu düzeltmez. OpenCode Go planınız etkin olmayabilir veya OpenCode Go ağınızı engelliyor olabilir: bazı hizmetler VPN'leri, proxy'leri veya bazı ülkeleri engeller. Planınızın OpenCode Console'da etkin olduğundan emin olun ya da VPN'i kapatın, sonra yeniden deneyin. Başka bir model de seçebilirsiniz.",
   "error.provider.opencodeServiceFailure":
@@ -279,7 +281,7 @@ export const messages = {
     "OpenCode bu turu kendi depolama alanına kaydedemediği için tur durdu. Mesajınızı yeniden gönderin. Bu sık oluyorsa aynı anda daha az OpenCode ajanı çalıştırın ve diskte boş alan olduğundan emin olun.",
   "error.provider.opencodeEventTooLarge":
     "Bir ajan OpenCode için fazla büyük bir dosya açtığı için OpenCode durdu. Bu, tüm OpenCode ajanlarının çalışmasını aynı anda durdurdu. Mesajınızı yeniden gönderin. Ajanlarınıza yaklaşık 7 MB'tan büyük dosyaları açmamalarını söyleyin.",
-  "error.provider.opencodeStillStarting": "OpenCode zamanında yüklenmeyi bitiremedi. Friday yeniden deneyecek.",
+  "error.provider.opencodeStillStarting": "OpenCode zamanında yüklenmeyi bitiremedi. Maverick yeniden deneyecek.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode, çalıştığı bilgisayardaki kendi yerel hizmetine ulaşamıyor. Bir güvenlik duvarı, bir güvenlik uygulaması ya da bir proxy veya VPN uygulaması bunu engelleyebilir. O uygulamada OpenCode'a izin verin, sonra yeniden deneyin.",
   "error.provider.opencodeRateLimited":
@@ -289,11 +291,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "OpenCode'un model sağlayıcısı geçersiz bir yükleme isteği bildirdi. Başka bir model seçin ve devam edin. Kayıtlı rutinleri yeniden oluşturmadan önce denetleyin.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "Bu model, bu sohbetteki bir dosyayı veya görseli okuyamıyor. Friday, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Mesajınızı dosya olmadan yeniden gönderin veya dosya okuyabilen bir model seçin. Bu modeli özel bir sağlayıcıya eklediyseniz, ayarlarında “Kabul eder” altındaki “Görseller” seçeneğini kaldırın.",
+    "Bu model, bu sohbetteki bir dosyayı veya görseli okuyamıyor. Maverick, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Mesajınızı dosya olmadan yeniden gönderin veya dosya okuyabilen bir model seçin. Bu modeli özel bir sağlayıcıya eklediyseniz, ayarlarında “Kabul eder” altındaki “Görseller” seçeneğini kaldırın.",
   "error.provider.opencodeOutOfMemory":
-    "Model sunucusunun belleği bu sohbet için yetmedi. Yeni bir sohbet başlatın ya da modeli daha küçük bir bağlam uzunluğuyla yükleyin ve Friday'taki sağlayıcı ayarlarına aynı pencereyi girin.",
+    "Model sunucusunun belleği bu sohbet için yetmedi. Yeni bir sohbet başlatın ya da modeli daha küçük bir bağlam uzunluğuyla yükleyin ve Maverick'teki sağlayıcı ayarlarına aynı pencereyi girin.",
   "error.provider.opencodeContextTooSmall":
-    "Bu sohbet modelin bağlam penceresine sığmıyor. Ollama veya LM Studio'da modeli daha büyük bir bağlam uzunluğuyla yükleyin ve Friday'taki sağlayıcı ayarlarına aynı pencereyi girin. Ya da daha büyük bir model seçin.",
+    "Bu sohbet modelin bağlam penceresine sığmıyor. Ollama veya LM Studio'da modeli daha büyük bir bağlam uzunluğuyla yükleyin ve Maverick'teki sağlayıcı ayarlarına aynı pencereyi girin. Ya da daha büyük bir model seçin.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "Model sağlayıcısının planı dakikada yalnızca {limit} token kabul ediyor. Bu mesaj, ajanın talimatlarını ve araçlarını da içerdiği için {requested} token gerektiriyor. Beklemek veya daha kısa bir mesaj bunu düzeltmez. Başka bir model ya da sağlayıcı hesabında daha büyük bir plan seçin.",
   "error.provider.opencodeFreeLimit":
@@ -317,7 +319,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "Model sağlayıcısı, güvenlik kuralları nedeniyle bu mesajı engelledi. İsteğinizi farklı kelimelerle yeniden gönderin. Sonraki mesajlarınızı da engellerse yeni bir sohbet başlatın veya başka bir model seçin.",
   "error.provider.opencodeNetwork":
-    "OpenCode model sağlayıcısına bağlanamadı. Friday'u çalıştıran bilgisayarın ağ bağlantısını kontrol edip tekrar deneyin.\n{detail}",
+    "OpenCode model sağlayıcısına bağlanamadı. Maverick'i çalıştıran bilgisayarın ağ bağlantısını kontrol edip tekrar deneyin.\n{detail}",
   "error.provider.codexStateBusy":
     "ChatGPT önceki bir başlatmadan sonra yerel geçmişini hâlâ hazırlıyor. Birkaç dakika bekleyin, sonra yeniden deneyin.",
   "error.provider.codexWorkspaceMissing":
@@ -325,7 +327,7 @@ export const messages = {
   "error.provider.codexThreadInUse":
     "Bu sohbet başka bir Codex uygulamasında açık; örneğin Codex masaüstü uygulaması, Codex CLI veya bir IDE uzantısı. Bir Codex sohbetine aynı anda yalnızca bir uygulama yazabilir. Sohbeti o uygulamada kapatın, sonra mesajınızı yeniden gönderin.",
   "error.provider.realtimeLimitZero":
-    "Friday'un gerçek zamanlı CPU sınırı 0 olduğu için Linux sağlayıcıyı durdurdu. Bu sınır sisteminizden geliyor. rtkit'i kurup başlatın (`rtkit-daemon`), `systemctl --user restart xdg-desktop-portal` komutunu çalıştırın, ardından Friday'u yeniden başlatın. rtkit eksikken yalnızca xdg-desktop-portal'ı yeniden başlatmak işe yaramaz.",
+    "Maverick'in gerçek zamanlı CPU sınırı 0 olduğu için Linux sağlayıcıyı durdurdu. Bu sınır sisteminizden geliyor. rtkit'i kurup başlatın (`rtkit-daemon`), `systemctl --user restart xdg-desktop-portal` komutunu çalıştırın, ardından Maverick'i yeniden başlatın. rtkit eksikken yalnızca xdg-desktop-portal'ı yeniden başlatmak işe yaramaz.",
   "error.provider.cpuUnsupported":
     "Bu bilgisayarın işlemcisi bu sağlayıcıyı çalıştıramıyor. Başka bir sağlayıcı kullanın.",
   "error.provider.largeMemoryPages":
@@ -335,7 +337,7 @@ export const messages = {
   "error.provider.windowsBlocked":
     "Akıllı Uygulama Denetimi gibi Windows güvenlik ayarları bu sağlayıcının başlamasını engelledi. Başka bir sağlayıcı kullanın.",
   "error.provider.windowsBlockedUpdate":
-    "Windows veya bu bilgisayardaki bir güvenlik programı, örneğin Akıllı Uygulama Denetimi ya da bir virüsten koruma programı, yeni {provider} sürümünün bir dosyasını engelledi. Friday geçerli sürümü kullanmaya devam ediyor.",
+    "Windows veya bu bilgisayardaki bir güvenlik programı, örneğin Akıllı Uygulama Denetimi ya da bir virüsten koruma programı, yeni {provider} sürümünün bir dosyasını engelledi. Maverick geçerli sürümü kullanmaya devam ediyor.",
   "error.provider.opencodeDatabaseNewer":
     "Daha yeni bir OpenCode sürümü veritabanını değiştirdiği için OpenCode veritabanını açamadı. OpenCode'u 2 veya daha yeni bir sürüme güncelleyin, sonra yeniden deneyin.",
   "error.provider.grokDefaultModelNotAllowed":
@@ -364,20 +366,20 @@ export const messages = {
     "{provider}, bu sunucunun belleği azken durdu. Aynı anda daha az ajanın çalışmasını sağlayın, sonra mesajı yeniden gönderin.",
   "error.provider.lowMemoryStoppedHosted":
     "{provider}, bu sunucunun belleği azken durdu. Aynı anda daha az ajanın çalışmasını sağlayın, sonra mesajı yeniden gönderin. Daha büyük bir plan sunucuya daha fazla bellek sağlar.",
-  "error.provider.chatgptPageFailed": "ChatGPT bağlantı sayfası Friday tarafından açılamadı.",
+  "error.provider.chatgptPageFailed": "ChatGPT bağlantı sayfası Maverick tarafından açılamadı.",
   "error.provider.noneReady": "Hazır bir ajan sağlayıcısı yok.",
   "error.provider.claudeTurnActive": "Bağlamını yenilemeden önce etkin Claude turunu bekleyin.",
   "error.provider.codexLoginRequired":
     "Codex, ChatGPT aboneliğiyle oturum açmayı gerektirir. `codex login` çalıştırın.",
-  "error.provider.cliUpdateFailed": "Friday {provider} CLI'ı güncelleyemedi. {reason}",
+  "error.provider.cliUpdateFailed": "Maverick {provider} CLI'ı güncelleyemedi. {reason}",
   "error.provider.tryAgain": "Yeniden deneyin.",
   "error.provider.noAgentProcess": "{provider} için bu ajanda çalışan bir işlem yok.",
   "error.provider.stoppedBeforeAgentProcess": "{provider}, ajanın işlemi başlamadan önce durdu.",
   "error.provider.archiveUnreadable": "Çalışma zamanı arşivi okunamıyor ya da biçimi desteklenmiyor.",
-  "error.provider.antigravityMissing": "Gemini indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.antigravityMissing": "Gemini indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.antigravityNotStarted": "Gemini sunucusu bulundu ama sürümü okunamıyor.",
   "error.provider.antigravityOverrideInvalid":
-    "OPENBOT_ANTIGRAVITY_PATH içindeki Gemini sunucusu yok veya çalıştırılabilir değil. Yolu düzeltin ya da değişkeni kaldırın, ardından Friday'u yeniden başlatın.",
+    "OPENBOT_ANTIGRAVITY_PATH içindeki Gemini sunucusu yok veya çalıştırılabilir değil. Yolu düzeltin ya da değişkeni kaldırın, ardından Maverick'i yeniden başlatın.",
   "error.provider.antigravityVersionUnreadable": "Gemini sunucusu sürümü okunamıyor.",
   "error.provider.antigravitySignIn": "Gemini'yi kullanmak için Google ile giriş yapın.",
   "error.provider.antigravityModelAtCapacity":
@@ -400,11 +402,11 @@ export const messages = {
     "Gemini bu isteği reddetti. Başka bir model seçin, sonra mesajınızı yeniden gönderin. Yine başarısız olursa yeni bir sohbet başlatın.\n{detail}",
   "error.provider.antigravityNetwork": "Gemini'nin bağlantısı kesildi. Mesajınızı yeniden gönderin. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini bu isteği reddetti ve nedenini belirtmedi. Friday, sohbet geçmişiyle yeni bir Gemini oturumu başlattı. Yeniden deneyin. Hata sürerse başka bir model seçin.",
+    "Gemini bu isteği reddetti ve nedenini belirtmedi. Maverick, sohbet geçmişiyle yeni bir Gemini oturumu başlattı. Yeniden deneyin. Hata sürerse başka bir model seçin.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini bu sohbetin kayıtlı geçmişini okuyamadı. Friday, sohbet geçmişiyle yeni bir Gemini oturumu başlattı. Mesajınızı yeniden gönderin.",
+    "Gemini bu sohbetin kayıtlı geçmişini okuyamadı. Maverick, sohbet geçmişiyle yeni bir Gemini oturumu başlattı. Mesajınızı yeniden gönderin.",
   "error.provider.acpTurnStuck":
-    "{provider} önceki turunu bitirmediği için bu mesajı kabul etmedi. Friday sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Mesajınızı yeniden gönderin.",
+    "{provider} önceki turunu bitirmediği için bu mesajı kabul etmedi. Maverick sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Mesajınızı yeniden gönderin.",
   "error.provider.antigravityLicenseRefused":
     "Google, hesabınızın bu modeli kullanma lisansı olmadığını bildiriyor. Başka bir model seçin, sonra mesajınızı yeniden gönderin.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -424,7 +426,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Cursor arşivinde beklenmeyen bir dosya var.",
   "error.provider.cursorChecksum": "Cursor çalışma zamanı sağlama toplamı uyuşmuyor.",
   "error.provider.cursorReleaseShape": "Cursor sürümünün biçimi beklenmedik.",
-  "error.provider.cursorMissing": "Cursor indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.cursorMissing": "Cursor indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.cursorNotStarted": "Cursor ajanı bulundu ama sürümü okunamıyor.",
   "error.provider.cursorVersionUnreadable": "Cursor ajanı sürümü okunamıyor.",
   "error.provider.cursorSignIn": "Cursor'ı kullanmak için Cursor ile giriş yapın ya da CURSOR_API_KEY tanımlayın.",
@@ -440,17 +442,17 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Cline paketi, çalışma zamanı kataloğuyla uyuşmuyor.",
   "error.provider.clineChecksum": "Cline çalışma zamanı sağlama toplamı uyuşmuyor.",
   "error.provider.clineLicenseChecksum": "Cline lisansı sağlama toplamı uyuşmuyor.",
-  "error.provider.clineMissing": "Cline indirilmemiş. Devam etmek için Friday'ta indirin.",
+  "error.provider.clineMissing": "Cline indirilmemiş. Devam etmek için Maverick'te indirin.",
   "error.provider.clineOutdated":
-    "Cline CLI {version} eski kalmış. Friday için 3.0.68 ya da daha yeni bir sürüm gerekir.",
+    "Cline CLI {version} eski kalmış. Maverick için 3.0.68 ya da daha yeni bir sürüm gerekir.",
   "error.provider.clineNotStarted": "Cline başlatılamadı. Bir terminalde `cline --version` çalıştırın.",
   "error.provider.clineVersionUnreadable": "Cline CLI sürümü okunamadı.",
   "error.provider.clineSignIn": "Cline'ı kullanmak için Cline ile giriş yapın ya da CLINE_API_KEY tanımlayın.",
   "error.provider.kimiArchivePath": "Kimi arşivi beklenmeyen bir yola sahip.",
   "error.provider.kimiChecksum": "Kimi çalışma zamanı sağlama toplamı (checksum) eşleşmiyor.",
   "error.provider.kimiLicenseChecksum": "Kimi lisansı sağlama toplamı (checksum) eşleşmiyor.",
-  "error.provider.kimiMissing": "Kimi indirilmedi. Devam etmek için Friday içinde indirin.",
-  "error.provider.kimiOutdated": "Kimi CLI {version} çok eski. Friday 1.52.0 veya daha yenisini gerektirir.",
+  "error.provider.kimiMissing": "Kimi indirilmedi. Devam etmek için Maverick içinde indirin.",
+  "error.provider.kimiOutdated": "Kimi CLI {version} çok eski. Maverick 1.52.0 veya daha yenisini gerektirir.",
   "error.provider.kimiNotStarted": "Kimi başlatılamadı. Bir terminalde `kimi --version` komutunu çalıştırın.",
   "error.provider.kimiVersionUnreadable": "Kimi CLI sürümü okunamıyor.",
   "error.provider.kimiSignIn": "Kimi'yi kullanmak için Kimi Code ile oturum açın.",
@@ -478,7 +480,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Model sağlayıcısı bir hata döndürdüğü için Hermes bu turu bitiremedi. Aşağıdaki sağlayıcı mesajını izleyin veya bu ajan için başka bir model seçin, sonra mesajınızı yeniden gönderin.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes bu mesajı başlamadan önce reddetti. Yeniden gönderin. Hermes her mesajı reddediyorsa bu ajanı çalıştıran bilgisayarda Friday'u yeniden başlatın.",
+    "Hermes bu mesajı başlamadan önce reddetti. Yeniden gönderin. Hermes her mesajı reddediyorsa bu ajanı çalıştıran bilgisayarda Maverick'i yeniden başlatın.",
   "error.provider.hermesConnectionLost":
     "Hermes bu mesaj sırasında bağlantısını kaybetti, bu yüzden işin bitip bitmediğini bilmiyor. Mesajı yeniden göndermeden önce ajanın ne yaptığını kontrol edin.",
   "error.provider.hermesModelSwitchFailed":
@@ -489,35 +491,35 @@ export const messages = {
     "Model, yanıtını tamamlamadan durdu. Mesajınızı yeniden gönderin veya bu ajan için başka bir model seçin.",
   "error.provider.usageLimitReached": "Hesap kullanım sınırına ulaştı.",
   "error.provider.claudeContextFull":
-    "Bu sohbet Claude için çok uzun hale geldi. Friday sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin.",
+    "Bu sohbet Claude için çok uzun hale geldi. Maverick sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin.",
   "error.provider.codexContextFull":
-    "Bu sohbet {provider} için fazla uzun hâle geldi. Friday son sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Mesajınızı yeniden gönderin. Bu mesaj yeniden görünürse temsilcinin ayarlarını açın ve yeni bir sohbet başlatın.",
+    "Bu sohbet {provider} için fazla uzun hâle geldi. Maverick son sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Mesajınızı yeniden gönderin. Bu mesaj yeniden görünürse temsilcinin ayarlarını açın ve yeni bir sohbet başlatın.",
   "error.provider.codexContextRestarted":
-    "Bu sohbet {provider} için fazla uzun hâle geldi. Friday son sohbet geçmişiyle yeni bir {provider} oturumu başlattı ve mesajınızı yeniden gönderdi.",
+    "Bu sohbet {provider} için fazla uzun hâle geldi. Maverick son sohbet geçmişiyle yeni bir {provider} oturumu başlattı ve mesajınızı yeniden gönderdi.",
   "error.provider.claudeApiKeyNoCredit":
     "Anthropic API anahtarında API kredisi yok. Claude planı, API anahtarıyla yapılan istekleri ödemez. Anthropic Console'da kredi ekleyin ya da Ayarlar'da Claude'da oturum açıp ajanın model menüsünde Claude hesabını seçin.",
   "error.provider.claudeAccountNoCredit":
     "Claude hesabınızın kredi bakiyesi çok düşük. Hızlı mod gibi bazı istekler, Claude planınızda kullanım kalsa da kullanım kredisi harcar. Claude hesabınıza kullanım kredisi ekleyin ya da ajanın model menüsünde başka bir model seçin.",
   "error.provider.claudeEnvTokenRefused":
-    "Claude, CLAUDE_CODE_OAUTH_TOKEN içindeki oturum açma belirtecini reddetti. Yeniden oturum açmak onun yerine geçmez. Değişkeni Friday'u çalıştıran bilgisayarın ortamında veya Claude Code ayarlarında kaldırın ya da değiştirin, sonra Friday'u yeniden başlatın.",
+    "Claude, CLAUDE_CODE_OAUTH_TOKEN içindeki oturum açma belirtecini reddetti. Yeniden oturum açmak onun yerine geçmez. Değişkeni Maverick'i çalıştıran bilgisayarın ortamında veya Claude Code ayarlarında kaldırın ya da değiştirin, sonra Maverick'i yeniden başlatın.",
   "error.provider.claudeEnvTokenRefusedSetting":
     "Claude, Claude ayarlarının Ortam bölümündeki CLAUDE_CODE_OAUTH_TOKEN oturum açma belirtecini reddetti. Yeniden oturum açmak onun yerine geçmez. Değişkeni orada kaldırın ya da değiştirin, sonra mesajınızı yeniden gönderin.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code, Claude planınız yerine geçerli olmayan bir Anthropic API anahtarı kullanıyor. Anahtarı Claude Code ayarlarından veya ortam değişkenlerinden kaldırın, ardından Friday'u yeniden başlatın.",
+    "Claude Code, Claude planınız yerine geçerli olmayan bir Anthropic API anahtarı kullanıyor. Anahtarı Claude Code ayarlarından veya ortam değişkenlerinden kaldırın, ardından Maverick'i yeniden başlatın.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code istekleri Anthropic'e değil, {host} adresine gönderiyor: bu API adresini Claude Code ayarları veya ortam değişkenleri belirliyor. {host}, isteği Claude planınız yüzünden değil, hesap bakiyesi yüzünden reddetti. {host} hesabınıza bakiye ekleyin ya da ajanın model menüsünde başka bir model seçin.\n{detail}",
   "error.provider.claudeServiceBlocked":
     "Claude hizmeti bu isteği engelledi. Bu genellikle Claude tarafında kısa süreli bir sorundur, hesabınızla ilgili değildir. Mesajı birkaç dakika sonra yeniden gönderin.",
   "error.provider.foreignReasoning":
-    "{provider}, bu sohbetteki önceki akıl yürütmeyi kabul etmedi, çünkü onu farklı bir hesap veya API anahtarı almıştı. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "{provider}, bu sohbetteki önceki akıl yürütmeyi kabul etmedi, çünkü onu farklı bir hesap veya API anahtarı almıştı. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.blankHistoryText":
-    "Kayıtlı geçmişinde boş bir mesaj olduğu için model bu sohbeti kabul etmedi. Friday sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Kayıtlı geçmişinde boş bir mesaj olduğu için model bu sohbeti kabul etmedi. Maverick sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.duplicateToolResult":
-    "Kayıtlı geçmişinde tek bir araç çağrısı için iki sonuç olduğu için model bu sohbeti kabul etmedi. Friday sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Kayıtlı geçmişinde tek bir araç çağrısı için iki sonuç olduğu için model bu sohbeti kabul etmedi. Maverick sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.codexHistoryItemMissing":
-    "Kayıtlı geçmişindeki bir öğe eksik olduğu için Codex bu sohbete devam edemedi. Friday sohbet geçmişiyle yeni bir Codex oturumu başlattı. Tekrar deneyin.",
+    "Kayıtlı geçmişindeki bir öğe eksik olduğu için Codex bu sohbete devam edemedi. Maverick sohbet geçmişiyle yeni bir Codex oturumu başlattı. Tekrar deneyin.",
   "error.provider.codexRequestRefused":
-    "{provider}, bu sohbetin isteğini reddetti ve nedenini belirtmedi. Bu, çok sayıda görsel içeren uzun bir sohbette olabilir. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "{provider}, bu sohbetin isteğini reddetti ve nedenini belirtmedi. Bu, çok sayıda görsel içeren uzun bir sohbette olabilir. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.codexSafetyBlocked":
     "{provider}, güvenlik kuralları nedeniyle bu mesajı engelledi: {reason} Ajan artık bu mesajı görmüyor, bu yüzden mesaj sonraki mesajlarınızı durdurmaz. İsteğinizi farklı kelimelerle yeniden gönderin.",
   "error.provider.codexSafetyBlockedKept":
@@ -541,44 +543,44 @@ export const messages = {
   "error.provider.claudeSafetyBlockedLinkedChatAdvice":
     "{provider}, güvenlik kuralları nedeniyle bu mesajı engelledi. İsteğinizi farklı kelimelerle yeniden gönderin. {provider} sonraki mesajlarınızı da engellerse ajan için başka bir sağlayıcı seçin.",
   "error.provider.codexAudioRefused":
-    "Bu model ses dinleyemez, bu yüzden bu sohbetteki sesi kabul etmedi. Friday, sohbet geçmişiyle yeni bir Codex oturumu başlattı. Devam etmek için isteğinizi yeniden gönderin ve ajandan ses olmadan çalışmasını isteyin. Sesi kontrol etmek için ajanın model menüsünde ses dinleyebilen bir model seçin.",
+    "Bu model ses dinleyemez, bu yüzden bu sohbetteki sesi kabul etmedi. Maverick, sohbet geçmişiyle yeni bir Codex oturumu başlattı. Devam etmek için isteğinizi yeniden gönderin ve ajandan ses olmadan çalışmasını isteyin. Sesi kontrol etmek için ajanın model menüsünde ses dinleyebilen bir model seçin.",
   "error.provider.codexAudioUnreadable":
-    "Model bu sohbetteki sesi okuyamadı. Friday, sohbet geçmişiyle yeni bir Codex oturumu başlattı. Tekrar deneyin. Bir ses dosyası gönderdiyseniz, başka bir dosya gönderin.",
+    "Model bu sohbetteki sesi okuyamadı. Maverick, sohbet geçmişiyle yeni bir Codex oturumu başlattı. Tekrar deneyin. Bir ses dosyası gönderdiyseniz, başka bir dosya gönderin.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex, ChatGPT hesabınızın ayarlarını yükleyemediği için ajan durdu. Tekrar deneyin. Yine durursa Sunucu ayarları → Sağlayıcılar bölümünde ChatGPT için Yeniden bağlan'ı seçin.",
   "error.provider.imageTooSmall":
-    "Görsel çok küçük olduğu için model bu sohbetteki bir görseli kabul etmedi. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Görsel çok küçük olduğu için model bu sohbetteki bir görseli kabul etmedi. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.imageTooLarge":
-    "Görsel çok büyük olduğu için model bu sohbetteki bir görseli kabul etmedi. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Görsel çok büyük olduğu için model bu sohbetteki bir görseli kabul etmedi. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.imageCountLimit":
-    "Sohbette çok fazla görsel olduğu için model bu sohbeti kabul etmedi. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Sohbette çok fazla görsel olduğu için model bu sohbeti kabul etmedi. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.imageCountLimitRepeated":
     "Model bu sohbeti yine kabul etmedi: sohbette çok fazla görsel var. Bir görev bu modelin kabul ettiğinden fazla görsel açıyor, bu yüzden yeni bir oturum işe yaramaz. Yeni sohbet'i seçin ve ajandan her adımda daha az görsel açmasını isteyin ya da daha fazla görsel kabul eden bir model seçin.",
   "error.provider.imageUnreadable":
-    "Model bu sohbetteki bir görseli okuyamadı. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin. Bir görsel gönderdiyseniz, başka bir görsel gönderin.",
+    "Model bu sohbetteki bir görseli okuyamadı. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin. Bir görsel gönderdiyseniz, başka bir görsel gönderin.",
   "error.provider.mediaUnreadable":
-    "Model bu sohbetteki bir dosyayı okuyamadı. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin. Bir görsel veya dosya gönderdiyseniz, başka bir dosya gönderin. Hata sürerse başka bir model seçin.",
+    "Model bu sohbetteki bir dosyayı okuyamadı. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin. Bir görsel veya dosya gönderdiyseniz, başka bir dosya gönderin. Hata sürerse başka bir model seçin.",
   "error.provider.requestTooLarge":
-    "Bu sohbet, modele gönderilemeyecek kadar büyüdü. Bunun nedeni çoğu zaman sohbetteki görsellerdir. Friday, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Bu sohbet, modele gönderilemeyecek kadar büyüdü. Bunun nedeni çoğu zaman sohbetteki görsellerdir. Maverick, sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode isteği reddetti ve nedenini belirtmedi. Bu, uzun bir sohbette veya model değişikliğinden sonra olabilir. Friday, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Yeniden deneyin. Hata sürerse başka bir model veya daha düşük bir efor seçin.",
+    "OpenCode isteği reddetti ve nedenini belirtmedi. Bu, uzun bir sohbette veya model değişikliğinden sonra olabilir. Maverick, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Yeniden deneyin. Hata sürerse başka bir model veya daha düşük bir efor seçin.",
   "error.provider.opencodeInputRefused":
-    "Model bu sohbetin içeriğini reddetti ve nedenini belirtmedi. Buna sohbetteki bir dosya, örneğin bir PDF veya görsel neden olabilir. Friday, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Mesajınızı dosya olmadan yeniden gönderin veya başka bir model seçin.",
+    "Model bu sohbetin içeriğini reddetti ve nedenini belirtmedi. Buna sohbetteki bir dosya, örneğin bir PDF veya görsel neden olabilir. Maverick, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Mesajınızı dosya olmadan yeniden gönderin veya başka bir model seçin.",
   "error.provider.opencodeCompactionFailed":
-    "Model, bağlam penceresinde yer açmak için bu uzun sohbeti özetleyemedi. Friday, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Yeniden deneyin. Hata sürerse daha güçlü bir model seçin.",
+    "Model, bağlam penceresinde yer açmak için bu uzun sohbeti özetleyemedi. Maverick, sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Yeniden deneyin. Hata sürerse daha güçlü bir model seçin.",
   "error.provider.museMcpStartupFault":
-    "Muse bir MCP sunucusunu başlatamadı ve bu oturumda MCP’yi engelledi. Friday, sohbet geçmişiyle yeni bir Muse oturumu başlattı. Tekrar deneyin. Hata devam ederse bu ajan için Bilgisayar Kullanımı’nı veya başarısız olan MCP sunucusunu kapatın.",
+    "Muse bir MCP sunucusunu başlatamadı ve bu oturumda MCP’yi engelledi. Maverick, sohbet geçmişiyle yeni bir Muse oturumu başlattı. Tekrar deneyin. Hata devam ederse bu ajan için Bilgisayar Kullanımı’nı veya başarısız olan MCP sunucusunu kapatın.",
   "error.provider.claudeSessionMissing":
-    "Claude Code bu sohbetin kayıtlı oturumunu bulamadı. Friday sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin.",
+    "Claude Code bu sohbetin kayıtlı oturumunu bulamadı. Maverick sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin.",
   "error.provider.claudeMcpHistoryRefused":
-    "Model bu sohbetteki önceki bir araç çağrısını okuyamadı. Friday, sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin. Hata devam ederse başka bir model seçin.",
+    "Model bu sohbetteki önceki bir araç çağrısını okuyamadı. Maverick, sohbet geçmişiyle yeni bir Claude Code oturumu başlattı. Tekrar deneyin. Hata devam ederse başka bir model seçin.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode bu sohbetin kayıtlı oturumunu bulamadı. Friday sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Tekrar deneyin.",
+    "OpenCode bu sohbetin kayıtlı oturumunu bulamadı. Maverick sohbet geçmişiyle yeni bir OpenCode oturumu başlattı. Tekrar deneyin.",
   "error.provider.sessionTurnLimit":
-    "Model hizmeti bir oturumda yalnızca belirli sayıda tura izin veriyor ve bu sohbet bu sınıra ulaştı. Friday sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
+    "Model hizmeti bir oturumda yalnızca belirli sayıda tura izin veriyor ve bu sohbet bu sınıra ulaştı. Maverick sohbet geçmişiyle yeni bir {provider} oturumu başlattı. Tekrar deneyin.",
   "error.provider.grokSignIn": "Grok'u kullanmak için `grok login` çalıştırın veya XAI_API_KEY ayarlayın.",
   "error.provider.acpSignInNoStart":
-    "Sağlayıcı başlamadı, bu yüzden oturum açma başlayamadı. Yeniden deneyin veya Friday’u yeniden başlatın.",
+    "Sağlayıcı başlamadı, bu yüzden oturum açma başlayamadı. Yeniden deneyin veya Maverick’i yeniden başlatın.",
   "error.provider.acpSignInTimedOut": "Giriş işleminin süresi doldu.",
   "error.provider.acpSignInStopped": "Oturum açma, tamamlanmadan durdu.",
   "error.provider.geminiNoBrowserUseCode":
@@ -594,7 +596,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "Giriş işlemi bitmedi.",
   "error.provider.acpSignInFailedReason": "Oturum açma tamamlanmadı: {reason}",
   "error.provider.acpSignInNetwork":
-    "Oturum açma, sağlayıcının sunucusuna ulaşamadı. Friday'u çalıştıran bilgisayarın ağ bağlantısını ve DNS ayarlarını kontrol edip yeniden deneyin.",
+    "Oturum açma, sağlayıcının sunucusuna ulaşamadı. Maverick'i çalıştıran bilgisayarın ağ bağlantısını ve DNS ayarlarını kontrol edip yeniden deneyin.",
   "error.provider.acpSignOutFailed": "Oturum kapatma tamamlanmadı.",
   "error.provider.acpSignOutFailedReason": "Oturum kapatma tamamlanmadı: {reason}",
   "error.provider.acpSignInMethodMissing":
@@ -609,7 +611,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini bu hesabın ayar dosyasını açamıyor, bu yüzden oturum açamıyor. Bu hesabı kaldırın ve yeniden ekleyin.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini bu bilgisayarda ayar dosyasını açamıyor, bu yüzden oturum açamıyor. Gemini kullanan diğer uygulamaları kapatın, ardından Friday'u kapatıp yeniden açın.",
+    "Gemini bu bilgisayarda ayar dosyasını açamıyor, bu yüzden oturum açamıyor. Gemini kullanan diğer uygulamaları kapatın, ardından Maverick'i kapatıp yeniden açın.",
   "error.provider.geminiVerificationRequired":
     "Gemini'nin yanıt verebilmesi için Google'ın hesabınızı doğrulaması gerekiyor. Google hesabınızı bir tarayıcıda doğrulayın, ardından mesajınızı yeniden gönderin.",
   "error.provider.geminiSignInVerifyAccount":
@@ -617,7 +619,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google, bu Google hesabının Gemini'yi kullanmasına izin vermiyor. Tarayıcınızdaki ilk Antigravity sekmesi nedenini gösteriyor. Sorunu o sayfada giderin veya başka bir Google hesabı kullanın. Ardından tekrar deneyin.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google oturum açmayı kabul etti, ancak Gemini daha sonra Google'a ulaşamadı. Friday'u çalıştıran bilgisayarın ağ bağlantısını ve kullanıyorsa proxy'sini kontrol edin. Ardından tekrar deneyin.",
+    "Google oturum açmayı kabul etti, ancak Gemini daha sonra Google'a ulaşamadı. Maverick'i çalıştıran bilgisayarın ağ bağlantısını ve kullanıyorsa proxy'sini kontrol edin. Ardından tekrar deneyin.",
   "error.provider.geminiSignInSetupFailed":
     "Google oturum açmayı kabul etti, ancak bu hesap için Gemini'yi ayarlayamadı. Daha sonra tekrar deneyin.",
   "error.provider.keyProviderRefused":
@@ -631,7 +633,7 @@ export const messages = {
   "error.provider.modelServiceRefusedReason":
     "Model hizmeti isteği reddetti: {reason}. Başka bir model seçin veya hizmette bu modele erişiminizi kontrol edin.",
   "error.provider.messageTooLarge":
-    "Friday, {limit} MB'tan büyük bir mesaj gönderdiği için {provider} sağlayıcısını durdurdu.",
+    "Maverick, {limit} MB'tan büyük bir mesaj gönderdiği için {provider} sağlayıcısını durdurdu.",
   "error.provider.customAgentIdInvalid":
     "Bir ajan kimliği küçük harf, rakam veya `-` olmalı ve yerleşik bir sağlayıcının kimliği olmamalı.",
   "error.provider.customAgentEnvInvalid":
@@ -642,12 +644,12 @@ export const messages = {
   "error.provider.customAgentArgsInvalid": "Argümanlar satır sonu içeremez. En çok 32 argüman kullanabilirsiniz.",
   "error.provider.customAgentWindowsScript":
     "Bir .cmd veya .bat komutunun bağımsız değişkenlerinde yalnızca harf, rakam ve - _ . , : = @ + / \\ olabilir.",
-  "error.provider.customAgentNotFound": "{command} komutu Friday tarafından bulunamıyor. Komutun tam yolunu yazın.",
+  "error.provider.customAgentNotFound": "{command} komutu Maverick tarafından bulunamıyor. Komutun tam yolunu yazın.",
   "error.provider.customAgentProgramMissing":
-    "Friday, {agent} programını bulamıyor. Sunucu ayarları → Sağlayıcılar bölümünde ACP kayıt defterinden yeniden yükleyin veya komutunu Özel ajanlar bölümünde değiştirin.",
+    "Maverick, {agent} programını bulamıyor. Sunucu ayarları → Sağlayıcılar bölümünde ACP kayıt defterinden yeniden yükleyin veya komutunu Özel ajanlar bölümünde değiştirin.",
   "error.provider.customAgentCheckTimedOut": "Ajandan 20 saniye içinde yanıt gelmedi.",
   "error.provider.customAgentCheckStopped": "Ajan yanıt vermeden durdu.",
-  "error.provider.customAgentProtocolVersion": "Ajan ACP {version} sürümünü kullanıyor. Friday 1. sürümü kullanır.",
+  "error.provider.customAgentProtocolVersion": "Ajan ACP {version} sürümünü kullanıyor. Maverick 1. sürümü kullanır.",
   "error.provider.customAgentCheckFailed": "Ajan, ACP ajanı gibi yanıt vermedi.",
   "error.provider.customAgentRemoveBusy":
     "Bu özel ajanı kaldırmak için önce etkin turun ve kuyruğun bitmesini bekleyin.",
@@ -655,7 +657,7 @@ export const messages = {
   "error.provider.customAgentMissing": "Bu özel ajan artık kayıtlı değil. Farklı bir model seçin.",
   "error.provider.customAgentSignIn": "Ajanın kendi komutuyla oturum açın, sonra tekrar deneyin.",
   "error.provider.customAgentsReadOnly":
-    "Kayıtlı özel ajanlar Friday'un daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Friday'u güncelleyin.",
+    "Kayıtlı özel ajanlar Maverick'in daha yeni bir sürümüyle yazılmış veya dosya okunamıyor. Değiştirmek için Maverick'i güncelleyin.",
   "error.provider.customAgentNoSecureStorage":
     "Bu bilgisayarda güvenli depolama yok, bu yüzden ortam değerleri kaydedilemez. Onları kaldırıp tekrar deneyin.",
   "error.provider.customAgentNotSaved": "Bu özel ajan kayıtlı değil. Listeyi yenileyin ve yeniden deneyin.",
@@ -664,19 +666,19 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} modellerini listelemedi. {reason}",
   "error.provider.customAgentTooMany": "{count} özel ajandan fazlasını kaydedemezsiniz.",
   "error.provider.customAgentEnvValueMissing": "{name} değişkenine bir değer girin.",
-  "error.provider.off": "{provider}, Friday'ta kapalı. Önce sağlayıcı ayarlarından açın.",
+  "error.provider.off": "{provider}, Maverick'te kapalı. Önce sağlayıcı ayarlarından açın.",
   "error.provider.inUse": "Bir ajan {provider} kullanıyor. Bu sağlayıcıyı kapatmadan önce ajanın modelini değiştirin.",
   "error.provider.useBusy":
     "Sağlayıcı denetiminin veya oturum açma işleminin bitmesini bekleyin, ardından tekrar deneyin.",
   "error.provider.useSettingsReadOnly":
-    "Kayıtlı sağlayıcı ayarları okunamıyor. Bunları değiştirmeden önce Friday'u güncelleyin.",
-  "error.provider.useChangeFailed": "Friday sağlayıcı ayarını değiştiremedi.",
+    "Kayıtlı sağlayıcı ayarları okunamıyor. Bunları değiştirmeden önce Maverick'i güncelleyin.",
+  "error.provider.useChangeFailed": "Maverick sağlayıcı ayarını değiştiremedi.",
   "error.provider.accountsUnsupported": "{provider} yalnızca bir hesap destekler.",
   "error.provider.accountPoolUnsupported":
     "{provider} ajanları hesaplar arasında paylaştıramaz. Her ajanın hesabını seçin.",
   "error.provider.accountNeedsConnection": "Başka bir hesap eklemeden önce {provider} sağlayıcısına bağlanın.",
   "error.provider.usageResetUnsupported": "{provider} kullanım sınırlarını sıfırlayamaz.",
-  "error.provider.signOutUnsupported": "Friday {provider} oturumunun bağlantısını kesemiyor.",
+  "error.provider.signOutUnsupported": "Maverick {provider} oturumunun bağlantısını kesemiyor.",
   "error.provider.usageResetNotConnected": "Kullanımını sıfırlamadan önce bu {provider} hesabında yeniden oturum açın.",
   "error.provider.accountLimit": "{provider} en fazla {limit} hesap destekler.",
   "error.provider.accountNotFound": "Bu {provider} hesabı bu bilgisayarda yok. Yenileyip tekrar deneyin.",
@@ -687,16 +689,16 @@ export const messages = {
   "error.provider.accountUsesKey":
     "Bu {provider} hesabı kayıtlı API anahtarını kullanır ve oturum açma içermez. Anahtarı Sunucu ayarları → Sağlayıcılar bölümünde değiştirin.",
   "error.provider.accountNeedsKey":
-    "Yeni bir {provider} hesabı için API anahtarı gerekir. Bu cihazda Friday'u güncelleyin, sonra hesabı yeniden ekleyin.",
+    "Yeni bir {provider} hesabı için API anahtarı gerekir. Bu cihazda Maverick'i güncelleyin, sonra hesabı yeniden ekleyin.",
   "error.provider.accountKeyRefused":
     "{provider} bu API anahtarını kabul etmedi. Anahtarı kontrol edin, sonra tekrar deneyin.",
   "error.provider.accountKeyUnreachable":
-    "Friday, API anahtarını kontrol etmek için {provider} hizmetine ulaşamadı. İnternet bağlantısını kontrol edin, sonra tekrar deneyin.",
+    "Maverick, API anahtarını kontrol etmek için {provider} hizmetine ulaşamadı. İnternet bağlantısını kontrol edin, sonra tekrar deneyin.",
   "error.provider.accountKeySignedOut":
     "{provider} bu hesabın API anahtarını artık kabul etmiyor. Hesaba yeni bir anahtar verin.",
   "error.provider.accountInUse": "Bu hesabı kullanan bir ajan çalışıyor. Ajan durduğunda tekrar deneyin.",
   "error.provider.accountsReadOnly":
-    "Kayıtlı sağlayıcı hesapları okunamıyor. Bunları değiştirmeden önce Friday'u güncelleyin.",
+    "Kayıtlı sağlayıcı hesapları okunamıyor. Bunları değiştirmeden önce Maverick'i güncelleyin.",
   "error.provider.accountSignedOut": "Bu {provider} hesabının oturumu kapalı. Tekrar oturum açın.",
   "error.provider.sessionSettingUnavailable": "Bu ayar mevcut sağlayıcı oturumunda kullanılamıyor.",
   "error.provider.sessionSettingInvalid": "Bu değer bu ayar için kullanılamıyor.",
@@ -705,14 +707,14 @@ export const messages = {
   "error.provider.piOutdated": "Pi {version} çok eski. Yerel RPC ve MCP desteği için Pi 1.1.0 veya sonrasını yükleyin.",
   "error.provider.nativeMissing": "{provider} CLI yüklü değil. Ayarlar'dan indirin.",
   "error.provider.nativeNotStarted":
-    "Friday yüklediğiniz {provider} uygulamasını buldu, ancak başlamadı. {provider} uygulamasını güncelleyin veya yeniden yükleyin, sonra tekrar deneyin.",
+    "Maverick yüklediğiniz {provider} uygulamasını buldu, ancak başlamadı. {provider} uygulamasını güncelleyin veya yeniden yükleyin, sonra tekrar deneyin.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} bu sunucuyu çalıştıran bilgisayarda başlamadı. Friday'u o bilgisayarda yeniden başlatın. Yine başlamazsa Yardım > Sorun bildir'i seçin.",
+    "{provider} bu sunucuyu çalıştıran bilgisayarda başlamadı. Maverick'i o bilgisayarda yeniden başlatın. Yine başlamazsa Yardım > Sorun bildir'i seçin.",
   "error.provider.nativeVersionUnreadable": "{provider} CLI sürümü okunamadı.",
   "error.provider.piSessionBusy": "Mevcut Pi turunun bitmesini bekleyin.",
   "error.provider.acpSessionBusy": "{provider} durdurulan turu hâlâ bitiriyor. Biraz sonra yeniden deneyin.",
   "error.provider.acpSettingsConflict":
-    "Friday ayarlarını uygularken {provider} bu sohbeti değiştirdi. Tekrar deneyin.",
+    "Maverick ayarlarını uygularken {provider} bu sohbeti değiştirdi. Tekrar deneyin.",
   "error.provider.acpSessionStale": "{provider} bu sohbetin en son sürümünü yükleyemedi. Mesajınızı yeniden gönderin.",
   "error.provider.acpModelNotOffered":
     "{provider} şu anda {model} modelini sunmuyor. Bu ajan için başka bir model seçip yeniden deneyin.",
@@ -747,7 +749,7 @@ export const messages = {
     "Muse bağlantısı başarısız oldu. Kayıtlı geçmişini kurtarmak için konuşmayı sürdürün.",
   "error.provider.museChatStopped": "Muse bu yanıt sırasında durdu. Mesajınızı yeniden gönderin.",
   "error.provider.museUnknownSession": "Bilinmeyen Muse oturumu.",
-  "error.provider.museInvalidToolResult": "Geçersiz Friday aracı sonucu.",
+  "error.provider.museInvalidToolResult": "Geçersiz Maverick aracı sonucu.",
   "error.provider.museMcpRequired": "Muse oturum MCP sunucularını desteklemelidir.",
   "error.provider.museSessionMismatch": "Muse farklı bir oturum döndürdü.",
   "error.provider.museCompactRejected": "Muse sıkıştırmayı kabul etmedi.",

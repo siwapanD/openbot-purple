@@ -92,7 +92,7 @@ export const messages = {
     "„{name}“ wird von der Festplatte gelöscht. Die Nachrichten, die sie zeigen, bleiben ohne die Datei im Chat.",
   "mobile.agent.files.keep": "Behalten",
   "mobile.agent.files.deleteFailed": "Datei konnte nicht gelöscht werden",
-  "mobile.agent.files.deleteFailedBody": "Friday konnte diese Datei nicht löschen.",
+  "mobile.agent.files.deleteFailedBody": "Maverick konnte diese Datei nicht löschen.",
   "mobile.agent.files.downloading": "Wird heruntergeladen…",
   "mobile.agent.files.removeNamed": "{name} entfernen",
   "mobile.agent.files.deleteNamed": "{name} löschen",
@@ -149,13 +149,14 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Pausiert",
   "mobile.agent.info.noRoutines": "Noch keine Routinen.",
   "mobile.agent.info.addRoutine": "Routine hinzufügen",
-  "mobile.agent.info.skillsUnsupported": "Dieser Host unterstützt keine Fähigkeiten. Aktualisiere Friday auf dem Host.",
+  "mobile.agent.info.skillsUnsupported":
+    "Dieser Host unterstützt keine Fähigkeiten. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.info.noSkills": "Noch keine Fähigkeiten.",
   "mobile.agent.info.skillsManaged": "Die Fähigkeiten dieses Agenten werden auf dem Host verwaltet.",
   "mobile.agent.info.skillsAddInMarketplace":
     "Verwende +, um mit diesem Agenten eine Fähigkeit zu erstellen. Füge andere Fähigkeiten im Marketplace hinzu.",
   "mobile.agent.info.filesUnsupported":
-    "Dieser Host unterstützt keine Dateiverwaltung. Aktualisiere Friday auf dem Host.",
+    "Dieser Host unterstützt keine Dateiverwaltung. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.info.memoryGone": "Diese Erinnerung ist nicht mehr verfügbar.",
   "mobile.agent.info.routineGone": "Diese Routine ist nicht mehr verfügbar.",
   "mobile.agent.skill.workspaceFolder": "Arbeitsbereichsordner",
@@ -167,7 +168,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Deinstallieren",
   "mobile.agent.skill.uninstallNamed": "{name} deinstallieren",
   "mobile.agent.skill.uninstallTitle": "{name} deinstallieren?",
-  "mobile.agent.skill.uninstallBody": "Friday entfernt diese Fähigkeit vom Agenten. Der Chatverlauf bleibt erhalten.",
+  "mobile.agent.skill.uninstallBody": "Maverick entfernt diese Fähigkeit vom Agenten. Der Chatverlauf bleibt erhalten.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Diese Fähigkeit hat lokale Änderungen im Arbeitsbereich des Agenten. Beim Deinstallieren werden diese Dateien gelöscht. Der Chatverlauf bleibt erhalten.",
   "mobile.agent.skill.uninstalling": "Wird deinstalliert…",
@@ -180,12 +181,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "{name} konnte nicht aktualisiert werden.",
   "mobile.agent.skill.replaceTitle": "Lokale Änderungen in {name} ersetzen?",
   "mobile.agent.skill.replaceBody":
-    "Diese Fähigkeit hat lokale Änderungen im Arbeitsbereich des Agenten. Friday ersetzt sie durch v{version}. Deine Änderungen gehen verloren. Der Chatverlauf bleibt erhalten.",
+    "Diese Fähigkeit hat lokale Änderungen im Arbeitsbereich des Agenten. Maverick ersetzt sie durch v{version}. Deine Änderungen gehen verloren. Der Chatverlauf bleibt erhalten.",
   "mobile.agent.skill.replace": "Ersetzen",
   "mobile.agent.skill.enableFailed": "{name} konnte nicht aktiviert werden.",
   "mobile.agent.skill.disableFailed": "{name} konnte nicht deaktiviert werden.",
   "mobile.agent.skill.manageUnsupported":
-    "Dieser Host kann keine Fähigkeiten ändern. Aktualisiere Friday auf dem Host.",
+    "Dieser Host kann keine Fähigkeiten ändern. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.discard.title": "Änderungen verwerfen?",
   "mobile.agent.discard.body": "Deine Änderungen wurden nicht gespeichert.",
   "mobile.agent.discard.keepEditing": "Weiter bearbeiten",
@@ -227,7 +228,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "Filter hinzufügen",
   "mobile.agent.record.removeEventFilter": "Filter entfernen",
   "mobile.agent.record.eventsUnsupported":
-    "Dieser Host unterstützt keine Ereignisroutinen. Aktualisiere Friday auf dem Host.",
+    "Dieser Host unterstützt keine Ereignisroutinen. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.webhook.url": "Endpunkt",
   "mobile.agent.webhook.urlNew": "Speichere die Routine, um ihren Endpunkt und ihr Signaturgeheimnis zu erhalten.",
   "mobile.agent.webhook.urlPending":
@@ -240,7 +241,7 @@ export const messages = {
   "mobile.agent.webhook.secretUrl": "URL mit Geheimnis",
   "mobile.agent.webhook.copySecretUrl": "URL mit Geheimnis kopieren",
   "mobile.agent.webhook.secretUrlHint":
-    "Gib diese URL einem Absender, der die Friday-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
+    "Gib diese URL einem Absender, der die Maverick-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
   "mobile.agent.webhook.copyFailed": "Kopieren fehlgeschlagen. Versuche es erneut.",
   "mobile.agent.webhook.rotate": "Signaturgeheimnis neu erstellen",
   "mobile.agent.webhook.events": "Ereignisse",
@@ -313,12 +314,12 @@ export const messages = {
   "mobile.agent.record.missedPolicy.runOnce": "Einmal ausführen, wenn der Server wieder läuft",
   "mobile.agent.record.checkScript": "Prüfskript",
   "mobile.agent.record.checkScript.help":
-    "Vor jedem geplanten Lauf führt Friday dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
+    "Vor jedem geplanten Lauf führt Maverick dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
   "mobile.agent.record.checkScript.remove": "Skript entfernen",
   "mobile.agent.record.checkScript.removeFailed": "Das Prüfskript wurde nicht entfernt. Versuche es erneut.",
   "mobile.agent.record.endTime": "Endzeit",
   "mobile.agent.record.endTime.help":
-    "Zu dieser Zeit beendet Friday die Routine und schreibt ein Update in den Chat. Der Agent kann sie früher beenden, wenn die Aufgabe erledigt ist.",
+    "Zu dieser Zeit beendet Maverick die Routine und schreibt ein Update in den Chat. Der Agent kann sie früher beenden, wenn die Aufgabe erledigt ist.",
   "mobile.agent.record.endTime.set": "Endzeit festlegen",
   "mobile.agent.record.endTime.remove": "Endzeit entfernen",
   "mobile.agent.record.endTime.passed": "Die Endzeit muss in der Zukunft liegen.",
@@ -337,7 +338,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "Die Routine ist gespeichert, aber ihr Messaging-Ort nicht. Öffne die Routine und wähle den Ort erneut.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Dieser Host kann Antworten von Routinen nicht an einen Messaging-Ort senden. Aktualisiere Friday auf dem Host.",
+    "Dieser Host kann Antworten von Routinen nicht an einen Messaging-Ort senden. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.record.enabled": "Aktiviert",
   "mobile.agent.record.routine": "Routine",
   "mobile.agent.record.testStarting": "Wird gestartet…",
@@ -353,7 +354,7 @@ export const messages = {
   "mobile.agent.permissions.title": "Berechtigungen",
   "mobile.agent.advanced.title": "Erweitert",
   "mobile.agent.runtime.unavailable": "Nicht verfügbar",
-  "mobile.agent.runtime.updateToUse": "Aktualisieren Sie Friday, um {name} zu verwenden",
+  "mobile.agent.runtime.updateToUse": "Aktualisieren Sie Maverick, um {name} zu verwenden",
   "mobile.agent.runtime.hostDefault": "Host-Standard",
   "mobile.agent.runtime.provider": "Anbieter",
   "mobile.agent.runtime.customProvider": "Benutzerdefiniert",
@@ -398,7 +399,7 @@ export const messages = {
   "mobile.agent.access.workspaceNote":
     "Der Agent arbeitet in seinem Arbeitsbereich und im gemeinsamen Ordner auf dem Host.",
   "mobile.agent.access.askNote":
-    "Der Agent fragt dich, bevor er ein Friday-Tool nutzt oder eine Website veröffentlicht, und wenn sein Anbieter eine Freigabe anfordert.",
+    "Der Agent fragt dich, bevor er ein Maverick-Tool nutzt oder eine Website veröffentlicht, und wenn sein Anbieter eine Freigabe anfordert.",
   "mobile.agent.access.fullNote": "Der Agent handelt ohne Rückfrage, außer bei Fragen, die er dir stellt.",
   "mobile.agent.access.fullTitle": "Diesem Agenten vollen Zugriff geben?",
   "mobile.agent.access.askTitle": "Diesen Agenten außerhalb seines Arbeitsbereichs arbeiten lassen?",
@@ -465,7 +466,7 @@ export const messages = {
     "Jedes Profil hat eigene Anmeldungen und Cookies. Eine Änderung schließt die offenen Tabs des Agenten.",
   "mobile.agent.browserProfile.movedNote":
     "Anmeldungen bei Websites bleiben im alten Profil. Der Agent muss sich bei diesen Websites erneut anmelden.",
-  "mobile.agent.browserProfile.saveFailed": "Friday konnte das Browser-Profil des Agenten nicht ändern.",
+  "mobile.agent.browserProfile.saveFailed": "Maverick konnte das Browser-Profil des Agenten nicht ändern.",
   "mobile.agent.emailSend.label": "E-Mails ohne Nachfrage senden",
   "mobile.agent.emailSend.footer":
     "Der Agent sendet E-Mails von Ihren Konten ohne Bestätigungskarte. Jede gesendete E-Mail sehen Sie im Chat.",
@@ -473,7 +474,7 @@ export const messages = {
   "mobile.agent.planCard.footer":
     "Vor einer langen Aufgabe zeigt der Agent seinen Plan. Er beginnt nach 10 s oder wenn du auf Start drückst.",
   "mobile.agent.memorySource.title": "Gedächtnis",
-  "mobile.agent.memorySource.openbot": "Friday",
+  "mobile.agent.memorySource.openbot": "Maverick",
   "mobile.agent.memorySource.off": "Aus",
   "mobile.agent.memorySource.account": "{name}-Konto",
   "mobile.agent.memorySource.server": "{name}-Server",
@@ -487,10 +488,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Stattdessen Cloud nutzen",
   "mobile.agent.memorySource.signInTitle": "Bei {name} für {agent} anmelden",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} speichert und findet seine Erinnerungen in deinem {name}-Konto. Jeder Agent nutzt seine eigene Anmeldung. Von Friday gespeicherte Erinnerungen bleiben.",
+    "{agent} speichert und findet seine Erinnerungen in deinem {name}-Konto. Jeder Agent nutzt seine eigene Anmeldung. Von Maverick gespeicherte Erinnerungen bleiben.",
   "mobile.agent.memorySource.connectTitle": "{name} für {agent} verbinden",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} speichert und findet seine Erinnerungen in {name}. Wähle die Cloud oder deinen lokalen Server. Von Friday gespeicherte Erinnerungen bleiben.",
+    "{agent} speichert und findet seine Erinnerungen in {name}. Wähle die Cloud oder deinen lokalen Server. Von Maverick gespeicherte Erinnerungen bleiben.",
   "mobile.agent.memorySource.serverAddress": "Serveradresse",
   "mobile.agent.memorySource.apiKey": "API-Schlüssel (optional)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Leer lassen, falls nicht nötig",
@@ -500,7 +501,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Standard für diesen Agenten",
   "mobile.agent.memorySource.urlInvalid": "Gib eine http://- oder https://-Serveradresse ein.",
   "mobile.agent.memorySource.bankInvalid": "Gib einen kürzeren Namen für die Speicherbank ein.",
-  "mobile.agent.builtinMemory.label": "Friday-Erinnerungen",
+  "mobile.agent.builtinMemory.label": "Maverick-Erinnerungen",
   "mobile.agent.builtinMemory.footer":
     "Der Agent speichert und liest eigene Erinnerungen. Schalte dies aus, um nur eine Gedächtnis-App wie Mem0 zu nutzen. Gespeicherte Erinnerungen bleiben.",
   "mobile.agent.workspace.title": "Arbeitsbereichsordner",
@@ -518,13 +519,13 @@ export const messages = {
     "Alle, die mit {name} ein Sprachgespräch führen, hören diese Stimme. Bei „Standard“ hört jede Person die GPT Live Voice aus ihren eigenen Einstellungen. Nur wer {name} verwalten darf, kann sie ändern.",
   "mobile.agent.voice.loadFailed": "Die Stimme konnte nicht geladen werden.",
   "mobile.agent.voice.saveFailed": "Die Stimme konnte nicht geändert werden. Versuche es erneut.",
-  "mobile.agent.voice.unsupported": "Dieser Host unterstützt keine Agentenstimmen. Aktualisiere Friday auf dem Host.",
+  "mobile.agent.voice.unsupported": "Dieser Host unterstützt keine Agentenstimmen. Aktualisiere Maverick auf dem Host.",
   "mobile.agent.notificationLevel.title": "Benachrichtige mich über",
   "mobile.agent.notificationLevel.server": "Servereinstellung",
   "mobile.agent.notificationLevel.serverValue": "Servereinstellung ({level})",
   "mobile.agent.notificationLevel.footer": "„Benachrichtige mich über“ gilt nur für dich, auf allen deinen Geräten.",
   "mobile.agent.notificationLevel.unsupported":
-    "Dieser Server kann keine eigene Benachrichtigungsstufe für einen Agent speichern. Aktualisiere Friday auf dem Computer, auf dem er läuft.",
+    "Dieser Server kann keine eigene Benachrichtigungsstufe für einen Agent speichern. Aktualisiere Maverick auf dem Computer, auf dem er läuft.",
   "mobile.agent.newChat.title": "Neuer Chat",
   "mobile.agent.newChat.starting": "Neuer Chat wird gestartet…",
   "mobile.agent.newChat.footer":
@@ -546,7 +547,7 @@ export const messages = {
     "Noch keine Tabellen. Ein Agent erstellt eine, wenn eine Aufgabe Daten über mehrere Durchläufe benötigt. Jeder Agent kann sie nutzen.",
   "mobile.agent.tables.note":
     "Alle Agenten auf diesem Host teilen diese Tabellen. Eine gelöschte Tabelle ist für jeden Agenten weg.",
-  "mobile.agent.tables.madeOutside": "Außerhalb von Friday erstellt · jeder Agent kann sie löschen",
+  "mobile.agent.tables.madeOutside": "Außerhalb von Maverick erstellt · jeder Agent kann sie löschen",
   "mobile.agent.tables.keptBy": "Verwaltet von {name}",
   "mobile.agent.tables.keptByDeleted": "Verwaltet von einem Agenten, der nicht mehr existiert",
   "mobile.agent.tables.notCounted": "Nicht gezählt",
@@ -557,7 +558,7 @@ export const messages = {
     "Die Tabelle wird für jeden Agenten gelöscht. Die Datensätze können nicht wiederhergestellt werden.",
   "mobile.agent.tables.keep": "Behalten",
   "mobile.agent.tables.deleteFailed": "Tabelle konnte nicht gelöscht werden",
-  "mobile.agent.tables.deleteFailedBody": "Friday konnte diese Tabelle nicht löschen.",
+  "mobile.agent.tables.deleteFailedBody": "Maverick konnte diese Tabelle nicht löschen.",
   "mobile.agent.tables.unsupported": "Dieser Host kann seine Tabellen nicht auf einem Remote-Gerät anzeigen.",
   "mobile.agent.publish.title": "Veröffentlichen",
   "mobile.agent.publish.loading": "Wird geladen…",
@@ -678,7 +679,7 @@ export const messages = {
   "mobile.agent.attention.open": "Unterhaltung öffnen",
   "mobile.agent.attention.showInThreads": "In Threads zeigen",
   "mobile.agent.attention.pictures": "Bilder: {total}",
-  "mobile.agent.add.failed": "Friday konnte diesen Agenten nicht erstellen.",
+  "mobile.agent.add.failed": "Maverick konnte diesen Agenten nicht erstellen.",
   "mobile.agent.add.create": "Agent erstellen",
   "mobile.agent.add.creating": "Wird erstellt…",
   "mobile.agent.form.name": "Name",
@@ -693,7 +694,7 @@ export const messages = {
   "mobile.agent.add.openProviders": "Anbieter öffnen",
   "mobile.agent.edit.loading": "Agent wird geladen…",
   "mobile.agent.edit.gone": "Dieser Agent ist auf diesem Host nicht mehr verfügbar.",
-  "mobile.agent.edit.failed": "Friday konnte diesen Agenten nicht aktualisieren.",
+  "mobile.agent.edit.failed": "Maverick konnte diesen Agenten nicht aktualisieren.",
   "mobile.agent.edit.appearance": "Aussehen bearbeiten",
   "mobile.agent.edit.title": "Titel",
   "mobile.agent.edit.titlePlaceholder": "Beschreibe, was dein Agent tut",
@@ -730,7 +731,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Prüfe, ob die Desktop-App läuft, und versuche es erneut.",
   "mobile.agent.home.noServers": "Keine Server verfügbar",
   "mobile.agent.home.noServersBody":
-    "Öffne Friday auf deinem Computer mit diesem Konto und aktiviere „Server veröffentlichen“ unter Servereinstellungen → Mitglieder. Oder tritt einem Remote-Server bei.",
+    "Öffne Maverick auf deinem Computer mit diesem Konto und aktiviere „Server veröffentlichen“ unter Servereinstellungen → Mitglieder. Oder tritt einem Remote-Server bei.",
   "mobile.agent.home.chooseServer": "Wähle einen Server",
   "mobile.agent.home.openServers": "Server öffnen",
   "mobile.agent.home.noChatOpen": "Kein Chat geöffnet",
@@ -739,7 +740,7 @@ export const messages = {
   "mobile.agent.home.waiting": "Warten auf Verbindung",
   "mobile.agent.home.waitingBody": "Die Agentenliste wird geladen, sobald dieser Server verbunden ist.",
   "mobile.agent.home.waitingOwnerBody":
-    "Prüfe, ob der Computer von {name} eingeschaltet und Friday darauf geöffnet ist. Läuft dieser Server in der Friday-Desktop-App, prüfe auch, ob „Server veröffentlichen“ unter Servereinstellungen → Mitglieder aktiviert ist.",
+    "Prüfe, ob der Computer von {name} eingeschaltet und Maverick darauf geöffnet ist. Läuft dieser Server in der Maverick-Desktop-App, prüfe auch, ob „Server veröffentlichen“ unter Servereinstellungen → Mitglieder aktiviert ist.",
   "mobile.agent.home.noAgents": "Keine Agenten auf diesem Server",
   "mobile.agent.home.noAgentsBody": "Füge einen Agenten hinzu, um von deinem Telefon aus zu arbeiten.",
   "mobile.agent.home.chatOptions": "Chatoptionen",
@@ -786,7 +787,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} liegt im gemeinsamen Ordner, daher kann {agent} ihn bereits ändern",
   "mobile.agent.folders.inFolder": "{folder} liegt im bereits hinzugefügten Ordner {parent}",
   "mobile.agent.folders.protected":
-    "Du kannst {folder} nicht hinzufügen: Der Ordner enthält Friday-Daten oder Dateien anderer Agenten",
+    "Du kannst {folder} nicht hinzufügen: Der Ordner enthält Maverick-Daten oder Dateien anderer Agenten",
   "mobile.agent.folders.wholeDrive": "{folder} ist ein ganzes Laufwerk. Füge einen Ordner darin hinzu",
   "mobile.agent.folders.missing": "{folder} ist kein Ordner auf dem Host-Computer",
   "mobile.agent.folders.limit": {
@@ -847,7 +848,7 @@ export const messages = {
     "Die Nachrichten dieses Chats werden gelöscht, und der Agent vergisst sie. Seine Einrichtung bleibt.",
   "mobile.agent.deleteHistory.confirmTitle": "Chatverlauf mit {name} löschen?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Alle Nachrichten und Dateien dieses Chats werden aus Friday gelöscht, und der Agent vergisst sie. Das lässt sich nicht rückgängig machen. Nebenthreads, Anweisungen, Modell, Tools, Erinnerungen, Arbeitsbereich und Browser ändern sich nicht.",
+    "Alle Nachrichten und Dateien dieses Chats werden aus Maverick gelöscht, und der Agent vergisst sie. Das lässt sich nicht rückgängig machen. Nebenthreads, Anweisungen, Modell, Tools, Erinnerungen, Arbeitsbereich und Browser ändern sich nicht.",
   "mobile.agent.deleteHistory.confirm": "Verlauf löschen",
   "mobile.agent.deleteHistory.failed": "Der Verlauf konnte nicht gelöscht werden",
   "mobile.agent.deleteHistory.failedBody": "Der Host konnte den Verlauf nicht löschen.",

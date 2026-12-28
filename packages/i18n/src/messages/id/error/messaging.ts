@@ -5,21 +5,21 @@ export const messages = {
   "error.messaging.notConnected": "Ruang kerja Slack ini belum terhubung.",
   "error.messaging.unsupported": "Komputer ini tidak dapat terhubung ke Slack.",
   "error.messaging.relayUnavailable":
-    "Friday tidak dapat menerima peristiwa Slack di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
+    "Maverick tidak dapat menerima peristiwa Slack di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
   "error.messaging.discordNotConnected": "Server Discord ini belum terhubung.",
   "error.messaging.discordUnsupported": "Komputer ini tidak dapat terhubung ke Discord.",
   "error.messaging.discordRelayUnavailable":
-    "Friday tidak dapat menerima peristiwa Discord di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
-  "error.messaging.discordRolesUnsupported": "Friday belum dapat menampilkan daftar peran Discord. Coba lagi nanti.",
+    "Maverick tidak dapat menerima peristiwa Discord di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
+  "error.messaging.discordRolesUnsupported": "Maverick belum dapat menampilkan daftar peran Discord. Coba lagi nanti.",
   "error.messaging.telegramNotConnected": "Obrolan Telegram ini belum terhubung.",
   "error.messaging.telegramUnsupported": "Komputer ini tidak dapat terhubung ke Telegram.",
   "error.messaging.telegramRelayUnavailable":
-    "Friday tidak dapat menghubungi Telegram di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
+    "Maverick tidak dapat menghubungi Telegram di komputer ini. Masuk, beri nama komputer ini, lalu coba lagi.",
   "error.messaging.telegramRelayUnreachable":
-    "Friday tidak dapat terhubung ke layanannya dari komputer ini. Periksa koneksi internet, VPN, proksi, atau firewall, lalu coba lagi.",
+    "Maverick tidak dapat terhubung ke layanannya dari komputer ini. Periksa koneksi internet, VPN, proksi, atau firewall, lalu coba lagi.",
   "error.messaging.telegramRelayCertificate":
-    "Friday tidak dapat membuat koneksi aman ke layanannya dari komputer ini. Penyebabnya mungkin perangkat lunak keamanan yang memindai lalu lintas HTTPS atau tanggal dan waktu yang salah di komputer ini. Periksa keduanya, lalu coba lagi.",
-  "error.messaging.telegramServiceUnavailable": "Friday belum dapat menghubungkan Telegram. Coba lagi nanti.",
+    "Maverick tidak dapat membuat koneksi aman ke layanannya dari komputer ini. Penyebabnya mungkin perangkat lunak keamanan yang memindai lalu lintas HTTPS atau tanggal dan waktu yang salah di komputer ini. Periksa keduanya, lalu coba lagi.",
+  "error.messaging.telegramServiceUnavailable": "Maverick belum dapat menghubungkan Telegram. Coba lagi nanti.",
   "error.messaging.whatsappNotConnected": "Nomor WhatsApp ini belum terhubung.",
   "error.messaging.whatsappUnsupported": "Komputer ini tidak dapat terhubung ke WhatsApp.",
   "error.messaging.whatsappTooManySenders": "Satu nomor WhatsApp dapat mengizinkan hingga 200 kontak dan grup.",
@@ -33,7 +33,7 @@ export const messages = {
   "error.messaging.whatsappAgentTokenRefused":
     "WhatsApp tidak menerima kunci API ini. Salin ulang kunci dari WhatsApp → Pengaturan → Agen atau buat kunci baru.",
   "error.messaging.whatsappAgentUnreachable":
-    "Friday belum dapat menghubungi WhatsApp. Periksa koneksi internet dan coba lagi.",
+    "Maverick belum dapat menghubungi WhatsApp. Periksa koneksi internet dan coba lagi.",
   "error.messaging.whatsappAgentLimit":
     "WhatsApp mengizinkan hingga 5 agen. Putuskan koneksi salah satu agen di sini, lalu hubungkan kunci baru.",
   "error.messaging.memoryLimit":

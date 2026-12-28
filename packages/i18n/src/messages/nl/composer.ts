@@ -80,12 +80,12 @@ export const messages = {
   "composer.voice.transcribing": "Gesproken prompt uitschrijven",
   "composer.voice.start": "Prompt inspreken",
   "composer.voice.blocked":
-    "Toegang tot de microfoon is geblokkeerd. Geef Friday toegang tot de microfoon in de systeeminstellingen.",
+    "Toegang tot de microfoon is geblokkeerd. Geef Maverick toegang tot de microfoon in de systeeminstellingen.",
   "composer.voice.noMicrophone": "Er is geen microfoon beschikbaar.",
-  "composer.voice.startFailed": "Friday kan de spraakopname niet starten.",
+  "composer.voice.startFailed": "Maverick kan de spraakopname niet starten.",
   "composer.voice.microphoneUnavailable":
-    "Friday kan de microfoon niet openen. Sluit andere apps die hem gebruiken, controleer of hij is aangesloten en is toegestaan in de systeeminstellingen, en probeer het opnieuw.",
-  "composer.voice.transcribeFailed": "Friday kan deze opname niet uitschrijven.",
+    "Maverick kan de microfoon niet openen. Sluit andere apps die hem gebruiken, controleer of hij is aangesloten en is toegestaan in de systeeminstellingen, en probeer het opnieuw.",
+  "composer.voice.transcribeFailed": "Maverick kan deze opname niet uitschrijven.",
   "composer.reply.toYou": "Antwoord op je bericht",
   "composer.reply.toAgent": "Antwoord aan agent",
   "composer.reply.attachment": "Bijlage",

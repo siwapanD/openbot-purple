@@ -58,10 +58,10 @@ export const messages = {
   "browser.pip.reattach": "Riporta il browser nella barra laterale destra",
   "browser.pip.reattachTitle": "Riporta il browser",
   "browser.pip.close": "Chiudi la finestra popup del browser",
-  "browser.pip.reattachFailed": "Friday non è riuscito a riagganciare il browser.",
-  "browser.pip.closeFailed": "Friday non è riuscito a chiudere il popup del browser.",
+  "browser.pip.reattachFailed": "Maverick non è riuscito a riagganciare il browser.",
+  "browser.pip.closeFailed": "Maverick non è riuscito a chiudere il popup del browser.",
   "browser.window.open": "Apri il browser in una nuova finestra",
-  "browser.window.openFailed": "Friday non è riuscito ad aprire la finestra del browser.",
+  "browser.window.openFailed": "Maverick non è riuscito ad aprire la finestra del browser.",
   "browser.popupBlocked.title": "Popup bloccato dal browser",
   "browser.popupBlocked.dismiss": "Nascondi l’avviso sul popup",
   "browser.liveView.label": "Vista in diretta della pagina sul server",
@@ -105,17 +105,17 @@ export const messages = {
   "browser.secret.failed": "La richiesta non è andata a buon fine. Verifica la connessione e riprova.",
   "browser.secret.ended": "Questa richiesta di accesso è terminata. Chiedi all’agente di riprovare.",
   "browser.secret.vaultSkip.agentScript":
-    "Friday non ha usato le tue credenziali salvate perché un agente ha eseguito uno script su questo sito. Per usarle, chiudi le altre schede di questo sito, poi chiedi all’agente di ricaricare la pagina e riprovare.",
+    "Maverick non ha usato le tue credenziali salvate perché un agente ha eseguito uno script su questo sito. Per usarle, chiudi le altre schede di questo sito, poi chiedi all’agente di ricaricare la pagina e riprovare.",
   "browser.secret.vaultSkip.fieldKind":
-    "Friday non ha usato le tue credenziali salvate perché l’agente ha scelto il campo sbagliato nella pagina.",
+    "Maverick non ha usato le tue credenziali salvate perché l’agente ha scelto il campo sbagliato nella pagina.",
   "browser.secret.vaultSkip.loginChoice":
-    "Friday non ha usato credenziali salvate perché l’agente non ha scelto nessuna delle credenziali salvate per questo sito. Di’ all’agente quale account usare.",
+    "Maverick non ha usato credenziali salvate perché l’agente non ha scelto nessuna delle credenziali salvate per questo sito. Di’ all’agente quale account usare.",
   "browser.secret.vaultSkip.noPassword":
-    "Friday non ha usato le tue credenziali salvate perché non contengono una password per questo sito.",
+    "Maverick non ha usato le tue credenziali salvate perché non contengono una password per questo sito.",
   "browser.secret.vaultSkip.noAuthenticatorKey":
-    "Friday non ha usato le tue credenziali salvate perché non contengono una chiave dell’autenticatore.",
+    "Maverick non ha usato le tue credenziali salvate perché non contengono una chiave dell’autenticatore.",
   "browser.secret.vaultSkip.vaultUnreadable":
-    "Friday non ha usato credenziali salvate perché non è riuscito a leggere il tuo gestore di password.",
+    "Maverick non ha usato credenziali salvate perché non è riuscito a leggere il tuo gestore di password.",
   "browser.error.openAddress": "Impossibile aprire l’indirizzo in questa scheda.",
   "browser.error.channelNoBrowserMember": "Nessun membro può aprire una nuova scheda in questo canale.",
   "browser.error.closeTab": "La scheda del browser non è stata chiusa.",
@@ -182,7 +182,7 @@ export const messages = {
   "browser.signIn.local": "Accedi su questo computer",
   "browser.signIn.title": "Accedi a {site}",
   "browser.signIn.description":
-    "Alcuni siti rifiutano un accesso da un server. Accedi su questo computer e Friday invia l’accesso a {site} a {server}. Tutti gli agenti e i membri di {server} potranno usarlo nel browser.",
+    "Alcuni siti rifiutano un accesso da un server. Accedi su questo computer e Maverick invia l’accesso a {site} a {server}. Tutti gli agenti e i membri di {server} potranno usarlo nel browser.",
   "browser.signIn.windowOpen":
     "Accedi nella finestra che si è aperta e completa tutti i passaggi, come un codice di verifica. Poi seleziona Fine.",
   "browser.signIn.windowClosed":
@@ -190,8 +190,9 @@ export const messages = {
   "browser.signIn.reopen": "Apri la finestra di accesso",
   "browser.signIn.sending": "Invio a {server}…",
   "browser.signIn.sent": "Accesso a {site} inviato a {server}",
-  "browser.signIn.notFound": "Friday non ha trovato un accesso per {site}. Accedi nella finestra, poi seleziona Fine.",
-  "browser.signIn.failed": "Friday non è riuscito a inviare l’accesso.",
+  "browser.signIn.notFound":
+    "Maverick non ha trovato un accesso per {site}. Accedi nella finestra, poi seleziona Fine.",
+  "browser.signIn.failed": "Maverick non è riuscito a inviare l’accesso.",
   "browser.httpSignIn.title": "Accedi a {site}",
   "browser.httpSignIn.description": "Questo sito chiede un proprio nome utente e una propria password.",
   "browser.httpSignIn.refused": "Il sito non ha accettato questo nome utente o questa password.",
@@ -200,7 +201,7 @@ export const messages = {
   "browser.httpSignIn.submit": "Accedi",
   "browser.profiles.title": "Profili del browser",
   "browser.profiles.subtitle":
-    "Ogni profilo mantiene accessi, cookie e dati dei siti propri sul computer su cui gira Friday.",
+    "Ogni profilo mantiene accessi, cookie e dati dei siti propri sul computer su cui gira Maverick.",
   "browser.profiles.label": "Profili del browser",
   "browser.profiles.newName": "Nome del profilo",
   "browser.profiles.create": "Aggiungi",
@@ -219,8 +220,8 @@ export const messages = {
   "browser.profiles.deleteDescription":
     "Questa azione elimina gli accessi, i cookie e i dati dei siti del profilo. Le sue schede aperte si chiudono.",
   "browser.profiles.deleteAgents": "Questi agenti passano al profilo condiviso: {agents}.",
-  "browser.profiles.failed": "Friday non è riuscito a modificare i profili del browser.",
-  "browser.profiles.loadFailed": "Friday non è riuscito a caricare i profili del browser.",
+  "browser.profiles.failed": "Maverick non è riuscito a modificare i profili del browser.",
+  "browser.profiles.loadFailed": "Maverick non è riuscito a caricare i profili del browser.",
   "browser.profiles.tabLabel": "Profilo: {name}",
   "browser.profiles.tabLabelProxy": "Profilo: {name} · Proxy: {proxy}",
   "browser.profiles.agentTabLabel": "Profilo proprio dell’agente",
@@ -235,7 +236,7 @@ export const messages = {
   "browser.proxies.addTitle": "Aggiungi proxy",
   "browser.proxies.editTitle": "Modifica {name}",
   "browser.proxies.dialogDescription":
-    "Usa socks5, http o https. Nome utente e password sono facoltativi per ogni tipo. La password resta cifrata sul computer su cui gira Friday.",
+    "Usa socks5, http o https. Nome utente e password sono facoltativi per ogni tipo. La password resta cifrata sul computer su cui gira Maverick.",
   "browser.proxies.address": "Indirizzo",
   "browser.proxies.addressPlaceholder": "socks5://user:password@host:1080",
   "browser.proxies.deleteUsed": {
@@ -245,7 +246,7 @@ export const messages = {
   "browser.proxies.deleteUnused": "Nessun profilo usa questo proxy.",
   "browser.proxies.failing": "{name} non risponde",
   "browser.proxies.signInRefused": "{name} ha rifiutato l’accesso",
-  "browser.proxies.unsupported": "Questo server non può usare proxy. Aggiorna Friday su quel server.",
+  "browser.proxies.unsupported": "Questo server non può usare proxy. Aggiorna Maverick su quel server.",
   "browser.proxies.yourComputer": "Il tuo computer",
   "browser.proxies.memberComputer": "Computer di {name}",
   "browser.proxies.unknownComputer": "Computer di un membro",
@@ -256,7 +257,7 @@ export const messages = {
   "browser.proxies.offlineBadge": "{name} è offline",
   "browser.proxies.shareTitle": "Condividere la connessione di questo computer?",
   "browser.proxies.shareDescription":
-    "I profili che usano il tuo computer aprono i siti pubblici tramite la connessione internet di questo computer. Funziona solo mentre Friday è aperto qui. Il server non può aprire indirizzi della tua rete locale.",
+    "I profili che usano il tuo computer aprono i siti pubblici tramite la connessione internet di questo computer. Funziona solo mentre Maverick è aperto qui. Il server non può aprire indirizzi della tua rete locale.",
   "browser.proxies.share": "Condividi",
   "browser.proxies.stopSharing": "Interrompi condivisione",
   "browser.proxies.closesTabs": {

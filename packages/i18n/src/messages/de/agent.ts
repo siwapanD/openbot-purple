@@ -70,12 +70,12 @@ export const messages = {
   "agent.screenAsk.cover": "Details schwärzen",
   "agent.screenAsk.shortcut": "Klicke auf die Tasten, um einen Kurzbefehl für alle Apps festzulegen.",
   "agent.screenAsk.taken": "{shortcut} ist nicht verfügbar. Wähle einen anderen Kurzbefehl.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} öffnet Friday nicht",
+  "agent.screenAsk.takenNotice.title": "{shortcut} öffnet Maverick nicht",
   "agent.screenAsk.takenNotice.description":
     "Eine andere App verwendet {shortcut}. Wähle einen anderen Kurzbefehl, um zum Bildschirm zu fragen.",
   "agent.screenAsk.takenNotice.action": "Kurzbefehl wählen",
   "agent.screenAsk.permission":
-    "Erlaube Friday in den Systemeinstellungen die Bildschirmaufnahme. Beende Friday und öffne es erneut.",
+    "Erlaube Maverick in den Systemeinstellungen die Bildschirmaufnahme. Beende Maverick und öffne es erneut.",
   "agent.dock.label": "Agenten-Dock",
   "agent.dock.chatWith": "Mit {name} chatten",
   "agent.dock.add": "Zum Dock hinzufügen",

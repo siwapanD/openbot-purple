@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "Friday",
+  "mobile.liveActivity.appName": "Maverick",
   "mobile.liveActivity.badge.working": "Sedang bekerja",
   "mobile.liveActivity.badge.message": "Pesan",
   "mobile.liveActivity.badge.question": "Pertanyaan",
@@ -22,7 +22,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "Setujui",
   "mobile.liveActivity.button.openDetails": "Buka detail",
   "mobile.liveActivity.stale.label": "Sudah tidak terkini",
-  "mobile.liveActivity.stale.detail": "Buka Friday untuk melihat status terkini.",
+  "mobile.liveActivity.stale.detail": "Buka Maverick untuk melihat status terkini.",
   "mobile.liveActivity.confirm.title": "Setujui perintah ini?",
   "mobile.liveActivity.confirm.cancel": "Batal",
   "mobile.liveActivity.confirm.approve": "Setujui",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "Buka permintaan di desktop.",
   "mobile.liveActivity.island.taskWorking": "Mengerjakan permintaan Anda",
   "mobile.liveActivity.island.questionHeader": "Pertanyaan dari agen Anda",
-  "mobile.liveActivity.island.questionText": "Buka Friday untuk menjawab pertanyaan ini.",
+  "mobile.liveActivity.island.questionText": "Buka Maverick untuk menjawab pertanyaan ini.",
   "mobile.liveActivity.island.optionFallback": "Opsi {number}",
   "mobile.liveActivity.island.takeoverTitle": "Langkah di browser memerlukan perhatian Anda",
   "mobile.liveActivity.island.takeoverDetail": "Selesaikan proses masuk, verifikasi, atau persetujuan di browser.",

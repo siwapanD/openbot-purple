@@ -23,7 +23,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "De betaling voor de toegevoegde gebruikers is mislukt. Werk de betaalmethode bij en probeer het opnieuw.",
   "error.billing.licenseUnavailable": "Licenties zijn nu niet beschikbaar.",
-  "error.billing.googleAppsHostRequired": "Alleen een Friday-server kan Google-app-aanroepen kopen.",
+  "error.billing.googleAppsHostRequired": "Alleen een Maverick-server kan Google-app-aanroepen kopen.",
   "error.billing.googleAppsRequestInvalid": "Het verzoek voor Google-app-aanroepen is ongeldig.",
   "error.billing.googleAppsMonthInvalid":
     "Je kunt Google-app-aanroepen alleen voor deze maand of de vorige maand kopen.",
@@ -35,7 +35,7 @@ export const messages = {
     "Het model gaf een bestand terug dat geen afbeelding of video is. Probeer een ander model.",
   "error.billing.noLicense": "Dit account heeft geen licentie.",
   "error.billing.countryRequired":
-    "Geef je factuurland op voordat je betaalt. Werk Friday bij om dit te doen en probeer het opnieuw.",
+    "Geef je factuurland op voordat je betaalt. Werk Maverick bij om dit te doen en probeer het opnieuw.",
   "error.billing.detailsInvalid":
     "Controleer het land en het btw-nummer. Het btw-nummer moet bij het gekozen land horen.",
   "error.billing.vatIdInvalid":

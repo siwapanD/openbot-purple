@@ -30,7 +30,7 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsSignIn":
     "Non exécutée : la dernière exécution attend une connexion au fournisseur",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Non exécutée : la dernière exécution attend de la capacité libre sur l’ordinateur qui exécute Friday",
+    "Non exécutée : la dernière exécution attend de la capacité libre sur l’ordinateur qui exécute Maverick",
   "status.agent.routineSkippedRunWaitsProvider":
     "Non exécutée : la dernière exécution attend le démarrage du fournisseur",
   "status.agent.routineSkippedUsageLimit": "Non exécutée : limite d’utilisation atteinte",
@@ -61,7 +61,7 @@ export const messages = {
   "status.agent.creditsHoldBalance": "Cela utilise {credits} crédits, et le solde est de {balance} crédits.",
   "status.agent.creditsHoldAgentsOff": "Les agents de ce serveur ne peuvent pas utiliser de crédits.",
   "status.agent.screenCapturePermissionNext":
-    "macOS peut ensuite vous demander d’autoriser l’enregistrement de l’écran pour Friday.",
+    "macOS peut ensuite vous demander d’autoriser l’enregistrement de l’écran pour Maverick.",
   "status.agent.screenCaptureDisplay": "Capturer l’écran {name} et envoyer l’image au modèle de l’agent.",
   "status.agent.screenCaptureWindow": "Capturer la fenêtre {name} et envoyer l’image au modèle de l’agent.",
   "status.agent.screenCaptureRegion":
@@ -75,19 +75,19 @@ export const messages = {
   "status.agent.sendIdea": "Ceci devient une issue GitHub publique. Votre nom n'est pas affiché.",
   "status.agent.feedbackRecentErrors": "Erreurs récentes dans le chat :",
   "status.agent.feedbackSameAs": "S'ajoute à l'issue #{issue}",
-  "status.agent.feedbackSent": "Envoyé à l'équipe Friday : {title}",
+  "status.agent.feedbackSent": "Envoyé à l'équipe Maverick : {title}",
   "status.agent.feedbackWithdrawn": "Supprimé de GitHub : {title}",
   "status.agent.feedbackWithdrawCommand": "Supprimer le rapport #{issue} de GitHub",
   "status.agent.feedbackWithdrawReason":
     "Plus personne ne pourra voir ce rapport sur GitHub. Vous ne pourrez pas annuler. Pour le corriger, l’agent peut envoyer un rapport corrigé.",
   "status.agent.feedbackWithdrawing": "Suppression de votre rapport de GitHub…",
   "status.agent.serverInstallCommand":
-    "Créer une commande à usage unique qui installe Friday sur un autre ordinateur comme serveur {name} et le connecte à ton compte. L'agent l'exécute là-bas.",
+    "Créer une commande à usage unique qui installe Maverick sur un autre ordinateur comme serveur {name} et le connecte à ton compte. L'agent l'exécute là-bas.",
   "status.agent.serverInstallCard": "Commande d'installation pour le serveur {name}",
   "status.agent.browserProfileNamed":
     "Déplacer {agents} vers le profil de navigateur {profile}. Ils reçoivent ses connexions et ses cookies. Leurs onglets ouverts se ferment.",
-  "status.agent.commitCoAuthorOff": "Ne plus ajouter Friday comme coauteur des commits de tous les agents.",
-  "status.agent.commitCoAuthorOn": "Ajouter de nouveau Friday comme coauteur des commits de tous les agents.",
+  "status.agent.commitCoAuthorOff": "Ne plus ajouter Maverick comme coauteur des commits de tous les agents.",
+  "status.agent.commitCoAuthorOn": "Ajouter de nouveau Maverick comme coauteur des commits de tous les agents.",
   "status.agent.browserProfileNew":
     "Créer le nouveau profil de navigateur {profile} et y déplacer {agents}. Il n'a aucune connexion. Leurs onglets ouverts se ferment.",
   "status.agent.browserProfileShared":
@@ -96,13 +96,13 @@ export const messages = {
     "Donner à {agents} un profil de navigateur propre à chacun. Leurs onglets ouverts se ferment.",
   "status.agent.addFolders": "Autoriser {agent} à modifier les fichiers dans {folders}.",
   "status.agent.newAgentFolders": "Créer l’agent {agent} et l’autoriser à modifier les fichiers dans {folders}.",
-  "status.agent.feedbackSending": "Envoi de vos commentaires à l’équipe Friday…",
+  "status.agent.feedbackSending": "Envoi de vos commentaires à l’équipe Maverick…",
   "status.agent.workflowDelete":
     "Supprimer le workflow {title} avec ses exécutions et ses versions. Ses étapes en cours s'arrêtent.",
   "status.agent.deleteAgents":
     "Supprimer {agents} avec leurs discussions et leurs fichiers. Cette action est irréversible.",
-  "status.agent.nearSignatureReceived": "Friday a reçu la signature. Vous pouvez fermer cet onglet.",
-  "status.agent.nearSignatureUnknown": "Friday n’attend pas cette signature. Recommencez depuis Friday.",
+  "status.agent.nearSignatureReceived": "Maverick a reçu la signature. Vous pouvez fermer cet onglet.",
+  "status.agent.nearSignatureUnknown": "Maverick n’attend pas cette signature. Recommencez depuis Maverick.",
   "status.agent.nearPayment":
     "Payer {amount} {symbol} à {recipient} depuis le portefeuille crypto, pour {domain} : {reason}",
   "status.agent.nearPaymentSending": "Paiement de {amount} pour {domain} : {reason}",
@@ -110,14 +110,14 @@ export const messages = {
   "status.agent.nearPaymentNotPaid": "Non payé : {amount} pour {domain} : {reason}",
   "status.agent.nearPaymentUncertain": "Non confirmé : {amount} pour {domain} : {reason}",
   "status.agent.nearSummaryCreate":
-    "Tous les agents peuvent payer jusqu’à {amount} USD par jour. Vous pourrez le modifier plus tard dans Friday.",
+    "Tous les agents peuvent payer jusqu’à {amount} USD par jour. Vous pourrez le modifier plus tard dans Maverick.",
   "status.agent.nearSummaryGrant":
-    "Autoriser cette app Friday à payer depuis le portefeuille pendant {days} jours, selon vos règles.",
+    "Autoriser cette app Maverick à payer depuis le portefeuille pendant {days} jours, selon vos règles.",
   "status.agent.nearSummaryBudget": "Passer le budget quotidien du portefeuille à {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Autoriser Friday à payer sans votre signature quand une règle de paiement le permet. Les autres paiements vous sont toujours demandés dans le chat.",
+    "Autoriser Maverick à payer sans votre signature quand une règle de paiement le permet. Les autres paiements vous sont toujours demandés dans le chat.",
   "status.agent.nearSummaryManualPay":
-    "Il ne reste aucune règle de paiement. Friday vous demandera de nouveau votre signature pour chaque paiement.",
+    "Il ne reste aucune règle de paiement. Maverick vous demandera de nouveau votre signature pour chaque paiement.",
   "status.agent.nearSummaryPayment": "Approuver le paiement de {amount} à {recipient}.",
   "status.agent.nearSummaryFreeze":
     "Les agents ne peuvent pas payer depuis ce portefeuille tant que vous n’avez pas repris les paiements.",
@@ -194,8 +194,9 @@ export const messages = {
   "status.agent.planStopped":
     "L’agent s’est arrêté avec des étapes en cours dans son plan. Envoyez un message pour continuer.",
   "status.agent.turnStopped": "L’agent s’est arrêté.",
-  "status.agent.restartStopped": "Friday a redémarré avant que l’agent ait terminé. Envoyez un message pour continuer.",
-  "status.agent.restartContinues": "Friday a redémarré avant que l’agent ait terminé. L’agent continue.",
+  "status.agent.restartStopped":
+    "Maverick a redémarré avant que l’agent ait terminé. Envoyez un message pour continuer.",
+  "status.agent.restartContinues": "Maverick a redémarré avant que l’agent ait terminé. L’agent continue.",
   "status.agent.continuationLimitReached":
     "L’agent s’est arrêté avant la fin de la demande. Il ne peut plus continuer seul. Envoyez un message pour continuer.",
   "status.agent.compactionContinues":

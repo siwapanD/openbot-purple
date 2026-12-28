@@ -19,14 +19,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Desktop jarak jauh memerlukan macOS {version} atau yang lebih baru di host. Perbarui macOS di host, lalu coba lagi.",
   "error.remote.runtimeMissing":
-    "Runtime Sunshine dan Moonlight Web tidak ada atau tidak didukung di host ini. Instal rilis lengkap Friday di Mac, host Windows x64, atau host Linux x64, lalu mulai ulang Friday.",
+    "Runtime Sunshine dan Moonlight Web tidak ada atau tidak didukung di host ini. Instal rilis lengkap Maverick di Mac, host Windows x64, atau host Linux x64, lalu mulai ulang Maverick.",
   "error.remote.testActive": "Uji desktop jarak jauh sedang berjalan. Coba lagi setelah selesai.",
   "error.remote.screenRecordingDenied":
-    "Host belum mengizinkan Friday merekam layar. Berikan izin perekaman layar di host, lalu coba lagi.",
+    "Host belum mengizinkan Maverick merekam layar. Berikan izin perekaman layar di host, lalu coba lagi.",
   "error.remote.windowsSessionDisconnected":
     "Sesi Windows di host terputus sehingga tidak ada layar yang dapat dibagikan. Masuk ke Windows langsung di layar host, lalu coba lagi.",
   "error.remote.windowsCaptureDenied":
-    "Windows di host tidak mengizinkan Friday merekam layar. Buka kunci Windows langsung di layar host dan tutup semua permintaan izin administrator, lalu coba lagi. Jika masalah berlanjut, mulai ulang host.",
+    "Windows di host tidak mengizinkan Maverick merekam layar. Buka kunci Windows langsung di layar host dan tutup semua permintaan izin administrator, lalu coba lagi. Jika masalah berlanjut, mulai ulang host.",
   "error.remote.macScreenLocked":
     "Mac terkunci sehingga tidak dapat membagikan layarnya. Buka kunci Mac langsung di layarnya, lalu coba lagi.",
   "error.remote.streamTooSlowLowerQuality":
@@ -47,7 +47,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "Moonlight Web gagal dimulai di host. Periksa log desktop jarak jauh di host, lalu coba lagi.",
   "error.remote.pairingFailed":
-    "Moonlight gagal dipasangkan dengan Sunshine di host. Coba lagi. Jika masalah berlanjut, mulai ulang Friday di host.",
+    "Moonlight gagal dipasangkan dengan Sunshine di host. Coba lagi. Jika masalah berlanjut, mulai ulang Maverick di host.",
   "error.remote.runtimeStartFailed":
     "Runtime desktop jarak jauh gagal dimulai di host. Periksa log desktop jarak jauh di host, lalu coba lagi.",
   "error.remote.hostUnreachable": "Host tidak dapat dijangkau.",
@@ -55,7 +55,7 @@ export const messages = {
   "error.remote.invalidData": "Host mengembalikan data yang tidak valid.",
   "error.remote.unsafeData": "Host mengembalikan data yang tidak dapat digunakan aplikasi ini dengan aman.",
   "error.remote.requestFailedStatus": "Permintaan ke server jarak jauh gagal ({status}).",
-  "error.remote.appUpdateRequired": "Perbarui aplikasi Friday ini sebelum terhubung ke host.",
+  "error.remote.appUpdateRequired": "Perbarui aplikasi Maverick ini sebelum terhubung ke host.",
   "error.remote.identityNotVerified": "Gagal memverifikasi identitas server.",
   "error.remote.webRtcUnavailable": "Transport WebRTC tidak tersedia.",
   "error.remote.invalidCompatibility": "Host mengembalikan informasi kompatibilitas yang tidak valid.",
@@ -73,8 +73,8 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "Layanan akun menerima host yang berbeda.",
   "error.remote.inviteIdentityChanged": "Identitas host undangan berubah saat undangan diterima.",
   "error.remote.localServerRemove": "Server lokal tidak dapat dihapus.",
-  "error.remote.desktopSetupHostUpdate": "Perbarui Friday di host untuk memeriksa penyiapan desktop jarak jauh.",
-  "error.remote.desktopTestHostUpdate": "Perbarui Friday di host untuk menguji penyiapan desktop jarak jauh.",
+  "error.remote.desktopSetupHostUpdate": "Perbarui Maverick di host untuk memeriksa penyiapan desktop jarak jauh.",
+  "error.remote.desktopTestHostUpdate": "Perbarui Maverick di host untuk menguji penyiapan desktop jarak jauh.",
   "error.remote.viewerProxyUnavailable": "Proksi lokal untuk penampil jarak jauh tidak tersedia.",
   "error.remote.viewerTransportInvalid": "Transport penampil jarak jauh tidak valid.",
   "error.remote.viewerProxyNoPort": "Proksi lokal untuk penampil jarak jauh tidak mendapatkan port.",
@@ -92,15 +92,15 @@ export const messages = {
   "error.remote.requestTimeout": "Waktu permintaan jarak jauh habis.",
   "error.remote.requestFailed": "Permintaan jarak jauh gagal.",
   "error.remote.hostKeyMissing":
-    "Friday tidak dapat memverifikasi server ini karena kunci keamanannya hilang atau berubah. Minta pemilik server memeriksa server.",
+    "Maverick tidak dapat memverifikasi server ini karena kunci keamanannya hilang atau berubah. Minta pemilik server memeriksa server.",
   "error.remote.connectionNotStarted":
-    "Friday gagal memulai koneksi ke server ini. Jika masalah berlanjut, tutup Friday dan buka kembali.",
+    "Maverick gagal memulai koneksi ke server ini. Jika masalah berlanjut, tutup Maverick dan buka kembali.",
   "error.remote.connectionServiceUnreachable":
-    "Komputer ini tidak dapat menghubungi layanan koneksi Friday. Periksa koneksi internetnya. Friday akan terhubung kembali secara otomatis.",
+    "Komputer ini tidak dapat menghubungi layanan koneksi Maverick. Periksa koneksi internetnya. Maverick akan terhubung kembali secara otomatis.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Perangkat ini tidak dapat menghubungi layanan koneksi Friday. Periksa koneksi internet dan VPN-nya. Friday akan terhubung kembali secara otomatis.",
+    "Perangkat ini tidak dapat menghubungi layanan koneksi Maverick. Periksa koneksi internet dan VPN-nya. Maverick akan terhubung kembali secara otomatis.",
   "error.remote.serverAnswerTimeout":
-    "Server tidak merespons tepat waktu. Friday akan terhubung kembali secara otomatis.",
+    "Server tidak merespons tepat waktu. Maverick akan terhubung kembali secara otomatis.",
   "error.remote.signInConnectionClosed":
     "Koneksi ke server ditutup saat proses masuk. Jika masalah berlanjut, pastikan tanggal dan waktu di server dan perangkat ini sudah benar.",
   "error.remote.connectionCancelled": "Koneksi jarak jauh dibatalkan.",
@@ -155,11 +155,11 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Undangan permanen tidak dapat dikirim melalui email.",
   "error.remote.selfHostedInviteNoEmail":
     "Undangan dari layanan akun yang dihosting sendiri tidak dapat dikirim melalui email. Salin tautannya.",
-  "error.remote.inviteOtherService": "Undangan ini milik layanan Friday lain.",
+  "error.remote.inviteOtherService": "Undangan ini milik layanan Maverick lain.",
   "error.remote.inviteFingerprintMismatch": "Identitas host undangan tidak cocok dengan sidik jarinya.",
   "error.remote.inviteHostKeyMissing": "Kunci host undangan tidak ada.",
   "error.remote.inviteKeyConflict": "Undangan tidak cocok dengan kunci host tepercaya.",
-  "error.remote.serviceRequestFailed": "Permintaan ke layanan Friday gagal.",
+  "error.remote.serviceRequestFailed": "Permintaan ke layanan Maverick gagal.",
   "error.remote.downloadTimeout": "Waktu unduhan lampiran habis. Coba lagi.",
   "error.remote.attachmentConnectionClosed": "Koneksi lampiran ditutup.",
   "error.remote.tooManyDownloads": "Terlalu banyak unduhan lampiran.",
@@ -185,7 +185,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "Signal mengembalikan pesan yang tidak valid.",
   "error.remote.sessionInvalid": "Sesi jarak jauh tidak valid.",
   "error.remote.ticketInvalid": "Tiket koneksi tidak valid.",
-  "error.remote.mobileUpdateRequired": "Perbarui Friday Mobile atau aplikasi desktop sebelum terhubung.",
+  "error.remote.mobileUpdateRequired": "Perbarui Maverick Mobile atau aplikasi desktop sebelum terhubung.",
   "error.remote.connectionStepFailed": "Gagal menyelesaikan langkah koneksi ini.",
   "error.remote.signalNotConnected": "Signal tidak terhubung.",
   "error.remote.signalFrameUnreadable": "Signal mengirim bingkai data yang tidak dapat dibaca peer ini.",
@@ -193,52 +193,53 @@ export const messages = {
   "error.remote.dataChannelFailed": "Saluran {kind} gagal.",
   "error.remote.hostBusy": "Host sedang menangani koneksi lain. Coba lagi sebentar lagi.",
   "error.remote.signalPermissionDenied": "Akun Anda tidak memiliki akses ke host ini. Minta akses kepada pemilik.",
-  "error.remote.signalRateLimited": "Terlalu banyak percobaan koneksi. Friday akan mencoba lagi dalam {seconds} detik.",
+  "error.remote.signalRateLimited":
+    "Terlalu banyak percobaan koneksi. Maverick akan mencoba lagi dalam {seconds} detik.",
   "error.remote.signalProtocolError":
-    "Signal dan aplikasi ini menggunakan protokol koneksi yang berbeda. Perbarui Friday, lalu coba lagi.",
+    "Signal dan aplikasi ini menggunakan protokol koneksi yang berbeda. Perbarui Maverick, lalu coba lagi.",
   "error.remote.signalRefused": "Signal menolak koneksi.",
   "error.remote.signalClosed": "Koneksi ke Signal ditutup sebelum host merespons.",
   "error.remote.relayUnavailable": "Signal tidak mengirim server relai untuk koneksi ini. Coba lagi nanti.",
   "error.remote.iceFailed": "Gagal membuat koneksi langsung ke host. Firewall, VPN, atau proksi mungkin memblokirnya.",
   "error.remote.hostPrivateNetwork":
-    "Host hanya menawarkan alamat jaringan pribadi (Tailscale atau Wi-Fi yang sama) dan perangkat ini tidak dapat menjangkaunya. Hubungkan perangkat ini ke jaringan tersebut. Jika host menggunakan Jaringan pribadi, di host buka Koneksi ponsel > Cara perangkat terhubung dan pilih Melalui Friday.",
+    "Host hanya menawarkan alamat jaringan pribadi (Tailscale atau Wi-Fi yang sama) dan perangkat ini tidak dapat menjangkaunya. Hubungkan perangkat ini ke jaringan tersebut. Jika host menggunakan Jaringan pribadi, di host buka Koneksi ponsel > Cara perangkat terhubung dan pilih Melalui Maverick.",
   "error.remote.iceDisconnected": "Koneksi langsung ke host terputus.",
   "error.remote.webrtcBlocked":
-    "Perangkat ini memblokir koneksi yang diperlukan Friday. Jika Mode Kuncitara aktif, nonaktifkan untuk Friday di Pengaturan > Privasi & Keamanan > Mode Kuncitara.",
-  "error.remote.directoryUnreachable": "Friday gagal menghubungi layanan Friday. Periksa koneksi Anda.",
-  "error.remote.directoryTimeout": "Layanan Friday tidak merespons tepat waktu. Coba lagi.",
+    "Perangkat ini memblokir koneksi yang diperlukan Maverick. Jika Mode Kuncitara aktif, nonaktifkan untuk Maverick di Pengaturan > Privasi & Keamanan > Mode Kuncitara.",
+  "error.remote.directoryUnreachable": "Maverick gagal menghubungi layanan Maverick. Periksa koneksi Anda.",
+  "error.remote.directoryTimeout": "Layanan Maverick tidak merespons tepat waktu. Coba lagi.",
   "error.remote.inviteAlreadyUsed": "Undangan ini sudah digunakan. Minta undangan baru.",
   "error.remote.inviteNotFound": "Undangan ini tidak ada atau sudah kedaluwarsa. Minta undangan baru.",
   "error.remote.licenseUsersFull":
     "Semua tempat pengguna di lisensi pemilik server sudah terisi. Minta pemilik menambahkan pengguna ke lisensi.",
   "error.remote.memberLimitReached": "Host ini telah mencapai batas anggota. Minta pemilik menyediakan tempat.",
-  "error.remote.hostNotRegistered": "Host ini sudah tidak terdaftar di layanan Friday.",
+  "error.remote.hostNotRegistered": "Host ini sudah tidak terdaftar di layanan Maverick.",
   "error.remote.membershipEnded": "Anda bukan lagi anggota host ini. Minta undangan baru kepada pemilik.",
   "error.remote.membershipChanged":
     "Orang lain mengubah anggota ini pada saat yang sama. Muat ulang daftar anggota dan coba lagi.",
   "error.remote.accountSessionInactive": "Sesi masuk Anda sudah tidak aktif. Masuk lagi.",
   "error.remote.hostOtherAccount": "Host ini milik akun lain.",
-  "error.remote.remoteNotConfigured": "Koneksi jarak jauh belum disiapkan di layanan Friday ini.",
+  "error.remote.remoteNotConfigured": "Koneksi jarak jauh belum disiapkan di layanan Maverick ini.",
   "error.remote.hostRefused": "Host menolak permintaan ({status}).",
   "error.remote.formUnavailable": "Formulir ini sudah tidak tersedia.",
   "error.remote.hostedServerRemoval": "Gunakan Tagihan untuk menghapus server terkelola.",
   "error.remote.hostRemoved": "Pemilik menghapus server ini dari akun.",
   "error.remote.ownerTransferSelf": "Anda sudah memiliki server ini. Masukkan email pemilik baru.",
-  "error.remote.ownerTransferHosted": "Pemilik server yang dikelola Friday tidak dapat diganti.",
+  "error.remote.ownerTransferHosted": "Pemilik server yang dikelola Maverick tidak dapat diganti.",
   "error.remote.ownerTransferInvalid": "Pengalihan kepemilikan ini sudah tidak tersedia. Minta pemilik mengirim ulang.",
   "error.remote.channelsUnsupported": "Perbarui server desktop ini untuk menggunakan saluran.",
   "error.remote.channelDeleteUnsupported": "Perbarui server desktop ini untuk menghapus saluran.",
   "error.remote.historyRefreshFailed": "Pesan terkirim, tetapi riwayat obrolan gagal disegarkan.",
   "error.remote.taskHistoryRefreshFailed": "Tugas diubah, tetapi riwayat obrolan gagal disegarkan.",
-  "error.remote.serverNotLoaded": "Friday gagal memuat server. Coba lagi.",
+  "error.remote.serverNotLoaded": "Maverick gagal memuat server. Coba lagi.",
   "error.remote.localServerNotStarted":
-    "Server di komputer ini gagal dimulai. Coba lagi. Jika tetap gagal, mulai ulang Friday di komputer ini.",
+    "Server di komputer ini gagal dimulai. Coba lagi. Jika tetap gagal, mulai ulang Maverick di komputer ini.",
   "error.remote.restoreConflict":
-    "Beberapa file server hilang atau berubah. Friday tidak dapat memulihkan server dengan aman.",
+    "Beberapa file server hilang atau berubah. Maverick tidak dapat memulihkan server dengan aman.",
   "error.remote.localServerShared":
-    "Akun lain menggunakan ruang kerja lokal ini. Friday tidak dapat menghapusnya dari akun ini.",
+    "Akun lain menggunakan ruang kerja lokal ini. Maverick tidak dapat menghapusnya dari akun ini.",
   "error.remote.localServerCleanupPending":
-    "Friday gagal memindahkan semua file server. Friday akan mencoba lagi saat berikutnya dimulai.",
+    "Maverick gagal memindahkan semua file server. Maverick akan mencoba lagi saat berikutnya dimulai.",
   "error.remote.localServerBusy":
     "Tunggu hingga agen, alur kerja, dan transfer file di komputer ini selesai. Lalu coba lagi.",
   "error.remote.localServerNotFound": "Server ini tidak ada di komputer ini.",
@@ -247,5 +248,5 @@ export const messages = {
   "error.remote.localServerLimit":
     "Anda dapat memiliki maksimal {limit} server di komputer ini. Hapus satu server untuk membuat server lain.",
   "error.remote.localServersReadOnly":
-    "Versi Friday ini tidak dapat membaca daftar server di komputer ini. Perbarui Friday.",
+    "Versi Maverick ini tidak dapat membaca daftar server di komputer ini. Perbarui Maverick.",
 } as const satisfies PartialTranslation<typeof source>;

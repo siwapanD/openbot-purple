@@ -3,19 +3,19 @@ import type { messages as source } from "../en/messaging";
 
 export const messages = {
   "messaging.help.invalid_token":
-    "Slack はこのワークスペースで Friday を受け付けなくなりました。アンインストールされた可能性があります。ワークスペースをもう一度接続してください。",
+    "Slack はこのワークスペースで Maverick を受け付けなくなりました。アンインストールされた可能性があります。ワークスペースをもう一度接続してください。",
   "messaging.help.secret_storage_unavailable":
-    "Friday はこのコンピューターに保存されたトークンを読み取れません。ワークスペースの接続を解除してから、もう一度接続してください。",
+    "Maverick はこのコンピューターに保存されたトークンを読み取れません。ワークスペースの接続を解除してから、もう一度接続してください。",
   "messaging.help.relay_unavailable":
-    "Friday はこのコンピューターで Slack のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Friday を開いたままにしてください。",
+    "Maverick はこのコンピューターで Slack のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Maverick を開いたままにしてください。",
   "messaging.help.not_linked":
     "このワークスペースはこのサーバーにリンクされていません。リンクするには「再接続」を選択してください。",
   "messaging.discordHelp.invalid_token":
-    "Discord はこの Discord サーバーで Friday を受け付けなくなりました。削除された可能性があります。Discord サーバーをもう一度接続してください。",
+    "Discord はこの Discord サーバーで Maverick を受け付けなくなりました。削除された可能性があります。Discord サーバーをもう一度接続してください。",
   "messaging.discordHelp.secret_storage_unavailable":
-    "Friday はこのコンピューターに保存されたトークンを読み取れません。Discord サーバーの接続を解除してから、もう一度接続してください。",
+    "Maverick はこのコンピューターに保存されたトークンを読み取れません。Discord サーバーの接続を解除してから、もう一度接続してください。",
   "messaging.discordHelp.relay_unavailable":
-    "Friday はこのコンピューターで Discord のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Friday を開いたままにしてください。",
+    "Maverick はこのコンピューターで Discord のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Maverick を開いたままにしてください。",
   "messaging.discordHelp.not_linked":
-    "この Discord サーバーはこの Friday サーバーにリンクされていません。リンクするには「再接続」を選択してください。",
+    "この Discord サーバーはこの Maverick サーバーにリンクされていません。リンクするには「再接続」を選択してください。",
 } as const satisfies PartialTranslation<typeof source>;

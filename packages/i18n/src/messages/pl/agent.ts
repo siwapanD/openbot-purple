@@ -67,12 +67,12 @@ export const messages = {
   "agent.screenAsk.cover": "Ukryj szczegóły",
   "agent.screenAsk.shortcut": "Kliknij klawisze, aby ustawić skrót działający w każdej aplikacji.",
   "agent.screenAsk.taken": "Skrót {shortcut} jest niedostępny. Wypróbuj inny skrót.",
-  "agent.screenAsk.takenNotice.title": "Skrót {shortcut} nie otwiera Friday",
+  "agent.screenAsk.takenNotice.title": "Skrót {shortcut} nie otwiera Maverick",
   "agent.screenAsk.takenNotice.description":
     "Inna aplikacja używa skrótu {shortcut}. Wybierz inny skrót do pytania o ekran.",
   "agent.screenAsk.takenNotice.action": "Wybierz skrót",
   "agent.screenAsk.permission":
-    "W ustawieniach systemowych zezwól aplikacji Friday na nagrywanie ekranu. Następnie zamknij Friday i otwórz go ponownie.",
+    "W ustawieniach systemowych zezwól aplikacji Maverick na nagrywanie ekranu. Następnie zamknij Maverick i otwórz go ponownie.",
   "agent.dock.label": "Dok agentów",
   "agent.dock.chatWith": "Czat z {name}",
   "agent.dock.add": "Dodaj do doku",

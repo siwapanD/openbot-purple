@@ -3,41 +3,42 @@ import { defineMessages } from "../../../message";
 export const messages = defineMessages("error.update", {
   "error.update.unsupported": "Updates are available in installed desktop builds.",
   "error.update.notReady": "An update is not ready to install.",
-  "error.update.restartFailed": "Friday could not restart to install the update.",
+  "error.update.restartFailed": "Maverick could not restart to install the update.",
   "error.update.downloadStalled": "The update download stopped responding. Try again.",
   "error.update.downloadStopped": "The update download stopped. Check the internet connection, then try again.",
-  "error.update.installFailed": "Could not install the update. Quit and reopen Friday, then try again.",
+  "error.update.installFailed": "Could not install the update. Quit and reopen Maverick, then try again.",
   "error.update.notInstalled": "The last restart did not install the update. Restart to try again.",
   "error.update.notInstalledAgain":
-    "The update did not install again. Restart to open the download page, and install Friday from there.",
+    "The update did not install again. Restart to open the download page, and install Maverick from there.",
   "error.update.needsAdministrator":
-    "Friday could not install the update by itself, because macOS asks for an administrator password to replace Friday. Click Restart on this computer, then enter the password.",
+    "Maverick could not install the update by itself, because macOS asks for an administrator password to replace Maverick. Click Restart on this computer, then enter the password.",
   "error.update.downloadFailed": "Could not download the update. Try again.",
   "error.update.signatureNotConfirmed":
-    "Friday could not verify the update. Try again. If this error continues, download Friday from openbot.run/download.",
+    "Maverick could not verify the update. Try again. If this error continues, download Maverick from openbot.run/download.",
   "error.update.macSignatureRejected":
-    "macOS could not verify the update’s signature. Download Friday from openbot.run/download and install it manually.",
+    "macOS could not verify the update’s signature. Download Maverick from openbot.run/download and install it manually.",
   "error.update.checkFailed": "Could not check for updates. Try again.",
   "error.update.checkStalled": "The update check stopped responding. Try again.",
   "error.update.checkOffline": "Could not reach the update service. Check your internet connection, then try again.",
-  "error.update.checkUnavailable": "The update service did not answer. Friday tries again on its own in a few minutes.",
+  "error.update.checkUnavailable":
+    "The update service did not answer. Maverick tries again on its own in a few minutes.",
   "error.update.checkNoRelease":
-    "No published update was found for this platform. Friday tries again on its own in a few minutes.",
-  "error.update.managedByNix": "Nix installs updates for this copy of Friday. Update it with Nix.",
+    "No published update was found for this platform. Maverick tries again on its own in a few minutes.",
+  "error.update.managedByNix": "Nix installs updates for this copy of Maverick. Update it with Nix.",
   "error.update.managedByHost":
     "Updates on this Mac are installed by the host. The update stays ready until the host's maintenance runs.",
   "error.update.siblingSession":
-    "Another Friday session is still running from this application. Stop Friday in every other macOS user account first, then install the update again.",
+    "Another Maverick session is still running from this application. Stop Maverick in every other macOS user account first, then install the update again.",
   "error.update.siblingSessionSameAccount":
-    "Another Friday process is still running in this user account. Quit it, then install the update again.",
-  "error.update.siblingCheckFailed": "Could not verify other Friday sessions. Try again before installing.",
+    "Another Maverick process is still running in this user account. Quit it, then install the update again.",
+  "error.update.siblingCheckFailed": "Could not verify other Maverick sessions. Try again before installing.",
   "error.update.readOnlyLocation":
-    "Friday cannot install updates from this location. Quit Friday. In Finder, drag Friday into the Applications folder (if it is already there, drag it out and back in). Then open Friday and install the update again.",
+    "Maverick cannot install updates from this location. Quit Maverick. In Finder, drag Maverick into the Applications folder (if it is already there, drag it out and back in). Then open Maverick and install the update again.",
   "error.update.appImageMissing":
-    "Friday cannot install the update because its AppImage file was moved, renamed or replaced. Quit Friday, then open the AppImage file again.",
+    "Maverick cannot install the update because its AppImage file was moved, renamed or replaced. Quit Maverick, then open the AppImage file again.",
   "error.update.appImageReadOnly":
-    "Friday cannot install updates in the folder of its AppImage file. Quit Friday, move the AppImage file to a folder in your home folder, then open it and install the update again.",
+    "Maverick cannot install updates in the folder of its AppImage file. Quit Maverick, move the AppImage file to a folder in your home folder, then open it and install the update again.",
   "error.update.remoteDisabled": "Updates from server admins are turned off on this computer.",
-  "error.update.restartStarted": "Friday is already restarting to install the update.",
-  "error.update.alreadyRestarting": "Friday is already restarting.",
+  "error.update.restartStarted": "Maverick is already restarting to install the update.",
+  "error.update.alreadyRestarting": "Maverick is already restarting.",
 });

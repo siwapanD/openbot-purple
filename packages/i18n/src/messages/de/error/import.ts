@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} ist kein gültiges JSON.",
-  "error.import.notAgentExport": "{manifest} ist kein Friday-Agentenexport.",
+  "error.import.notAgentExport": "{manifest} ist kein Maverick-Agentenexport.",
   "error.import.newerExportSkill":
-    "Dieser Export wurde mit einer neueren Exportfähigkeit erstellt. Aktualisiere Friday und versuche es erneut.",
+    "Dieser Export wurde mit einer neueren Exportfähigkeit erstellt. Aktualisiere Maverick und versuche es erneut.",
   "error.import.noAgents": "Der Export enthält keine Agenten.",
   "error.import.tooManyAgents": "Der Export enthält mehr als {limit} Agenten.",
   "error.import.tooManyChannels": "Der Export enthält mehr als {limit} Kanäle.",
@@ -51,16 +51,16 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Der Export braucht {size} GB freien Speicher auf dem Server, und {free} GB sind frei. Gib auf dem Server Speicher frei und wähle den Export dann erneut.",
   "error.import.remoteZipTooLargeOldHost":
-    "Dieser Server nimmt Exporte bis 100 MB an. Aktualisiere Friday auf dem Server, um einen größeren Export zu importieren.",
+    "Dieser Server nimmt Exporte bis 100 MB an. Aktualisiere Maverick auf dem Server, um einen größeren Export zu importieren.",
   "error.import.skillKept":
     "{name}: Der Server hat die Fähigkeit „{skill}“ bereits. Der Agent verwendet daher diese Fähigkeit. Bitte einen Administrator, sie zu aktualisieren.",
   "error.import.skillRenamed":
     "{name}: Der Name der Fähigkeit „{skill}“ ist dem Namen einer anderen Fähigkeit zu ähnlich. Daher wird sie als „{renamed}“ gespeichert.",
   "error.import.transferRemoteTooLarge":
     "Eine Übertragungsdatei für einen beigetretenen Server muss kleiner als 100 MB sein. Deaktiviere die Dateien der Arbeitsbereiche oder exportiere weniger Agenten.",
-  "error.import.transferNotFile": "Diese Datei ist keine Friday-Übertragungsdatei.",
+  "error.import.transferNotFile": "Diese Datei ist keine Maverick-Übertragungsdatei.",
   "error.import.transferNewer":
-    "Eine neuere Version von Friday hat diese Datei erstellt. Aktualisiere Friday und versuche es erneut.",
+    "Eine neuere Version von Maverick hat diese Datei erstellt. Aktualisiere Maverick und versuche es erneut.",
   "error.import.transferEmpty": "Die Datei enthält keine Agenten und keine Einstellungen.",
   "error.import.transferTooLarge":
     "Eine Übertragungsdatei muss kleiner als 2 GB sein und weniger als 50.000 Dateien enthalten. Deaktiviere die Dateien der Arbeitsbereiche oder exportiere weniger Agenten.",
@@ -99,7 +99,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Ein anderes Programm verwendet „{item}“, daher kann der Export es nicht lesen. Schließe dieses Programm und versuche es dann erneut.",
   "error.import.transferFileNoAccess":
-    "Friday hat keine Berechtigung, „{item}“ zu lesen. Ändere die Berechtigungen und versuche es dann erneut.",
+    "Maverick hat keine Berechtigung, „{item}“ zu lesen. Ändere die Berechtigungen und versuche es dann erneut.",
   "error.import.transferFilePathLong":
     "Der Pfad von „{item}“ ist zu lang, daher kann der Export es nicht lesen. Verschiebe es oder benenne es um, damit der Pfad kürzer wird, und versuche es dann erneut.",
   "error.import.transferFileUnreadable":

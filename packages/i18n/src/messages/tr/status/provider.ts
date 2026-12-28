@@ -22,13 +22,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "Model sağlayıcısı istek sayısını sınırlıyor. {provider} yeniden deniyor: deneme {attempt}.",
   "status.provider.endpointRetryNotFound":
-    'Friday, "{provider}" adresi olan {host} adresini bulamıyor. Yeniden deniyor: deneme {attempt}.',
+    'Maverick, "{provider}" adresi olan {host} adresini bulamıyor. Yeniden deniyor: deneme {attempt}.',
   "status.provider.endpointRetryRefused":
-    '{host} adresindeki "{provider}" bağlantıyı kabul etmiyor. Friday yeniden deniyor: deneme {attempt}.',
+    '{host} adresindeki "{provider}" bağlantıyı kabul etmiyor. Maverick yeniden deniyor: deneme {attempt}.',
   "status.provider.endpointRetryCertificate":
-    '{host} adresindeki "{provider}" güvenlik sertifikasına güvenilmiyor. Friday yeniden deniyor: deneme {attempt}.',
+    '{host} adresindeki "{provider}" güvenlik sertifikasına güvenilmiyor. Maverick yeniden deniyor: deneme {attempt}.',
   "status.provider.endpointRetryUnreachable":
-    'Friday, {host} adresindeki "{provider}" ile bağlantı kuramıyor. Yeniden deniyor: deneme {attempt}.',
+    'Maverick, {host} adresindeki "{provider}" ile bağlantı kuramıyor. Yeniden deniyor: deneme {attempt}.',
   "status.provider.modelRetryRecovered": "Model sağlayıcısı yeniden yanıt veriyor.",
   "status.provider.modelAttemptRetried": "Model bitirmeden durdu. {provider} yeniden denedi.",
   "status.provider.retryRecovered": "{provider} sunucusundan yeniden yanıt alıyor.",
@@ -44,7 +44,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude standart hızda yanıt verdi. Claude Code bu turda hızlı modu kullanamadı.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code bir Anthropic API anahtarı kullanacak şekilde ayarlı. Anthropic her isteği Claude planınızdan değil, anahtarın API kredisinden ücretlendirir. Planınızı kullanmak için anahtarı Claude Code ayarlarından veya ortam değişkenlerinden kaldırın, ardından Friday'u yeniden başlatın.",
+    "Claude Code bir Anthropic API anahtarı kullanacak şekilde ayarlı. Anthropic her isteği Claude planınızdan değil, anahtarın API kredisinden ücretlendirir. Planınızı kullanmak için anahtarı Claude Code ayarlarından veya ortam değişkenlerinden kaldırın, ardından Maverick'i yeniden başlatın.",
   "status.provider.accountRemovesAfterTurn":
-    "Friday, süren turlar bitince bu hesabı kaldırır. Ajanları sonra başka hesapları kullanır.",
+    "Maverick, süren turlar bitince bu hesabı kaldırır. Ajanları sonra başka hesapları kullanır.",
 } as const satisfies PartialTranslation<typeof source>;

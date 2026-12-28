@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "Versi Friday ini tidak memiliki aplikasi yang dapat diseret.",
+  "error.computerUse.noAppToDrag": "Versi Maverick ini tidak memiliki aplikasi yang dapat diseret.",
   "error.computerUse.helpWindowChanged": "Jendela bantuan izin berubah sebelum penyeretan dimulai.",
-  "error.computerUse.noAppToShow": "Versi Friday ini tidak memiliki aplikasi yang dapat ditampilkan.",
+  "error.computerUse.noAppToShow": "Versi Maverick ini tidak memiliki aplikasi yang dapat ditampilkan.",
   "error.computerUse.noDriver": "Komputer ini tidak memiliki driver Kendali Komputer.",
   "error.computerUse.socketPathTooLong":
     "Panjang jalur soket Kendali Komputer adalah {length} karakter, sedangkan sistem ini mengizinkan {limit} karakter.",

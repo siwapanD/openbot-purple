@@ -45,7 +45,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `Friday-backup-${new Date().toISOString().slice(0, 10)}.zip`,
+    `Maverick-backup-${new Date().toISOString().slice(0, 10)}.zip`,
     [{ name: context.translate("dialog.filter.zipArchive"), extensions: ["zip"] }],
   );
   if (!destination) return { saved: false };
@@ -55,7 +55,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
     archiveCall(() => mkdtemp(join(tmpdir(), "openbot-export-"))),
     (temporaryRoot) =>
       Effect.gen(function* () {
-        const exportRoot = join(temporaryRoot, "Friday Backup");
+        const exportRoot = join(temporaryRoot, "Maverick Backup");
         yield* archiveCall(() => mkdir(exportRoot, { recursive: true, mode: 0o700 })).pipe(Effect.uninterruptible);
         const agents = context.service.listAgents();
         const [conversations, queues, attachments] = yield* Effect.all(
@@ -78,7 +78,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
         const manifest = {
           schemaVersion: 4,
           exportedAt: new Date().toISOString(),
-          application: { name: "Friday", version: app.getVersion() },
+          application: { name: "Maverick", version: app.getVersion() },
           scope: {
             includes: ["agent profiles", "agent memories", "conversation snapshots", "queues", "attachments"],
             excludes: [
@@ -125,7 +125,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
             execFileAsync("/usr/bin/ditto", ["-c", "-k", "--keepParent", exportRoot, archiveCandidate]),
           ).pipe(Effect.uninterruptible);
         } else {
-          yield* archiveCall(() => writeDirectoryZip(exportRoot, archiveCandidate, "Friday Backup")).pipe(
+          yield* archiveCall(() => writeDirectoryZip(exportRoot, archiveCandidate, "Maverick Backup")).pipe(
             Effect.uninterruptible,
           );
         }
@@ -153,7 +153,7 @@ export const exportDiagnostics = Effect.fn("Archive.exportDiagnostics")(function
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `Friday-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
+    `Maverick-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
     [{ name: context.translate("dialog.filter.jsonDocument"), extensions: ["json"] }],
   );
   if (!destination) return { saved: false };
@@ -228,7 +228,7 @@ export const exportStartDiagnostics = Effect.fn("Archive.exportStartDiagnostics"
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `Friday-start-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
+    `Maverick-start-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
     [{ name: context.translate("dialog.filter.jsonDocument"), extensions: ["json"] }],
   );
   if (!destination) return { saved: false };

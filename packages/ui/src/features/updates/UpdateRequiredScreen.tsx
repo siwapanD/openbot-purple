@@ -8,7 +8,7 @@ import { useText } from "../../text";
 import { restartReasonKey } from "./restart-reasons";
 import { needsManualDownload, presentUpdateStatus } from "./update-status";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "Maverick";
 
 export interface UpdateRequiredScreenProps {
   status: UpdateStatus;

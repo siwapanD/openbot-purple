@@ -7,9 +7,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "Computer Use 驱动程序没有响应。{reason}",
   "status.computerUse.driverStopped": "Computer Use 驱动程序已停止。",
   "status.computerUse.unsupported": "Computer Use 适用于 macOS、Windows 和 Linux。",
-  "status.computerUse.driverMissing": "此 Friday 构建不含 Computer Use 驱动程序。",
+  "status.computerUse.driverMissing": "此 Maverick 构建不含 Computer Use 驱动程序。",
   "status.computerUse.inputRefused":
-    "在此桌面上，Friday 无法在其他应用中输入或点击。对于网站上的任务，请让智能体使用 Friday 浏览器。",
+    "在此桌面上，Maverick 无法在其他应用中输入或点击。对于网站上的任务，请让智能体使用 Maverick 浏览器。",
   "status.computerUse.progressActing": "正在这台电脑上使用应用…",
   "status.computerUse.progressDeciding": "正在决定在应用中的下一步…",
 } as const satisfies PartialTranslation<typeof source>;

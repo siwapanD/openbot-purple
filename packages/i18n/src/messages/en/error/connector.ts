@@ -1,32 +1,32 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("error.connector", {
-  "error.connector.githubUnavailable": "This build of Friday has no GitHub App.",
+  "error.connector.githubUnavailable": "This build of Maverick has no GitHub App.",
   "error.connector.githubDenied": "The GitHub sign-in was refused.",
   "error.connector.githubCodeExpired": "The GitHub code expired. Connect GitHub again.",
   "error.connector.githubDeviceFlowDisabled": "The GitHub App does not allow device sign-in.",
   "error.connector.githubClientUnknown": "GitHub does not know the Client ID of this GitHub App.",
   "error.connector.githubUnexpected": "GitHub sent an unexpected answer: {detail}",
-  "error.connector.githubUnreachable": "Friday cannot reach GitHub: {detail}",
+  "error.connector.githubUnreachable": "Maverick cannot reach GitHub: {detail}",
   "error.connector.githubOffline":
-    "Friday cannot reach GitHub. Check the internet connection and the DNS settings of the computer or server that runs Friday, then try again.",
+    "Maverick cannot reach GitHub. Check the internet connection and the DNS settings of the computer or server that runs Maverick, then try again.",
   "error.connector.githubExpired": "The GitHub connection expired. Connect GitHub again.",
   "error.connector.githubTooManyAccounts":
-    "Friday can connect at most {limit} GitHub accounts. Remove an account first.",
+    "Maverick can connect at most {limit} GitHub accounts. Remove an account first.",
   "error.connector.githubFileUnreadable": "The GitHub connection file is unreadable.",
   "error.connector.githubFileTooLarge": "The GitHub connection file is too large.",
   "error.connector.linkDenied": "The Link sign-in was refused.",
   "error.connector.linkCodeExpired": "The Link sign-in expired. Connect Link again.",
   "error.connector.linkUnexpected": "Link sent an unexpected answer: {detail}",
-  "error.connector.linkUnreachable": "Friday cannot reach Link: {detail}",
+  "error.connector.linkUnreachable": "Maverick cannot reach Link: {detail}",
   "error.connector.linkExpired": "The Link connection expired. Connect Link again.",
   "error.connector.linkNotConnected": "Link is not connected. Connect it in Server settings > Vault > Cards.",
   "error.connector.linkNoCard": "The Link account has no card. Add a card in Link.",
   "error.connector.linkFileUnreadable": "The Link connection file is unreadable.",
   "error.connector.linkFileTooLarge": "The Link connection file is too large.",
-  "error.connector.nearSignIn": "Sign in to Friday to use the crypto wallet.",
+  "error.connector.nearSignIn": "Sign in to Maverick to use the crypto wallet.",
   "error.connector.nearServiceUnavailable": "The crypto wallet service is not available. Try again later.",
-  "error.connector.nearWalletNotFound": "This wallet does not belong to this Friday account or server.",
+  "error.connector.nearWalletNotFound": "This wallet does not belong to this Maverick account or server.",
   "error.connector.nearWalletLimit": "Too many new wallets today. Try again tomorrow.",
   "error.connector.nearProviderBusy": "NEAR Intents does not answer at the moment. Try again in a few minutes.",
   "error.connector.nearNoWallet": "No crypto wallet is set up. Set it up in Server settings > Vault > Crypto.",
@@ -36,13 +36,13 @@ export const messages = defineMessages("error.connector", {
   "error.connector.nearAgentNotAllowed":
     "This agent cannot pay from the crypto wallet. Turn it on in Server settings > Vault > Crypto.",
   "error.connector.nearGrantExpired":
-    "Friday has no payment grant for the crypto wallet. Renew it in Server settings > Vault > Crypto.",
+    "Maverick has no payment grant for the crypto wallet. Renew it in Server settings > Vault > Crypto.",
   "error.connector.nearUnknownAsset": "The crypto wallet has no asset {asset}.",
   "error.connector.nearAmountInvalid": "{amount} is not a valid amount of {asset}.",
   "error.connector.nearRecipientInvalid": "{recipient} is not a NEAR account or a chain:address.",
   "error.connector.nearRefused": "The NEAR Intents Agent API refused the request: {detail}",
   "error.connector.nearUnexpected": "The NEAR Intents Agent API sent an unexpected answer: {detail}",
-  "error.connector.nearUnreachable": "Friday cannot reach the NEAR Intents Agent API: {detail}",
+  "error.connector.nearUnreachable": "Maverick cannot reach the NEAR Intents Agent API: {detail}",
   "error.connector.nearFileUnreadable": "The crypto wallet file is unreadable.",
   "error.connector.nearFileTooLarge": "The crypto wallet file is too large.",
   "error.connector.nearSigningCanceled": "The signature was canceled.",
@@ -53,45 +53,45 @@ export const messages = defineMessages("error.connector", {
   "error.connector.nearPolicyPending": "The policy change did not finish. Try again in a few minutes.",
   "error.connector.nearDeclined": "The owner declined the payment.",
   "error.connector.nearUncertain":
-    "Friday does not know if the payment was sent. Do not pay again. The owner can check the wallet history.",
+    "Maverick does not know if the payment was sent. Do not pay again. The owner can check the wallet history.",
   "error.connector.nearPaymentFailed": "The payment failed: {detail}",
   "error.connector.nearPaymentUnknown": "This payment does not wait for an answer any more.",
   "error.connector.nearRuleFull": "A payment rule can have at most {limit} recipients.",
   "error.connector.nearRulesFull": "The wallet can have at most {limit} payment rules.",
   "error.connector.onePasswordCliMissing":
-    "Friday cannot find the 1Password CLI. Install it and turn on its integration in the 1Password app, or use a service account token.",
+    "Maverick cannot find the 1Password CLI. Install it and turn on its integration in the 1Password app, or use a service account token.",
   "error.connector.onePasswordCliInstallFailed":
-    "Friday could not install the 1Password CLI. Check the connection to the internet, then try again.",
+    "Maverick could not install the 1Password CLI. Check the connection to the internet, then try again.",
   "error.connector.onePasswordCliSignedOut":
     "The 1Password CLI is not signed in. Turn on its integration in the 1Password app, then connect again.",
   "error.connector.onePasswordAppUnreachable":
-    "Friday cannot reach the 1Password app. Open 1Password and unlock it. In Settings > Developer, make sure that “Integrate with 1Password CLI” is on. Then try again.",
+    "Maverick cannot reach the 1Password app. Open 1Password and unlock it. In Settings > Developer, make sure that “Integrate with 1Password CLI” is on. Then try again.",
   "error.connector.onePasswordCliFailed": "The 1Password CLI failed: {detail}",
   "error.connector.onePasswordCliForbidden":
     "Your 1Password account does not let you create the shared vault or a service account. Ask an owner or administrator of the account for this permission, or ask them for a service account token and click “Use token”.",
   "error.connector.onePasswordUnexpected": "1Password sent an unexpected answer: {detail}",
   "error.connector.onePasswordTokenRejected": "1Password did not accept the service account token.",
   "error.connector.onePasswordUnreachable":
-    "Friday cannot reach 1Password. Check the internet connection, then try again.",
+    "Maverick cannot reach 1Password. Check the internet connection, then try again.",
   "error.connector.onePasswordRateLimited": "1Password received too many requests. Wait a few minutes, then try again.",
   "error.connector.onePasswordRequestLimit":
     "1Password received too many requests from service accounts. Try again in 1 hour. If it still fails, your 1Password account reached its daily limit: try again in 24 hours. All service accounts of your account count toward this limit.",
   "error.connector.onePasswordNoVault":
     "The service account cannot read a vault. Give it access to a vault, then try again.",
   "error.connector.onePasswordReadFailed":
-    "Friday cannot read your logins in 1Password. Disconnect 1Password, then connect it again.",
+    "Maverick cannot read your logins in 1Password. Disconnect 1Password, then connect it again.",
   "error.connector.onePasswordFileUnreadable": "The 1Password connection file is unreadable.",
   "error.connector.onePasswordFileTooLarge": "The 1Password connection file is too large.",
   "error.connector.bitwardenFailed":
-    "Could not read Bitwarden. Install the bw CLI, sign in, unlock it, and create one folder named Shared with Friday. Connect with a new session key.",
+    "Could not read Bitwarden. Install the bw CLI, sign in, unlock it, and create one folder named Shared with Maverick. Connect with a new session key.",
   "error.connector.bitwardenCliMissing":
-    "Friday cannot find the Bitwarden CLI. Install bw, make sure that it works in a new terminal, then connect again.",
+    "Maverick cannot find the Bitwarden CLI. Install bw, make sure that it works in a new terminal, then connect again.",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden must have exactly one folder named Shared with Friday. Create it or remove the extra one, then connect again.",
+    "Bitwarden must have exactly one folder named Shared with Maverick. Create it or remove the extra one, then connect again.",
   "error.connector.bitwardenHostInput":
     "Enter an HTTPS server address, the API key client_id and client_secret, and the master password.",
   "error.connector.bitwardenHostFailed":
-    "Could not open Bitwarden on this server. Check the server address, the API key and the master password, and make sure that one folder is named Shared with Friday. Then connect again.",
+    "Could not open Bitwarden on this server. Check the server address, the API key and the master password, and make sure that one folder is named Shared with Maverick. Then connect again.",
   "error.connector.bitwardenHostSignInFailed":
     "Could not sign in to Bitwarden on this server. Check the server address and the API key, then connect again.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -101,9 +101,9 @@ export const messages = defineMessages("error.connector", {
   "error.connector.bitwardenCliCannotStart":
     "The Bitwarden CLI did not start on this server. Connect again. If it still does not start, choose Help > Report a problem.",
   "error.connector.bitwardenCliOutdated":
-    "Bitwarden refused the Bitwarden CLI on this server because it is too old. Update Friday on this server, then connect again. If you installed bw on this server yourself, update it too.",
+    "Bitwarden refused the Bitwarden CLI on this server because it is too old. Update Maverick on this server, then connect again. If you installed bw on this server yourself, update it too.",
   "error.connector.bitwardenFileUnreadable": "The Bitwarden connection file is unreadable.",
-  "error.connector.passwordManagerUnknown": "Friday does not know this password manager.",
+  "error.connector.passwordManagerUnknown": "Maverick does not know this password manager.",
   "error.connector.passwordManagerMethod": "This password manager cannot connect this way.",
   "error.connector.passwordManagerNoSignIn": "No sign-in page is open. Connect again.",
   "error.connector.protonPassFailed": "Could not connect Proton Pass. Connect again.",
@@ -120,5 +120,5 @@ export const messages = defineMessages("error.connector", {
   "error.connector.protonPassFileUnreadable": "The Proton Pass connection file is unreadable.",
   "error.connector.protonPassSignInTimeout": "The Proton sign-in took too long. Connect again.",
   "error.connector.protonPassSetupFailed":
-    "Could not make the vault Shared with Friday or its access key in Proton Pass. Connect again.",
+    "Could not make the vault Shared with Maverick or its access key in Proton Pass. Connect again.",
 });

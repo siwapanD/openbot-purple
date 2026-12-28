@@ -2,22 +2,22 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "Friday לא הצליח להתחבר. יש לנסות שוב.",
+  "mobile.link.connectFailed": "Maverick לא הצליח להתחבר. יש לנסות שוב.",
   "mobile.link.invite.signInTitle": "התחברות להצטרפות לשרת הזה",
-  "mobile.link.invite.signInDescription": "יש לסרוק את קוד ה-QR ב-Friday במחשב. לאחר מכן אפשר לעיין בהזמנה.",
+  "mobile.link.invite.signInDescription": "יש לסרוק את קוד ה-QR ב-Maverick במחשב. לאחר מכן אפשר לעיין בהזמנה.",
   "mobile.link.invite.cancel": "ביטול ההזמנה",
   "mobile.link.pairing.title": "חיבור הטלפון הזה",
   "mobile.link.pairing.alreadySignedIn": "כבר התחברת. יש להתנתק בהגדרות לפני חיבור חשבון אחר.",
   "mobile.link.pairing.description": "יש להמשיך רק אם ביקשת את קישור Mobile Connect הזה מהמחשב.",
   "mobile.link.pairing.accountService":
-    "הקישור הזה מתחבר לשירות החשבונות בכתובת {origin}, ולא לשירות החשבונות של Friday.",
+    "הקישור הזה מתחבר לשירות החשבונות בכתובת {origin}, ולא לשירות החשבונות של Maverick.",
   "mobile.link.pairing.connect": "חיבור",
   "mobile.link.plugin.title": "פתיחת דף התוסף",
-  "mobile.link.plugin.description": "הצגת התוסף הזה באתר של Friday.",
+  "mobile.link.plugin.description": "הצגת התוסף הזה באתר של Maverick.",
   "mobile.link.plugin.openFailed": "לא ניתן לפתוח את דף התוסף.",
   "mobile.link.plugin.view": "הצגת התוסף",
   "mobile.link.email.title": "פתיחת ההודעה במחשב",
-  "mobile.link.email.description": "עמוד הדוא״ל נמצא ב-Friday במחשב. אפשר גם לפתוח את ההודעה בדפדפן.",
+  "mobile.link.email.description": "עמוד הדוא״ל נמצא ב-Maverick במחשב. אפשר גם לפתוח את ההודעה בדפדפן.",
   "mobile.link.email.browser": "פתיחה בדפדפן",
   "mobile.link.email.openFailed": "לא ניתן לפתוח את ההודעה בדפדפן.",
   "mobile.link.unavailable.title": "הקישור אינו זמין",
@@ -25,7 +25,7 @@ export const messages = {
   "mobile.link.unavailable.home": "מעבר לדף הבית",
   "mobile.link.template.signInTitle": "התחברות להוספת הסוכן הזה",
   "mobile.link.template.signInDescription":
-    "יש לסרוק את קוד ה-QR ב-Friday במחשב. לאחר מכן אפשר לעיין בסוכן לפני שמוסיפים אותו.",
+    "יש לסרוק את קוד ה-QR ב-Maverick במחשב. לאחר מכן אפשר לעיין בסוכן לפני שמוסיפים אותו.",
   "mobile.link.template.loading": "טוען סוכן…",
   "mobile.link.template.creator": "מאת {name}",
   "mobile.link.template.section.instructions": "הוראות",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "מיומנות מהחנות, גרסה {version}",
   "mobile.link.template.server.title": "הוספה לשרת",
   "mobile.link.template.server.footer": "מוצגים רק שרתים שבהם יש לך תפקיד של בעלים או מנהל.",
-  "mobile.link.template.server.updateRequired": "יש לעדכן את Friday בשרת הזה כדי להוסיף סוכנים משותפים.",
+  "mobile.link.template.server.updateRequired": "יש לעדכן את Maverick בשרת הזה כדי להוסיף סוכנים משותפים.",
   "mobile.link.template.server.none": "כדי להוסיף סוכן משותף צריך להיות בעלים או מנהל של שרת.",
   "mobile.link.template.install.action": "הוספת סוכן",
   "mobile.link.template.install.pending": "מוסיף…",
@@ -47,25 +47,25 @@ export const messages = {
   "mobile.link.template.error.title": "לא ניתן לטעון את הסוכן",
   "mobile.link.template.error.loadFailed": "לא ניתן לקרוא את הסוכן המשותף. יש לנסות שוב.",
   "mobile.link.template.error.unsupported":
-    "השרת הזה לא יכול להוסיף סוכנים משותפים. יש לעדכן את Friday במחשב שמריץ את השרת.",
+    "השרת הזה לא יכול להוסיף סוכנים משותפים. יש לעדכן את Maverick במחשב שמריץ את השרת.",
   "mobile.link.mcpInstall.signInTitle": "התחבר כדי להוסיף את שרת ה-MCP הזה",
   "mobile.link.mcpInstall.signInDescription":
-    "סרוק את קוד ה-QR ב-Friday במחשב. אחר כך תוכל לבדוק את שרת ה-MCP לפני שתוסיף אותו.",
+    "סרוק את קוד ה-QR ב-Maverick במחשב. אחר כך תוכל לבדוק את שרת ה-MCP לפני שתוסיף אותו.",
   "mobile.link.mcpInstall.description": "קישור חיצוני מבקש להוסיף את שרת ה-MCP ‏{name} בכתובת {url}.",
   "mobile.link.mcpInstall.notSaved":
-    "Friday לא שומר דבר עד שתבדוק את הפרטים ותקיש על הוספה בעמוד הבא. המשך רק אם אתה סומך על הקישור הזה.",
+    "Maverick לא שומר דבר עד שתבדוק את הפרטים ותקיש על הוספה בעמוד הבא. המשך רק אם אתה סומך על הקישור הזה.",
   "mobile.link.mcpInstall.server.title": "הוספה לשרת",
   "mobile.link.mcpInstall.server.footer": "מוצגים רק שרתים שבהם אתה יכול לנהל שרתי MCP.",
   "mobile.link.mcpInstall.server.none":
-    "אינך יכול להוסיף שרתי MCP בשרתים שלך. בקש מבעלים או ממנהל, או עדכן את Friday בשרת.",
+    "אינך יכול להוסיף שרתי MCP בשרתים שלך. בקש מבעלים או ממנהל, או עדכן את Maverick בשרת.",
   "mobile.link.mcpInstall.refused.title": "לא ניתן להוסיף את שרת ה-MCP הזה",
-  "mobile.link.mcpInstall.refused.config": "הקישור הזה פגום או בתבנית ש-Friday לא יכול לקרוא.",
+  "mobile.link.mcpInstall.refused.config": "הקישור הזה פגום או בתבנית ש-Maverick לא יכול לקרוא.",
   "mobile.link.mcpInstall.refused.name": "בקישור הזה אין שם שרת תקין.",
   "mobile.link.mcpInstall.refused.stdio":
     "הקישור הזה מבקש להריץ פקודה. קישורים יכולים להוסיף רק שרתי MCP מרוחקים (HTTP). כדי להוסיף פקודה, הוסף את השרת ידנית בהגדרות השרת.",
   "mobile.link.mcpInstall.refused.transport":
     "הקישור הזה משתמש בתעבורת SSE. קישורים יכולים להוסיף רק שרתי MCP שמשתמשים ב-Streamable HTTP.",
   "mobile.link.mcpInstall.refused.credentials":
-    "הקישור הזה מכיל כותרות או ערכי סביבה, למשל מפתחות. Friday לא לוקח אותם מקישור. הוסף את השרת ידנית.",
+    "הקישור הזה מכיל כותרות או ערכי סביבה, למשל מפתחות. Maverick לא לוקח אותם מקישור. הוסף את השרת ידנית.",
   "mobile.link.mcpInstall.refused.url": "בקישור הזה אין כתובת שרת http או https תקינה.",
 } as const satisfies PartialTranslation<typeof source>;

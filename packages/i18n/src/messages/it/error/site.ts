@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Indica il percorso assoluto della directory del sito.",
   "error.site.rootSymlink": "I link simbolici non sono ammessi nei siti ospitati.",
   "error.site.notDirectory": "L’origine del sito deve essere una cartella.",
-  "error.site.outsideWorkspace": "Il sito deve stare nel workspace di questo agente oppure in Friday Shared.",
+  "error.site.outsideWorkspace": "Il sito deve stare nel workspace di questo agente oppure in Maverick Shared.",
   "error.site.packageJsonInvalid": "Il file package.json del sito non è valido.",
   "error.site.astroServerOutput": "Astro deve usare l’output statico.",
   "error.site.astroAdapter": "Gli adapter server di Astro e l’integrazione React non sono ammessi.",
@@ -27,9 +27,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "I file del sito devono restare dentro la radice dei sorgenti: {path}",
   "error.site.fileTooLarge": "Un file è più grande del limite di 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday ha liberato lo spazio per il sito. La prossima pubblicazione avvierà un nuovo caricamento. {reason}",
+    "Maverick ha liberato lo spazio per il sito. La prossima pubblicazione avvierà un nuovo caricamento. {reason}",
   "error.site.uploadUnconfirmed":
-    "Controlla l’elenco dei siti. Se il sito non compare, prova a riprendere la stessa pubblicazione da dove l’hai avviata, senza riavviare Friday. Un caricamento incompleto può occupare uno spazio per un massimo di {minutes} min. Un’altra pubblicazione potrebbe riutilizzarlo prima. {reason}",
+    "Controlla l’elenco dei siti. Se il sito non compare, prova a riprendere la stessa pubblicazione da dove l’hai avviata, senza riavviare Maverick. Un caricamento incompleto può occupare uno spazio per un massimo di {minutes} min. Un’altra pubblicazione potrebbe riutilizzarlo prima. {reason}",
   "error.site.hiddenUploadLimit":
     "Un caricamento incompleto occupa uno spazio per un massimo di {minutes} min e non compare nell’elenco dei siti. Per completarlo, pubblica di nuovo gli stessi file. {reason}",
   "error.site.serverLimit": {

@@ -11,7 +11,7 @@ export const messages = {
     "Belum ada tabel. Agen membuat tabel sendiri jika suatu tugas memerlukan catatan di antara giliran. Semua agen dapat menggunakannya.",
   "sharedTable.loadFailed": "Gagal memuat tabel.",
   "sharedTable.deleteFailed": "Gagal menghapus ini.",
-  "sharedTable.madeOutside": "Dibuat di luar Friday · agen mana pun dapat menghapusnya",
+  "sharedTable.madeOutside": "Dibuat di luar Maverick · agen mana pun dapat menghapusnya",
   "sharedTable.keptBy": "Disimpan oleh {name}",
   "sharedTable.keptByDeleted": "Disimpan oleh agen yang sudah tidak ada",
   "sharedTable.deleteName": "Hapus {name}",

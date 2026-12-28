@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Nagrywanie ekranu",
-  "computerUse.permission.screenRecording.description": "Pozwala Friday widzieć okna aplikacji.",
+  "computerUse.permission.screenRecording.description": "Pozwala Maverick widzieć okna aplikacji.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Jeśli przełącznik jest już włączony, usuń Friday z Nagrywania ekranu i dźwięku systemowego przyciskiem − i dodaj go ponownie. Następnie uruchom ponownie Friday.",
+    "Jeśli przełącznik jest już włączony, usuń Maverick z Nagrywania ekranu i dźwięku systemowego przyciskiem − i dodaj go ponownie. Następnie uruchom ponownie Maverick.",
   "computerUse.permission.screenRecording.pane": "Nagrywanie ekranu i dźwięku systemowego",
   "computerUse.permission.accessibility.title": "Dostępność",
-  "computerUse.permission.accessibility.description": "Pozwala Friday klikać i pisać.",
+  "computerUse.permission.accessibility.description": "Pozwala Maverick klikać i pisać.",
   "computerUse.permission.accessibility.stillMissing":
-    "Jeśli przełącznik jest już włączony, usuń Friday z Dostępności przyciskiem − i dodaj go ponownie.",
+    "Jeśli przełącznik jest już włączony, usuń Maverick z Dostępności przyciskiem − i dodaj go ponownie.",
   "computerUse.permission.accessibility.pane": "Dostępność",
-  "computerUse.error.check": "Friday nie mógł sprawdzić Sterowania komputerem.",
-  "computerUse.error.openSettings": "Friday nie mógł otworzyć Ustawień systemowych.",
-  "computerUse.error.startDriver": "Friday nie mógł uruchomić sterownika Sterowania komputerem.",
+  "computerUse.error.check": "Maverick nie mógł sprawdzić Sterowania komputerem.",
+  "computerUse.error.openSettings": "Maverick nie mógł otworzyć Ustawień systemowych.",
+  "computerUse.error.startDriver": "Maverick nie mógł uruchomić sterownika Sterowania komputerem.",
   "computerUse.checkAgain": "Sprawdź ponownie",
   "computerUse.checking": "Sprawdzanie Sterowania komputerem",
   "computerUse.unavailable.title": "Sterowanie komputerem nie jest jeszcze dostępne",
@@ -25,15 +25,15 @@ export const messages = {
     "Wszyscy agenci z dostępem do tego komputera mogą korzystać ze zdalnego debugowania, aby uzyskać dostęp do Twoich kont w Chrome i innych obsługiwanych przeglądarkach. Zmiana ustawienia ponownie uruchamia funkcję obsługi komputera.",
   "computerUse.ready.title": "Sterowanie komputerem jest gotowe",
   "computerUse.ready.description":
-    "Friday widzi aplikacje na tym komputerze i może ich używać. Ten system nie wymaga dodatkowych uprawnień.",
+    "Maverick widzi aplikacje na tym komputerze i może ich używać. Ten system nie wymaga dodatkowych uprawnień.",
   "computerUse.limited.title": "Sterowanie komputerem jest ograniczone na tym pulpicie",
   "computerUse.openSettingsFailed.title": "Nie udało się otworzyć Ustawień systemowych",
   "computerUse.restartRequired.title": "Wymagane ponowne uruchomienie",
   "computerUse.restartRequired.description":
-    "macOS nadal blokuje klikanie i pisanie. Jeśli to wróci po ponownym uruchomieniu, usuń Friday z Dostępności i dodaj go ponownie.",
-  "computerUse.restartRequired.action": "Uruchom ponownie Friday",
+    "macOS nadal blokuje klikanie i pisanie. Jeśli to wróci po ponownym uruchomieniu, usuń Maverick z Dostępności i dodaj go ponownie.",
+  "computerUse.restartRequired.action": "Uruchom ponownie Maverick",
   "computerUse.compact.title": "Włącz Sterowanie komputerem",
-  "computerUse.compact.description": "Pozwól Friday widzieć aplikacje na tym komputerze i ich używać.",
+  "computerUse.compact.description": "Pozwól Maverick widzieć aplikacje na tym komputerze i ich używać.",
   "computerUse.granted": "Przyznano",
   "computerUse.opening": "Otwieranie…",
   "computerUse.manage": "Zarządzaj",
@@ -50,5 +50,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Pokaż w Finderze",
   "computerUse.help.revealFailed": "Nie udało się pokazać aplikacji w Finderze.",
   "computerUse.help.dragFailed": "Nie udało się przeciągnąć aplikacji.",
-  "computerUse.highlight.working": "Friday pracuje w: {title}",
+  "computerUse.highlight.working": "Maverick pracuje w: {title}",
 } as const satisfies PartialTranslation<typeof source>;

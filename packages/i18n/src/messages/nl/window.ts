@@ -2,10 +2,10 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/window";
 
 export const messages = {
-  "window.localHostTitle": "Lokale Friday-host",
-  "window.localClientTitle": "Lokale Friday-client",
+  "window.localHostTitle": "Lokale Maverick-host",
+  "window.localClientTitle": "Lokale Maverick-client",
   "window.computerUsePermissionTitle": "Zet Computerbesturing aan",
-  "window.rendererStoppedTitle": "Friday werkt niet meer",
+  "window.rendererStoppedTitle": "Maverick werkt niet meer",
   "window.rendererStoppedBody":
     "Het venster is meerdere keren gestopt. Je chats zijn opgeslagen en je agents blijven werken.",
   "window.rendererStoppedReload": "Herladen",

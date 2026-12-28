@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "تسجيل الشاشة",
-  "computerUse.permission.screenRecording.description": "يسمح لـ Friday برؤية نوافذ التطبيقات.",
+  "computerUse.permission.screenRecording.description": "يسمح لـ Maverick برؤية نوافذ التطبيقات.",
   "computerUse.permission.screenRecording.stillMissing":
-    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل Friday من «تسجيل الشاشة وصوت النظام» باستخدام − ثم أضفه مرة أخرى. بعد ذلك، أعد تشغيل Friday.",
+    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل Maverick من «تسجيل الشاشة وصوت النظام» باستخدام − ثم أضفه مرة أخرى. بعد ذلك، أعد تشغيل Maverick.",
   "computerUse.permission.screenRecording.pane": "تسجيل الشاشة وصوت النظام",
   "computerUse.permission.accessibility.title": "إمكانية الوصول",
-  "computerUse.permission.accessibility.description": "يسمح لـ Friday بالنقر والكتابة.",
+  "computerUse.permission.accessibility.description": "يسمح لـ Maverick بالنقر والكتابة.",
   "computerUse.permission.accessibility.stillMissing":
-    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل Friday من «إمكانية الوصول» باستخدام − ثم أضفه مرة أخرى.",
+    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل Maverick من «إمكانية الوصول» باستخدام − ثم أضفه مرة أخرى.",
   "computerUse.permission.accessibility.pane": "إمكانية الوصول",
-  "computerUse.error.check": "تعذّر على Friday التحقق من التحكم في الحاسوب.",
-  "computerUse.error.openSettings": "تعذّر على Friday فتح إعدادات النظام.",
-  "computerUse.error.startDriver": "تعذّر على Friday بدء برنامج تشغيل التحكم في الحاسوب.",
+  "computerUse.error.check": "تعذّر على Maverick التحقق من التحكم في الحاسوب.",
+  "computerUse.error.openSettings": "تعذّر على Maverick فتح إعدادات النظام.",
+  "computerUse.error.startDriver": "تعذّر على Maverick بدء برنامج تشغيل التحكم في الحاسوب.",
   "computerUse.checkAgain": "التحقق مرة أخرى",
   "computerUse.checking": "جارٍ التحقق من التحكم في الحاسوب",
   "computerUse.unavailable.title": "التحكم في الحاسوب غير متاح بعد",
@@ -25,15 +25,15 @@ export const messages = {
     "يمكن لجميع الوكلاء الذين لديهم إذن استخدام هذا الكمبيوتر الوصول إلى حساباتك في Chrome والمتصفحات المدعومة الأخرى عبر تصحيح الأخطاء عن بُعد. يؤدي تغيير هذا الإعداد إلى إعادة تشغيل ميزة استخدام الكمبيوتر.",
   "computerUse.ready.title": "التحكم في الحاسوب جاهز",
   "computerUse.ready.description":
-    "يمكن لـ Friday رؤية التطبيقات على هذا الحاسوب والتفاعل معها. لا يطلب هذا النظام أي إذن إضافي.",
+    "يمكن لـ Maverick رؤية التطبيقات على هذا الحاسوب والتفاعل معها. لا يطلب هذا النظام أي إذن إضافي.",
   "computerUse.limited.title": "التحكم في الحاسوب محدود على سطح المكتب هذا",
   "computerUse.openSettingsFailed.title": "تعذّر فتح إعدادات النظام",
   "computerUse.restartRequired.title": "يلزم إعادة التشغيل",
   "computerUse.restartRequired.description":
-    "لا يزال macOS يمنع النقر والكتابة. إذا تكرر ذلك بعد إعادة التشغيل، فأزل Friday من «إمكانية الوصول» ثم أضفه مرة أخرى.",
-  "computerUse.restartRequired.action": "إعادة تشغيل Friday",
+    "لا يزال macOS يمنع النقر والكتابة. إذا تكرر ذلك بعد إعادة التشغيل، فأزل Maverick من «إمكانية الوصول» ثم أضفه مرة أخرى.",
+  "computerUse.restartRequired.action": "إعادة تشغيل Maverick",
   "computerUse.compact.title": "تفعيل التحكم في الحاسوب",
-  "computerUse.compact.description": "اسمح لـ Friday برؤية التطبيقات على هذا الحاسوب والتفاعل معها.",
+  "computerUse.compact.description": "اسمح لـ Maverick برؤية التطبيقات على هذا الحاسوب والتفاعل معها.",
   "computerUse.granted": "ممنوح",
   "computerUse.opening": "جارٍ الفتح…",
   "computerUse.manage": "إدارة",
@@ -50,5 +50,5 @@ export const messages = {
   "computerUse.help.showInFinder": "إظهار في Finder",
   "computerUse.help.revealFailed": "تعذّر إظهار التطبيق في Finder.",
   "computerUse.help.dragFailed": "تعذّر سحب التطبيق.",
-  "computerUse.highlight.working": "يعمل Friday في {title}",
+  "computerUse.highlight.working": "يعمل Maverick في {title}",
 } as const satisfies PartialTranslation<typeof source>;

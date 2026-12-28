@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "Kan het spraakmodel niet downloaden. Probeer het opnieuw.",
   "error.voice.downloadUnreachable":
-    "Friday kan geen verbinding maken met huggingface.co om het spraakmodel te downloaden. Controleer de internetverbinding en de proxyinstellingen en probeer het opnieuw.",
+    "Maverick kan geen verbinding maken met huggingface.co om het spraakmodel te downloaden. Controleer de internetverbinding en de proxyinstellingen en probeer het opnieuw.",
   "error.voice.downloadDiskSpace":
     "Er is niet genoeg vrije schijfruimte voor het spraakmodel. Maak ruimte vrij en probeer het opnieuw.",
   "error.voice.downloadDamaged": "De download van het spraakmodel is beschadigd. Probeer het opnieuw.",
@@ -16,12 +16,12 @@ export const messages = {
   "error.voice.modelUnavailable": "Het spraakmodel is niet beschikbaar.",
   "error.voice.transcriptionTimedOut": "De spraaktranscriptie duurde te lang.",
   "error.voice.prepareRequired":
-    "Lokale spraaktranscriptie is niet beschikbaar. Voer `bun run voice:prepare` uit en start Friday opnieuw.",
+    "Lokale spraaktranscriptie is niet beschikbaar. Voer `bun run voice:prepare` uit en start Maverick opnieuw.",
   "error.voice.runtimeLoadFailed":
-    "Lokale spraaktranscriptie kon niet starten. Werk Friday bij, of kies een clouddicteermodel of een spraakserver in Instellingen → Spraak.",
-  "error.voice.transcriptionFailed": "Friday kon deze opname niet transcriberen.",
+    "Lokale spraaktranscriptie kon niet starten. Werk Maverick bij, of kies een clouddicteermodel of een spraakserver in Instellingen → Spraak.",
+  "error.voice.transcriptionFailed": "Maverick kon deze opname niet transcriberen.",
   "error.voice.notUnderstood":
-    "Friday kon deze opname niet verstaan. Spreek opnieuw of controleer in Instellingen → Spraak de taal en het spraakherkenningsmodel.",
+    "Maverick kon deze opname niet verstaan. Spreek opnieuw of controleer in Instellingen → Spraak de taal en het spraakherkenningsmodel.",
   "error.voice.videoModelMissing": "Er is geen spraakherkenningsmodel voor opnamen ingesteld in Instellingen → Spraak.",
   "error.voice.videoModelMissingServer":
     "Er is geen spraakherkenningsmodel ingesteld op deze server. Een eigenaar of beheerder kan een model instellen in de serverinstellingen, bij Spraakherkenning.",
@@ -38,9 +38,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "Lokale spraakuitvoer is niet beschikbaar op dit platform.",
   "error.voice.speech.modelRequired": "Download het spraakuitvoermodel in Instellingen → Spraak.",
   "error.voice.speech.timedOut": "Het voorlezen van het antwoord duurde te lang.",
-  "error.voice.speech.failed": "Friday kon het antwoord niet voorlezen.",
+  "error.voice.speech.failed": "Maverick kon het antwoord niet voorlezen.",
   "error.voice.speech.providerRefused": "{provider} weigerde de audio te maken: {reason}",
-  "error.voice.recordingNotKept": "Friday kon de spraakopname niet bewaren.",
+  "error.voice.recordingNotKept": "Maverick kon de spraakopname niet bewaren.",
   "error.voice.live.timedOut": "Codex live spraak is niet op tijd gestart. Probeer het opnieuw.",
   "error.voice.live.failed": "Live spraak is gestopt: {reason}",
   "error.voice.live.disconnected": "Live spraak is verbroken.",
@@ -49,7 +49,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "Live spraak kon niet starten. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten. Reden: {reason}",
   "error.voice.live.hostFailed":
-    "De server kon live spraak niet starten. Als de server een oudere versie van Friday gebruikt, vraag de eigenaar dan om Friday op die computer bij te werken en probeer het opnieuw. Of zet live spraak uit in Instellingen om met je stem te praten.",
+    "De server kon live spraak niet starten. Als de server een oudere versie van Maverick gebruikt, vraag de eigenaar dan om Maverick op die computer bij te werken en probeer het opnieuw. Of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.signIn": "Meld je met je ChatGPT-account aan bij Codex om live spraak te gebruiken.",
   "error.voice.live.chooseAccount":
     "Dit ChatGPT-account kan geen live spraak gebruiken. Kies in Instellingen → Spraak een account waarvan het abonnement spraak bevat.",
@@ -65,7 +65,7 @@ export const messages = {
     "Google heeft de Gemini API-sleutel van deze server niet geaccepteerd. De eigenaar of een beheerder wijzigt die in Serverinstellingen → Standaarden voor agents.",
   "error.voice.geminiLive.unavailable": "Deze Gemini API-sleutel kan Gemini 4 Live niet gebruiken.",
   "error.voice.geminiLive.failed": "Gemini live spraak kon niet starten: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google stuurde een antwoord dat Friday niet kan lezen. Probeer het opnieuw.",
+  "error.voice.geminiLive.badAnswer": "Google stuurde een antwoord dat Maverick niet kan lezen. Probeer het opnieuw.",
   "error.voice.geminiLive.connectionLost":
     "Gemini live spraak heeft de verbinding verloren. Zet de microfoon weer aan om opnieuw te starten.",
   "error.voice.server.modelUnsupported":

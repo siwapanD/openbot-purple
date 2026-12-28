@@ -1,3 +1,3 @@
 ### Changed
 
-- The app is now called Friday.
+- The app is now called Maverick.

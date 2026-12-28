@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "请选择网站目录的绝对路径。",
   "error.site.rootSymlink": "托管网站中不允许使用符号链接。",
   "error.site.notDirectory": "网站源必须是目录。",
-  "error.site.outsideWorkspace": "网站必须位于该助手的工作区或 Friday Shared 内。",
+  "error.site.outsideWorkspace": "网站必须位于该助手的工作区或 Maverick Shared 内。",
   "error.site.packageJsonInvalid": "该网站的 package.json 无效。",
   "error.site.astroServerOutput": "Astro 需要使用静态输出。",
   "error.site.astroAdapter": "不允许使用 Astro 服务器适配器和 React 集成。",
@@ -26,9 +26,9 @@ export const messages = {
   "error.site.fileType": "不允许使用此文件类型：{path}",
   "error.site.fileOutsideRoot": "网站文件必须位于源根目录内：{path}",
   "error.site.fileTooLarge": "有文件超过 1 MB 的上限：{path}",
-  "error.site.uploadReleased": "Friday 已释放网站名额。下次发布时将重新上传。{reason}",
+  "error.site.uploadReleased": "Maverick 已释放网站名额。下次发布时将重新上传。{reason}",
   "error.site.uploadUnconfirmed":
-    "请检查网站列表。如果找不到该网站，请勿重启 Friday，尝试在发起发布的设备上继续同一次发布。未完成的上传最多可占用一个名额 {minutes} 分钟。其他发布操作可能会更早使用该名额。{reason}",
+    "请检查网站列表。如果找不到该网站，请勿重启 Maverick，尝试在发起发布的设备上继续同一次发布。未完成的上传最多可占用一个名额 {minutes} 分钟。其他发布操作可能会更早使用该名额。{reason}",
   "error.site.hiddenUploadLimit":
     "有一个未完成的上传最多会占用一个名额 {minutes} 分钟，且不会显示在网站列表中。要完成上传，请再次发布相同的文件。{reason}",
   "error.site.serverLimit": {

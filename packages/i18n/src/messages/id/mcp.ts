@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Gunakan kunci API sebagai gantinya",
   "mcp.connect.useSignIn": "Masuk sebagai gantinya",
   "mcp.connect.keyDescription":
-    "Tempel kredensial dari akun {name} Anda. Friday menggunakannya untuk terhubung dan menyimpannya di {host}.",
+    "Tempel kredensial dari akun {name} Anda. Maverick menggunakannya untuk terhubung dan menyimpannya di {host}.",
   "mcp.connect.thisComputer": "komputer ini",
   "mcp.connect.noCredentialDescription":
-    "{name} tidak meminta kredensial. Friday akan terhubung satu kali untuk melihat alat yang tersedia.",
+    "{name} tidak meminta kredensial. Maverick akan terhubung satu kali untuk melihat alat yang tersedia.",
   "mcp.connect.connect": "Hubungkan",
   "mcp.connect.required": "Wajib diisi.",
   "mcp.connect.keptOn": "Disimpan di {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Alamat",
   "mcp.local.docs": "Panduan penyiapan",
   "mcp.signIn.description":
-    "Masuk ke akun {name} Anda. Friday mendapatkan akses ke alat yang tersedia untuk akun tersebut tanpa menerima kata sandi Anda.",
+    "Masuk ke akun {name} Anda. Maverick mendapatkan akses ke alat yang tersedia untuk akun tersebut tanpa menerima kata sandi Anda.",
   "mcp.signIn.waiting": "Menunggu browser…",
   "mcp.signIn.continue": "Lanjutkan ke {name}",
   "mcp.signIn.pageDescription": "Halaman ini terbuka di browser di {host}. Masuk di sini.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "Edit server MCP",
   "mcp.panel.enable": "Aktifkan {name}",
   "mcp.panel.detailsTitle": "Detail",
-  "mcp.panel.detailsDescription": "Beri nama server ini dan pilih cara Friday mengaksesnya.",
+  "mcp.panel.detailsDescription": "Beri nama server ini dan pilih cara Maverick mengaksesnya.",
   "mcp.panel.transport": "Jenis koneksi",
   "mcp.panel.name": "Nama",
   "mcp.panel.namePlaceholder": "Nama server MCP",
@@ -110,14 +110,14 @@ export const messages = {
   "mcp.panel.signInTo": "Masuk ke {name}",
   "mcp.panel.noSignInNeeded": "Anda tidak perlu masuk untuk menggunakan {name}. Layanan sudah siap digunakan.",
   "mcp.panel.signInWaiting": {
-    other: "Selesaikan proses masuk di browser Anda. Friday berhenti menunggu setelah {count} menit.",
+    other: "Selesaikan proses masuk di browser Anda. Maverick berhenti menunggu setelah {count} menit.",
   },
   "mcp.panel.signInWaitingOn": {
-    other: "Membuka halaman masuk di {host}. Friday berhenti menunggu setelah {count} menit.",
+    other: "Membuka halaman masuk di {host}. Maverick berhenti menunggu setelah {count} menit.",
   },
   "mcp.panel.appTitle": "Aplikasi untuk masuk",
   "mcp.panel.appDescription":
-    "Gunakan aplikasi OAuth yang Anda daftarkan ke penyedia server. Friday menggunakannya jika server tidak dapat mendaftarkan Friday secara otomatis. Kosongkan agar Friday dapat mendaftar sendiri.",
+    "Gunakan aplikasi OAuth yang Anda daftarkan ke penyedia server. Maverick menggunakannya jika server tidak dapat mendaftarkan Maverick secara otomatis. Kosongkan agar Maverick dapat mendaftar sendiri.",
   "mcp.panel.appSaveFirst":
     "Simpan server ini terlebih dahulu. Setelah itu Anda dapat menambahkan aplikasi untuk masuk.",
   "mcp.panel.appUrlChanged":
@@ -143,38 +143,38 @@ export const messages = {
   "mcp.panel.appSaved": "Aplikasi disimpan. Masuk untuk menggunakannya.",
   "mcp.panel.appRemoved": "Aplikasi dihapus.",
   "mcp.signIn.relayDescription":
-    "Masuk di {page} melalui browser Anda. Setelah selesai, Friday mengirim data masuk ke {host}.",
+    "Masuk di {page} melalui browser Anda. Setelah selesai, Maverick mengirim data masuk ke {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Masuk di {page} melalui browser Anda. Setelah selesai, tempel alamat yang ditampilkan browser di sini. Friday lalu mengirim data masuk ke {host}.",
+    "Masuk di {page} melalui browser Anda. Setelah selesai, tempel alamat yang ditampilkan browser di sini. Maverick lalu mengirim data masuk ke {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Masuk di {page} melalui browser Anda dan selesaikan prosesnya di sana. {host} otomatis mendeteksi saat Anda masuk.",
   "mcp.signIn.relayOpen": "Buka halaman masuk",
   "mcp.signIn.relayCopy": "Salin tautan",
   "mcp.signIn.relayPasteHint":
-    "Jika browser tidak kembali ke Friday, salin alamat yang ditampilkan dan tempel di sini.",
+    "Jika browser tidak kembali ke Maverick, salin alamat yang ditampilkan dan tempel di sini.",
   "mcp.signIn.relayPasteRequired":
-    "Friday tidak dapat mengambil data masuk dari browser secara otomatis. Setelah selesai, salin alamat yang ditampilkan browser dan tempel di sini.",
+    "Maverick tidak dapat mengambil data masuk dari browser secara otomatis. Setelah selesai, salin alamat yang ditampilkan browser dan tempel di sini.",
   "mcp.signIn.relayAddress": "Alamat browser",
   "mcp.signIn.relaySend": "Kirim",
   "mcp.panel.callbackUrlRelayed":
-    "Halaman masuk terbuka di browser Anda dan Friday di komputer Anda mengirim data masuk ke {host}. Tambahkan URL persis seperti ini ke daftar URL pengalihan yang diizinkan aplikasi.",
+    "Halaman masuk terbuka di browser Anda dan Maverick di komputer Anda mengirim data masuk ke {host}. Tambahkan URL persis seperti ini ke daftar URL pengalihan yang diizinkan aplikasi.",
   "mcp.installLink.title": "Tambahkan server MCP dari tautan",
-  "mcp.installLink.refusedTitle": "Friday tidak dapat menggunakan tautan MCP ini",
+  "mcp.installLink.refusedTitle": "Maverick tidak dapat menggunakan tautan MCP ini",
   "mcp.installLink.description":
-    "Aplikasi lain mengirim tautan ini. Friday mengisi formulir secara otomatis. Friday baru menyimpan data setelah Anda memeriksa isinya dan memilih Simpan.",
+    "Aplikasi lain mengirim tautan ini. Maverick mengisi formulir secara otomatis. Maverick baru menyimpan data setelah Anda memeriksa isinya dan memilih Simpan.",
   "mcp.installLink.noServer":
-    "Anda tidak memiliki izin untuk menambahkan server MCP ke server Friday Anda. Minta akses kepada admin server.",
+    "Anda tidak memiliki izin untuk menambahkan server MCP ke server Maverick Anda. Minta akses kepada admin server.",
   "mcp.installLink.server": "Server tujuan",
   "mcp.installLink.noticeTitle": "Data ini berasal dari tautan",
   "mcp.installLink.notice":
     "Aplikasi lain mengirim nama dan alamat ini. Periksa keduanya sebelum menyimpan. Hanya tambahkan server yang Anda percayai.",
   "mcp.installLink.refused.config": "Tautan ini rusak atau tidak lengkap.",
-  "mcp.installLink.refused.name": "Nama dalam tautan tidak ada, terlalu panjang, atau sudah digunakan oleh Friday.",
+  "mcp.installLink.refused.name": "Nama dalam tautan tidak ada, terlalu panjang, atau sudah digunakan oleh Maverick.",
   "mcp.installLink.refused.stdio":
-    "Tautan ini meminta Friday menjalankan perintah. Melalui tautan, Friday hanya dapat menambahkan server MCP yang menggunakan HTTP.",
+    "Tautan ini meminta Maverick menjalankan perintah. Melalui tautan, Maverick hanya dapat menambahkan server MCP yang menggunakan HTTP.",
   "mcp.installLink.refused.transport":
-    "Server ini menggunakan SSE. Friday hanya dapat terhubung ke server MCP yang menggunakan Streamable HTTP.",
+    "Server ini menggunakan SSE. Maverick hanya dapat terhubung ke server MCP yang menggunakan Streamable HTTP.",
   "mcp.installLink.refused.credentials":
-    "Tautan ini berisi header atau variabel lingkungan. Friday tidak menerima kunci dari tautan. Server harus meminta pengguna untuk masuk.",
+    "Tautan ini berisi header atau variabel lingkungan. Maverick tidak menerima kunci dari tautan. Server harus meminta pengguna untuk masuk.",
   "mcp.installLink.refused.url": "Alamat server dalam tautan bukan alamat http atau https yang valid.",
 } as const satisfies PartialTranslation<typeof source>;

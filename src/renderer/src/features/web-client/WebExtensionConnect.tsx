@@ -13,7 +13,7 @@ import {
   rememberExtensionAllowed,
 } from "./web-extension-connect";
 
-const PRODUCT_NAME = "Friday";
+const PRODUCT_NAME = "Maverick";
 const EXTENSION_NOT_LISTED = "browser_extension_not_allowed";
 
 interface WebExtensionConnectProps {

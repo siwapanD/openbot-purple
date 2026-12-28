@@ -7,9 +7,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "Bilgisayar Kullanımı sürücüsünden cevap gelmedi. {reason}",
   "status.computerUse.driverStopped": "Bilgisayar Kullanımı sürücüsü kapandı.",
   "status.computerUse.unsupported": "Bilgisayar Kullanımı macOS, Windows ve Linux'ta kullanılabilir.",
-  "status.computerUse.driverMissing": "Bu Friday derlemesinde Bilgisayar Kullanımı sürücüsü yok.",
+  "status.computerUse.driverMissing": "Bu Maverick derlemesinde Bilgisayar Kullanımı sürücüsü yok.",
   "status.computerUse.inputRefused":
-    "Bu masaüstünde Friday diğer uygulamalarda yazamaz veya tıklayamaz. Web sitelerindeki görevler için ajandan Friday tarayıcısını kullanmasını isteyin.",
+    "Bu masaüstünde Maverick diğer uygulamalarda yazamaz veya tıklayamaz. Web sitelerindeki görevler için ajandan Maverick tarayıcısını kullanmasını isteyin.",
   "status.computerUse.progressActing": "Bu bilgisayarda bir uygulama kullanılıyor…",
   "status.computerUse.progressDeciding": "Uygulamadaki sonraki adım belirleniyor…",
 } as const satisfies PartialTranslation<typeof source>;

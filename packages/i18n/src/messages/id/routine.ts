@@ -10,7 +10,7 @@ export const messages = {
   "routine.kind.yearly": "Tahunan",
   "routine.kind.custom": "Khusus",
   "routine.kind.interval": "Interval",
-  "routine.feed.calendarName": "Rutinitas Friday",
+  "routine.feed.calendarName": "Rutinitas Maverick",
   "routine.feed.eventAgent": "Agen: {name}",
   "routine.feed.eventChannel": "Saluran: {name}",
   "routine.feed.eventTimezone": "Zona waktu: {timezone}",
@@ -134,7 +134,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "koneksi tidak aktif atau telah dihapus",
   "routine.delivery.reason.refused": "tidak dapat mengirim pesan ke tempat ini",
   "routine.delivery.reason.sendFailed": "platform menolaknya",
-  "routine.delivery.reason.restart": "Friday berhenti saat mengirim",
+  "routine.delivery.reason.restart": "Maverick berhenti saat mengirim",
   "routine.delivery.reason.stopped": "pengiriman ke tempat ini dinonaktifkan",
   "routine.delivery.resend": "Kirim ulang",
   "routine.delivery.resending": "Mengirim…",
@@ -275,9 +275,9 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Ditampilkan saat host terhubung ke relai.",
   "routine.webhook.relayOffline": "Host sedang offline. Permintaan ke endpoint ini akan gagal hingga host terhubung.",
   "routine.webhook.hostRemoved":
-    "Friday ini telah dihapus dari akun Anda sehingga endpoint ini tidak lagi berfungsi. Hubungkan kembali untuk mendapatkan endpoint baru, lalu berikan kepada pengirim.",
+    "Maverick ini telah dihapus dari akun Anda sehingga endpoint ini tidak lagi berfungsi. Hubungkan kembali untuk mendapatkan endpoint baru, lalu berikan kepada pengirim.",
   "routine.webhook.connectAgain": "Hubungkan kembali",
-  "routine.webhook.connectAgainFailed": "Friday ini gagal terhubung kembali. Coba lagi.",
+  "routine.webhook.connectAgainFailed": "Maverick ini gagal terhubung kembali. Coba lagi.",
   "routine.webhook.events": "Peristiwa",
   "routine.webhook.filterEvents": "Filter peristiwa",
   "routine.webhook.eventsAll": "Semua peristiwa",
@@ -300,7 +300,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL dengan rahasia",
   "routine.webhook.copySecretUrl": "Salin URL dengan rahasia",
   "routine.webhook.secretUrlHint":
-    "Berikan URL ini kepada pengirim yang tidak dapat membuat tanda tangan Friday, seperti Tally atau Gumroad. URL ini menerima isi permintaan berupa JSON apa pun atau data formulir.",
+    "Berikan URL ini kepada pengirim yang tidak dapat membuat tanda tangan Maverick, seperti Tally atau Gumroad. URL ini menerima isi permintaan berupa JSON apa pun atau data formulir.",
   "routine.webhook.regenerateSecret": "Buat ulang rahasia penandatanganan",
   "routine.webhook.regenerateTitle": "Buat ulang rahasia penandatanganan?",
   "routine.webhook.regenerateDescription":
@@ -327,13 +327,13 @@ export const messages = {
   "routine.webhook.saveForUrl": "Simpan dan dapatkan endpoint",
   "routine.webhook.stepSecret": "Tambahkan rahasia penandatanganan ke layanan pengirim",
   "routine.webhook.stepSecretHint":
-    "Pengirim menandatangani setiap permintaan dengan rahasia ini. Friday menolak permintaan tanpa tanda tangan yang valid.",
+    "Pengirim menandatangani setiap permintaan dengan rahasia ini. Maverick menolak permintaan tanpa tanda tangan yang valid.",
   "routine.webhook.howToSign": "Cara menandatangani permintaan",
   "routine.webhook.howToSignHint":
     "Simpan rahasia dalam OPENBOT_WEBHOOK_SECRET di layanan pengirim. Jangan masukkan ke dalam kode.",
   "routine.webhook.stepTest": "Kirim peristiwa uji",
   "routine.webhook.stepTestHint":
-    "Friday menandatangani peristiwa yang cocok dengan rutinitas ini dan menerimanya sebagai permintaan sungguhan. Rutinitas dijalankan satu kali.",
+    "Maverick menandatangani peristiwa yang cocok dengan rutinitas ini dan menerimanya sebagai permintaan sungguhan. Rutinitas dijalankan satu kali.",
   "routine.webhook.sendTest": "Kirim peristiwa uji",
   "routine.webhook.sendingTest": "Mengirim…",
   "routine.webhook.testStarted":
@@ -352,16 +352,16 @@ export const messages = {
   "routine.settings.limitPolicy": "Jika akun mencapai batas",
   "routine.settings.limitPolicy.wait": "Tunggu dan jalankan setelah reset",
   "routine.settings.limitPolicy.skip": "Lewati pelaksanaan ini",
-  "routine.settings.missedPolicy": "Jika Friday ditutup pada waktu yang dijadwalkan",
+  "routine.settings.missedPolicy": "Jika Maverick ditutup pada waktu yang dijadwalkan",
   "routine.settings.missedPolicy.skip": "Lewati pelaksanaan ini",
-  "routine.settings.missedPolicy.runOnce": "Jalankan sekali saat Friday dibuka",
+  "routine.settings.missedPolicy.runOnce": "Jalankan sekali saat Maverick dibuka",
   "routine.settings.runInThread": "Jalankan di utas terpisah",
   "routine.settings.keepReportsInThread": "Simpan laporan di utas rutinitas",
   "routine.settings.runInSaveFailed":
     "Rutinitas disimpan, tetapi pengaturan utas terpisahnya gagal disimpan. Coba lagi.",
   "routine.settings.checkScript.label": "Skrip pemeriksaan",
   "routine.settings.checkScript.help":
-    "Sebelum setiap pelaksanaan terjadwal, Friday menjalankan skrip ini dari folder skrip agen. Jika skrip tidak menemukan hal baru, pelaksanaan berakhir tanpa menggunakan model.",
+    "Sebelum setiap pelaksanaan terjadwal, Maverick menjalankan skrip ini dari folder skrip agen. Jika skrip tidak menemukan hal baru, pelaksanaan berakhir tanpa menggunakan model.",
   "routine.settings.checkScript.remove": "Hapus skrip",
   "routine.settings.checkScript.removeFailed": "Skrip pemeriksaan gagal dihapus. Coba lagi.",
   "routine.settings.resultDestination": "Kirim jawaban ke",
@@ -387,7 +387,7 @@ export const messages = {
     "Rutinitas “{name}” telah mencapai waktu selesai dan berhenti. Tidak ada pemeriksaan lagi.",
   "routine.settings.endTime.label": "Waktu selesai",
   "routine.settings.endTime.help":
-    "Pada waktu ini, Friday menghentikan rutinitas dan mengirim satu pembaruan di obrolan. Agen dapat mengakhirinya lebih awal jika tugas sudah selesai.",
+    "Pada waktu ini, Maverick menghentikan rutinitas dan mengirim satu pembaruan di obrolan. Agen dapat mengakhirinya lebih awal jika tugas sudah selesai.",
   "routine.settings.endTime.add": "Tambahkan waktu selesai",
   "routine.settings.endTime.remove": "Hapus waktu selesai",
   "routine.settings.endsAt": "Berakhir {time}",

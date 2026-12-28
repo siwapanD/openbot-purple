@@ -7,11 +7,11 @@ export const messages = {
   "status.messaging.busy": "Zu viele Anfragen warten. Versuche es später erneut.",
   "status.messaging.requestRefused":
     "Eine Nachricht von {name} hat den Agenten nicht erreicht, weil zu viele Anfragen warteten. Sende sie erneut, wenn der Agent frei ist.",
-  "status.messaging.failed": "Friday konnte diese Anfrage nicht abschließen. Der Friday-Host hat die Details.",
+  "status.messaging.failed": "Maverick konnte diese Anfrage nicht abschließen. Der Maverick-Host hat die Details.",
   "status.messaging.stalled":
-    "Der Agent zeigte lange keinen Fortschritt, deshalb hat Friday diese Anfrage beendet. Sende die Nachricht erneut.",
-  "status.messaging.noAnswer": "Friday wurde ohne schriftliche Antwort fertig.",
-  "status.messaging.noAgent": "Hier kann noch kein Agent antworten. Füge den Slack Orchestrator in Friday hinzu.",
+    "Der Agent zeigte lange keinen Fortschritt, deshalb hat Maverick diese Anfrage beendet. Sende die Nachricht erneut.",
+  "status.messaging.noAnswer": "Maverick wurde ohne schriftliche Antwort fertig.",
+  "status.messaging.noAgent": "Hier kann noch kein Agent antworten. Füge den Slack Orchestrator in Maverick hinzu.",
   "status.messaging.delegated": "Ein Teamkollege arbeitet daran. Die Antwort erscheint hier.",
   "status.messaging.delegatedBehindOtherWork":
     "Ein Teamkollege beginnt damit, sobald er seine aktuelle Arbeit beendet hat. Die Antwort erscheint hier.",
@@ -20,7 +20,7 @@ export const messages = {
     "Teamkollege {agent} beginnt damit, sobald die aktuelle Arbeit beendet ist. Die Antwort erscheint hier.",
   "status.messaging.stopped": "Gestoppt.",
   "status.messaging.stop": "Stoppen",
-  "status.messaging.approvalTitle": "Friday bittet um Genehmigung, um fortzufahren.",
+  "status.messaging.approvalTitle": "Maverick bittet um Genehmigung, um fortzufahren.",
   "status.messaging.approvalTitleTeammate": "Teamkollege {agent} bittet um Genehmigung, um fortzufahren.",
   "status.messaging.approvalCommand": "Einen Befehl ausführen",
   "status.messaging.approvalFileChange": "Dateien ändern",
@@ -29,41 +29,42 @@ export const messages = {
   "status.messaging.deny": "Ablehnen",
   "status.messaging.approvedBy": "Von {user} genehmigt.",
   "status.messaging.deniedBy": "Von {user} abgelehnt.",
-  "status.messaging.answeredOnHost": "Auf dem Friday-Host beantwortet.",
+  "status.messaging.answeredOnHost": "Auf dem Maverick-Host beantwortet.",
   "status.messaging.requestInactive": "Diese Anfrage ist nicht mehr aktiv.",
-  "status.messaging.onlyRequester": "Nur {user} kann dies tun. Der Friday-Host kann ebenfalls antworten.",
-  "status.messaging.hostOnly": "Nur der Friday-Host kann diese Anfrage beantworten.",
+  "status.messaging.onlyRequester": "Nur {user} kann dies tun. Der Maverick-Host kann ebenfalls antworten.",
+  "status.messaging.hostOnly": "Nur der Maverick-Host kann diese Anfrage beantworten.",
   "status.messaging.filesSkipped": "Einige Dateien wurden nicht gesendet: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Antwortet in Slack und fragt das Team",
   "status.messaging.discordNoAgent":
-    "Hier kann noch kein Agent antworten. Füge den Discord Orchestrator in Friday hinzu.",
+    "Hier kann noch kein Agent antworten. Füge den Discord Orchestrator in Maverick hinzu.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Antwortet in Discord und fragt das Team",
   "status.messaging.integrationsSection": "Integrationen",
-  "status.messaging.signInReceived": "Friday hat die Slack-Installation empfangen. Du kannst diesen Tab schließen.",
-  "status.messaging.signInUnknown": "Friday hat diese Slack-Installation nicht gestartet. Starte sie erneut in Friday.",
+  "status.messaging.signInReceived": "Maverick hat die Slack-Installation empfangen. Du kannst diesen Tab schließen.",
+  "status.messaging.signInUnknown":
+    "Maverick hat diese Slack-Installation nicht gestartet. Starte sie erneut in Maverick.",
   "status.messaging.telegramNoAgent":
-    "Hier kann noch kein Agent antworten. Öffne in Friday Marktplatz > Apps > Telegram und klicke auf Agenten hinzufügen.",
+    "Hier kann noch kein Agent antworten. Öffne in Maverick Marktplatz > Apps > Telegram und klicke auf Agenten hinzufügen.",
   "status.messaging.telegramLinked":
-    "Friday ist mit diesem Chat verbunden. Erwähne {bot} oder antworte auf eine Nachricht von Friday, um die Agenten zu fragen.",
+    "Maverick ist mit diesem Chat verbunden. Erwähne {bot} oder antworte auf eine Nachricht von Maverick, um die Agenten zu fragen.",
   "status.messaging.telegramNotLinked":
-    "Friday ist nicht mit diesem Chat verbunden. Öffne zum Verbinden die Friday-App, gehe zu Marketplace → Apps → Telegram und wähle „Zu Gruppe hinzufügen“ oder „Direkten Chat öffnen“.",
+    "Maverick ist nicht mit diesem Chat verbunden. Öffne zum Verbinden die Maverick-App, gehe zu Marketplace → Apps → Telegram und wähle „Zu Gruppe hinzufügen“ oder „Direkten Chat öffnen“.",
   "status.messaging.telegramLinkTaken":
-    "Ein anderes Friday-Konto ist mit diesem Chat verbunden. Um ihn mit deinem Friday zu verbinden, trenne ihn zuerst im anderen Konto: Marketplace → Apps → Telegram → „Trennen“.",
+    "Ein anderes Maverick-Konto ist mit diesem Chat verbunden. Um ihn mit deinem Maverick zu verbinden, trenne ihn zuerst im anderen Konto: Marketplace → Apps → Telegram → „Trennen“.",
   "status.messaging.telegramLinkLimit":
-    "Dieser Friday-Server hat die maximale Anzahl an Telegram-Chats. Um diesen Chat zu verbinden, trenne in Friday einen anderen Chat: Marketplace → Apps → Telegram.",
+    "Dieser Maverick-Server hat die maximale Anzahl an Telegram-Chats. Um diesen Chat zu verbinden, trenne in Maverick einen anderen Chat: Marketplace → Apps → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Dieser Link ist abgelaufen oder wurde schon verwendet. Gehe in Friday zu Marketplace → Apps → Telegram und wähle erneut „Direkten Chat öffnen“ oder „Zu Gruppe hinzufügen“.",
+    "Dieser Link ist abgelaufen oder wurde schon verwendet. Gehe in Maverick zu Marketplace → Apps → Telegram und wähle erneut „Direkten Chat öffnen“ oder „Zu Gruppe hinzufügen“.",
   "status.messaging.telegramLinkFailed":
-    "Friday konnte diesen Chat nicht verbinden. Warte ein paar Minuten. Gehe dann in Friday zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“ oder „Direkten Chat öffnen“.",
+    "Maverick konnte diesen Chat nicht verbinden. Warte ein paar Minuten. Gehe dann in Maverick zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“ oder „Direkten Chat öffnen“.",
   "status.messaging.telegramLinkRefusedGroup":
-    "Friday konnte diese Gruppe nicht verbinden. Mögliche Ursachen: Der Link ist abgelaufen, der Friday-Server hat die maximale Anzahl an Chats, oder ein anderes Friday-Konto ist mit dieser Gruppe verbunden. Gehe in Friday zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“.",
+    "Maverick konnte diese Gruppe nicht verbinden. Mögliche Ursachen: Der Link ist abgelaufen, der Maverick-Server hat die maximale Anzahl an Chats, oder ein anderes Maverick-Konto ist mit dieser Gruppe verbunden. Gehe in Maverick zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“.",
   "status.messaging.telegramOrchestratorName": "Telegram-Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Antwortet in Telegram und fragt das Team",
   "status.messaging.whatsappGroupFailed": "Ich konnte deine Anfrage nicht abschließen.",
   "status.messaging.whatsappNoAgent":
-    "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in Friday hinzu.",
+    "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in Maverick hinzu.",
   "status.messaging.whatsappApprovalMenu": "Antworte 1 zum Genehmigen oder 2 zum Ablehnen.",
   "status.messaging.whatsappStopMenu": "Antworte „stop“, um zu stoppen.",
   "status.messaging.whatsappPairingCode":
@@ -71,13 +72,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Du kannst jetzt Anfragen an diese Nummer senden.",
   "status.messaging.whatsappOwnChat": "Nachricht an dich selbst",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *Friday ist verbunden*\n\nSchreib hier, um deine Agenten zu fragen. Der WhatsApp Orchestrator antwortet oder gibt die Arbeit an den passenden Agenten.\n\nSende *stop*, um eine Anfrage zu stoppen.",
+    "👋 *Maverick ist verbunden*\n\nSchreib hier, um deine Agenten zu fragen. Der WhatsApp Orchestrator antwortet oder gibt die Arbeit an den passenden Agenten.\n\nSende *stop*, um eine Anfrage zu stoppen.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Friday ist verbunden*\n\nDie Personen, die du in Friday erlaubst, können dieser Nummer jetzt schreiben. Eine neue Person bekommt einen Code: Genehmige ihn in Friday unter Anfragen.\n\nSende *stop*, um eine Anfrage zu stoppen.",
+    "👋 *Maverick ist verbunden*\n\nDie Personen, die du in Maverick erlaubst, können dieser Nummer jetzt schreiben. Eine neue Person bekommt einen Code: Genehmige ihn in Maverick unter Anfragen.\n\nSende *stop*, um eine Anfrage zu stoppen.",
   "status.messaging.whatsappOtherOpenBot":
-    "Ein anderer Friday ist mit dieser WhatsApp-Nummer verknüpft, darum bekommst du vielleicht zwei Antworten. Öffne dazu in WhatsApp auf deinem Handy „Verknüpfte Geräte“ und melde den Friday ab, den du nicht nutzt.",
+    "Ein anderer Maverick ist mit dieser WhatsApp-Nummer verknüpft, darum bekommst du vielleicht zwei Antworten. Öffne dazu in WhatsApp auf deinem Handy „Verknüpfte Geräte“ und melde den Maverick ab, den du nicht nutzt.",
   "status.messaging.whatsappPaused":
-    "Friday antwortet hier 10 Minuten lang nicht: In kurzer Zeit kamen zu viele Nachrichten. Wenn ein anderer Friday mit dieser Nummer verknüpft ist, öffne in WhatsApp auf deinem Handy „Verknüpfte Geräte“ und melde den Friday ab, den du nicht nutzt.",
+    "Maverick antwortet hier 10 Minuten lang nicht: In kurzer Zeit kamen zu viele Nachrichten. Wenn ein anderer Maverick mit dieser Nummer verknüpft ist, öffne in WhatsApp auf deinem Handy „Verknüpfte Geräte“ und melde den Maverick ab, den du nicht nutzt.",
   "status.messaging.whatsappNotDelivered":
     "WhatsApp hat diese Antwort nicht angenommen, daher hat die Person sie nicht erhalten.",
   "status.messaging.whatsappPartlyDelivered":

@@ -5,7 +5,8 @@ export const messages = {
   "error.site.absolutePath": "Elige una ruta absoluta al directorio del sitio.",
   "error.site.rootSymlink": "No se permiten enlaces simbólicos en los sitios alojados.",
   "error.site.notDirectory": "El origen del sitio debe ser un directorio.",
-  "error.site.outsideWorkspace": "El sitio debe estar dentro del espacio de trabajo de este agente o de Friday Shared.",
+  "error.site.outsideWorkspace":
+    "El sitio debe estar dentro del espacio de trabajo de este agente o de Maverick Shared.",
   "error.site.packageJsonInvalid": "El package.json del sitio no es válido.",
   "error.site.astroServerOutput": "Astro debe usar salida estática.",
   "error.site.astroAdapter": "No se permiten adaptadores de servidor de Astro ni la integración con React.",
@@ -27,9 +28,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Los archivos del sitio deben permanecer dentro de la raíz del código fuente: {path}",
   "error.site.fileTooLarge": "Un archivo supera el límite de 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday liberó el espacio del sitio. La próxima publicación iniciará una carga nueva. {reason}",
+    "Maverick liberó el espacio del sitio. La próxima publicación iniciará una carga nueva. {reason}",
   "error.site.uploadUnconfirmed":
-    "Revisa la lista de sitios. Si el sitio no aparece, intenta reanudar la misma publicación donde la iniciaste, sin reiniciar Friday. Una carga incompleta puede ocupar un espacio hasta {minutes} min. Otra publicación podría usarlo antes. {reason}",
+    "Revisa la lista de sitios. Si el sitio no aparece, intenta reanudar la misma publicación donde la iniciaste, sin reiniciar Maverick. Una carga incompleta puede ocupar un espacio hasta {minutes} min. Otra publicación podría usarlo antes. {reason}",
   "error.site.hiddenUploadLimit":
     "Una carga incompleta ocupa un espacio hasta {minutes} min y no aparece en la lista de sitios. Para terminarla, publica los mismos archivos otra vez. {reason}",
   "error.site.serverLimit": {

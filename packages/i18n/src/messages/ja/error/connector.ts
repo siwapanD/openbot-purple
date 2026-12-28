@@ -2,24 +2,25 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/connector";
 
 export const messages = {
-  "error.connector.githubUnavailable": "このビルドの Friday には GitHub App がありません。",
+  "error.connector.githubUnavailable": "このビルドの Maverick には GitHub App がありません。",
   "error.connector.githubDenied": "GitHub へのサインインが拒否されました。",
   "error.connector.githubCodeExpired": "GitHub のコードの有効期限が切れました。もう一度 GitHub に接続してください。",
   "error.connector.githubDeviceFlowDisabled": "この GitHub App はデバイスでのサインインを許可していません。",
   "error.connector.githubClientUnknown": "GitHub はこの GitHub App の Client ID を認識していません。",
   "error.connector.githubUnexpected": "GitHub から予期しない応答がありました: {detail}",
-  "error.connector.githubUnreachable": "Friday は GitHub に接続できません: {detail}",
+  "error.connector.githubUnreachable": "Maverick は GitHub に接続できません: {detail}",
   "error.connector.githubOffline":
-    "Friday は GitHub に接続できません。Friday を実行しているコンピューターまたはサーバーのインターネット接続と DNS 設定を確認してから、もう一度お試しください。",
+    "Maverick は GitHub に接続できません。Maverick を実行しているコンピューターまたはサーバーのインターネット接続と DNS 設定を確認してから、もう一度お試しください。",
   "error.connector.githubExpired": "GitHub の接続の有効期限が切れました。もう一度 GitHub に接続してください。",
   "error.connector.githubTooManyAccounts":
-    "Friday が接続できる GitHub アカウントは最大 {limit} 個です。先にアカウントを削除してください。",
+    "Maverick が接続できる GitHub アカウントは最大 {limit} 個です。先にアカウントを削除してください。",
   "error.connector.githubFileUnreadable": "GitHub の接続ファイルを読み取れません。",
   "error.connector.githubFileTooLarge": "GitHub の接続ファイルが大きすぎます。",
-  "error.connector.nearSignIn": "暗号資産ウォレットを使うには Friday にサインインしてください。",
+  "error.connector.nearSignIn": "暗号資産ウォレットを使うには Maverick にサインインしてください。",
   "error.connector.nearServiceUnavailable":
     "暗号資産ウォレットのサービスを利用できません。しばらくしてからもう一度お試しください。",
-  "error.connector.nearWalletNotFound": "このウォレットは、この Friday アカウントまたはサーバーのものではありません。",
+  "error.connector.nearWalletNotFound":
+    "このウォレットは、この Maverick アカウントまたはサーバーのものではありません。",
   "error.connector.nearWalletLimit": "今日作成された新しいウォレットが多すぎます。明日もう一度お試しください。",
   "error.connector.nearProviderBusy": "NEAR Intents が現在応答しません。数分後にもう一度お試しください。",
   "error.connector.nearNoWallet":
@@ -30,13 +31,13 @@ export const messages = {
   "error.connector.nearAgentNotAllowed":
     "このエージェントは暗号資産ウォレットから支払えません。サーバー設定 > Vault > 暗号資産 でオンにしてください。",
   "error.connector.nearGrantExpired":
-    "Friday には暗号資産ウォレットの支払い許可がありません。サーバー設定 > Vault > 暗号資産 で更新してください。",
+    "Maverick には暗号資産ウォレットの支払い許可がありません。サーバー設定 > Vault > 暗号資産 で更新してください。",
   "error.connector.nearUnknownAsset": "暗号資産ウォレットに資産 {asset} はありません。",
   "error.connector.nearAmountInvalid": "{amount} は {asset} の有効な金額ではありません。",
   "error.connector.nearRecipientInvalid": "{recipient} は NEAR アカウントでも chain:address でもありません。",
   "error.connector.nearRefused": "NEAR Intents Agent API がリクエストを拒否しました: {detail}",
   "error.connector.nearUnexpected": "NEAR Intents Agent API から予期しない応答がありました: {detail}",
-  "error.connector.nearUnreachable": "Friday は NEAR Intents Agent API に接続できません: {detail}",
+  "error.connector.nearUnreachable": "Maverick は NEAR Intents Agent API に接続できません: {detail}",
   "error.connector.nearFileUnreadable": "暗号資産ウォレットのファイルを読み取れません。",
   "error.connector.nearFileTooLarge": "暗号資産ウォレットのファイルが大きすぎます。",
   "error.connector.nearSigningCanceled": "署名はキャンセルされました。",
@@ -47,26 +48,26 @@ export const messages = {
   "error.connector.nearPolicyPending": "ポリシーの変更が完了しませんでした。数分後にもう一度お試しください。",
   "error.connector.nearDeclined": "オーナーが支払いを拒否しました。",
   "error.connector.nearUncertain":
-    "Friday は支払いが送信されたかどうかを確認できません。もう一度支払わないでください。オーナーはウォレットの履歴を確認できます。",
+    "Maverick は支払いが送信されたかどうかを確認できません。もう一度支払わないでください。オーナーはウォレットの履歴を確認できます。",
   "error.connector.nearPaymentFailed": "支払いに失敗しました: {detail}",
   "error.connector.nearPaymentUnknown": "この支払いはもう応答を待っていません。",
   "error.connector.nearRuleFull": "1 つの支払いルールに設定できる受取人は最大 {limit} 件です。",
   "error.connector.nearRulesFull": "ウォレットに設定できる支払いルールは最大 {limit} 件です。",
   "error.connector.onePasswordCliMissing":
-    "Friday は 1Password CLI を見つけられません。インストールして 1Password アプリで連携をオンにするか、サービスアカウントのトークンを使用してください。",
+    "Maverick は 1Password CLI を見つけられません。インストールして 1Password アプリで連携をオンにするか、サービスアカウントのトークンを使用してください。",
   "error.connector.onePasswordCliInstallFailed":
-    "Friday は 1Password CLI をインストールできませんでした。インターネット接続を確認してから、もう一度お試しください。",
+    "Maverick は 1Password CLI をインストールできませんでした。インターネット接続を確認してから、もう一度お試しください。",
   "error.connector.onePasswordCliSignedOut":
     "1Password CLI はサインインしていません。1Password アプリで連携をオンにしてから、もう一度接続してください。",
   "error.connector.onePasswordAppUnreachable":
-    "Friday が 1Password アプリに接続できません。1Password を開いてロックを解除してください。「設定」>「開発者」で「1Password CLI と連携」がオンになっていることを確認し、もう一度お試しください。",
+    "Maverick が 1Password アプリに接続できません。1Password を開いてロックを解除してください。「設定」>「開発者」で「1Password CLI と連携」がオンになっていることを確認し、もう一度お試しください。",
   "error.connector.onePasswordCliFailed": "1Password CLI が失敗しました: {detail}",
   "error.connector.onePasswordCliForbidden":
     "この 1Password アカウントには、共有保管庫やサービスアカウントを作成する権限がありません。アカウントのオーナーまたは管理者にこの権限を依頼するか、サービスアカウントのトークンを受け取って「トークンを使う」をクリックしてください。",
   "error.connector.onePasswordUnexpected": "1Password から予期しない応答がありました: {detail}",
   "error.connector.onePasswordTokenRejected": "1Password はサービスアカウントのトークンを受け付けませんでした。",
   "error.connector.onePasswordUnreachable":
-    "Friday は 1Password に接続できませんでした。インターネット接続を確認してから、もう一度お試しください。",
+    "Maverick は 1Password に接続できませんでした。インターネット接続を確認してから、もう一度お試しください。",
   "error.connector.onePasswordRateLimited":
     "1Password へのリクエストが多すぎます。数分待ってから、もう一度お試しください。",
   "error.connector.onePasswordRequestLimit":
@@ -74,19 +75,19 @@ export const messages = {
   "error.connector.onePasswordNoVault":
     "サービスアカウントは保管庫を読み取れません。保管庫へのアクセス権を付与してから、もう一度お試しください。",
   "error.connector.onePasswordReadFailed":
-    "Friday は 1Password のログイン情報を読み取れません。1Password を切断してから、もう一度接続してください。",
+    "Maverick は 1Password のログイン情報を読み取れません。1Password を切断してから、もう一度接続してください。",
   "error.connector.onePasswordFileUnreadable": "1Password の接続ファイルを読み取れません。",
   "error.connector.onePasswordFileTooLarge": "1Password の接続ファイルが大きすぎます。",
   "error.connector.bitwardenFailed":
-    "Bitwarden を読み取れませんでした。bw CLI をインストールし、サインインしてロックを解除し、Shared with Friday という名前のフォルダーを 1 つ作成してください。新しいセッションキーで接続してください。",
+    "Bitwarden を読み取れませんでした。bw CLI をインストールし、サインインしてロックを解除し、Shared with Maverick という名前のフォルダーを 1 つ作成してください。新しいセッションキーで接続してください。",
   "error.connector.bitwardenCliMissing":
-    "Friday が Bitwarden CLI を見つけられません。bw をインストールし、新しいターミナルで動くことを確認してから、もう一度接続してください。",
+    "Maverick が Bitwarden CLI を見つけられません。bw をインストールし、新しいターミナルで動くことを確認してから、もう一度接続してください。",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden には Shared with Friday という名前のフォルダーがちょうど 1 つ必要です。作成するか余分なフォルダーを削除してから、もう一度接続してください。",
+    "Bitwarden には Shared with Maverick という名前のフォルダーがちょうど 1 つ必要です。作成するか余分なフォルダーを削除してから、もう一度接続してください。",
   "error.connector.bitwardenHostInput":
     "HTTPS のサーバーのアドレス、API キーの client_id と client_secret、マスターパスワードを入力してください。",
   "error.connector.bitwardenHostFailed":
-    "このサーバーで Bitwarden を開けませんでした。サーバーのアドレス、API キー、マスターパスワードを確認し、Shared with Friday という名前のフォルダーが 1 つあることを確認してから、もう一度接続してください。",
+    "このサーバーで Bitwarden を開けませんでした。サーバーのアドレス、API キー、マスターパスワードを確認し、Shared with Maverick という名前のフォルダーが 1 つあることを確認してから、もう一度接続してください。",
   "error.connector.bitwardenHostSignInFailed":
     "このサーバーで Bitwarden にサインインできませんでした。サーバーのアドレスと API キーを確認してから、もう一度接続してください。",
   "error.connector.bitwardenHostUnlockFailed":
@@ -96,9 +97,9 @@ export const messages = {
   "error.connector.bitwardenCliCannotStart":
     "このサーバーで Bitwarden CLI が起動しませんでした。もう一度接続してください。それでも起動しない場合は、ヘルプ > 問題を報告 を選んでください。",
   "error.connector.bitwardenCliOutdated":
-    "このサーバーの Bitwarden CLI が古すぎるため、Bitwarden に拒否されました。このサーバーの Friday を更新してから、もう一度接続してください。このサーバーに自分で bw をインストールした場合は、それも更新してください。",
+    "このサーバーの Bitwarden CLI が古すぎるため、Bitwarden に拒否されました。このサーバーの Maverick を更新してから、もう一度接続してください。このサーバーに自分で bw をインストールした場合は、それも更新してください。",
   "error.connector.bitwardenFileUnreadable": "Bitwarden の接続ファイルを読み取れません。",
-  "error.connector.passwordManagerUnknown": "Friday はこのパスワードマネージャーに対応していません。",
+  "error.connector.passwordManagerUnknown": "Maverick はこのパスワードマネージャーに対応していません。",
   "error.connector.passwordManagerMethod": "このパスワードマネージャーはこの方法では接続できません。",
   "error.connector.passwordManagerNoSignIn": "サインインページが開いていません。もう一度接続してください。",
   "error.connector.protonPassFailed": "Proton Pass に接続できませんでした。もう一度接続してください。",
@@ -116,5 +117,5 @@ export const messages = {
   "error.connector.protonPassSignInTimeout":
     "Proton へのサインインに時間がかかりすぎました。もう一度接続してください。",
   "error.connector.protonPassSetupFailed":
-    "Proton Pass で保管庫 Shared with Friday またはそのアクセスキーを作成できませんでした。もう一度接続してください。",
+    "Proton Pass で保管庫 Shared with Maverick またはそのアクセスキーを作成できませんでした。もう一度接続してください。",
 } as const satisfies PartialTranslation<typeof source>;

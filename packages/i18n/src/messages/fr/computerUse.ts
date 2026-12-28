@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Enregistrement de l’écran",
-  "computerUse.permission.screenRecording.description": "Permet à Friday de voir les fenêtres des apps.",
+  "computerUse.permission.screenRecording.description": "Permet à Maverick de voir les fenêtres des apps.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Si le bouton est déjà activé, retirez Friday de la liste Enregistrement de l’écran et de l’audio du système avec −, puis ajoutez-le de nouveau. Redémarrez ensuite Friday.",
+    "Si le bouton est déjà activé, retirez Maverick de la liste Enregistrement de l’écran et de l’audio du système avec −, puis ajoutez-le de nouveau. Redémarrez ensuite Maverick.",
   "computerUse.permission.screenRecording.pane": "Enregistrement de l’écran et de l’audio du système",
   "computerUse.permission.accessibility.title": "Accessibilité",
-  "computerUse.permission.accessibility.description": "Permet à Friday de cliquer et de saisir du texte.",
+  "computerUse.permission.accessibility.description": "Permet à Maverick de cliquer et de saisir du texte.",
   "computerUse.permission.accessibility.stillMissing":
-    "Si le bouton est déjà activé, retirez Friday d’Accessibilité avec −, puis ajoutez-le de nouveau.",
+    "Si le bouton est déjà activé, retirez Maverick d’Accessibilité avec −, puis ajoutez-le de nouveau.",
   "computerUse.permission.accessibility.pane": "Accessibilité",
-  "computerUse.error.check": "Friday n’a pas pu vérifier Computer Use.",
-  "computerUse.error.openSettings": "Friday n’a pas pu ouvrir Réglages Système.",
-  "computerUse.error.startDriver": "Friday n’a pas pu démarrer le pilote de Computer Use.",
+  "computerUse.error.check": "Maverick n’a pas pu vérifier Computer Use.",
+  "computerUse.error.openSettings": "Maverick n’a pas pu ouvrir Réglages Système.",
+  "computerUse.error.startDriver": "Maverick n’a pas pu démarrer le pilote de Computer Use.",
   "computerUse.checkAgain": "Revérifier",
   "computerUse.checking": "Vérification de Computer Use",
   "computerUse.unavailable.title": "Computer Use n’est pas encore disponible",
@@ -25,15 +25,16 @@ export const messages = {
     "Tous les agents autorisés à utiliser cet ordinateur peuvent accéder à vos comptes dans Chrome et les autres navigateurs compatibles via le débogage à distance. Toute modification relance le contrôle de l’ordinateur.",
   "computerUse.ready.title": "Computer Use est prêt",
   "computerUse.ready.description":
-    "Friday peut voir les apps de cet ordinateur et interagir avec elles. Ce système ne demande aucune autorisation supplémentaire.",
+    "Maverick peut voir les apps de cet ordinateur et interagir avec elles. Ce système ne demande aucune autorisation supplémentaire.",
   "computerUse.limited.title": "Computer Use est limité sur ce bureau",
   "computerUse.openSettingsFailed.title": "Impossible d’ouvrir Réglages Système",
   "computerUse.restartRequired.title": "Redémarrage nécessaire",
   "computerUse.restartRequired.description":
-    "macOS bloque toujours les clics et la saisie. Si cela revient après un redémarrage, retirez Friday d’Accessibilité, puis ajoutez-le de nouveau.",
-  "computerUse.restartRequired.action": "Redémarrer Friday",
+    "macOS bloque toujours les clics et la saisie. Si cela revient après un redémarrage, retirez Maverick d’Accessibilité, puis ajoutez-le de nouveau.",
+  "computerUse.restartRequired.action": "Redémarrer Maverick",
   "computerUse.compact.title": "Activer Computer Use",
-  "computerUse.compact.description": "Permettez à Friday de voir les apps de cet ordinateur et d’interagir avec elles.",
+  "computerUse.compact.description":
+    "Permettez à Maverick de voir les apps de cet ordinateur et d’interagir avec elles.",
   "computerUse.granted": "Accordée",
   "computerUse.opening": "Ouverture…",
   "computerUse.manage": "Gérer",
@@ -51,5 +52,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Afficher dans le Finder",
   "computerUse.help.revealFailed": "Impossible d’afficher l’application dans le Finder.",
   "computerUse.help.dragFailed": "Impossible de faire glisser l’application.",
-  "computerUse.highlight.working": "Friday travaille dans {title}",
+  "computerUse.highlight.working": "Maverick travaille dans {title}",
 } as const satisfies PartialTranslation<typeof source>;

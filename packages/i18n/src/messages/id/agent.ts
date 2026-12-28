@@ -73,12 +73,12 @@ export const messages = {
   "agent.screenAsk.cover": "Sembunyikan detail",
   "agent.screenAsk.shortcut": "Klik tombol untuk menetapkan pintasan yang berfungsi di semua aplikasi.",
   "agent.screenAsk.taken": "{shortcut} tidak tersedia. Coba pintasan lain.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} tidak membuka Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} tidak membuka Maverick",
   "agent.screenAsk.takenNotice.description":
     "Aplikasi lain menggunakan {shortcut}. Pilih pintasan lain untuk bertanya tentang layar.",
   "agent.screenAsk.takenNotice.action": "Pilih pintasan",
   "agent.screenAsk.permission":
-    "Izinkan Perekaman Layar untuk Friday di Pengaturan Sistem. Lalu tutup dan buka kembali Friday.",
+    "Izinkan Perekaman Layar untuk Maverick di Pengaturan Sistem. Lalu tutup dan buka kembali Maverick.",
   "agent.dock.label": "Dok agen",
   "agent.dock.chatWith": "Mengobrol dengan {name}",
   "agent.dock.add": "Tambahkan ke dok",

@@ -16,11 +16,11 @@ export const messages = {
   "connector.github.connectedAs": "Terhubung sebagai @{login}",
   "connector.github.repositoriesTitle": "Repositori",
   "connector.github.repositoriesDescription":
-    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub Friday.",
+    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub Maverick.",
   "connector.github.chooseRepositories": "Pilih repositori",
   "connector.github.repositoriesLoading": "Membaca repositori dari GitHub",
-  "connector.github.repositoriesFailed": "Friday tidak dapat membaca repositori dari GitHub.",
-  "connector.github.noRepositories": "Aplikasi GitHub Friday belum diinstal di repositori mana pun.",
+  "connector.github.repositoriesFailed": "Maverick tidak dapat membaca repositori dari GitHub.",
+  "connector.github.noRepositories": "Aplikasi GitHub Maverick belum diinstal di repositori mana pun.",
   "connector.github.moreRepositories": { other: "Dan {count} repositori lainnya" },
   "connector.github.private": "Pribadi",
   "connector.github.disconnect": "Putuskan koneksi",
@@ -29,7 +29,7 @@ export const messages = {
   "connector.github.expiredTitle": "Koneksi GitHub kedaluwarsa",
   "connector.github.expiredDescription": "Hubungkan kembali sebagai @{login} agar agen dapat mengakses GitHub lagi.",
   "connector.github.reconnect": "Hubungkan kembali",
-  "connector.github.actionFailed": "Friday tidak dapat mengubah koneksi GitHub.",
+  "connector.github.actionFailed": "Maverick tidak dapat mengubah koneksi GitHub.",
   "connector.github.statusConnected": "Terhubung",
   "connector.github.statusConnecting": "Menghubungkan",
   "connector.github.statusExpired": "Kedaluwarsa",
@@ -39,7 +39,7 @@ export const messages = {
   "connector.github.noMatch": "Tidak ada repositori yang cocok dengan “{query}”.",
   "connector.github.stepSignIn": "Masuk",
   "connector.github.stepConnected": "Terhubung",
-  "connector.github.requestingCode": "Friday meminta kode dari GitHub.",
+  "connector.github.requestingCode": "Maverick meminta kode dari GitHub.",
   "connector.github.codeLabel": "Kode {code}",
   "connector.github.failedTitle": "GitHub gagal terhubung",
   "connector.github.cancelConnecting": "Batalkan koneksi ke GitHub",
@@ -50,7 +50,7 @@ export const messages = {
   "connector.github.disconnectConfirmDescription":
     "Jika koneksi diputus, data masuk @{login} dihapus dari komputer ini.",
   "connector.github.disconnectEffectTools": "Semua agen kehilangan akses ke alat GitHub, gh, dan git.",
-  "connector.github.disconnectEffectRevoke": "Setelah itu, GitHub terbuka agar Anda dapat mencabut akses Friday.",
+  "connector.github.disconnectEffectRevoke": "Setelah itu, GitHub terbuka agar Anda dapat mencabut akses Maverick.",
   "connector.github.disconnectEffectKept": "Obrolan, file, dan memori agen tetap ada di komputer ini.",
   "connector.github.descriptionHost":
     "Semua agen di {host} dapat menggunakan repositori, isu, dan pull request GitHub Anda, serta gh dan git.",
@@ -74,10 +74,10 @@ export const messages = {
   "connector.github.disconnectAllDescriptionHost": "Jika koneksi diputus, semua akun GitHub dihapus dari {host}.",
   "connector.dangerZone": "Zona bahaya",
   "connector.statusUnknown": "Tidak diketahui",
-  "connector.readFailed": "Friday tidak dapat membaca status koneksi ini.",
+  "connector.readFailed": "Maverick tidak dapat membaca status koneksi ini.",
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Pengguna menyebut @Friday di Slack atau mengiriminya pesan langsung. Slack Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Pengguna menyebut @Maverick di Slack atau mengiriminya pesan langsung. Slack Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "connector.slack.statusConnected": "Terhubung",
   "connector.slack.statusAttention": "Perlu perhatian",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator membalas",
@@ -88,16 +88,16 @@ export const messages = {
   "connector.slack.addAgent": "Tambah agen",
   "connector.slack.actionFailed": "Slack menolak perubahan",
   "connector.slack.workspaceTitle": "Ruang kerja",
-  "connector.slack.workspaceDescription": "Pengguna menyebut @Friday atau mengiriminya pesan langsung.",
+  "connector.slack.workspaceDescription": "Pengguna menyebut @Maverick atau mengiriminya pesan langsung.",
   "connector.slack.disconnectWorkspace": "Putuskan koneksi",
   "connector.slack.disconnectAllTitle": "Putuskan koneksi Slack",
   "connector.slack.disconnectAllSummary":
-    "Koneksi ke semua ruang kerja diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Friday.",
+    "Koneksi ke semua ruang kerja diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Maverick.",
   "connector.slack.disconnectAllSummaryOrchestrator":
-    "Koneksi ke semua ruang kerja diputus. Slack Orchestrator dan percakapannya dihapus dari Friday.",
+    "Koneksi ke semua ruang kerja diputus. Slack Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.slack.missingScopes":
-    "Friday tidak memiliki izin berikut di Slack: {scopes}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
-  "connector.slack.retryAt": "Slack meminta Friday menunggu. Friday mencoba lagi pukul {time}.",
+    "Maverick tidak memiliki izin berikut di Slack: {scopes}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
+  "connector.slack.retryAt": "Slack meminta Maverick menunggu. Maverick mencoba lagi pukul {time}.",
   "connector.slack.reconnect": "Hubungkan kembali",
   "connector.slack.pause": "Jeda",
   "connector.slack.resume": "Lanjutkan",
@@ -108,12 +108,12 @@ export const messages = {
   "connector.slack.orchestratorNone": "Belum ada agen yang membalas",
   "connector.slack.orchestratorNoneDescription": "Tambahkan Slack Orchestrator agar Slack mendapat balasan.",
   "connector.slack.inviteNote":
-    "Friday otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @Friday.",
+    "Maverick otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @Maverick.",
   "connector.slack.stepWorkspace": "Ruang kerja",
   "connector.slack.stepAgent": "Agen",
   "connector.slack.connectTitle": "Hubungkan ruang kerja Slack",
   "connector.slack.connectDescription":
-    "Friday menginstal satu aplikasi bernama Friday di ruang kerja. Aplikasi ini bergabung ke semua saluran publik.",
+    "Maverick menginstal satu aplikasi bernama Maverick di ruang kerja. Aplikasi ini bergabung ke semua saluran publik.",
   "connector.slack.connectStepBrowser": "Slack terbuka di browser Anda",
   "connector.slack.connectStepAllow": "Pilih ruang kerja di pojok kanan atas, lalu pilih Izinkan",
   "connector.slack.connectStepReturn": "Dialog ini berlanjut setelah proses di Slack selesai",
@@ -121,24 +121,25 @@ export const messages = {
   "connector.slack.connectWaiting": "Menunggu Slack. Selesaikan instalasi di browser Anda.",
   "connector.slack.agentStepTitle": "Tambah Slack Orchestrator",
   "connector.slack.agentStepDescription":
-    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Friday di {workspace}.",
+    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Maverick di {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Membalas di Slack dan bertanya kepada tim",
   "connector.slack.orchestratorDoesReceive": "Menerima setiap permintaan Slack terlebih dahulu",
   "connector.slack.orchestratorDoesDelegate": "Menyerahkan tiap tugas kepada agen yang paling sesuai",
   "connector.slack.orchestratorDoesAnswer": "Memposting jawaban di utas Slack",
   "connector.slack.orchestratorModel": "Model",
-  "connector.slack.doneTitle": "Friday ada di {workspace}",
-  "connector.slack.doneDescription": "Sebut @Friday di saluran publik mana pun atau kirim pesan langsung kepadanya.",
+  "connector.slack.doneTitle": "Maverick ada di {workspace}",
+  "connector.slack.doneDescription": "Sebut @Maverick di saluran publik mana pun atau kirim pesan langsung kepadanya.",
   "connector.slack.done": "Selesai",
   "connector.slack.disconnectTitle": "Putuskan koneksi {workspace}?",
   "connector.slack.disconnectDescription":
-    "Friday berhenti membalas di {workspace} dan menghapus token Slack dari komputer ini.",
+    "Maverick berhenti membalas di {workspace} dan menghapus token Slack dari komputer ini.",
   "connector.slack.disconnectDescriptionHost":
-    "Friday berhenti membalas di {workspace} dan menghapus token Slack dari {host}.",
-  "connector.slack.disconnectEffect": "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Friday.",
-  "connector.slack.removeEffectKept": "Percakapan dan Slack Orchestrator tetap ada di Friday.",
-  "connector.slack.removeEffectDeleted": "Slack Orchestrator dan percakapannya dihapus dari Friday.",
+    "Maverick berhenti membalas di {workspace} dan menghapus token Slack dari {host}.",
+  "connector.slack.disconnectEffect":
+    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Maverick.",
+  "connector.slack.removeEffectKept": "Percakapan dan Slack Orchestrator tetap ada di Maverick.",
+  "connector.slack.removeEffectDeleted": "Slack Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.slack.keep": "Tetap terhubung",
   "connector.slack.close": "Tutup",
   "connector.slack.addWorkspace": "Tambah ruang kerja",
@@ -146,7 +147,7 @@ export const messages = {
   "connector.slack.summaryMany": { other: "{count} ruang kerja · Slack Orchestrator membalas" },
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Pengguna menyebut @Friday di saluran server Discord. Discord Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Pengguna menyebut @Maverick di saluran server Discord. Discord Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "connector.discord.statusConnected": "Terhubung",
   "connector.discord.statusAttention": "Perlu perhatian",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator membalas",
@@ -157,16 +158,16 @@ export const messages = {
   "connector.discord.addAgent": "Tambah agen",
   "connector.discord.actionFailed": "Discord menolak perubahan",
   "connector.discord.workspaceTitle": "Server Discord",
-  "connector.discord.workspaceDescription": "Sebut @Friday di saluran. Balas pesan Friday untuk melanjutkan.",
+  "connector.discord.workspaceDescription": "Sebut @Maverick di saluran. Balas pesan Maverick untuk melanjutkan.",
   "connector.discord.disconnectWorkspace": "Putuskan koneksi",
   "connector.discord.disconnectAllTitle": "Putuskan koneksi Discord",
   "connector.discord.disconnectAllSummary":
-    "Koneksi ke semua server diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Friday.",
+    "Koneksi ke semua server diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Maverick.",
   "connector.discord.disconnectAllSummaryOrchestrator":
-    "Koneksi ke semua server diputus. Discord Orchestrator dan percakapannya dihapus dari Friday.",
+    "Koneksi ke semua server diputus. Discord Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.discord.missingScopes":
-    "Friday tidak memiliki izin berikut di Discord: {scopes}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
-  "connector.discord.retryAt": "Discord meminta Friday menunggu. Friday mencoba lagi pukul {time}.",
+    "Maverick tidak memiliki izin berikut di Discord: {scopes}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
+  "connector.discord.retryAt": "Discord meminta Maverick menunggu. Maverick mencoba lagi pukul {time}.",
   "connector.discord.reconnect": "Hubungkan kembali",
   "connector.discord.pause": "Jeda",
   "connector.discord.resume": "Lanjutkan",
@@ -176,11 +177,11 @@ export const messages = {
     "Agen ini menerima semua permintaan dari Discord. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan mengirim balasan di saluran.",
   "connector.discord.orchestratorNone": "Belum ada agen yang membalas",
   "connector.discord.orchestratorNoneDescription": "Tambahkan Discord Orchestrator agar Discord mendapat balasan.",
-  "connector.discord.channelsNote": "Friday melihat saluran yang diizinkan untuk perannya.",
+  "connector.discord.channelsNote": "Maverick melihat saluran yang diizinkan untuk perannya.",
   "connector.discord.stepWorkspace": "Server Discord",
   "connector.discord.stepAgent": "Agen",
   "connector.discord.connectTitle": "Hubungkan server Discord",
-  "connector.discord.connectDescription": "Friday menambahkan satu bot bernama Friday ke server Discord.",
+  "connector.discord.connectDescription": "Maverick menambahkan satu bot bernama Maverick ke server Discord.",
   "connector.discord.connectStepBrowser": "Discord terbuka di browser Anda",
   "connector.discord.connectStepAllow": "Pilih server, lalu pilih Otorisasi",
   "connector.discord.connectStepReturn": "Dialog ini berlanjut setelah proses di Discord selesai",
@@ -188,48 +189,49 @@ export const messages = {
   "connector.discord.connectWaiting": "Menunggu Discord. Selesaikan otorisasi di browser Anda.",
   "connector.discord.agentStepTitle": "Tambah Discord Orchestrator",
   "connector.discord.agentStepDescription":
-    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Friday di {workspace}.",
+    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Maverick di {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Membalas di Discord dan bertanya kepada tim",
   "connector.discord.orchestratorDoesReceive": "Menerima setiap permintaan Discord terlebih dahulu",
   "connector.discord.orchestratorDoesDelegate": "Menyerahkan tiap tugas kepada agen yang paling sesuai",
   "connector.discord.orchestratorDoesAnswer": "Mengirim balasan di saluran Discord",
   "connector.discord.orchestratorModel": "Model",
-  "connector.discord.doneTitle": "Friday ada di {workspace}",
-  "connector.discord.doneDescription": "Sebut @Friday di saluran. Balas pesan Friday untuk melanjutkan.",
+  "connector.discord.doneTitle": "Maverick ada di {workspace}",
+  "connector.discord.doneDescription": "Sebut @Maverick di saluran. Balas pesan Maverick untuk melanjutkan.",
   "connector.discord.done": "Selesai",
   "connector.discord.disconnectTitle": "Putuskan koneksi {workspace}?",
   "connector.discord.disconnectDescription":
-    "Friday berhenti membalas di {workspace} dan menghapus koneksi Discord dari komputer ini.",
+    "Maverick berhenti membalas di {workspace} dan menghapus koneksi Discord dari komputer ini.",
   "connector.discord.disconnectDescriptionHost":
-    "Friday berhenti membalas di {workspace} dan menghapus koneksi Discord dari {host}.",
+    "Maverick berhenti membalas di {workspace} dan menghapus koneksi Discord dari {host}.",
   "connector.discord.disconnectEffect":
-    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Friday.",
-  "connector.discord.removeEffectKept": "Percakapan dan Discord Orchestrator tetap ada di Friday.",
-  "connector.discord.removeEffectDeleted": "Discord Orchestrator dan percakapannya dihapus dari Friday.",
+    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Maverick.",
+  "connector.discord.removeEffectKept": "Percakapan dan Discord Orchestrator tetap ada di Maverick.",
+  "connector.discord.removeEffectDeleted": "Discord Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.discord.keep": "Tetap terhubung",
   "connector.discord.close": "Tutup",
   "connector.discord.addWorkspace": "Tambah server Discord",
   "connector.discord.limitReached": { other: "Anda dapat menghubungkan maksimal {count} server Discord." },
   "connector.discord.summaryMany": { other: "{count} server Discord · Discord Orchestrator membalas" },
-  "connector.discord.accessTitle": "Siapa yang dapat menggunakan Friday",
-  "connector.discord.accessDescription": "Friday hanya membalas orang berikut. Sebutan dari orang lain diabaikan.",
+  "connector.discord.accessTitle": "Siapa yang dapat menggunakan Maverick",
+  "connector.discord.accessDescription": "Maverick hanya membalas orang berikut. Sebutan dari orang lain diabaikan.",
   "connector.discord.accessEveryone": "Semua orang di server",
   "connector.discord.accessEveryoneDescription":
-    "Siapa pun yang dapat mengirim pesan di saluran yang terlihat oleh Friday dapat menyebutnya.",
+    "Siapa pun yang dapat mengirim pesan di saluran yang terlihat oleh Maverick dapat menyebutnya.",
   "connector.discord.accessRoles": "Anggota dengan peran {roles}",
   "connector.discord.accessChoose": "Pilih peran",
-  "connector.discord.accessDialogTitle": "Siapa yang dapat menggunakan Friday di {workspace}?",
-  "connector.discord.accessDialogDescription": "Jika tidak ada peran yang dipilih, semua orang dapat menyebut Friday.",
+  "connector.discord.accessDialogTitle": "Siapa yang dapat menggunakan Maverick di {workspace}?",
+  "connector.discord.accessDialogDescription":
+    "Jika tidak ada peran yang dipilih, semua orang dapat menyebut Maverick.",
   "connector.discord.accessLoading": "Memuat peran…",
   "connector.discord.accessLoadFailed": "Peran Discord gagal dimuat",
   "connector.discord.accessNoRoles": "Server ini tidak memiliki peran yang bisa dipilih.",
   "connector.discord.accessRoleDeleted": "{role} (dihapus)",
   "connector.discord.accessSave": "Simpan",
-  "connector.discord.accessHostUpdate": "Perbarui Friday di {host} untuk memilih peran.",
+  "connector.discord.accessHostUpdate": "Perbarui Maverick di {host} untuk memilih peran.",
   "connector.telegram.title": "Telegram",
   "connector.telegram.description":
-    "Tambahkan bot Friday ke grup Telegram atau mulai obrolan langsung dengannya. Telegram Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Tambahkan bot Maverick ke grup Telegram atau mulai obrolan langsung dengannya. Telegram Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "connector.telegram.statusConnected": "Terhubung",
   "connector.telegram.statusAttention": "Perlu perhatian",
   "connector.telegram.summaryConnected": { other: "{count} obrolan · Telegram Orchestrator membalas" },
@@ -245,30 +247,30 @@ export const messages = {
   "connector.telegram.helpRemoved":
     "Bot telah dihapus atau grup berubah menjadi supergrup. Tautkan kembali melalui Tautkan obrolan.",
   "connector.telegram.helpRelayUnavailable":
-    "Friday tidak dapat menerima pesan Telegram di komputer ini. Masuk, beri nama komputer ini di Pengaturan server, dan biarkan Friday terbuka.",
+    "Maverick tidak dapat menerima pesan Telegram di komputer ini. Masuk, beri nama komputer ini di Pengaturan server, dan biarkan Maverick terbuka.",
   "connector.telegram.helpRelayUnavailableHost":
-    "Friday di {host} tidak dapat menerima pesan Telegram. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan Friday terbuka.",
+    "Maverick di {host} tidak dapat menerima pesan Telegram. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan Maverick terbuka.",
   "connector.telegram.helpError":
-    "Friday tidak dapat mengakses obrolan ini. Hubungkan kembali atau putuskan koneksi obrolan.",
+    "Maverick tidak dapat mengakses obrolan ini. Hubungkan kembali atau putuskan koneksi obrolan.",
   "connector.telegram.helpNotLinked":
     "Obrolan ini belum tertaut ke server ini. Pilih Hubungkan kembali untuk menautkannya.",
-  "connector.telegram.retryAt": "Telegram meminta Friday menunggu. Friday mencoba lagi pukul {time}.",
+  "connector.telegram.retryAt": "Telegram meminta Maverick menunggu. Maverick mencoba lagi pukul {time}.",
   "connector.telegram.pause": "Jeda",
   "connector.telegram.resume": "Lanjutkan",
   "connector.telegram.reconnect": "Hubungkan kembali",
   "connector.telegram.disconnectChat": "Putuskan koneksi",
   "connector.telegram.disconnectAllTitle": "Putuskan koneksi Telegram",
   "connector.telegram.disconnectAllSummary":
-    "Koneksi ke semua obrolan diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui bot Friday.",
+    "Koneksi ke semua obrolan diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui bot Maverick.",
   "connector.telegram.disconnectAllSummaryOrchestrator":
-    "Koneksi ke semua obrolan diputus. Telegram Orchestrator dan percakapannya dihapus dari Friday.",
+    "Koneksi ke semua obrolan diputus. Telegram Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.telegram.rowAction": "{action}: {name}",
   "connector.telegram.linkChat": "Tautkan obrolan",
   "connector.telegram.addToGroup": "Tambahkan ke grup",
   "connector.telegram.openDirectChat": "Buka obrolan langsung",
   "connector.telegram.orchestratorTitle": "Telegram Orchestrator",
   "connector.telegram.orchestratorDescription":
-    "Agen ini menerima pesan untuk Friday dari semua obrolan Telegram Anda. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan memposting jawaban di obrolan.",
+    "Agen ini menerima pesan untuk Maverick dari semua obrolan Telegram Anda. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan memposting jawaban di obrolan.",
   "connector.telegram.orchestratorNone": "Belum ada agen yang membalas",
   "connector.telegram.orchestratorNoneDescription": "Tambahkan Telegram Orchestrator agar Telegram mendapat balasan.",
   "connector.telegram.mentionNote":
@@ -277,29 +279,29 @@ export const messages = {
   "connector.telegram.stepAgent": "Agen",
   "connector.telegram.connectTitle": "Tautkan obrolan Telegram",
   "connector.telegram.connectDescription":
-    "Tambahkan bot Friday ke grup atau mulai obrolan langsung dengannya. Satu bot melayani semua obrolan Anda.",
+    "Tambahkan bot Maverick ke grup atau mulai obrolan langsung dengannya. Satu bot melayani semua obrolan Anda.",
   "connector.telegram.connectStepBrowser": "Telegram terbuka di browser Anda",
   "connector.telegram.connectStepPick": "Pilih grup atau tekan Mulai di obrolan langsung",
   "connector.telegram.connectStepReturn": "Dialog ini berlanjut setelah obrolan tertaut",
   "connector.telegram.connectWaiting": "Menunggu Telegram. Pilih obrolan di Telegram.",
   "connector.telegram.agentStepTitle": "Tambah Telegram Orchestrator",
   "connector.telegram.agentStepDescription":
-    "Agen baru ini menjawab pesan untuk Friday di {chat} dan di tiap obrolan yang Anda tautkan nanti.",
+    "Agen baru ini menjawab pesan untuk Maverick di {chat} dan di tiap obrolan yang Anda tautkan nanti.",
   "connector.telegram.orchestratorName": "Telegram Orchestrator",
   "connector.telegram.orchestratorRole": "Membalas di Telegram dan bertanya kepada tim",
-  "connector.telegram.orchestratorDoesReceive": "Menerima setiap pesan Telegram untuk Friday terlebih dahulu",
+  "connector.telegram.orchestratorDoesReceive": "Menerima setiap pesan Telegram untuk Maverick terlebih dahulu",
   "connector.telegram.orchestratorDoesDelegate": "Menyerahkan tiap tugas kepada agen yang paling sesuai",
   "connector.telegram.orchestratorDoesAnswer": "Memposting jawaban di obrolan Telegram",
   "connector.telegram.orchestratorModel": "Model",
-  "connector.telegram.doneTitle": "Friday ada di {chat}",
+  "connector.telegram.doneTitle": "Maverick ada di {chat}",
   "connector.telegram.done": "Selesai",
   "connector.telegram.disconnectTitle": "Putuskan koneksi {chat}?",
-  "connector.telegram.leaveDescription": "Bot Friday keluar dari {chat} dan Friday berhenti membalas di sana.",
+  "connector.telegram.leaveDescription": "Bot Maverick keluar dari {chat} dan Maverick berhenti membalas di sana.",
   "connector.telegram.disconnectEffect":
-    "Pengguna di {chat} tidak dapat lagi menghubungi agen Anda melalui bot Friday.",
-  "connector.telegram.removeEffectKept": "Percakapan dan Telegram Orchestrator tetap ada di Friday.",
+    "Pengguna di {chat} tidak dapat lagi menghubungi agen Anda melalui bot Maverick.",
+  "connector.telegram.removeEffectKept": "Percakapan dan Telegram Orchestrator tetap ada di Maverick.",
   "connector.telegram.removeEffectDeleted":
-    "Ini obrolan terakhir, jadi Telegram Orchestrator dan percakapannya dihapus dari Friday.",
+    "Ini obrolan terakhir, jadi Telegram Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.telegram.keep": "Tetap terhubung",
   "connector.telegram.close": "Tutup",
   "connector.whatsapp.title": "WhatsApp",
@@ -312,7 +314,7 @@ export const messages = {
   "connector.whatsapp.statusReconnecting": "Menghubungkan kembali",
   "connector.whatsapp.summaryConnected": { other: "{count} nomor · WhatsApp Orchestrator membalas" },
   "connector.whatsapp.summaryNoAgent": { other: "{count} nomor · Belum ada agen yang membalas" },
-  "connector.whatsapp.summaryReconnecting": "Friday menghubungkan kembali ke WhatsApp",
+  "connector.whatsapp.summaryReconnecting": "Maverick menghubungkan kembali ke WhatsApp",
   "connector.whatsapp.attentionTitle": { other: "{count} nomor perlu perhatian" },
   "connector.whatsapp.attentionDescription": "Status di bawah menunjukkan tindakan yang perlu dilakukan.",
   "connector.whatsapp.connect": "Tautkan WhatsApp",
@@ -321,20 +323,20 @@ export const messages = {
   "connector.whatsapp.numbersTitle": "Nomor telepon",
   "connector.whatsapp.linkNumber": "Tautkan nomor",
   "connector.whatsapp.ownNumberNote":
-    "Anda dapat menghubungi Friday melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya.",
+    "Anda dapat menghubungi Maverick melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya.",
   "connector.whatsapp.dedicatedNote":
-    "Anda dapat menghubungi Friday melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya. Orang lain mendapat kode untuk diberikan kepada Anda.",
+    "Anda dapat menghubungi Maverick melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya. Orang lain mendapat kode untuk diberikan kepada Anda.",
   "connector.whatsapp.helpLoggedOut":
     "WhatsApp menghapus komputer ini dari perangkat tertaut. Tautkan kembali nomornya.",
   "connector.whatsapp.helpLoggedOutHost":
     "WhatsApp menghapus server ini dari perangkat tertaut. Tautkan kembali nomornya.",
   "connector.whatsapp.helpError":
-    "Friday tidak dapat mengakses WhatsApp di nomor ini. Hubungkan kembali atau putuskan koneksi nomor.",
+    "Maverick tidak dapat mengakses WhatsApp di nomor ini. Hubungkan kembali atau putuskan koneksi nomor.",
   "connector.whatsapp.helpReconnecting":
-    "Friday kehilangan koneksi ke WhatsApp dan menghubungkan kembali secara otomatis. Postingan agen menunggu beberapa menit.",
+    "Maverick kehilangan koneksi ke WhatsApp dan menghubungkan kembali secara otomatis. Postingan agen menunggu beberapa menit.",
   "connector.whatsapp.helpKeysUnreadable":
-    "Friday tidak dapat membaca kunci tersimpan untuk nomor ini. Tautkan kembali nomornya.",
-  "connector.whatsapp.retryAt": "WhatsApp meminta Friday menunggu. Friday mencoba lagi pukul {time}.",
+    "Maverick tidak dapat membaca kunci tersimpan untuk nomor ini. Tautkan kembali nomornya.",
+  "connector.whatsapp.retryAt": "WhatsApp meminta Maverick menunggu. Maverick mencoba lagi pukul {time}.",
   "connector.whatsapp.pause": "Jeda",
   "connector.whatsapp.resume": "Lanjutkan",
   "connector.whatsapp.reconnect": "Hubungkan kembali",
@@ -344,24 +346,24 @@ export const messages = {
   "connector.whatsapp.disconnectAllSummary":
     "Koneksi ke semua nomor diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui WhatsApp.",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
-    "Koneksi ke semua nomor diputus. WhatsApp Orchestrator dan percakapannya dihapus dari Friday.",
+    "Koneksi ke semua nomor diputus. WhatsApp Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "Nomor pribadi",
   "connector.whatsapp.ownNumberDescription":
-    "Hanya Anda melalui obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan yang dapat mengirim pesan. Orang lain tidak mendapat balasan. Jika opsi ini nonaktif, Friday membalas orang yang tidak dikenal dengan kode.",
+    "Hanya Anda melalui obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan yang dapat mengirim pesan. Orang lain tidak mendapat balasan. Jika opsi ini nonaktif, Maverick membalas orang yang tidak dikenal dengan kode.",
   "connector.whatsapp.workingMessage": "Pesan “Sedang dikerjakan…”",
   "connector.whatsapp.workingMessageDescription":
-    "Friday mengirimnya saat agen bekerja, lalu menggantinya dengan jawaban. Permintaan yang menunggu permintaan sebelumnya juga mendapat pesan tunggu. Pesan ini hanya dikirim ke obrolan “Kirim pesan ke diri sendiri”, tidak ke obrolan lain atau grup. Nonaktifkan untuk mengirim jawaban saja.",
+    "Maverick mengirimnya saat agen bekerja, lalu menggantinya dengan jawaban. Permintaan yang menunggu permintaan sebelumnya juga mendapat pesan tunggu. Pesan ini hanya dikirim ke obrolan “Kirim pesan ke diri sendiri”, tidak ke obrolan lain atau grup. Nonaktifkan untuk mengirim jawaban saja.",
   "connector.whatsapp.statusReactions": "Reaksi status",
   "connector.whatsapp.statusReactionsDescription":
-    "Friday memberi reaksi 👀 saat pesan masuk dan ✅ saat jawaban siap. Nonaktifkan agar tidak ada reaksi yang dikirim.",
+    "Maverick memberi reaksi 👀 saat pesan masuk dan ✅ saat jawaban siap. Nonaktifkan agar tidak ada reaksi yang dikirim.",
   "connector.whatsapp.privateGroupFailures": "Kirim pemberitahuan kegagalan grup secara pribadi",
   "connector.whatsapp.privateGroupFailuresDescription":
-    "Friday mengirim pemberitahuan, nama grup, dan waktu ke “Kirim pesan ke diri sendiri”. Grup tidak menerima pemberitahuan atau reaksi ❌.",
+    "Maverick mengirim pemberitahuan, nama grup, dan waktu ke “Kirim pesan ke diri sendiri”. Grup tidak menerima pemberitahuan atau reaksi ❌.",
   "connector.whatsapp.failureLanguage": "Bahasa pemberitahuan",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorDescription":
-    "Agen ini menerima pesan untuk Friday dari semua nomor yang Anda tautkan. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan membalas di WhatsApp.",
+    "Agen ini menerima pesan untuk Maverick dari semua nomor yang Anda tautkan. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan membalas di WhatsApp.",
   "connector.whatsapp.orchestratorNone": "Belum ada agen yang membalas",
   "connector.whatsapp.orchestratorNoneDescription": "Tambahkan WhatsApp Orchestrator agar WhatsApp mendapat balasan.",
   "connector.whatsapp.note":
@@ -374,10 +376,10 @@ export const messages = {
   "connector.whatsapp.kindLabel": "Nomor",
   "connector.whatsapp.kindPersonal": "Nomor pribadi saya",
   "connector.whatsapp.kindPersonalDescription":
-    "Friday hanya membalas obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan. Orang lain tidak mendapat balasan.",
-  "connector.whatsapp.kindDedicated": "Nomor khusus Friday",
+    "Maverick hanya membalas obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan. Orang lain tidak mendapat balasan.",
+  "connector.whatsapp.kindDedicated": "Nomor khusus Maverick",
   "connector.whatsapp.kindDedicatedDescription":
-    "Dari nomor ini, Friday membalas setiap orang yang tidak dikenal dengan kode untuk diberikan kepada Anda. Anda menyetujuinya di sini.",
+    "Dari nomor ini, Maverick membalas setiap orang yang tidak dikenal dengan kode untuk diberikan kepada Anda. Anda menyetujuinya di sini.",
   "connector.whatsapp.methodLabel": "Cara menautkan",
   "connector.whatsapp.methodQr": "Kode QR",
   "connector.whatsapp.methodCode": "Kode penautan",
@@ -402,30 +404,30 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "Kode kedaluwarsa sebelum digunakan di ponsel.",
   "connector.whatsapp.failedRefused": "WhatsApp menolak penautan. Tunggu beberapa menit, lalu coba lagi.",
   "connector.whatsapp.failedBusy": "Penautan lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.",
-  "connector.whatsapp.failedUnavailable": "Friday tidak dapat menghubungi WhatsApp. Periksa koneksi internet.",
+  "connector.whatsapp.failedUnavailable": "Maverick tidak dapat menghubungi WhatsApp. Periksa koneksi internet.",
   "connector.whatsapp.tryAgain": "Coba lagi",
   "connector.whatsapp.agentStepTitle": "Tambah WhatsApp Orchestrator",
   "connector.whatsapp.agentStepDescription":
-    "Agen baru ini menjawab pesan untuk Friday di {number} dan di tiap nomor yang Anda tautkan nanti.",
+    "Agen baru ini menjawab pesan untuk Maverick di {number} dan di tiap nomor yang Anda tautkan nanti.",
   "connector.whatsapp.orchestratorName": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorRole": "Membalas di WhatsApp dan bertanya kepada tim",
-  "connector.whatsapp.orchestratorDoesReceive": "Menerima setiap pesan WhatsApp untuk Friday terlebih dahulu",
+  "connector.whatsapp.orchestratorDoesReceive": "Menerima setiap pesan WhatsApp untuk Maverick terlebih dahulu",
   "connector.whatsapp.orchestratorDoesDelegate": "Menyerahkan tiap tugas kepada agen yang paling sesuai",
   "connector.whatsapp.orchestratorDoesAnswer": "Membalas di obrolan WhatsApp",
   "connector.whatsapp.orchestratorModel": "Model",
-  "connector.whatsapp.doneTitle": "Friday tertaut ke {number}",
+  "connector.whatsapp.doneTitle": "Maverick tertaut ke {number}",
   "connector.whatsapp.done": "Selesai",
   "connector.whatsapp.disconnectTitle": "Putuskan koneksi {number}?",
   "connector.whatsapp.disconnectDescription":
-    "Friday keluar dari WhatsApp di {number}. Jika Friday sedang tidak aktif, hapus juga perangkat di WhatsApp > Perangkat tertaut.",
+    "Maverick keluar dari WhatsApp di {number}. Jika Maverick sedang tidak aktif, hapus juga perangkat di WhatsApp > Perangkat tertaut.",
   "connector.whatsapp.disconnectEffect": "Pengguna tidak dapat lagi menghubungi agen Anda melalui {number}.",
-  "connector.whatsapp.removeEffectKept": "Percakapan dan WhatsApp Orchestrator tetap ada di Friday.",
+  "connector.whatsapp.removeEffectKept": "Percakapan dan WhatsApp Orchestrator tetap ada di Maverick.",
   "connector.whatsapp.removeEffectDeleted":
-    "Ini nomor terakhir, jadi WhatsApp Orchestrator dan percakapannya dihapus dari Friday.",
+    "Ini nomor terakhir, jadi WhatsApp Orchestrator dan percakapannya dihapus dari Maverick.",
   "connector.whatsapp.keep": "Tetap tertaut",
   "connector.whatsapp.close": "Tutup",
   "connector.whatsappAgent.description":
-    "Bicara dengan agen Friday di obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. WhatsApp memberikan kunci untuk tiap agen di Setelan > Agen.",
+    "Bicara dengan agen Maverick di obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. WhatsApp memberikan kunci untuk tiap agen di Setelan > Agen.",
   "connector.whatsappAgent.descriptionHost":
     "Bicara dengan agen di server ini melalui obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. WhatsApp memberikan kunci untuk tiap agen di Setelan > Agen.",
   "connector.whatsappAgent.summary": { other: "{count} agen di WhatsApp" },
@@ -435,10 +437,10 @@ export const messages = {
   "connector.whatsappAgent.chatsTitle": "Agen di WhatsApp",
   "connector.whatsappAgent.rowNote": "{agent} membalas di obrolan WhatsApp Anda.",
   "connector.whatsappAgent.rowNoAgent":
-    "Tidak ada agen Friday yang membalas obrolan ini. Hubungkan kembali kunci ke agen.",
+    "Tidak ada agen Maverick yang membalas obrolan ini. Hubungkan kembali kunci ke agen.",
   "connector.whatsappAgent.helpInvalidKey":
     "WhatsApp saat ini menolak kunci ini. Buat kunci baru di WhatsApp, lalu hubungkan kembali.",
-  "connector.whatsappAgent.helpError": "Friday tidak dapat menghubungi WhatsApp. Friday akan segera mencoba lagi.",
+  "connector.whatsappAgent.helpError": "Maverick tidak dapat menghubungi WhatsApp. Maverick akan segera mencoba lagi.",
   "connector.whatsappAgent.newKey": "Hubungkan kembali",
   "connector.whatsappAgent.dialogTitle": "Hubungkan agen WhatsApp",
   "connector.whatsappAgent.dialogDescription":
@@ -452,12 +454,12 @@ export const messages = {
   "connector.whatsappAgent.connectButton": "Hubungkan",
   "connector.whatsappAgent.disconnectTitle": "Putuskan koneksi {name}?",
   "connector.whatsappAgent.disconnectDescription":
-    "Friday menghapus kunci dan berhenti membaca obrolan WhatsApp ini. Untuk menghapus agen dari WhatsApp juga, hapus di Setelan > Agen.",
+    "Maverick menghapus kunci dan berhenti membaca obrolan WhatsApp ini. Untuk menghapus agen dari WhatsApp juga, hapus di Setelan > Agen.",
   "connector.whatsappAgent.disconnectEffect": "Anda tidak dapat lagi mengirim pesan ke {name} di WhatsApp.",
-  "connector.whatsappAgent.disconnectKept": "Agen dan percakapannya tetap ada di Friday.",
+  "connector.whatsappAgent.disconnectKept": "Agen dan percakapannya tetap ada di Maverick.",
   "connector.whatsappAgent.legacyLabel": "Tautkan nomor sebagai perangkat",
   "connector.whatsappAgent.legacyDescription":
-    "Gunakan untuk grup atau jika WhatsApp tidak memiliki opsi Agen. Friday menautkan nomor WhatsApp sebagai perangkat tertaut. Orang dan grup yang Anda izinkan dapat mengirim pesan ke nomor tersebut.",
+    "Gunakan untuk grup atau jika WhatsApp tidak memiliki opsi Agen. Maverick menautkan nomor WhatsApp sebagai perangkat tertaut. Orang dan grup yang Anda izinkan dapat mengirim pesan ke nomor tersebut.",
   "connector.whatsappAgent.linkNumberInstead": "Tautkan nomor saja",
   "connector.whatsapp.sendersTitle": "Siapa yang dapat mengirim pesan ke {number}",
   "connector.whatsapp.sendersDescription": "Kontak dan grup ini dapat memberikan tugas kepada agen Anda.",
@@ -482,7 +484,7 @@ export const messages = {
     "Orang di grup ini dapat memberi tugas kepada agen Anda dengan menyebut nomor atau membalas pesannya.",
   "connector.whatsapp.groupSearch": "Cari grup",
   "connector.whatsapp.groupsLoading": "Membaca grup…",
-  "connector.whatsapp.groupsLoadFailed": "Friday tidak dapat membaca grup",
+  "connector.whatsapp.groupsLoadFailed": "Maverick tidak dapat membaca grup",
   "connector.whatsapp.groupsEmpty": "Nomor ini tidak tergabung dalam grup mana pun.",
   "connector.whatsapp.groupsNoMatch": "Tidak ada grup dengan nama ini.",
   "connector.whatsapp.groupAdded": "Ditambahkan",
@@ -497,9 +499,9 @@ export const messages = {
   "connector.whatsapp.deniedToastDetail": "Jika orang ini mengirim pesan lagi, permintaan baru muncul di sini.",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
-    "Bagikan brankas khusus 1Password dengan Friday melalui akun layanan agar agen dapat masuk ke situs di browser Friday.",
+    "Bagikan brankas khusus 1Password dengan Maverick melalui akun layanan agar agen dapat masuk ke situs di browser Maverick.",
   "connector.onePassword.howItWorks":
-    "Saat terhubung, Friday membuat brankas “Shared with Friday” di akun 1Password Anda dan akun layanan yang hanya dapat membaca brankas itu. Friday mengisi data masuk tersimpan di browsernya pada komputer ini. Hanya item yang Anda pindahkan ke brankas itu yang dibagikan. Agen tidak pernah melihat kata sandi.",
+    "Saat terhubung, Maverick membuat brankas “Shared with Maverick” di akun 1Password Anda dan akun layanan yang hanya dapat membaca brankas itu. Maverick mengisi data masuk tersimpan di browsernya pada komputer ini. Hanya item yang Anda pindahkan ke brankas itu yang dibagikan. Agen tidak pernah melihat kata sandi.",
   "connector.onePassword.connect": "Hubungkan 1Password",
   "connector.onePassword.setupTitle": "Siapkan",
   "connector.onePassword.stepCliTitle": "Instal CLI 1Password",
@@ -507,20 +509,20 @@ export const messages = {
   "connector.onePassword.stepCliInstalling": "Mengunduh CLI 1Password dari 1Password",
   "connector.onePassword.stepCliReady": "Versi {version} sudah terinstal.",
   "connector.onePassword.stepCliMissing":
-    "Friday mengunduhnya dari 1Password ke foldernya sendiri. Tidak perlu kata sandi administrator.",
+    "Maverick mengunduhnya dari 1Password ke foldernya sendiri. Tidak perlu kata sandi administrator.",
   "connector.onePassword.stepCliManual":
-    "Friday tidak dapat menginstalnya di komputer ini. Instal dari 1Password, lalu kembali ke halaman ini.",
+    "Maverick tidak dapat menginstalnya di komputer ini. Instal dari 1Password, lalu kembali ke halaman ini.",
   "connector.onePassword.installCli": "Instal",
   "connector.onePassword.stepAppTitle": "Aktifkan integrasi CLI",
   "connector.onePassword.stepAppDescription":
     "Di aplikasi 1Password, buka Settings > Developer dan aktifkan “Integrate with 1Password CLI”.",
   "connector.onePassword.stepAppReady": "Aplikasi 1Password mengizinkan CLI membuat brankas bersama.",
   "connector.onePassword.openApp": "Buka 1Password",
-  "connector.onePassword.openAppFailed": "Friday tidak dapat membuka 1Password.",
+  "connector.onePassword.openAppFailed": "Maverick tidak dapat membuka 1Password.",
   "connector.onePassword.checkAgain": "Periksa lagi",
   "connector.onePassword.stepVaultTitle": "Buat brankas bersama",
   "connector.onePassword.stepVaultDescription":
-    "Friday membuat brankas “Shared with Friday” dan akun layanan yang hanya dapat membacanya. 1Password meminta persetujuan Anda.",
+    "Maverick membuat brankas “Shared with Maverick” dan akun layanan yang hanya dapat membacanya. 1Password meminta persetujuan Anda.",
   "connector.onePassword.useTokenDescription":
     "Anda juga dapat melewati langkah ini dengan menempelkan token akun layanan dari 1Password.com.",
   "connector.onePassword.useTokenAction": "Gunakan token",
@@ -530,7 +532,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "Setujui permintaan di aplikasi 1Password",
   "connector.onePassword.cancel": "Batal",
   "connector.onePassword.chooseAccountTitle": "Pilih akun",
-  "connector.onePassword.chooseAccountDescription": "Friday membuat brankas bersama di akun yang Anda pilih.",
+  "connector.onePassword.chooseAccountDescription": "Maverick membuat brankas bersama di akun yang Anda pilih.",
   "connector.onePassword.useAccount": "Gunakan akun ini",
   "connector.onePassword.vaultTitle": "Brankas bersama",
   "connector.onePassword.vaultDescription":
@@ -540,46 +542,46 @@ export const messages = {
   "connector.onePassword.disconnect": "Putuskan koneksi",
   "connector.onePassword.disconnectTitle": "Putuskan koneksi 1Password",
   "connector.onePassword.disconnectSummary":
-    "Friday melupakan token. Brankas dan akun layanan tetap ada di 1Password. Hapus keduanya di sana jika tidak diperlukan lagi.",
-  "connector.onePassword.actionFailed": "Friday tidak dapat mengubah koneksi 1Password.",
+    "Maverick melupakan token. Brankas dan akun layanan tetap ada di 1Password. Hapus keduanya di sana jika tidak diperlukan lagi.",
+  "connector.onePassword.actionFailed": "Maverick tidak dapat mengubah koneksi 1Password.",
   "connector.onePassword.statusConnected": "Terhubung",
   "connector.onePassword.statusConnecting": "Menghubungkan",
   "connector.onePassword.descriptionHost":
-    "Bagikan brankas khusus 1Password dengan Friday di {host} melalui akun layanan agar agen di {host} dapat masuk ke situs di browsernya.",
+    "Bagikan brankas khusus 1Password dengan Maverick di {host} melalui akun layanan agar agen di {host} dapat masuk ke situs di browsernya.",
   "connector.onePassword.howItWorksHost":
-    "{host} terhubung dengan token akun layanan. Di 1Password.com, buat akun layanan yang hanya dapat membaca brankas yang Anda bagikan dengan Friday, lalu tempel tokennya di sini. {host} memeriksa dan menyimpan token. Komputer ini tidak menyimpannya. Agen tidak pernah melihat kata sandi.",
+    "{host} terhubung dengan token akun layanan. Di 1Password.com, buat akun layanan yang hanya dapat membaca brankas yang Anda bagikan dengan Maverick, lalu tempel tokennya di sini. {host} memeriksa dan menyimpan token. Komputer ini tidak menyimpannya. Agen tidak pernah melihat kata sandi.",
   "connector.onePassword.disconnectSummaryHost":
     "{host} melupakan token. Brankas dan akun layanan tetap ada di 1Password. Hapus keduanya di sana jika tidak diperlukan lagi.",
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Isi data masuk browser dari Bitwarden.",
   "connector.bitwarden.setup":
-    "Instal CLI Bitwarden dan masuk dengan bw login. Buat folder bernama Shared with Friday dan masukkan hanya data masuk yang boleh digunakan agen. Jalankan bw unlock --raw dan tempel kunci sesi di bawah. Jangan tempel kata sandi utama Anda.",
+    "Instal CLI Bitwarden dan masuk dengan bw login. Buat folder bernama Shared with Maverick dan masukkan hanya data masuk yang boleh digunakan agen. Jalankan bw unlock --raw dan tempel kunci sesi di bawah. Jangan tempel kata sandi utama Anda.",
   "connector.bitwarden.scope":
-    "Semua agen di komputer ini dapat menggunakan data masuk yang cocok di Shared with Friday. Friday hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
+    "Semua agen di komputer ini dapat menggunakan data masuk yang cocok di Shared with Maverick. Maverick hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
   "connector.bitwarden.session":
-    "Kunci sesi tetap ada di memori. Hubungkan kembali setelah brankas tidak digunakan selama 8 jam atau setelah Friday ditutup. Memutuskan koneksi menghentikan akses Friday tanpa mengunci klien Bitwarden lain.",
+    "Kunci sesi tetap ada di memori. Hubungkan kembali setelah brankas tidak digunakan selama 8 jam atau setelah Maverick ditutup. Memutuskan koneksi menghentikan akses Maverick tanpa mengunci klien Bitwarden lain.",
   "connector.bitwarden.sessionKey": "Kunci sesi Bitwarden",
   "connector.bitwarden.connect": "Hubungkan Bitwarden",
   "connector.bitwarden.disconnect": "Putuskan koneksi Bitwarden",
   "connector.bitwarden.disconnectAction": "Putuskan koneksi",
   "connector.bitwarden.disconnectSummary":
-    "Friday melupakan kunci sesi. Agen tidak dapat lagi mengisi data masuk dari Bitwarden. Klien Bitwarden lain tetap terbuka.",
+    "Maverick melupakan kunci sesi. Agen tidak dapat lagi mengisi data masuk dari Bitwarden. Klien Bitwarden lain tetap terbuka.",
   "connector.bitwarden.disconnectSummaryHost":
     "{host} menghapus kunci API dan kata sandi utama. Agen di {host} tidak dapat lagi mengisi data masuk dari Bitwarden.",
   "connector.bitwarden.connected": "Terhubung",
-  "connector.bitwarden.actionFailed": "Friday tidak dapat mengubah koneksi Bitwarden.",
+  "connector.bitwarden.actionFailed": "Maverick tidak dapat mengubah koneksi Bitwarden.",
   "connector.bitwarden.descriptionHost": "Isi data masuk browser di {host} dari Bitwarden atau Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "{host} masuk dengan CLI Bitwarden sendiri. Di brankas Anda, buat folder bernama Shared with Friday dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda. Masukkan alamat server, client_id, client_secret, dan kata sandi utama Anda di bawah.",
+    "{host} masuk dengan CLI Bitwarden sendiri. Di brankas Anda, buat folder bernama Shared with Maverick dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda. Masukkan alamat server, client_id, client_secret, dan kata sandi utama Anda di bawah.",
   "connector.bitwarden.scopeHost":
-    "Semua agen di {host} dapat menggunakan data masuk yang cocok di Shared with Friday. Friday hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
+    "Semua agen di {host} dapat menggunakan data masuk yang cocok di Shared with Maverick. Maverick hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
   "connector.bitwarden.sessionHost":
     "{host} menyimpan kunci API dan kata sandi utama dalam bentuk terenkripsi agar dapat membuka kunci lagi setelah dimulai ulang. Komputer ini tidak menyimpannya. Memutuskan koneksi menghapus keduanya dari {host}. {host} harus dapat mengakses alamat server melalui HTTPS.",
   "connector.bitwarden.serverUrl": "Alamat server",
   "connector.bitwarden.folderTitle": "Folder bersama",
   "connector.bitwarden.folderDescription":
     "Pindahkan data masuk ke folder ini di Bitwarden agar agen dapat menggunakannya untuk masuk. Keluarkan data untuk menghentikan akses.",
-  "connector.bitwarden.folderName": "Shared with Friday",
+  "connector.bitwarden.folderName": "Shared with Maverick",
   "connector.bitwarden.folderKind": "Folder di Bitwarden",
   "connector.bitwarden.clientId": "client_id kunci API",
   "connector.bitwarden.clientSecret": "client_secret kunci API",
@@ -596,19 +598,19 @@ export const messages = {
   "connector.protonPass.keyPlaceholder": "pst_…",
   "connector.protonPass.setupTitle": "Siapkan",
   "connector.protonPass.setupDescription":
-    "Hubungkan membuka halaman masuk Proton di browser Anda. Lalu Friday membuat brankas bersama dan hanya menyimpan kunci baca untuk brankas itu.",
+    "Hubungkan membuka halaman masuk Proton di browser Anda. Lalu Maverick membuat brankas bersama dan hanya menyimpan kunci baca untuk brankas itu.",
   "connector.protonPass.setupDescriptionHost":
     "Hubungkan membuka halaman masuk Proton di browser Anda. Lalu {host} membuat brankas bersama dan hanya menyimpan kunci baca untuk brankas itu.",
-  "connector.protonPass.vaultName": "Shared with Friday",
+  "connector.protonPass.vaultName": "Shared with Maverick",
   "connector.protonPass.vaultSetup":
-    "Friday membuat brankas ini saat Anda terhubung. Pindahkan data masuk ke dalamnya untuk membagikannya.",
+    "Maverick membuat brankas ini saat Anda terhubung. Pindahkan data masuk ke dalamnya untuk membagikannya.",
   "connector.protonPass.showSteps": "Tampilkan langkah",
   "connector.protonPass.stepsLabel": "Langkah koneksi",
   "connector.protonPass.stepSignIn": "Masuk",
   "connector.protonPass.stepVault": "Buat brankas bersama",
   "connector.protonPass.stepDone": "Selesai",
   "connector.protonPass.signInTitle": "Masuk ke Proton",
-  "connector.protonPass.signInStarting": "Friday memulai proses masuk. Halaman Proton terbuka di browser Anda.",
+  "connector.protonPass.signInStarting": "Maverick memulai proses masuk. Halaman Proton terbuka di browser Anda.",
   "connector.protonPass.signInDescription":
     "Halaman masuk terbuka di browser Anda. Proton meminta kata sandi dan faktor kedua Anda.",
   "connector.protonPass.signInDescriptionHost":
@@ -619,7 +621,7 @@ export const messages = {
   "connector.protonPass.continue": "Lanjutkan",
   "connector.protonPass.setupStepTitle": "Membuat brankas bersama",
   "connector.protonPass.setupStepDescription":
-    "Friday membuat brankas “{vault}” dan kunci hanya baca untuk brankas itu. Lalu Friday keluar dari sesi Proton Anda.",
+    "Maverick membuat brankas “{vault}” dan kunci hanya baca untuk brankas itu. Lalu Maverick keluar dari sesi Proton Anda.",
   "connector.protonPass.doneTitle": "Proton Pass terhubung",
   "connector.protonPass.doneDescription":
     "Pindahkan data masuk ke “{vault}” agar agen dapat menggunakannya untuk masuk.",
@@ -648,9 +650,9 @@ export const messages = {
   "connector.protonPass.keyNoExpiry": "Hanya baca. Tidak kedaluwarsa.",
   "connector.protonPass.disconnectTitle": "Putuskan koneksi Proton Pass",
   "connector.protonPass.disconnectSummary":
-    "Friday menghapus kunci aksesnya di komputer ini. Brankas dan data masuknya tetap ada di akun Proton Anda.",
+    "Maverick menghapus kunci aksesnya di komputer ini. Brankas dan data masuknya tetap ada di akun Proton Anda.",
   "connector.protonPass.disconnectSummaryHost":
-    "Friday menghapus kunci aksesnya di {host}. Brankas dan data masuknya tetap ada di akun Proton Anda.",
+    "Maverick menghapus kunci aksesnya di {host}. Brankas dan data masuknya tetap ada di akun Proton Anda.",
   "connector.protonPass.disconnect": "Putuskan koneksi",
-  "connector.protonPass.actionFailed": "Friday tidak dapat mengubah koneksi Proton Pass.",
+  "connector.protonPass.actionFailed": "Maverick tidak dapat mengubah koneksi Proton Pass.",
 } as const satisfies PartialTranslation<typeof source>;

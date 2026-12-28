@@ -19,7 +19,7 @@ export const messages = {
   "plugin.uninstallDialog.appsLabel": "Будут удалены приложения: {number}",
   "plugin.uninstallDialog.appsTitle": "Приложения, удаляемые с этого хоста",
   "plugin.uninstallDialog.appsNote":
-    "Их инструменты перестанут быть доступны, а сохранённый Friday вход для них будет забыт.",
+    "Их инструменты перестанут быть доступны, а сохранённый Maverick вход для них будет забыт.",
   "plugin.uninstallDialog.skillsLabel": "Будут удалены навыки: {number}",
   "plugin.uninstallDialog.skillsTitle": "Навыки, удаляемые у агента {agentName}",
 } as const satisfies PartialTranslation<typeof source>;

@@ -5,7 +5,8 @@ export const messages = {
   "error.site.absolutePath": "Choisissez un chemin absolu pour le dossier du site.",
   "error.site.rootSymlink": "Les liens symboliques ne sont pas autorisés dans les sites hébergés.",
   "error.site.notDirectory": "La source du site doit être un dossier.",
-  "error.site.outsideWorkspace": "Le site doit se trouver dans l’espace de travail de cet agent ou dans Friday Shared.",
+  "error.site.outsideWorkspace":
+    "Le site doit se trouver dans l’espace de travail de cet agent ou dans Maverick Shared.",
   "error.site.packageJsonInvalid": "Le fichier package.json du site n’est pas valide.",
   "error.site.astroServerOutput": "Astro doit utiliser une sortie statique.",
   "error.site.astroAdapter": "Les adaptateurs serveur Astro et l’intégration React ne sont pas autorisés.",
@@ -28,9 +29,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Les fichiers du site doivent rester dans la racine source : {path}",
   "error.site.fileTooLarge": "Un fichier dépasse la limite de 1 Mo : {path}",
   "error.site.uploadReleased":
-    "Friday a libéré la place du site. La prochaine publication lancera un nouvel envoi. {reason}",
+    "Maverick a libéré la place du site. La prochaine publication lancera un nouvel envoi. {reason}",
   "error.site.uploadUnconfirmed":
-    "Vérifiez la liste des sites. Si le site est absent, essayez de reprendre la même publication là où vous l’avez lancée, sans redémarrer Friday. Un envoi inachevé peut occuper une place pendant {minutes} min au maximum. Une autre publication peut la réutiliser plus tôt. {reason}",
+    "Vérifiez la liste des sites. Si le site est absent, essayez de reprendre la même publication là où vous l’avez lancée, sans redémarrer Maverick. Un envoi inachevé peut occuper une place pendant {minutes} min au maximum. Une autre publication peut la réutiliser plus tôt. {reason}",
   "error.site.hiddenUploadLimit":
     "Un envoi inachevé occupe une place pendant {minutes} min au maximum et n’apparaît pas dans la liste des sites. Pour le terminer, publiez à nouveau les mêmes fichiers. {reason}",
   "error.site.serverLimit": {

@@ -31,7 +31,7 @@ export const messages = {
   "provider.status.checking": "Memeriksa",
   "provider.status.off": "Nonaktif",
   "provider.gemini.hostSignIn":
-    "Untuk menghubungkan Gemini, buka Friday di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
+    "Untuk menghubungkan Gemini, buka Maverick di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Hubungkan",
   "provider.action.reconnect": "Hubungkan kembali",
@@ -66,19 +66,19 @@ export const messages = {
   "provider.aria.cancelSignIn": "Batalkan proses masuk ke {name}",
   "provider.aria.apiKey": "Kunci API {name}",
   "provider.connecting.browserHint": "Selesaikan proses masuk jika halaman browser terbuka.",
-  "provider.connecting.cancelFailed": "Friday gagal membatalkan proses masuk ke {name}. Coba lagi.",
+  "provider.connecting.cancelFailed": "Maverick gagal membatalkan proses masuk ke {name}. Coba lagi.",
   "provider.aria.install": "Instal {name}",
   "provider.aria.signIn": "Masuk ke {name}",
   "provider.aria.codeFallback": "Masuk ke {name} dengan kode",
   "provider.aria.addressFallback": "Tempel alamat masuk untuk {name}",
   "provider.aria.moreActions": "Tindakan lainnya untuk {name}",
-  "provider.aria.use": "Gunakan {name} di Friday",
+  "provider.aria.use": "Gunakan {name} di Maverick",
   "provider.use.inUseOne": "{agent} menggunakan {name}. Ubah model agen ini, lalu nonaktifkan {name}.",
   "provider.use.inUse": {
     other: "{count} agen menggunakan {name}. Ubah model agen tersebut, lalu nonaktifkan {name}.",
   },
   "provider.codeLogin.title": "Masuk ke {name} dengan kode",
-  "provider.codeLogin.description": "Selesaikan di ponsel Anda atau browser lain. Friday akan menunggu di sini.",
+  "provider.codeLogin.description": "Selesaikan di ponsel Anda atau browser lain. Maverick akan menunggu di sini.",
   "provider.codeLogin.starting": "Mengambil kode dari {name}…",
   "provider.codeLogin.qrLabel": "Kode QR untuk halaman masuk {name}",
   "provider.codeLogin.open": "Buka",
@@ -101,15 +101,15 @@ export const messages = {
   "provider.codeLogin.pageDescription": "Halaman ini terbuka di browser di {host}. Masuk di sini.",
   "provider.codeLogin.relayStarting": "Memulai proses masuk ke {name} di {host}…",
   "provider.codeLogin.pageOpening": "Membuka halaman masuk {name} di {host}…",
-  "provider.codeLogin.linkStep": "Masuk ke {name}. Friday akan melanjutkan secara otomatis.",
+  "provider.codeLogin.linkStep": "Masuk ke {name}. Maverick akan melanjutkan secara otomatis.",
   "provider.codeLogin.thisComputerDescription":
-    "Buka tautan ini di browser di komputer ini. Friday akan menunggu di sini.",
+    "Buka tautan ini di browser di komputer ini. Maverick akan menunggu di sini.",
   "provider.codeLogin.copyLink": "Salin tautan",
   "provider.codeLogin.chatgptDeviceSetting":
     "Di ChatGPT di komputer, buka pengaturan keamanan dan aktifkan opsi masuk dengan kode perangkat untuk Codex. Untuk akun kerja, admin ruang kerja Anda yang mengaktifkannya.",
-  "provider.useApp.title": "Hubungkan {name} di aplikasi Friday",
+  "provider.useApp.title": "Hubungkan {name} di aplikasi Maverick",
   "provider.useApp.description":
-    "Proses masuk ke {name} kembali ke komputer yang memulainya dan tidak dapat diterima oleh tab browser. Hubungkan {name} di aplikasi Friday. Aplikasi akan menyelesaikan proses masuk secara otomatis.",
+    "Proses masuk ke {name} kembali ke komputer yang memulainya dan tidak dapat diterima oleh tab browser. Hubungkan {name} di aplikasi Maverick. Aplikasi akan menyelesaikan proses masuk secara otomatis.",
   "provider.useApp.download": "Unduh aplikasi",
   "provider.region.title": "Di mana akun {name} Anda terdaftar?",
   "provider.region.description": "Pilih situs tempat Anda membuat akun {name}.",
@@ -123,7 +123,7 @@ export const messages = {
   "provider.picker.providers": "Penyedia model",
   "provider.picker.downloading": "Mengunduh {percent}",
   "provider.picker.unavailable": "{name} tidak tersedia.",
-  "provider.picker.updateToUse": "Perbarui Friday untuk menggunakan {name}",
+  "provider.picker.updateToUse": "Perbarui Maverick untuk menggunakan {name}",
   "provider.picker.models": "Model {name}",
   "provider.picker.addProvider": "Tambahkan penyedia",
   "provider.picker.download": "Unduhan {name}",
@@ -226,21 +226,21 @@ export const messages = {
     "Setiap akun OpenCode setelah akun pertama menggunakan kunci OpenCode Go. Buat kunci di konsol OpenCode, lalu tempel di sini. Kunci disimpan di host.",
   "provider.inceptionKey.title": "Kunci API Inception",
   "provider.inceptionKey.description":
-    "Simpan kunci API Inception di komputer ini untuk menggunakan model Mercury. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API Inception di komputer ini untuk menggunakan model Mercury. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.inceptionKey.descriptionHost":
-    "Simpan kunci API Inception di host untuk menggunakan model Mercury. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API Inception di host untuk menggunakan model Mercury. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.inceptionKey.label": "Kunci API Inception",
   "provider.deepseekKey.title": "Kunci API DeepSeek",
   "provider.deepseekKey.description":
-    "Simpan kunci API DeepSeek di komputer ini untuk menggunakan model DeepSeek. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API DeepSeek di komputer ini untuk menggunakan model DeepSeek. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.deepseekKey.descriptionHost":
-    "Simpan kunci API DeepSeek di host untuk menggunakan model DeepSeek. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API DeepSeek di host untuk menggunakan model DeepSeek. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.deepseekKey.label": "Kunci API DeepSeek",
   "provider.openrouterKey.title": "Kunci API OpenRouter",
   "provider.openrouterKey.description":
-    "Simpan kunci API OpenRouter di komputer ini untuk menggunakan model yang disediakan OpenRouter. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API OpenRouter di komputer ini untuk menggunakan model yang disediakan OpenRouter. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.openrouterKey.descriptionHost":
-    "Simpan kunci API OpenRouter di host untuk menggunakan model yang disediakan OpenRouter. Friday menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API OpenRouter di host untuk menggunakan model yang disediakan OpenRouter. Maverick menjalankannya di CLI Pi yang diunduhnya.",
   "provider.openrouterKey.label": "Kunci API OpenRouter",
   "provider.openCodeKey.title": "Masuk ke OpenCode Go",
   "provider.openCodeKey.description":
@@ -326,15 +326,15 @@ export const messages = {
   "provider.settings.removeTitle": "Hapus {name}?",
   "provider.settings.removeMoves": "{agents} akan menggunakan {name}.",
   "provider.settings.removeUnused": "Tidak ada agen yang menggunakan akun ini.",
-  "provider.settings.removeCredentials": "Friday menghapus data masuk akun ini dari komputer ini.",
+  "provider.settings.removeCredentials": "Maverick menghapus data masuk akun ini dari komputer ini.",
   "provider.settings.disconnectTitle": "Putuskan koneksi {name}?",
   "provider.settings.disconnectOthers":
     "Akun {provider} lainnya menunggu hingga Anda menghubungkan {provider} kembali.",
   "provider.settings.disconnectBackup":
     "{agents} akan menggunakan model cadangan jika tersedia. Jika tidak, agen tidak dapat berjalan hingga Anda masuk kembali.",
   "provider.settings.disconnectLocal":
-    "Friday mengeluarkan Anda dari {provider} di komputer ini. Anda juga keluar dari CLI {provider} di terminal.",
-  "provider.settings.disconnectHost": "Friday mengeluarkan Anda dari {provider} di server.",
+    "Maverick mengeluarkan Anda dari {provider} di komputer ini. Anda juga keluar dari CLI {provider} di terminal.",
+  "provider.settings.disconnectHost": "Maverick mengeluarkan Anda dari {provider} di server.",
   "provider.settings.usageLow": "Tersisa {percent} · {window}",
   "provider.settings.usageOf": "Penggunaan {name}",
   "provider.settings.signIn": "Masuk",
@@ -364,13 +364,13 @@ export const messages = {
   "provider.settings.version": "Versi",
   "provider.settings.versionAvailable": "{installed} · {available} tersedia",
   "provider.settings.versionInstalledByUser": "{version} · Anda pasang",
-  "provider.settings.versionDownloaded": "{version} · diunduh oleh Friday",
+  "provider.settings.versionDownloaded": "{version} · diunduh oleh Maverick",
   "provider.settings.otherVersionInstalledByUser": "Tidak digunakan: {version} · Anda pasang",
-  "provider.settings.otherVersionDownloaded": "Tidak digunakan: {version} · diunduh oleh Friday",
+  "provider.settings.otherVersionDownloaded": "Tidak digunakan: {version} · diunduh oleh Maverick",
   "provider.settings.installedVersionIncomplete":
-    "Beberapa model memerlukan komponen yang tidak ada di versi ini. Unduh versi dari Friday untuk menggunakannya.",
+    "Beberapa model memerlukan komponen yang tidak ada di versi ini. Unduh versi dari Maverick untuk menggunakannya.",
   "provider.settings.useInstalledVersion": "Gunakan versi yang terpasang",
-  "provider.settings.useDownloadedVersion": "Gunakan versi dari Friday",
+  "provider.settings.useDownloadedVersion": "Gunakan versi dari Maverick",
   "provider.settings.update": "Perbarui",
   "provider.settings.downloadLabel": "Unduhan {name}",
   "provider.settings.diagnostics": "Diagnostik",
@@ -407,7 +407,7 @@ export const messages = {
   "provider.settings.compactWindowDescription":
     "Claude Code merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "provider.settings.compactWindowOpenBotDescription":
-    "Friday merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
+    "Maverick merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "provider.settings.compactWindowDefault": "Bawaan Claude Code",
   "provider.settings.compactWindowModelLimit": "Batas model",
   "provider.settings.compactWindowTokens": "{size} token",
@@ -453,14 +453,14 @@ export const messages = {
   "provider.settings.useTitle": "Gunakan {name}",
   "provider.settings.deleteTitle": "Hapus {name}",
   "provider.settings.deleteOn":
-    "Menonaktifkan {name} dan menghapus CLI yang diunduh Friday. Akun, data masuk, dan agen tetap ada.",
+    "Menonaktifkan {name} dan menghapus CLI yang diunduh Maverick. Akun, data masuk, dan agen tetap ada.",
   "provider.settings.deleteOff":
-    "Menghapus CLI yang diunduh Friday untuk {name} ({size}). Akun, data masuk, dan agen tetap ada.",
+    "Menghapus CLI yang diunduh Maverick untuk {name} ({size}). Akun, data masuk, dan agen tetap ada.",
   "provider.settings.removeDownloadFailed": "Gagal menghapus unduhan.",
   "provider.settings.endpoints": "Endpoint",
   "provider.settings.noEndpoints": "Tidak ada endpoint.",
   "provider.settings.endpointModels": { other: "{url} · {count} model" },
   "provider.settings.disconnectLocalOnly":
-    "Friday mengeluarkan Anda dari {provider} di komputer ini. CLI {provider} di terminal tetap menggunakan data masuknya sendiri.",
+    "Maverick mengeluarkan Anda dari {provider} di komputer ini. CLI {provider} di terminal tetap menggunakan data masuknya sendiri.",
   "provider.settings.updateAll": "Perbarui semua",
 } as const satisfies PartialTranslation<typeof source>;

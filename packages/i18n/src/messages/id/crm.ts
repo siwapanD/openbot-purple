@@ -302,7 +302,7 @@ export const messages = {
   "crm.source.keyPlaceholder": "rk_live_…",
   "crm.source.createKey": "Buat kunci di {source}",
   "crm.source.stripeKeyHelp":
-    "Stripe membuka formulir pembuatan kunci hanya baca. Buat kunci, lalu salin dan tempel di sini. Friday hanya membaca data dari Stripe.",
+    "Stripe membuka formulir pembuatan kunci hanya baca. Buat kunci, lalu salin dan tempel di sini. Maverick hanya membaca data dari Stripe.",
   "crm.source.connect": "Hubungkan",
   "crm.source.account": "Akun",
   "crm.source.testMode": "Mode uji",
@@ -316,11 +316,11 @@ export const messages = {
   "crm.source.errorPermission":
     "Kunci tidak dapat membaca semua data yang diperlukan untuk sinkronisasi. Berikan akses Baca di {source}.",
   "crm.source.errorRateLimited":
-    "{source} menerima terlalu banyak permintaan. Friday akan mencoba lagi saat sinkronisasi berikutnya.",
+    "{source} menerima terlalu banyak permintaan. Maverick akan mencoba lagi saat sinkronisasi berikutnya.",
   "crm.source.errorNetwork":
-    "Friday tidak dapat terhubung ke {source}. Friday akan mencoba lagi saat sinkronisasi berikutnya.",
+    "Maverick tidak dapat terhubung ke {source}. Maverick akan mencoba lagi saat sinkronisasi berikutnya.",
   "crm.source.errorFailed":
-    "{source} mengirim respons yang tidak dapat dibaca Friday. Friday akan mencoba lagi saat sinkronisasi berikutnya.",
+    "{source} mengirim respons yang tidak dapat dibaca Maverick. Maverick akan mencoba lagi saat sinkronisasi berikutnya.",
   "crm.source.skipped": "Tidak diimpor",
   "crm.source.skippedCurrency": "Mata uang lain: {rows}",
   "crm.source.skippedInterval": "Interval tagihan lain: {rows}",
@@ -332,5 +332,5 @@ export const messages = {
   "crm.source.disconnect": "Putuskan koneksi",
   "crm.source.disconnectTitle": "Putuskan koneksi {source}?",
   "crm.source.disconnectBody":
-    "Friday menghentikan sinkronisasi dan menghapus kunci. Baris yang diimpor tetap ada dan dapat Anda ubah.",
+    "Maverick menghentikan sinkronisasi dan menghapus kunci. Baris yang diimpor tetap ada dan dapat Anda ubah.",
 } as const satisfies PartialTranslation<typeof source>;

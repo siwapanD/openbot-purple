@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "メールはメールサーバーに残ります。",
   "email.scope.removeTitle": "{address} を削除しますか？",
   "email.scope.removeBody":
-    "Friday はこのメールボックスを読み取らなくなります。このサーバーのエージェントとメンバーはアクセスできなくなります。メールはメールサーバーに残ります。",
+    "Maverick はこのメールボックスを読み取らなくなります。このサーバーのエージェントとメンバーはアクセスできなくなります。メールはメールサーバーに残ります。",
   "email.scope.removeConfirm": "メールボックスを削除",
   "email.aliases.menu": "エイリアス",
   "email.aliases.title": "{address} のエイリアス",
@@ -171,7 +171,7 @@ export const messages = {
   "email.toast.syncTitle": "{address} のメールを読み込み中",
   "email.toast.syncProgress": "{loaded} / {total}",
   "email.toast.limitedTitle": "メールサーバーが {address} を制限しています",
-  "email.toast.limitedRetry": "Friday は {time} に再試行します",
+  "email.toast.limitedRetry": "Maverick は {time} に再試行します",
 
   "email.compose.new": "新規メール",
   "email.compose.from": "差出人",
@@ -293,7 +293,7 @@ export const messages = {
   "email.connect.appPassword": "アプリパスワード",
   "email.connect.found": "{provider} の設定が見つかりました。",
   "email.connect.foundServer": "サーバー設定が見つかりました。",
-  "email.connect.notFound": "Friday はサーバー設定を見つけられませんでした。下に入力してください。",
+  "email.connect.notFound": "Maverick はサーバー設定を見つけられませんでした。下に入力してください。",
   "email.connect.appPasswordNeeded": "このアカウントにはアプリパスワードが必要です。",
   "email.connect.appPasswordLink": "アプリパスワードを作成",
   "email.connect.servers": "サーバー設定",
@@ -315,7 +315,8 @@ export const messages = {
   "email.link.copied": "リンクをコピーしました",
   "email.link.copyFailed": "リンクをコピーできませんでした。",
   "email.link.unavailable": "このメールにはメッセージ ID がないため、リンクを作れません。",
-  "email.link.notFound": "Friday はこのメールを見つけられません。削除されたか、表示できないメールボックスにあります。",
+  "email.link.notFound":
+    "Maverick はこのメールを見つけられません。削除されたか、表示できないメールボックスにあります。",
   "email.link.openFailed": "メールを開けませんでした。",
-  "email.link.noServer": "このメールの Friday サーバーのメンバーではありません。",
+  "email.link.noServer": "このメールの Maverick サーバーのメンバーではありません。",
 } as const satisfies PartialTranslation<typeof source>;

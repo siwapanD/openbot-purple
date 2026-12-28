@@ -43,7 +43,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} ada di folder bersama sehingga {agent} sudah dapat mengubahnya",
   "agentSettings.folders.inFolder": "{folder} ada di {parent} yang sudah ditambahkan",
   "agentSettings.folders.protected":
-    "Anda tidak dapat menambahkan {folder} karena berisi data Friday atau file agen lain",
+    "Anda tidak dapat menambahkan {folder} karena berisi data Maverick atau file agen lain",
   "agentSettings.folders.wholeDrive": "{folder} adalah seluruh drive. Tambahkan folder di dalamnya",
   "agentSettings.folders.missing": "{folder} bukan folder di komputer ini",
   "agentSettings.folders.limit": { other: "Anda dapat menambahkan maksimal {count} folder" },
@@ -163,7 +163,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "Agen berjalan dengan akses penuh ke komputer dari ruang kerjanya dan folder bersama.",
   "agentSettings.runtime.askNote":
-    "Agen meminta izin sebelum menggunakan alat Friday atau menerbitkan situs, serta saat penyedianya meminta persetujuan.",
+    "Agen meminta izin sebelum menggunakan alat Maverick atau menerbitkan situs, serta saat penyedianya meminta persetujuan.",
   "agentSettings.runtime.fullNote":
     "Agen bertindak tanpa meminta izin, kecuali jika perlu mengajukan pertanyaan kepada Anda.",
   "agentSettings.access.workspace": "Hanya ruang kerja",
@@ -198,12 +198,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Hapus",
   "agentSettings.deleteHistory.confirmTitle": "Hapus riwayat obrolan dengan {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Semua pesan dan file obrolan ini dihapus dari Friday dan agen melupakannya. Tindakan ini tidak dapat diurungkan. Utas samping, instruksi, model, alat, memori, ruang kerja, dan browser tidak berubah.",
+    "Semua pesan dan file obrolan ini dihapus dari Maverick dan agen melupakannya. Tindakan ini tidak dapat diurungkan. Utas samping, instruksi, model, alat, memori, ruang kerja, dan browser tidak berubah.",
   "agentSettings.deleteHistory.confirm": "Hapus riwayat",
   "agentSettings.deleteHistory.failed": "Gagal menghapus riwayat.",
   "agentSettings.deleteAgent.title": "Hapus agen",
   "agentSettings.deleteAgent.description":
-    "Agen beserta obrolan, memori, rutinitas, dan ruang kerjanya akan dihapus dari Friday.",
+    "Agen beserta obrolan, memori, rutinitas, dan ruang kerjanya akan dihapus dari Maverick.",
   "agentSettings.deleteAgent.button": "Hapus",
   "agentSettings.fullAccess.title": "Beri agen ini akses penuh?",
   "agentSettings.fullAccess.askTitle": "Izinkan agen ini bekerja di luar ruang kerjanya?",
@@ -235,7 +235,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Pengeditan file di luar area tersebut memerlukan izin Anda terlebih dahulu. Perintah tidak dapat menulis di luar area tersebut.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Kendali Komputer dan browser Friday tidak dibatasi. Anda dapat menonaktifkan Kendali Komputer di bawah.",
+    "Kendali Komputer dan browser Maverick tidak dibatasi. Anda dapat menonaktifkan Kendali Komputer di bawah.",
   "agentSettings.computerUse.title": "Kendali Komputer",
   "agentSettings.computerUse.description": "Izinkan agen ini mengendalikan aplikasi di komputer ini",
   "agentSettings.automation.title": "Skrip lokal",
@@ -250,11 +250,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "Agen mengirim email dari akun Anda tanpa kartu konfirmasi. Anda dapat melihat tiap email yang dikirim di obrolan.",
   "agentSettings.emailSendWithoutAsking.failed": "Gagal mengubah pengaturan email. Coba lagi.",
-  "agentSettings.builtinMemory.title": "Memori Friday",
+  "agentSettings.builtinMemory.title": "Memori Maverick",
   "agentSettings.builtinMemory.description":
     "Agen menyimpan dan membaca memorinya sendiri. Nonaktifkan untuk hanya menggunakan aplikasi memori seperti Mem0. Memori yang tersimpan tetap ada.",
   "agentSettings.memorySource.title": "Memori",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Nonaktif",
   "agentSettings.memorySource.account": "Akun {name}",
   "agentSettings.memorySource.server": "Server {name}",
@@ -268,10 +268,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Server lokal",
   "agentSettings.memorySource.signInTitle": "Masuk ke {name} untuk {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} menyimpan dan mencari memorinya di akun {name} Anda. Setiap agen masuk secara terpisah. Memori yang disimpan Friday tetap ada.",
+    "{agent} menyimpan dan mencari memorinya di akun {name} Anda. Setiap agen masuk secara terpisah. Memori yang disimpan Maverick tetap ada.",
   "agentSettings.memorySource.localTitle": "Hubungkan {name} untuk {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} menyimpan dan mencari memorinya di server {name} Anda. Memori yang disimpan Friday tetap ada.",
+    "{agent} menyimpan dan mencari memorinya di server {name} Anda. Memori yang disimpan Maverick tetap ada.",
   "agentSettings.memorySource.serverAddress": "Alamat server",
   "agentSettings.memorySource.apiKey": "Kunci API (opsional)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Kosongkan jika tidak perlu",

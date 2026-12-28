@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Kies een absoluut pad naar de sitemap.",
   "error.site.rootSymlink": "Symlinks zijn niet toegestaan in gehoste sites.",
   "error.site.notDirectory": "De bron van de site moet een map zijn.",
-  "error.site.outsideWorkspace": "De site moet in de werkruimte van deze agent of in Friday Shared staan.",
+  "error.site.outsideWorkspace": "De site moet in de werkruimte van deze agent of in Maverick Shared staan.",
   "error.site.packageJsonInvalid": "De package.json van de site is ongeldig.",
   "error.site.astroServerOutput": "Astro moet statische output gebruiken.",
   "error.site.astroAdapter": "Serveradapters voor Astro en React-integratie zijn niet toegestaan.",
@@ -27,9 +27,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Sitebestanden moeten in de hoofdmap van de bron blijven: {path}",
   "error.site.fileTooLarge": "Een bestand is groter dan de limiet van 1 MB: {path}",
   "error.site.uploadReleased":
-    "Friday heeft de plek voor de site vrijgegeven. Bij de volgende publicatie begint een nieuwe upload. {reason}",
+    "Maverick heeft de plek voor de site vrijgegeven. Bij de volgende publicatie begint een nieuwe upload. {reason}",
   "error.site.uploadUnconfirmed":
-    "Controleer de lijst met sites. Ontbreekt de site, probeer dan dezelfde publicatie te hervatten waar je die hebt gestart, zonder Friday opnieuw te starten. Een onvoltooide upload kan tot {minutes} min een plek bezet houden. Een andere publicatie kan die plek mogelijk eerder gebruiken. {reason}",
+    "Controleer de lijst met sites. Ontbreekt de site, probeer dan dezelfde publicatie te hervatten waar je die hebt gestart, zonder Maverick opnieuw te starten. Een onvoltooide upload kan tot {minutes} min een plek bezet houden. Een andere publicatie kan die plek mogelijk eerder gebruiken. {reason}",
   "error.site.hiddenUploadLimit":
     "Een onvoltooide upload houdt tot {minutes} min een plek bezet en staat niet in de lijst met sites. Publiceer dezelfde bestanden opnieuw om de upload te voltooien. {reason}",
   "error.site.serverLimit": {

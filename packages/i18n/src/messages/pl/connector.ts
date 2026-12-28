@@ -16,11 +16,11 @@ export const messages = {
   "connector.github.connectedAs": "Połączono jako @{login}",
   "connector.github.repositoriesTitle": "Repozytoria",
   "connector.github.repositoriesDescription":
-    "Agenci mogą używać tylko repozytoriów, w których zainstalowano Friday GitHub App.",
+    "Agenci mogą używać tylko repozytoriów, w których zainstalowano Maverick GitHub App.",
   "connector.github.chooseRepositories": "Wybierz repozytoria",
   "connector.github.repositoriesLoading": "Odczytywanie repozytoriów z GitHub",
-  "connector.github.repositoriesFailed": "Friday nie mógł odczytać repozytoriów z GitHub.",
-  "connector.github.noRepositories": "Friday GitHub App nie jest jeszcze zainstalowana w żadnym repozytorium.",
+  "connector.github.repositoriesFailed": "Maverick nie mógł odczytać repozytoriów z GitHub.",
+  "connector.github.noRepositories": "Maverick GitHub App nie jest jeszcze zainstalowana w żadnym repozytorium.",
   "connector.github.moreRepositories": {
     one: "I jeszcze {count} repozytorium",
     few: "I jeszcze {count} repozytoria",
@@ -34,7 +34,7 @@ export const messages = {
   "connector.github.expiredTitle": "Połączenie z GitHub wygasło",
   "connector.github.expiredDescription": "Połącz ponownie jako @{login}, aby przywrócić agentom dostęp do GitHub.",
   "connector.github.reconnect": "Połącz ponownie",
-  "connector.github.actionFailed": "Friday nie mógł zmienić połączenia z GitHub.",
+  "connector.github.actionFailed": "Maverick nie mógł zmienić połączenia z GitHub.",
   "connector.github.statusConnected": "Połączono",
   "connector.github.statusConnecting": "Łączenie",
   "connector.github.statusExpired": "Wygasło",
@@ -49,7 +49,7 @@ export const messages = {
   "connector.github.noMatch": "Żadne repozytorium nie pasuje do „{query}”.",
   "connector.github.stepSignIn": "Logowanie",
   "connector.github.stepConnected": "Połączono",
-  "connector.github.requestingCode": "Friday prosi GitHub o kod.",
+  "connector.github.requestingCode": "Maverick prosi GitHub o kod.",
   "connector.github.codeLabel": "Kod {code}",
   "connector.github.failedTitle": "Nie udało się połączyć z GitHub",
   "connector.github.cancelConnecting": "Anuluj łączenie z GitHub",
@@ -64,7 +64,7 @@ export const messages = {
   "connector.github.disconnectConfirmTitle": "Odłączyć GitHub?",
   "connector.github.disconnectConfirmDescription": "Odłączenie usuwa logowanie @{login} z tego komputera.",
   "connector.github.disconnectEffectTools": "Każdy agent traci narzędzia GitHub, gh i git.",
-  "connector.github.disconnectEffectRevoke": "Potem otworzy się GitHub, gdzie możesz cofnąć dostęp dla Friday.",
+  "connector.github.disconnectEffectRevoke": "Potem otworzy się GitHub, gdzie możesz cofnąć dostęp dla Maverick.",
   "connector.github.disconnectEffectKept": "Czaty, pliki i pamięć agentów zostają na tym komputerze.",
   "connector.github.descriptionHost":
     "Każdy agent na serwerze {host} może używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
@@ -97,7 +97,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Ludzie oznaczają @Friday w Slacku lub wysyłają mu wiadomość prywatną. Slack Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Ludzie oznaczają @Maverick w Slacku lub wysyłają mu wiadomość prywatną. Slack Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "connector.slack.statusConnected": "Połączono",
   "connector.slack.statusAttention": "Wymaga uwagi",
   "connector.slack.summaryConnected": "{workspace} · odpowiada Slack Orchestrator",
@@ -113,16 +113,16 @@ export const messages = {
   "connector.slack.addAgent": "Dodaj agenta",
   "connector.slack.actionFailed": "Slack nie przyjął zmiany",
   "connector.slack.workspaceTitle": "Obszary robocze",
-  "connector.slack.workspaceDescription": "Ludzie oznaczają @Friday lub wysyłają mu wiadomość prywatną.",
+  "connector.slack.workspaceDescription": "Ludzie oznaczają @Maverick lub wysyłają mu wiadomość prywatną.",
   "connector.slack.disconnectWorkspace": "Odłącz",
   "connector.slack.disconnectAllTitle": "Odłącz Slack",
   "connector.slack.disconnectAllSummary":
-    "Wszystkie przestrzenie robocze zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez @Friday.",
+    "Wszystkie przestrzenie robocze zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez @Maverick.",
   "connector.slack.disconnectAllSummaryOrchestrator":
-    "Wszystkie przestrzenie robocze zostaną odłączone. Slack Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Wszystkie przestrzenie robocze zostaną odłączone. Slack Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.slack.missingScopes":
-    "Friday nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
-  "connector.slack.retryAt": "Slack poprosił Friday o czekanie. Kolejna próba o {time}.",
+    "Maverick nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
+  "connector.slack.retryAt": "Slack poprosił Maverick o czekanie. Kolejna próba o {time}.",
   "connector.slack.reconnect": "Połącz ponownie",
   "connector.slack.pause": "Wstrzymaj",
   "connector.slack.resume": "Wznów",
@@ -133,12 +133,12 @@ export const messages = {
   "connector.slack.orchestratorNone": "Żaden agent jeszcze nie odpowiada",
   "connector.slack.orchestratorNoneDescription": "Dodaj Slack Orchestrator, inaczej Slack nie dostanie odpowiedzi.",
   "connector.slack.inviteNote":
-    "Friday sam dołącza do każdego publicznego kanału, także do nowych. Do kanału prywatnego zaproś go: /invite @Friday.",
+    "Maverick sam dołącza do każdego publicznego kanału, także do nowych. Do kanału prywatnego zaproś go: /invite @Maverick.",
   "connector.slack.stepWorkspace": "Obszar roboczy",
   "connector.slack.stepAgent": "Agent",
   "connector.slack.connectTitle": "Połącz obszar roboczy Slack",
   "connector.slack.connectDescription":
-    "Friday instaluje w obszarze roboczym jedną aplikację o nazwie Friday, która dołącza do każdego publicznego kanału.",
+    "Maverick instaluje w obszarze roboczym jedną aplikację o nazwie Maverick, która dołącza do każdego publicznego kanału.",
   "connector.slack.connectStepBrowser": "Slack otworzy się w przeglądarce",
   "connector.slack.connectStepAllow": "Wybierz obszar roboczy w prawym górnym rogu, a potem Allow",
   "connector.slack.connectStepReturn": "To okno przejdzie dalej, gdy Slack skończy",
@@ -146,25 +146,25 @@ export const messages = {
   "connector.slack.connectWaiting": "Czekanie na Slack. Dokończ instalację w przeglądarce.",
   "connector.slack.agentStepTitle": "Dodaj Slack Orchestrator",
   "connector.slack.agentStepDescription":
-    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Friday w obszarze roboczym {workspace}.",
+    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Maverick w obszarze roboczym {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Odpowiada w Slacku i pyta zespół",
   "connector.slack.orchestratorDoesReceive": "Jako pierwszy odbiera każdą prośbę ze Slacka",
   "connector.slack.orchestratorDoesDelegate": "Przekazuje każde zadanie najlepiej pasującemu agentowi",
   "connector.slack.orchestratorDoesAnswer": "Publikuje odpowiedź w wątku Slacka",
   "connector.slack.orchestratorModel": "Model",
-  "connector.slack.doneTitle": "Friday jest w obszarze roboczym {workspace}",
-  "connector.slack.doneDescription": "Oznacz @Friday w dowolnym publicznym kanale lub wyślij mu wiadomość prywatną.",
+  "connector.slack.doneTitle": "Maverick jest w obszarze roboczym {workspace}",
+  "connector.slack.doneDescription": "Oznacz @Maverick w dowolnym publicznym kanale lub wyślij mu wiadomość prywatną.",
   "connector.slack.done": "Gotowe",
   "connector.slack.disconnectTitle": "Odłączyć {workspace}?",
   "connector.slack.disconnectDescription":
-    "Friday przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z tego komputera.",
+    "Maverick przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z tego komputera.",
   "connector.slack.disconnectDescriptionHost":
-    "Friday przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z serwera {host}.",
+    "Maverick przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z serwera {host}.",
   "connector.slack.disconnectEffect":
-    "Ludzie z obszaru roboczego {workspace} nie będą już mogli kontaktować się z twoimi agentami przez @Friday.",
-  "connector.slack.removeEffectKept": "Rozmowy i Slack Orchestrator zostają w Friday.",
-  "connector.slack.removeEffectDeleted": "Slack Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Ludzie z obszaru roboczego {workspace} nie będą już mogli kontaktować się z twoimi agentami przez @Maverick.",
+  "connector.slack.removeEffectKept": "Rozmowy i Slack Orchestrator zostają w Maverick.",
+  "connector.slack.removeEffectDeleted": "Slack Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.slack.keep": "Nie odłączaj",
   "connector.slack.close": "Zamknij",
   "connector.slack.addWorkspace": "Dodaj obszar roboczy",
@@ -183,7 +183,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Ludzie oznaczają @Friday na kanale serwera Discord. Discord Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Ludzie oznaczają @Maverick na kanale serwera Discord. Discord Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "connector.discord.statusConnected": "Połączono",
   "connector.discord.statusAttention": "Wymaga uwagi",
   "connector.discord.summaryConnected": "{workspace} · odpowiada Discord Orchestrator",
@@ -199,16 +199,17 @@ export const messages = {
   "connector.discord.addAgent": "Dodaj agenta",
   "connector.discord.actionFailed": "Discord nie przyjął zmiany",
   "connector.discord.workspaceTitle": "Serwery Discord",
-  "connector.discord.workspaceDescription": "Oznacz @Friday na kanale. Odpowiedz na wiadomość Friday, aby kontynuować.",
+  "connector.discord.workspaceDescription":
+    "Oznacz @Maverick na kanale. Odpowiedz na wiadomość Maverick, aby kontynuować.",
   "connector.discord.disconnectWorkspace": "Odłącz",
   "connector.discord.disconnectAllTitle": "Odłącz Discord",
   "connector.discord.disconnectAllSummary":
-    "Wszystkie serwery zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez @Friday.",
+    "Wszystkie serwery zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez @Maverick.",
   "connector.discord.disconnectAllSummaryOrchestrator":
-    "Wszystkie serwery zostaną odłączone. Discord Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Wszystkie serwery zostaną odłączone. Discord Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.discord.missingScopes":
-    "Friday nie ma tych uprawnień w Discordzie: {scopes}. Odłącz serwer Discord, a potem połącz go ponownie.",
-  "connector.discord.retryAt": "Discord poprosił Friday o czekanie. Kolejna próba o {time}.",
+    "Maverick nie ma tych uprawnień w Discordzie: {scopes}. Odłącz serwer Discord, a potem połącz go ponownie.",
+  "connector.discord.retryAt": "Discord poprosił Maverick o czekanie. Kolejna próba o {time}.",
   "connector.discord.reconnect": "Połącz ponownie",
   "connector.discord.pause": "Wstrzymaj",
   "connector.discord.resume": "Wznów",
@@ -219,11 +220,11 @@ export const messages = {
   "connector.discord.orchestratorNone": "Żaden agent jeszcze nie odpowiada",
   "connector.discord.orchestratorNoneDescription":
     "Dodaj Discord Orchestrator, inaczej Discord nie dostanie odpowiedzi.",
-  "connector.discord.channelsNote": "Friday widzi kanały, które może wyświetlać jego rola.",
+  "connector.discord.channelsNote": "Maverick widzi kanały, które może wyświetlać jego rola.",
   "connector.discord.stepWorkspace": "Serwer Discord",
   "connector.discord.stepAgent": "Agent",
   "connector.discord.connectTitle": "Połącz serwer Discord",
-  "connector.discord.connectDescription": "Friday dodaje do serwera Discord jednego bota o nazwie Friday.",
+  "connector.discord.connectDescription": "Maverick dodaje do serwera Discord jednego bota o nazwie Maverick.",
   "connector.discord.connectStepBrowser": "Discord otworzy się w przeglądarce",
   "connector.discord.connectStepAllow": "Wybierz serwer, a potem Authorize",
   "connector.discord.connectStepReturn": "To okno przejdzie dalej, gdy Discord skończy",
@@ -231,25 +232,25 @@ export const messages = {
   "connector.discord.connectWaiting": "Czekanie na Discord. Dokończ autoryzację w przeglądarce.",
   "connector.discord.agentStepTitle": "Dodaj Discord Orchestrator",
   "connector.discord.agentStepDescription":
-    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Friday na serwerze {workspace}.",
+    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Maverick na serwerze {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Odpowiada w Discordzie i pyta zespół",
   "connector.discord.orchestratorDoesReceive": "Jako pierwszy odbiera każdą prośbę z Discorda",
   "connector.discord.orchestratorDoesDelegate": "Przekazuje każde zadanie najlepiej pasującemu agentowi",
   "connector.discord.orchestratorDoesAnswer": "Odpowiada na kanale Discord",
   "connector.discord.orchestratorModel": "Model",
-  "connector.discord.doneTitle": "Friday jest na serwerze {workspace}",
-  "connector.discord.doneDescription": "Oznacz @Friday na kanale. Odpowiedz na wiadomość Friday, aby kontynuować.",
+  "connector.discord.doneTitle": "Maverick jest na serwerze {workspace}",
+  "connector.discord.doneDescription": "Oznacz @Maverick na kanale. Odpowiedz na wiadomość Maverick, aby kontynuować.",
   "connector.discord.done": "Gotowe",
   "connector.discord.disconnectTitle": "Odłączyć {workspace}?",
   "connector.discord.disconnectDescription":
-    "Friday przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z tego komputera.",
+    "Maverick przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z tego komputera.",
   "connector.discord.disconnectDescriptionHost":
-    "Friday przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
+    "Maverick przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
   "connector.discord.disconnectEffect":
-    "Ludzie na serwerze {workspace} nie będą już mogli kontaktować się z twoimi agentami przez @Friday.",
-  "connector.discord.removeEffectKept": "Rozmowy i Discord Orchestrator zostają w Friday.",
-  "connector.discord.removeEffectDeleted": "Discord Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Ludzie na serwerze {workspace} nie będą już mogli kontaktować się z twoimi agentami przez @Maverick.",
+  "connector.discord.removeEffectKept": "Rozmowy i Discord Orchestrator zostają w Maverick.",
+  "connector.discord.removeEffectDeleted": "Discord Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.discord.keep": "Nie odłączaj",
   "connector.discord.close": "Zamknij",
   "connector.discord.addWorkspace": "Dodaj serwer Discord",
@@ -265,25 +266,25 @@ export const messages = {
     many: "{count} serwerów Discord · odpowiada Discord Orchestrator",
     other: "{count} serwera Discord · odpowiada Discord Orchestrator",
   },
-  "connector.discord.accessTitle": "Kto może używać Friday",
-  "connector.discord.accessDescription": "Friday odpowiada tylko tym osobom. Ignoruje oznaczenia od innych.",
+  "connector.discord.accessTitle": "Kto może używać Maverick",
+  "connector.discord.accessDescription": "Maverick odpowiada tylko tym osobom. Ignoruje oznaczenia od innych.",
   "connector.discord.accessEveryone": "Wszyscy na serwerze",
   "connector.discord.accessEveryoneDescription":
-    "Każdy, kto może pisać na kanale widocznym dla Friday, może go oznaczyć.",
+    "Każdy, kto może pisać na kanale widocznym dla Maverick, może go oznaczyć.",
   "connector.discord.accessRoles": "Członkowie z rolami: {roles}",
   "connector.discord.accessChoose": "Wybierz role",
-  "connector.discord.accessDialogTitle": "Kto może używać Friday na {workspace}?",
-  "connector.discord.accessDialogDescription": "Bez wybranej roli każdy może oznaczyć Friday.",
+  "connector.discord.accessDialogTitle": "Kto może używać Maverick na {workspace}?",
+  "connector.discord.accessDialogDescription": "Bez wybranej roli każdy może oznaczyć Maverick.",
   "connector.discord.accessLoading": "Wczytywanie ról…",
   "connector.discord.accessLoadFailed": "Nie udało się wczytać ról Discord",
   "connector.discord.accessNoRoles": "Ten serwer nie ma ról do wyboru.",
   "connector.discord.accessRoleDeleted": "{role} (usunięta)",
   "connector.discord.accessSave": "Zapisz",
-  "connector.discord.accessHostUpdate": "Zaktualizuj Friday na {host}, aby wybrać role.",
+  "connector.discord.accessHostUpdate": "Zaktualizuj Maverick na {host}, aby wybrać role.",
 
   "connector.telegram.title": "Telegram",
   "connector.telegram.description":
-    "Dodaj bota Friday do grupy Telegram lub otwórz z nim czat prywatny. Telegram Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Dodaj bota Maverick do grupy Telegram lub otwórz z nim czat prywatny. Telegram Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "connector.telegram.statusConnected": "Połączono",
   "connector.telegram.statusAttention": "Wymaga uwagi",
   "connector.telegram.summaryConnected": {
@@ -314,29 +315,29 @@ export const messages = {
   "connector.telegram.helpRemoved":
     "Bot został usunięty albo grupa stała się supergrupą. Połącz ją ponownie przez „Połącz czat”.",
   "connector.telegram.helpRelayUnavailable":
-    "Friday nie może odbierać wiadomości z Telegram na tym komputerze. Zaloguj się, nadaj temu komputerowi nazwę w ustawieniach serwera i nie zamykaj Friday.",
+    "Maverick nie może odbierać wiadomości z Telegram na tym komputerze. Zaloguj się, nadaj temu komputerowi nazwę w ustawieniach serwera i nie zamykaj Maverick.",
   "connector.telegram.helpRelayUnavailableHost":
-    "Friday na serwerze {host} nie może odbierać wiadomości z Telegram. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj Friday.",
-  "connector.telegram.helpError": "Friday nie może połączyć się z tym czatem. Połącz ponownie lub odłącz czat.",
+    "Maverick na serwerze {host} nie może odbierać wiadomości z Telegram. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj Maverick.",
+  "connector.telegram.helpError": "Maverick nie może połączyć się z tym czatem. Połącz ponownie lub odłącz czat.",
   "connector.telegram.helpNotLinked":
     "Ten czat nie jest połączony z tym serwerem. Wybierz Połącz ponownie, aby go połączyć.",
-  "connector.telegram.retryAt": "Telegram poprosił Friday o czekanie. Kolejna próba o {time}.",
+  "connector.telegram.retryAt": "Telegram poprosił Maverick o czekanie. Kolejna próba o {time}.",
   "connector.telegram.pause": "Wstrzymaj",
   "connector.telegram.resume": "Wznów",
   "connector.telegram.reconnect": "Połącz ponownie",
   "connector.telegram.disconnectChat": "Odłącz",
   "connector.telegram.disconnectAllTitle": "Odłącz Telegram",
   "connector.telegram.disconnectAllSummary":
-    "Wszystkie czaty zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez bota Friday.",
+    "Wszystkie czaty zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez bota Maverick.",
   "connector.telegram.disconnectAllSummaryOrchestrator":
-    "Wszystkie czaty zostaną odłączone. Telegram Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Wszystkie czaty zostaną odłączone. Telegram Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.telegram.rowAction": "{action}: {name}",
   "connector.telegram.linkChat": "Połącz czat",
   "connector.telegram.addToGroup": "Dodaj do grupy",
   "connector.telegram.openDirectChat": "Otwórz czat prywatny",
   "connector.telegram.orchestratorTitle": "Telegram Orchestrator",
   "connector.telegram.orchestratorDescription":
-    "Ten agent odbiera wiadomości do Friday ze wszystkich twoich czatów Telegram. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i publikuje odpowiedź w czacie.",
+    "Ten agent odbiera wiadomości do Maverick ze wszystkich twoich czatów Telegram. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i publikuje odpowiedź w czacie.",
   "connector.telegram.orchestratorNone": "Żaden agent jeszcze nie odpowiada",
   "connector.telegram.orchestratorNoneDescription":
     "Dodaj Telegram Orchestrator, inaczej Telegram nie dostanie odpowiedzi.",
@@ -346,29 +347,29 @@ export const messages = {
   "connector.telegram.stepAgent": "Agent",
   "connector.telegram.connectTitle": "Połącz czat Telegram",
   "connector.telegram.connectDescription":
-    "Dodaj bota Friday do grupy lub otwórz z nim czat prywatny. Jeden bot obsługuje wszystkie twoje czaty.",
+    "Dodaj bota Maverick do grupy lub otwórz z nim czat prywatny. Jeden bot obsługuje wszystkie twoje czaty.",
   "connector.telegram.connectStepBrowser": "Telegram otworzy się w przeglądarce",
   "connector.telegram.connectStepPick": "Wybierz grupę lub naciśnij Start w czacie prywatnym",
   "connector.telegram.connectStepReturn": "To okno przejdzie dalej, gdy czat zostanie połączony",
   "connector.telegram.connectWaiting": "Czekanie na Telegram. Wybierz czat w Telegramie.",
   "connector.telegram.agentStepTitle": "Dodaj Telegram Orchestrator",
   "connector.telegram.agentStepDescription":
-    "Ten nowy agent odpowiada na wiadomości do Friday w czacie {chat} i w każdym czacie, który połączysz później.",
+    "Ten nowy agent odpowiada na wiadomości do Maverick w czacie {chat} i w każdym czacie, który połączysz później.",
   "connector.telegram.orchestratorName": "Telegram Orchestrator",
   "connector.telegram.orchestratorRole": "Odpowiada w Telegramie i pyta zespół",
-  "connector.telegram.orchestratorDoesReceive": "Jako pierwszy odbiera każdą wiadomość z Telegram do Friday",
+  "connector.telegram.orchestratorDoesReceive": "Jako pierwszy odbiera każdą wiadomość z Telegram do Maverick",
   "connector.telegram.orchestratorDoesDelegate": "Przekazuje każde zadanie najlepiej pasującemu agentowi",
   "connector.telegram.orchestratorDoesAnswer": "Publikuje odpowiedź w czacie Telegram",
   "connector.telegram.orchestratorModel": "Model",
-  "connector.telegram.doneTitle": "Friday jest w czacie {chat}",
+  "connector.telegram.doneTitle": "Maverick jest w czacie {chat}",
   "connector.telegram.done": "Gotowe",
   "connector.telegram.disconnectTitle": "Odłączyć {chat}?",
-  "connector.telegram.leaveDescription": "Bot Friday opuści czat {chat}, a Friday przestanie tam odpowiadać.",
+  "connector.telegram.leaveDescription": "Bot Maverick opuści czat {chat}, a Maverick przestanie tam odpowiadać.",
   "connector.telegram.disconnectEffect":
-    "Ludzie w czacie {chat} nie będą już mogli kontaktować się z twoimi agentami przez bota Friday.",
-  "connector.telegram.removeEffectKept": "Rozmowy i Telegram Orchestrator zostają w Friday.",
+    "Ludzie w czacie {chat} nie będą już mogli kontaktować się z twoimi agentami przez bota Maverick.",
+  "connector.telegram.removeEffectKept": "Rozmowy i Telegram Orchestrator zostają w Maverick.",
   "connector.telegram.removeEffectDeleted":
-    "To ostatni czat, więc Telegram Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "To ostatni czat, więc Telegram Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.telegram.keep": "Nie odłączaj",
   "connector.telegram.close": "Zamknij",
   "connector.whatsapp.title": "WhatsApp",
@@ -391,7 +392,7 @@ export const messages = {
     many: "{count} numerów · żaden agent jeszcze nie odpowiada",
     other: "{count} numeru · żaden agent jeszcze nie odpowiada",
   },
-  "connector.whatsapp.summaryReconnecting": "Friday ponownie łączy się z WhatsApp",
+  "connector.whatsapp.summaryReconnecting": "Maverick ponownie łączy się z WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "{count} numer wymaga uwagi",
     few: "{count} numery wymagają uwagi",
@@ -405,18 +406,18 @@ export const messages = {
   "connector.whatsapp.numbersTitle": "Numery",
   "connector.whatsapp.linkNumber": "Połącz numer",
   "connector.whatsapp.ownNumberNote":
-    "Do Friday trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz.",
+    "Do Maverick trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz.",
   "connector.whatsapp.dedicatedNote":
-    "Do Friday trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz. Inne osoby dostają kod, który mają ci przekazać.",
+    "Do Maverick trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz. Inne osoby dostają kod, który mają ci przekazać.",
   "connector.whatsapp.helpLoggedOut": "WhatsApp usunął ten komputer z połączonych urządzeń. Połącz numer ponownie.",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp usunął ten serwer z połączonych urządzeń. Połącz numer ponownie.",
   "connector.whatsapp.helpError":
-    "Friday nie może połączyć się z WhatsApp na tym numerze. Połącz ponownie lub odłącz numer.",
+    "Maverick nie może połączyć się z WhatsApp na tym numerze. Połącz ponownie lub odłącz numer.",
   "connector.whatsapp.helpReconnecting":
-    "Friday stracił połączenie z WhatsApp i sam łączy się ponownie. Posty agentów czekają kilka minut.",
+    "Maverick stracił połączenie z WhatsApp i sam łączy się ponownie. Posty agentów czekają kilka minut.",
   "connector.whatsapp.helpKeysUnreadable":
-    "Friday nie może odczytać zapisanych kluczy tego numeru. Połącz numer ponownie.",
-  "connector.whatsapp.retryAt": "WhatsApp poprosił Friday o czekanie. Kolejna próba o {time}.",
+    "Maverick nie może odczytać zapisanych kluczy tego numeru. Połącz numer ponownie.",
+  "connector.whatsapp.retryAt": "WhatsApp poprosił Maverick o czekanie. Kolejna próba o {time}.",
   "connector.whatsapp.pause": "Wstrzymaj",
   "connector.whatsapp.resume": "Wznów",
   "connector.whatsapp.reconnect": "Połącz ponownie",
@@ -426,24 +427,24 @@ export const messages = {
   "connector.whatsapp.disconnectAllSummary":
     "Wszystkie numery zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez WhatsApp.",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
-    "Wszystkie numery zostaną odłączone. WhatsApp Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "Wszystkie numery zostaną odłączone. WhatsApp Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "Numer prywatny",
   "connector.whatsapp.ownNumberDescription":
-    "Pisać mogą tylko twój czat „Wiadomość do siebie” i osoby, którym pozwolisz. Inne osoby nie dostają odpowiedzi. Gdy jest wyłączone, Friday odpowiada nieznanym osobom kodem.",
+    "Pisać mogą tylko twój czat „Wiadomość do siebie” i osoby, którym pozwolisz. Inne osoby nie dostają odpowiedzi. Gdy jest wyłączone, Maverick odpowiada nieznanym osobom kodem.",
   "connector.whatsapp.workingMessage": "Wiadomość „Pracuję nad tym…”",
   "connector.whatsapp.workingMessageDescription":
-    "Friday wysyła ją, gdy agent pracuje, a potem zastępuje odpowiedzią. Żądanie, które czeka na wcześniejsze, też dostaje wiadomość o oczekiwaniu. Te wiadomości dostaje tylko twój czat „Wiadomość do siebie”, a nie inne czaty i grupy. Wyłącz, aby wysyłać tylko odpowiedź.",
+    "Maverick wysyła ją, gdy agent pracuje, a potem zastępuje odpowiedzią. Żądanie, które czeka na wcześniejsze, też dostaje wiadomość o oczekiwaniu. Te wiadomości dostaje tylko twój czat „Wiadomość do siebie”, a nie inne czaty i grupy. Wyłącz, aby wysyłać tylko odpowiedź.",
   "connector.whatsapp.statusReactions": "Reakcje stanu",
   "connector.whatsapp.statusReactionsDescription":
-    "Friday reaguje 👀, gdy przychodzi wiadomość, i ✅, gdy odpowiedź jest gotowa. Wyłącz, aby nie wysyłać reakcji.",
+    "Maverick reaguje 👀, gdy przychodzi wiadomość, i ✅, gdy odpowiedź jest gotowa. Wyłącz, aby nie wysyłać reakcji.",
   "connector.whatsapp.privateGroupFailures": "Wysyłaj powiadomienia o błędach w grupach prywatnie",
   "connector.whatsapp.privateGroupFailuresDescription":
-    "Friday wysyła powiadomienie, nazwę grupy i godzinę na czat „Wiadomość do siebie”. Grupa nie dostaje powiadomienia ani reakcji ❌.",
+    "Maverick wysyła powiadomienie, nazwę grupy i godzinę na czat „Wiadomość do siebie”. Grupa nie dostaje powiadomienia ani reakcji ❌.",
   "connector.whatsapp.failureLanguage": "Język powiadomienia",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorDescription":
-    "Ten agent odbiera wiadomości do Friday ze wszystkich twoich połączonych numerów. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i odpowiada w WhatsApp.",
+    "Ten agent odbiera wiadomości do Maverick ze wszystkich twoich połączonych numerów. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i odpowiada w WhatsApp.",
   "connector.whatsapp.orchestratorNone": "Żaden agent jeszcze nie odpowiada",
   "connector.whatsapp.orchestratorNoneDescription":
     "Dodaj WhatsApp Orchestrator, inaczej WhatsApp nie dostanie odpowiedzi.",
@@ -457,10 +458,10 @@ export const messages = {
   "connector.whatsapp.kindLabel": "Numer",
   "connector.whatsapp.kindPersonal": "Mój numer prywatny",
   "connector.whatsapp.kindPersonalDescription":
-    "Friday odpowiada tylko w twoim czacie „Wiadomość do siebie” i osobom, którym pozwolisz. Inne osoby nie dostają odpowiedzi.",
-  "connector.whatsapp.kindDedicated": "Numer tylko dla Friday",
+    "Maverick odpowiada tylko w twoim czacie „Wiadomość do siebie” i osobom, którym pozwolisz. Inne osoby nie dostają odpowiedzi.",
+  "connector.whatsapp.kindDedicated": "Numer tylko dla Maverick",
   "connector.whatsapp.kindDedicatedDescription":
-    "Friday odpowiada z tego numeru każdej nieznanej osobie kodem, który ma ci przekazać. Zatwierdzasz je tutaj.",
+    "Maverick odpowiada z tego numeru każdej nieznanej osobie kodem, który ma ci przekazać. Zatwierdzasz je tutaj.",
   "connector.whatsapp.methodLabel": "Sposób połączenia",
   "connector.whatsapp.methodQr": "Kod QR",
   "connector.whatsapp.methodCode": "Kod parowania",
@@ -485,27 +486,27 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "Kod wygasł, zanim telefon go użył.",
   "connector.whatsapp.failedRefused": "WhatsApp odrzucił połączenie. Odczekaj kilka minut i spróbuj ponownie.",
   "connector.whatsapp.failedBusy": "Trwa inne łączenie. Poczekaj, aż się skończy, i spróbuj ponownie.",
-  "connector.whatsapp.failedUnavailable": "Friday nie może połączyć się z WhatsApp. Sprawdź połączenie z internetem.",
+  "connector.whatsapp.failedUnavailable": "Maverick nie może połączyć się z WhatsApp. Sprawdź połączenie z internetem.",
   "connector.whatsapp.tryAgain": "Ponów",
   "connector.whatsapp.agentStepTitle": "Dodaj WhatsApp Orchestrator",
   "connector.whatsapp.agentStepDescription":
-    "Ten nowy agent odpowiada na wiadomości do Friday na numerze {number} i na każdym numerze, który połączysz później.",
+    "Ten nowy agent odpowiada na wiadomości do Maverick na numerze {number} i na każdym numerze, który połączysz później.",
   "connector.whatsapp.orchestratorName": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorRole": "Odpowiada w WhatsApp i pyta zespół",
-  "connector.whatsapp.orchestratorDoesReceive": "Jako pierwszy odbiera każdą wiadomość z WhatsApp do Friday",
+  "connector.whatsapp.orchestratorDoesReceive": "Jako pierwszy odbiera każdą wiadomość z WhatsApp do Maverick",
   "connector.whatsapp.orchestratorDoesDelegate": "Przekazuje każde zadanie najlepiej pasującemu agentowi",
   "connector.whatsapp.orchestratorDoesAnswer": "Odpowiada w czacie WhatsApp",
   "connector.whatsapp.orchestratorModel": "Model",
-  "connector.whatsapp.doneTitle": "Friday jest połączony z numerem {number}",
+  "connector.whatsapp.doneTitle": "Maverick jest połączony z numerem {number}",
   "connector.whatsapp.done": "Gotowe",
   "connector.whatsapp.disconnectTitle": "Odłączyć {number}?",
   "connector.whatsapp.disconnectDescription":
-    "Friday wyloguje się z WhatsApp na numerze {number}. Jeśli Friday był wyłączony, usuń też urządzenie w WhatsApp > Połączone urządzenia.",
+    "Maverick wyloguje się z WhatsApp na numerze {number}. Jeśli Maverick był wyłączony, usuń też urządzenie w WhatsApp > Połączone urządzenia.",
   "connector.whatsapp.disconnectEffect":
     "Ludzie nie będą już mogli kontaktować się z twoimi agentami przez numer {number}.",
-  "connector.whatsapp.removeEffectKept": "Rozmowy i WhatsApp Orchestrator zostają w Friday.",
+  "connector.whatsapp.removeEffectKept": "Rozmowy i WhatsApp Orchestrator zostają w Maverick.",
   "connector.whatsapp.removeEffectDeleted":
-    "To ostatni numer, więc WhatsApp Orchestrator i jego rozmowy zostaną usunięte z Friday.",
+    "To ostatni numer, więc WhatsApp Orchestrator i jego rozmowy zostaną usunięte z Maverick.",
   "connector.whatsapp.keep": "Nie odłączaj",
   "connector.whatsapp.close": "Zamknij",
   "connector.whatsapp.sendersTitle": "Kto może pisać na {number}",
@@ -531,7 +532,7 @@ export const messages = {
     "Osoby w tej grupie mogą zlecać pracę twoim agentom, gdy oznaczą ten numer lub odpowiedzą na jego wiadomości.",
   "connector.whatsapp.groupSearch": "Szukaj grup",
   "connector.whatsapp.groupsLoading": "Odczytywanie grup…",
-  "connector.whatsapp.groupsLoadFailed": "Friday nie mógł odczytać grup",
+  "connector.whatsapp.groupsLoadFailed": "Maverick nie mógł odczytać grup",
   "connector.whatsapp.groupsEmpty": "Ten numer nie należy do żadnej grupy.",
   "connector.whatsapp.groupsNoMatch": "Żadna grupa nie ma tej nazwy.",
   "connector.whatsapp.groupAdded": "Dodano",
@@ -546,9 +547,9 @@ export const messages = {
   "connector.whatsapp.deniedToastDetail": "Jeśli ta osoba napisze ponownie, pojawi się tu nowa prośba.",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
-    "Udostępnij Friday osobny sejf 1Password przez konto usługi, aby agenci mogli logować się na strony w przeglądarce Friday.",
+    "Udostępnij Maverick osobny sejf 1Password przez konto usługi, aby agenci mogli logować się na strony w przeglądarce Maverick.",
   "connector.onePassword.howItWorks":
-    "Połączenie tworzy sejf „Shared with Friday” na twoim koncie 1Password i konto usługi, które może odczytywać tylko ten sejf. Friday wypełnia zapisane loginy w swojej przeglądarce na tym komputerze, więc udostępniane są tylko elementy przeniesione do tego sejfu. Agenci nigdy nie widzą hasła.",
+    "Połączenie tworzy sejf „Shared with Maverick” na twoim koncie 1Password i konto usługi, które może odczytywać tylko ten sejf. Maverick wypełnia zapisane loginy w swojej przeglądarce na tym komputerze, więc udostępniane są tylko elementy przeniesione do tego sejfu. Agenci nigdy nie widzą hasła.",
   "connector.onePassword.connect": "Połącz 1Password",
   "connector.onePassword.setupTitle": "Konfiguracja",
   "connector.onePassword.stepCliTitle": "Zainstaluj 1Password CLI",
@@ -556,9 +557,9 @@ export const messages = {
   "connector.onePassword.stepCliInstalling": "Pobieranie 1Password CLI z 1Password",
   "connector.onePassword.stepCliReady": "Zainstalowana wersja: {version}.",
   "connector.onePassword.stepCliMissing":
-    "Friday pobierze je z 1Password do własnego folderu. Nie potrzeba hasła administratora.",
+    "Maverick pobierze je z 1Password do własnego folderu. Nie potrzeba hasła administratora.",
   "connector.onePassword.stepCliManual":
-    "Friday nie może go zainstalować na tym komputerze. Zainstaluj je z 1Password i wróć na tę stronę.",
+    "Maverick nie może go zainstalować na tym komputerze. Zainstaluj je z 1Password i wróć na tę stronę.",
   "connector.onePassword.installCli": "Zainstaluj",
   "connector.onePassword.stepAppTitle": "Włącz integrację z CLI",
   "connector.onePassword.stepAppDescription":
@@ -569,7 +570,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "Sprawdź ponownie",
   "connector.onePassword.stepVaultTitle": "Utwórz udostępniony sejf",
   "connector.onePassword.stepVaultDescription":
-    "Friday tworzy sejf „Shared with Friday” i konto usługi, które może go tylko odczytywać. 1Password poprosi cię o zatwierdzenie.",
+    "Maverick tworzy sejf „Shared with Maverick” i konto usługi, które może go tylko odczytywać. 1Password poprosi cię o zatwierdzenie.",
   "connector.onePassword.useTokenDescription": "Zamiast tych kroków wklej token konta usługi z 1Password.com.",
   "connector.onePassword.useTokenAction": "Użyj tokenu",
   "connector.onePassword.tokenLabel": "Token konta usługi",
@@ -578,7 +579,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "Zatwierdź prośbę w aplikacji 1Password",
   "connector.onePassword.cancel": "Anuluj",
   "connector.onePassword.chooseAccountTitle": "Wybierz konto",
-  "connector.onePassword.chooseAccountDescription": "Friday utworzy udostępniony sejf na wybranym koncie.",
+  "connector.onePassword.chooseAccountDescription": "Maverick utworzy udostępniony sejf na wybranym koncie.",
   "connector.onePassword.useAccount": "Użyj tego konta",
   "connector.onePassword.vaultTitle": "Udostępniony sejf",
   "connector.onePassword.vaultDescription":
@@ -593,46 +594,46 @@ export const messages = {
   "connector.onePassword.disconnect": "Odłącz",
   "connector.onePassword.disconnectTitle": "Odłącz 1Password",
   "connector.onePassword.disconnectSummary":
-    "Friday zapomina token. Sejf i konto usługi zostają w 1Password; usuń je tam, jeśli już ich nie potrzebujesz.",
-  "connector.onePassword.actionFailed": "Friday nie mógł zmienić połączenia z 1Password.",
+    "Maverick zapomina token. Sejf i konto usługi zostają w 1Password; usuń je tam, jeśli już ich nie potrzebujesz.",
+  "connector.onePassword.actionFailed": "Maverick nie mógł zmienić połączenia z 1Password.",
   "connector.onePassword.statusConnected": "Połączono",
   "connector.onePassword.statusConnecting": "Łączenie",
   "connector.onePassword.descriptionHost":
-    "Udostępnij Friday na serwerze {host} osobny sejf 1Password przez konto usługi, aby agenci na serwerze {host} mogli logować się na strony w jego przeglądarce.",
+    "Udostępnij Maverick na serwerze {host} osobny sejf 1Password przez konto usługi, aby agenci na serwerze {host} mogli logować się na strony w jego przeglądarce.",
   "connector.onePassword.howItWorksHost":
-    "{host} łączy się tokenem konta usługi. Na 1Password.com utwórz konto usługi, które może odczytywać tylko sejf udostępniany Friday, a potem wklej tutaj jego token. {host} sprawdza token i go przechowuje; ten komputer go nie przechowuje. Agenci nigdy nie widzą hasła.",
+    "{host} łączy się tokenem konta usługi. Na 1Password.com utwórz konto usługi, które może odczytywać tylko sejf udostępniany Maverick, a potem wklej tutaj jego token. {host} sprawdza token i go przechowuje; ten komputer go nie przechowuje. Agenci nigdy nie widzą hasła.",
   "connector.onePassword.disconnectSummaryHost":
     "{host} zapomina token. Sejf i konto usługi zostają w 1Password; usuń je tam, jeśli już ich nie potrzebujesz.",
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Wypełniaj loginy w przeglądarce z Bitwarden.",
   "connector.bitwarden.setup":
-    "Zainstaluj Bitwarden CLI i zaloguj się poleceniem bw login. Utwórz folder o nazwie Shared with Friday i umieść w nim tylko loginy, których agenci mogą używać. Uruchom bw unlock --raw i wklej poniżej klucz sesji. Nie wklejaj hasła głównego.",
+    "Zainstaluj Bitwarden CLI i zaloguj się poleceniem bw login. Utwórz folder o nazwie Shared with Maverick i umieść w nim tylko loginy, których agenci mogą używać. Uruchom bw unlock --raw i wklej poniżej klucz sesji. Nie wklejaj hasła głównego.",
   "connector.bitwarden.scope":
-    "Wszyscy agenci na tym komputerze mogą używać pasujących loginów z Shared with Friday. Friday używa dokładnych źródeł HTTPS. Nie używa elementów, które wymagają podania hasła głównego ani niestandardowej reguły dopasowania URI.",
+    "Wszyscy agenci na tym komputerze mogą używać pasujących loginów z Shared with Maverick. Maverick używa dokładnych źródeł HTTPS. Nie używa elementów, które wymagają podania hasła głównego ani niestandardowej reguły dopasowania URI.",
   "connector.bitwarden.session":
-    "Klucz sesji zostaje w pamięci. Połącz ponownie po 8 godzinach bez użycia sejfu lub po zamknięciu Friday. Odłączenie kończy dostęp Friday; nie blokuje innych klientów Bitwarden.",
+    "Klucz sesji zostaje w pamięci. Połącz ponownie po 8 godzinach bez użycia sejfu lub po zamknięciu Maverick. Odłączenie kończy dostęp Maverick; nie blokuje innych klientów Bitwarden.",
   "connector.bitwarden.sessionKey": "Klucz sesji Bitwarden",
   "connector.bitwarden.connect": "Połącz Bitwarden",
   "connector.bitwarden.disconnect": "Odłącz Bitwarden",
   "connector.bitwarden.disconnectAction": "Odłącz",
   "connector.bitwarden.disconnectSummary":
-    "Friday zapomina klucz sesji. Agenci nie mogą już wypełniać danych logowania z Bitwarden. Inne klienty Bitwarden pozostają odblokowane.",
+    "Maverick zapomina klucz sesji. Agenci nie mogą już wypełniać danych logowania z Bitwarden. Inne klienty Bitwarden pozostają odblokowane.",
   "connector.bitwarden.disconnectSummaryHost":
     "{host} usuwa klucz API i hasło główne. Agenci na {host} nie mogą już wypełniać danych logowania z Bitwarden.",
   "connector.bitwarden.connected": "Połączono",
-  "connector.bitwarden.actionFailed": "Friday nie mógł zmienić połączenia z Bitwarden.",
+  "connector.bitwarden.actionFailed": "Maverick nie mógł zmienić połączenia z Bitwarden.",
   "connector.bitwarden.descriptionHost": "Wypełniaj loginy w przeglądarce na {host} z Bitwarden lub Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "{host} loguje się własnym Bitwarden CLI. W sejfie utwórz folder o nazwie Shared with Friday i umieść w nim tylko loginy, których agenci mogą używać. W sejfie internetowym otwórz Ustawienia › Zabezpieczenia › Klucze i wyświetl klucz API. Poniżej wpisz adres serwera, client_id, client_secret i hasło główne.",
+    "{host} loguje się własnym Bitwarden CLI. W sejfie utwórz folder o nazwie Shared with Maverick i umieść w nim tylko loginy, których agenci mogą używać. W sejfie internetowym otwórz Ustawienia › Zabezpieczenia › Klucze i wyświetl klucz API. Poniżej wpisz adres serwera, client_id, client_secret i hasło główne.",
   "connector.bitwarden.scopeHost":
-    "Wszyscy agenci na {host} mogą używać pasujących loginów z Shared with Friday. Friday używa dokładnych źródeł HTTPS. Nie używa elementów, które wymagają ponownego podania hasła głównego, ani elementów z własną regułą dopasowania URI.",
+    "Wszyscy agenci na {host} mogą używać pasujących loginów z Shared with Maverick. Maverick używa dokładnych źródeł HTTPS. Nie używa elementów, które wymagają ponownego podania hasła głównego, ani elementów z własną regułą dopasowania URI.",
   "connector.bitwarden.sessionHost":
     "{host} przechowuje klucz API i hasło główne w postaci zaszyfrowanej, aby po ponownym uruchomieniu znowu odblokować sejf. Ten komputer ich nie przechowuje. Rozłączenie usuwa je z {host}. {host} musi łączyć się z adresem serwera przez HTTPS.",
   "connector.bitwarden.serverUrl": "Adres serwera",
   "connector.bitwarden.folderTitle": "Udostępniony folder",
   "connector.bitwarden.folderDescription":
     "Przenieś login do tego folderu w Bitwarden, aby agenci mogli się nim logować. Usuń go z folderu, aby cofnąć dostęp.",
-  "connector.bitwarden.folderName": "Shared with Friday",
+  "connector.bitwarden.folderName": "Shared with Maverick",
   "connector.bitwarden.folderKind": "Folder w Bitwarden",
   "connector.bitwarden.clientId": "client_id klucza API",
   "connector.bitwarden.clientSecret": "client_secret klucza API",
@@ -650,19 +651,19 @@ export const messages = {
   "connector.protonPass.keyPlaceholder": "pst_…",
   "connector.protonPass.setupTitle": "Konfiguracja",
   "connector.protonPass.setupDescription":
-    "Połącz otwiera logowanie do Proton w przeglądarce. Potem Friday tworzy udostępniony sejf i zachowuje tylko klucz tylko do odczytu.",
+    "Połącz otwiera logowanie do Proton w przeglądarce. Potem Maverick tworzy udostępniony sejf i zachowuje tylko klucz tylko do odczytu.",
   "connector.protonPass.setupDescriptionHost":
     "Połącz otwiera logowanie do Proton w przeglądarce. Potem {host} tworzy udostępniony sejf i zachowuje tylko klucz tylko do odczytu.",
-  "connector.protonPass.vaultName": "Shared with Friday",
+  "connector.protonPass.vaultName": "Shared with Maverick",
   "connector.protonPass.vaultSetup":
-    "Friday tworzy ten sejf podczas łączenia. Przenieś do niego dane logowania, aby je udostępnić.",
+    "Maverick tworzy ten sejf podczas łączenia. Przenieś do niego dane logowania, aby je udostępnić.",
   "connector.protonPass.showSteps": "Pokaż kroki",
   "connector.protonPass.stepsLabel": "Kroki połączenia",
   "connector.protonPass.stepSignIn": "Logowanie",
   "connector.protonPass.stepVault": "Tworzenie sejfu",
   "connector.protonPass.stepDone": "Gotowe",
   "connector.protonPass.signInTitle": "Zaloguj się do Proton",
-  "connector.protonPass.signInStarting": "Friday rozpoczyna logowanie. Strona Proton otworzy się w przeglądarce.",
+  "connector.protonPass.signInStarting": "Maverick rozpoczyna logowanie. Strona Proton otworzy się w przeglądarce.",
   "connector.protonPass.signInDescription":
     "Logowanie jest otwarte w przeglądarce. Proton prosi o hasło i drugi składnik.",
   "connector.protonPass.signInDescriptionHost":
@@ -673,7 +674,7 @@ export const messages = {
   "connector.protonPass.continue": "Dalej",
   "connector.protonPass.setupStepTitle": "Tworzenie udostępnionego sejfu",
   "connector.protonPass.setupStepDescription":
-    "Friday tworzy sejf „{vault}” i klucz tylko do odczytu. Potem wylogowuje Twoją sesję Proton.",
+    "Maverick tworzy sejf „{vault}” i klucz tylko do odczytu. Potem wylogowuje Twoją sesję Proton.",
   "connector.protonPass.doneTitle": "Proton Pass jest połączony",
   "connector.protonPass.doneDescription": "Przenieś dane logowania do „{vault}”, aby agenci mogli się nimi logować.",
   "connector.protonPass.failedTitle": "Nie połączono Proton Pass",
@@ -707,9 +708,9 @@ export const messages = {
   "connector.protonPass.keyNoExpiry": "Tylko do odczytu. Nie wygasa.",
   "connector.protonPass.disconnectTitle": "Odłącz Proton Pass",
   "connector.protonPass.disconnectSummary":
-    "Friday usuwa swój klucz dostępu z tego komputera. Sejf i jego dane logowania zostają na Twoim koncie Proton.",
+    "Maverick usuwa swój klucz dostępu z tego komputera. Sejf i jego dane logowania zostają na Twoim koncie Proton.",
   "connector.protonPass.disconnectSummaryHost":
-    "Friday usuwa swój klucz dostępu z {host}. Sejf i jego dane logowania zostają na Twoim koncie Proton.",
+    "Maverick usuwa swój klucz dostępu z {host}. Sejf i jego dane logowania zostają na Twoim koncie Proton.",
   "connector.protonPass.disconnect": "Odłącz",
-  "connector.protonPass.actionFailed": "Friday nie mógł zmienić połączenia z Proton Pass.",
+  "connector.protonPass.actionFailed": "Maverick nie mógł zmienić połączenia z Proton Pass.",
 } as const satisfies PartialTranslation<typeof source>;

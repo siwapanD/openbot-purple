@@ -6,8 +6,9 @@ export const messages = {
   "uiBlock.outcome.autoAllowed": "{outcome} (sans demander, comme autorisé)",
   "uiBlock.confirm.autoActionClock": "{action} · {time}",
   "uiBlock.health.summary": "Santé · {types}",
-  "uiBlock.health.onPhoneRead": "Pour partager ces données, ouvrez cette discussion dans Friday sur votre iPhone.",
-  "uiBlock.health.onPhoneWrite": "Pour enregistrer ces entrées, ouvrez cette discussion dans Friday sur votre iPhone.",
+  "uiBlock.health.onPhoneRead": "Pour partager ces données, ouvrez cette discussion dans Maverick sur votre iPhone.",
+  "uiBlock.health.onPhoneWrite":
+    "Pour enregistrer ces entrées, ouvrez cette discussion dans Maverick sur votre iPhone.",
   "uiBlock.health.decline": "Ne pas partager",
   "uiBlock.health.declineSave": "Ne pas enregistrer",
   "uiBlock.health.type.steps": "Pas",

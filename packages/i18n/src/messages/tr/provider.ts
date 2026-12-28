@@ -42,7 +42,7 @@ export const messages = {
 
   "provider.status.off": "Kapalı",
   "provider.gemini.hostSignIn":
-    "Gemini'yi bağlamak için ana makinede Friday'u açın ve Sunucu ayarları > Sağlayıcılar bölümünde Bağlan'ı seçin. Google ile oturum açmak için o ana makinede bir tarayıcı gerekir. Uzaktan oturum açma desteklenmez.",
+    "Gemini'yi bağlamak için ana makinede Maverick'i açın ve Sunucu ayarları > Sağlayıcılar bölümünde Bağlan'ı seçin. Google ile oturum açmak için o ana makinede bir tarayıcı gerekir. Uzaktan oturum açma desteklenmez.",
   "provider.key.free": "Bedava",
   "provider.action.connect": "Bağlantı kur",
   "provider.action.reconnect": "Tekrar bağlan",
@@ -77,14 +77,14 @@ export const messages = {
   "provider.aria.cancelSignIn": "{name} oturum açmasını iptal et",
   "provider.aria.apiKey": "{name} API anahtarı",
   "provider.connecting.browserHint": "Bir tarayıcı sayfası açılırsa oturum açmayı tamamlayın.",
-  "provider.connecting.cancelFailed": "Friday, {name} oturum açma işlemini iptal edemedi. Tekrar deneyin.",
+  "provider.connecting.cancelFailed": "Maverick, {name} oturum açma işlemini iptal edemedi. Tekrar deneyin.",
   "provider.aria.install": "{name} kur",
   "provider.aria.signIn": "{name} sağlayıcısında oturum aç",
   "provider.aria.codeFallback": "{name} için kodla oturum aç",
   "provider.aria.addressFallback": "{name} için oturum açma adresini yapıştır",
   "provider.aria.moreActions": "{name} için diğer işlemler",
 
-  "provider.aria.use": "Friday'ta {name} kullan",
+  "provider.aria.use": "Maverick'te {name} kullan",
   "provider.use.inUseOne":
     "{agent}, {name} kullanıyor. Bu ajanın modelini değiştirin, ardından {name} sağlayıcısını kapatın.",
   "provider.use.inUse": {
@@ -92,7 +92,8 @@ export const messages = {
     other: "{count} ajan {name} kullanıyor. Bu ajanların modelini değiştirin, ardından {name} sağlayıcısını kapatın.",
   },
   "provider.codeLogin.title": "Kodla {name} hesabında oturum açın",
-  "provider.codeLogin.description": "İşlemi telefonunuzda ya da başka bir tarayıcıda bitirin. Friday burada bekliyor.",
+  "provider.codeLogin.description":
+    "İşlemi telefonunuzda ya da başka bir tarayıcıda bitirin. Maverick burada bekliyor.",
   "provider.codeLogin.starting": "{name} hizmetinden kod alınıyor…",
   "provider.codeLogin.qrLabel": "{name} oturum açma sayfası için QR kodu",
   "provider.codeLogin.open": "Git",
@@ -115,15 +116,15 @@ export const messages = {
   "provider.codeLogin.pageDescription": "Bu sayfa {host} üzerindeki tarayıcıda açık. Burada oturum açın.",
   "provider.codeLogin.relayStarting": "{name} oturum açma işlemi {host} üzerinde başlatılıyor…",
   "provider.codeLogin.pageOpening": "{name} oturum açma sayfası {host} üzerinde açılıyor…",
-  "provider.codeLogin.linkStep": "{name} hesabında oturum açın. Friday kendiliğinden devam eder.",
+  "provider.codeLogin.linkStep": "{name} hesabında oturum açın. Maverick kendiliğinden devam eder.",
   "provider.codeLogin.thisComputerDescription":
-    "Bu bağlantıyı bu bilgisayardaki bir tarayıcıda açın. Friday burada bekler.",
+    "Bu bağlantıyı bu bilgisayardaki bir tarayıcıda açın. Maverick burada bekler.",
   "provider.codeLogin.copyLink": "Bağlantıyı kopyala",
   "provider.codeLogin.chatgptDeviceSetting":
     "Bir bilgisayarda ChatGPT'de güvenlik ayarlarını açın ve Codex için cihaz koduyla oturum açmayı açın. İş hesabında bunu çalışma alanı yöneticiniz açar.",
-  "provider.useApp.title": "{name} bağlantısını Friday uygulamasında yapın",
+  "provider.useApp.title": "{name} bağlantısını Maverick uygulamasında yapın",
   "provider.useApp.description":
-    "{name} oturum açma işlemi onu başlatan bilgisayara döner ve bir tarayıcı sekmesi bunu alamaz. {name} bağlantısını Friday uygulamasında yapın. Uygulama oturum açmayı kendiliğinden tamamlar.",
+    "{name} oturum açma işlemi onu başlatan bilgisayara döner ve bir tarayıcı sekmesi bunu alamaz. {name} bağlantısını Maverick uygulamasında yapın. Uygulama oturum açmayı kendiliğinden tamamlar.",
   "provider.useApp.download": "Uygulamayı edinin",
   "provider.region.title": "{name} hesabınız hangi sitede?",
   "provider.region.description": "{name} hesabınızı oluşturduğunuz siteyi seçin.",
@@ -138,7 +139,7 @@ export const messages = {
   "provider.picker.downloading": "İndiriliyor %{percent}",
   "provider.picker.unavailable": "{name} şu an kullanılamıyor.",
 
-  "provider.picker.updateToUse": "{name} kullanmak için Friday'u güncelleyin",
+  "provider.picker.updateToUse": "{name} kullanmak için Maverick'i güncelleyin",
   "provider.picker.models": "{name} model listesi",
   "provider.picker.addProvider": "Sağlayıcı ekleyin",
   "provider.picker.download": "{name} indirmesi",
@@ -237,21 +238,21 @@ export const messages = {
     "İlkinden sonraki her OpenCode hesabı bir OpenCode Go anahtarı kullanır. OpenCode konsolunda bir anahtar oluşturun ve buraya yapıştırın. Anahtar sunucuya kaydedilir.",
   "provider.inceptionKey.title": "Inception API anahtarı",
   "provider.inceptionKey.description":
-    "Mercury modellerini kullanmak için bu bilgisayara bir Inception API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "Mercury modellerini kullanmak için bu bilgisayara bir Inception API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.inceptionKey.descriptionHost":
-    "Mercury modellerini kullanmak için ana makineye bir Inception API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "Mercury modellerini kullanmak için ana makineye bir Inception API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.inceptionKey.label": "Inception API anahtarı",
   "provider.deepseekKey.title": "DeepSeek API anahtarı",
   "provider.deepseekKey.description":
-    "DeepSeek modellerini kullanmak için bu bilgisayara bir DeepSeek API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "DeepSeek modellerini kullanmak için bu bilgisayara bir DeepSeek API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.deepseekKey.descriptionHost":
-    "DeepSeek modellerini kullanmak için ana makineye bir DeepSeek API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "DeepSeek modellerini kullanmak için ana makineye bir DeepSeek API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.deepseekKey.label": "DeepSeek API anahtarı",
   "provider.openrouterKey.title": "OpenRouter API anahtarı",
   "provider.openrouterKey.description":
-    "OpenRouter modellerini kullanmak için bu bilgisayara bir OpenRouter API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "OpenRouter modellerini kullanmak için bu bilgisayara bir OpenRouter API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.openrouterKey.descriptionHost":
-    "OpenRouter modellerini kullanmak için ana makineye bir OpenRouter API anahtarı kaydedin. Friday bunları indirdiği Pi CLI'da çalıştırır.",
+    "OpenRouter modellerini kullanmak için ana makineye bir OpenRouter API anahtarı kaydedin. Maverick bunları indirdiği Pi CLI'da çalıştırır.",
   "provider.openrouterKey.label": "OpenRouter API anahtarı",
   "provider.openCodeKey.title": "OpenCode Go'da oturum açın",
   "provider.openCodeKey.description":
@@ -320,8 +321,8 @@ export const messages = {
   "provider.settings.disconnectBackup":
     "{agents}, hazır bir yedek model varsa onu kullanır. Yoksa yeniden oturum açana kadar çalışamaz.",
   "provider.settings.disconnectLocal":
-    "Friday bu bilgisayarda {provider} oturumunu kapatır. Terminalinizdeki {provider} CLI oturumu da kapanır.",
-  "provider.settings.disconnectHost": "Friday sunucuda {provider} oturumunu kapatır.",
+    "Maverick bu bilgisayarda {provider} oturumunu kapatır. Terminalinizdeki {provider} CLI oturumu da kapanır.",
+  "provider.settings.disconnectHost": "Maverick sunucuda {provider} oturumunu kapatır.",
   "provider.settings.geminiKeyReplacesAccount":
     "Google oturumu yerine kayıtlı bir Gemini API anahtarı kullanılıyor. Bir Google planını ve modellerini kullanmak için anahtarı kaldır.",
   "provider.settings.claudeKeyAlternative":
@@ -330,13 +331,13 @@ export const messages = {
   "provider.settings.museKeyInUse":
     "Muse oturum açmanızı değil, bu anahtarı kullanır. Oturum açmanızı kullanmak için anahtarı kaldırın.",
   "provider.settings.versionInstalledByUser": "{version} · senin yüklediğin",
-  "provider.settings.versionDownloaded": "{version} · Friday tarafından indirildi",
+  "provider.settings.versionDownloaded": "{version} · Maverick tarafından indirildi",
   "provider.settings.otherVersionInstalledByUser": "Kullanılmıyor: {version} · senin yüklediğin",
-  "provider.settings.otherVersionDownloaded": "Kullanılmıyor: {version} · Friday tarafından indirildi",
+  "provider.settings.otherVersionDownloaded": "Kullanılmıyor: {version} · Maverick tarafından indirildi",
   "provider.settings.installedVersionIncomplete":
-    "Bazı modeller bu sürümde olmayan bir bileşene ihtiyaç duyar. Bunları kullanmak için Friday sürümünü indir.",
+    "Bazı modeller bu sürümde olmayan bir bileşene ihtiyaç duyar. Bunları kullanmak için Maverick sürümünü indir.",
   "provider.settings.useInstalledVersion": "Yüklü sürümü kullan",
-  "provider.settings.useDownloadedVersion": "Friday sürümünü kullan",
+  "provider.settings.useDownloadedVersion": "Maverick sürümünü kullan",
   "provider.settings.cache": "Önbellek",
   "provider.settings.promptCache": "İstem önbelleği",
   "provider.settings.promptCacheDescription":
@@ -370,7 +371,7 @@ export const messages = {
   "provider.settings.compactWindowDescription":
     "Sohbet bu boyuta ulaştığında Claude Code eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
   "provider.settings.compactWindowOpenBotDescription":
-    "Sohbet bu boyuta ulaştığında Friday eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
+    "Sohbet bu boyuta ulaştığında Maverick eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
   "provider.settings.compactWindowDefault": "Claude Code varsayılanı",
   "provider.settings.compactWindowModelLimit": "Model sınırı",
   "provider.settings.compactWindowTokens": "{size} token",
@@ -412,12 +413,12 @@ export const messages = {
   "provider.settings.modelsLoadFailed": "Bu sunucunun modelleri yüklenemedi.",
   "provider.settings.deleteTitle": "{name} sil",
   "provider.settings.deleteOn":
-    "{name} kapatılır ve Friday'un indirdiği CLI silinir. Hesaplar, oturumlar ve ajanlar kalır.",
+    "{name} kapatılır ve Maverick'in indirdiği CLI silinir. Hesaplar, oturumlar ve ajanlar kalır.",
   "provider.settings.deleteOff":
-    "Friday'un {name} için indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
+    "Maverick'in {name} için indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
   "provider.settings.removeDownloadFailed": "İndirme kaldırılamadı.",
   "provider.settings.disconnectLocalOnly":
-    "Friday bu bilgisayarda {provider} oturumunu kapatır. Terminalindeki {provider} CLI kendi oturumunu korur.",
+    "Maverick bu bilgisayarda {provider} oturumunu kapatır. Terminalindeki {provider} CLI kendi oturumunu korur.",
   "provider.settings.updateAll": "Tümünü güncelle",
   "provider.nineRouter.title": "9Router",
   "provider.nineRouter.description":

@@ -18,9 +18,9 @@ export const messages = {
   "dialog.saveExportSkill": "Zapisz umiejętność eksportu",
   "dialog.saveTransfer": "Zapisz plik przeniesienia",
   "dialog.chooseTransfer": "Wybierz plik przeniesienia",
-  "dialog.filter.transfer": "Pliki przeniesienia Friday",
+  "dialog.filter.transfer": "Pliki przeniesienia Maverick",
   "dialog.saveWorkflow": "Zapisz plik przepływu",
-  "dialog.filter.workflow": "Pliki przepływów Friday",
+  "dialog.filter.workflow": "Pliki przepływów Maverick",
   "dialog.chooseExternalLinkApp": "Wybierz przeglądarkę",
   "dialog.filter.applications": "Aplikacje",
 } as const satisfies PartialTranslation<typeof source>;

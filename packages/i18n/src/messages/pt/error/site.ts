@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Informe o caminho absoluto do diretório do site.",
   "error.site.rootSymlink": "Sites hospedados não aceitam links simbólicos.",
   "error.site.notDirectory": "A origem do site precisa ser um diretório.",
-  "error.site.outsideWorkspace": "O site precisa estar no espaço de trabalho deste agente ou no Friday Shared.",
+  "error.site.outsideWorkspace": "O site precisa estar no espaço de trabalho deste agente ou no Maverick Shared.",
   "error.site.packageJsonInvalid": "O package.json do site não é válido.",
   "error.site.astroServerOutput": "O Astro precisa usar saída estática.",
   "error.site.astroAdapter": "Adaptadores de servidor do Astro e a integração com React não são permitidos.",
@@ -26,9 +26,10 @@ export const messages = {
   "error.site.fileType": "Este tipo de arquivo não é aceito: {path}",
   "error.site.fileOutsideRoot": "Os arquivos do site devem ficar dentro da raiz de origem: {path}",
   "error.site.fileTooLarge": "Um arquivo passa do limite de 1 MB: {path}",
-  "error.site.uploadReleased": "O Friday liberou a vaga do site. A próxima publicação iniciará um novo envio. {reason}",
+  "error.site.uploadReleased":
+    "O Maverick liberou a vaga do site. A próxima publicação iniciará um novo envio. {reason}",
   "error.site.uploadUnconfirmed":
-    "Confira a lista de sites. Se o site não aparecer, tente retomar a mesma publicação onde você a iniciou, sem reiniciar o Friday. Um envio incompleto pode ocupar uma vaga por até {minutes} min. Outra publicação pode usar a vaga antes disso. {reason}",
+    "Confira a lista de sites. Se o site não aparecer, tente retomar a mesma publicação onde você a iniciou, sem reiniciar o Maverick. Um envio incompleto pode ocupar uma vaga por até {minutes} min. Outra publicação pode usar a vaga antes disso. {reason}",
   "error.site.hiddenUploadLimit":
     "Um envio incompleto ocupa uma vaga por até {minutes} min e não aparece na lista de sites. Para concluí-lo, publique os mesmos arquivos novamente. {reason}",
   "error.site.serverLimit": {

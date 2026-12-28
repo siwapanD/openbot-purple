@@ -3,12 +3,12 @@ import type { messages as source } from "../../en/error/auth";
 
 export const messages = {
   "error.auth.serviceUnavailable":
-    "Friday がアカウントサービスに接続できませんでした。API が動作していることを確認してから、再試行してください。",
+    "Maverick がアカウントサービスに接続できませんでした。API が動作していることを確認してから、再試行してください。",
   "error.auth.sessionTimeout":
-    "Friday が時間内に応答しませんでした。インターネット接続を確認してから、もう一度お試しください。",
+    "Maverick が時間内に応答しませんでした。インターネット接続を確認してから、もう一度お試しください。",
   "error.auth.networkBlocked":
-    "このネットワークのファイアウォールまたはプロキシが、Friday から {host} への接続をブロックしました。ネットワーク管理者に {host} の許可を依頼してから、再試行してください。",
-  "error.auth.signInFirst": "先に Friday にサインインしてください。",
+    "このネットワークのファイアウォールまたはプロキシが、Maverick から {host} への接続をブロックしました。ネットワーク管理者に {host} の許可を依頼してから、再試行してください。",
+  "error.auth.signInFirst": "先に Maverick にサインインしてください。",
   "error.auth.signInRequired": "サインインが必要です。",
   "error.auth.chatColorUnavailable":
     "アカウントサービスはまだチャットの色に対応していません。後でもう一度お試しください。",
@@ -17,21 +17,21 @@ export const messages = {
   "error.auth.codeNotVerified": "サインインコードを確認できませんでした。",
   "error.auth.serviceError": "アカウントサービスがエラーを返しました。",
   "error.auth.serviceUnreachable":
-    "Friday はアカウントサービスに接続できませんでした。接続を確認してから、もう一度お試しください。",
+    "Maverick はアカウントサービスに接続できませんでした。接続を確認してから、もう一度お試しください。",
   "error.auth.serviceTimeout": "アカウントサービスが時間内に応答しませんでした。もう一度お試しください。",
   "error.auth.serviceStatus": "アカウントサービスがエラー ({status}) を返しました。後でもう一度お試しください。",
   "error.auth.invalidHostedServer": "アカウントサービスが無効なホスト型サーバーを返しました。",
   "error.auth.invalidServerClaim": "アカウントサービスが無効なサーバーコードを返しました。",
   "error.auth.invalidAccountDeletion": "アカウントサービスが無効なアカウント削除の状態を返しました。",
-  "error.auth.codeNotSent": "Friday がサインインコードを送信できませんでした。",
+  "error.auth.codeNotSent": "Maverick がサインインコードを送信できませんでした。",
   "error.auth.emailUndeliverable":
     "このアドレスへのメールは届きませんでした。アドレスを確認するか、別のメールアドレスを使ってください。",
   "error.auth.hostedServerSessionProtected":
     "このサーバーのセッションは接続を解除できません。サーバーを削除するには、お支払いを開いてください。",
   "error.auth.deliveryTimeout":
-    "Friday が時間内に配信を確認できませんでした。コードが後で届く場合があります。再送信する前に配信を確認してください。",
+    "Maverick が時間内に配信を確認できませんでした。コードが後で届く場合があります。再送信する前に配信を確認してください。",
   "error.auth.deliveryInterrupted":
-    "Friday が配信を確認する前に接続が終了しました。別のコードを送信しないように、配信を確認してください。",
+    "Maverick が配信を確認する前に接続が終了しました。別のコードを送信しないように、配信を確認してください。",
   "error.auth.deliveryUnknown":
-    "サインインコードが送信されたかどうかを Friday が確認できませんでした。再送信する前に配信を確認してください。",
+    "サインインコードが送信されたかどうかを Maverick が確認できませんでした。再送信する前に配信を確認してください。",
 } as const satisfies PartialTranslation<typeof source>;

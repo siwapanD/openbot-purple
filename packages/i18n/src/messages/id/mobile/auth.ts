@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Animasikan logo Friday",
+  "mobile.auth.logo.animate": "Animasikan logo Maverick",
   "mobile.auth.logo.animateHint": "Membuat logo mengedipkan mata",
   "mobile.auth.scanQrCode": "Pindai kode QR",
   "mobile.auth.closeScanner": "Tutup pemindai",
@@ -16,19 +16,19 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Memverifikasi kode sekali pakai.",
   "mobile.auth.scanner.checkingServer": "Memeriksa identitas server.",
   "mobile.auth.scanner.keepCentered": "Posisikan kode QR di tengah bingkai.",
-  "mobile.auth.scanner.connectFallback": "Friday gagal menghubungkan ponsel ini.",
+  "mobile.auth.scanner.connectFallback": "Maverick gagal menghubungkan ponsel ini.",
   "mobile.auth.scanner.cameraFailed": "Gagal memulai kamera. Coba lagi.",
   "mobile.auth.camera.pairingReason":
-    "Friday hanya menggunakan kamera untuk memindai kode QR sekali pakai yang ditampilkan di aplikasi desktop.",
-  "mobile.auth.camera.invitationReason": "Friday hanya menggunakan kamera untuk memindai kode QR undangan.",
+    "Maverick hanya menggunakan kamera untuk memindai kode QR sekali pakai yang ditampilkan di aplikasi desktop.",
+  "mobile.auth.camera.invitationReason": "Maverick hanya menggunakan kamera untuk memindai kode QR undangan.",
   "mobile.auth.signIn.title": "Agen Anda, di mana pun.",
-  "mobile.auth.signIn.subtitle": "Hubungkan ke Friday di komputer Anda.",
+  "mobile.auth.signIn.subtitle": "Hubungkan ke Maverick di komputer Anda.",
   "mobile.auth.signIn.helpTitle": "Di mana kode QR berada?",
-  "mobile.auth.signIn.helpStep1": "1. Buka Friday di komputer Anda.",
+  "mobile.auth.signIn.helpStep1": "1. Buka Maverick di komputer Anda.",
   "mobile.auth.signIn.helpStep2": "2. Buka Pengaturan → Koneksi ponsel.",
   "mobile.auth.signIn.helpStep3": "3. Pilih Tambah ponsel → Ya, masuk, lalu pindai kodenya di sini.",
   "mobile.auth.signIn.helpEmail":
-    "Jika Anda menggunakan Friday di browser atau server, ketuk Lanjutkan dengan email. Gunakan email akun Friday Anda.",
+    "Jika Anda menggunakan Maverick di browser atau server, ketuk Lanjutkan dengan email. Gunakan email akun Maverick Anda.",
   "mobile.auth.signIn.emailButton": "Lanjutkan dengan email",
   "mobile.auth.done.title": "Terhubung",
   "mobile.auth.done.body": "Anda sudah masuk.",
@@ -70,25 +70,25 @@ export const messages = {
   "mobile.auth.email.error.inviteCode": "Masukkan tautan undangan atau kode undangan 8 karakter.",
   "mobile.auth.email.error.wait": "Tunggu sebelum meminta kode lain.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "Friday gagal memastikan apakah kode sudah dikirim. Periksa kotak masuk sebelum mengirim kode lain.",
-  "mobile.auth.email.error.sendFailed": "Friday gagal mengirim kode. Coba lagi.",
+    "Maverick gagal memastikan apakah kode sudah dikirim. Periksa kotak masuk sebelum mengirim kode lain.",
+  "mobile.auth.email.error.sendFailed": "Maverick gagal mengirim kode. Coba lagi.",
   "mobile.auth.email.error.codeIncorrect": "Kode salah. Coba lagi.",
   "mobile.auth.email.error.codeExpired": "Kode ini sudah kedaluwarsa. Kirim kode baru.",
   "mobile.auth.email.error.tooManyAttempts": "Terlalu banyak kode salah. Kirim kode baru.",
-  "mobile.auth.email.error.verifyFailed": "Friday gagal memverifikasi kode. Coba lagi.",
+  "mobile.auth.email.error.verifyFailed": "Maverick gagal memverifikasi kode. Coba lagi.",
   "mobile.auth.error.sessionEnded": "Sesi Anda berakhir. Masuk kembali.",
   "mobile.auth.error.connectionInProgress": "Ada proses koneksi lain yang sedang berlangsung. Tunggu hingga selesai.",
-  "mobile.auth.error.invalidCode": "Ini bukan kode Koneksi ponsel Friday yang valid.",
+  "mobile.auth.error.invalidCode": "Ini bukan kode Koneksi ponsel Maverick yang valid.",
   "mobile.auth.error.codeOutdated": "Buat kode Koneksi ponsel baru di aplikasi desktop yang sudah diperbarui.",
   "mobile.auth.error.alreadySignedIn": "Anda sudah masuk. Keluar sebelum menghubungkan akun lain.",
   "mobile.auth.error.desktopUnreachable":
-    "Friday gagal menjangkau komputer Anda. Pastikan kedua perangkat terhubung ke jaringan Wi-Fi yang sama dan izinkan akses Jaringan Lokal.",
+    "Maverick gagal menjangkau komputer Anda. Pastikan kedua perangkat terhubung ke jaringan Wi-Fi yang sama dan izinkan akses Jaringan Lokal.",
   "mobile.auth.error.accountServiceUnreachable":
-    "Friday gagal menjangkau layanan akun. Periksa koneksi Anda dan coba lagi.",
+    "Maverick gagal menjangkau layanan akun. Periksa koneksi Anda dan coba lagi.",
   "mobile.auth.error.codeExpired": "Kode Koneksi ponsel ini tidak valid atau sudah kedaluwarsa.",
   "mobile.auth.error.revokePreviousFailed":
     "Gagal mencabut sesi ponsel sebelumnya. Periksa koneksi Anda dan pindai lagi.",
-  "mobile.auth.error.verifyFailed": "Friday gagal memverifikasi sesi ponsel ini.",
+  "mobile.auth.error.verifyFailed": "Maverick gagal memverifikasi sesi ponsel ini.",
   "mobile.auth.error.sessionsLoadFailed": "Gagal memuat sesi akun. Coba lagi.",
   "mobile.auth.error.useSignOut": "Pilih Keluar untuk memutuskan koneksi perangkat ini.",
   "mobile.auth.error.desktopSession": "Koneksi sesi desktop tidak dapat diputus dari ponsel.",
@@ -117,9 +117,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Hingga saya aktifkan kembali",
   "mobile.auth.extensionSignIn.snoozedTitle": "Permintaan masuk ditunda",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "Friday menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga {time}.",
+    "Maverick menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "Friday menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga Anda mengaktifkannya kembali di Pengaturan > Profil.",
+    "Maverick menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga Anda mengaktifkannya kembali di Pengaturan > Profil.",
   "mobile.auth.extensionSignIn.undo": "Urungkan",
   "mobile.auth.extensionSignIn.approvedTitle": "Berhasil masuk ke ekstensi",
   "mobile.auth.extensionSignIn.approvedBody": "Ekstensi kini menggunakan {email}.",
@@ -127,7 +127,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Angka tidak cocok sehingga tidak ada yang masuk. Jika Anda tidak meminta ini, abaikan saja.",
   "mobile.auth.extensionSignIn.failedTitle": "Gagal menjawab",
-  "mobile.auth.extensionSignIn.failedBody": "Friday gagal menjangkau layanan akun. Ekstensi masih menunggu.",
+  "mobile.auth.extensionSignIn.failedBody": "Maverick gagal menjangkau layanan akun. Ekstensi masih menunggu.",
   "mobile.auth.extensionSignIn.expiredTitle": "Permintaan kedaluwarsa",
   "mobile.auth.extensionSignIn.expiredBody": "Ekstensi berhenti menunggu. Mulai lagi di ekstensi.",
 } as const satisfies PartialTranslation<typeof source>;

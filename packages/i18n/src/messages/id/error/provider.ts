@@ -3,30 +3,30 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "Friday gagal mendaftarkan server MCP di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Friday.",
+    "Maverick gagal mendaftarkan server MCP di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Maverick.",
   "error.provider.computerUseConfig":
-    "Friday gagal mendaftarkan Kendali Komputer di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Friday. Anda dapat menonaktifkan Kendali Komputer di pengaturan rekan tim untuk melanjutkan tanpa fitur ini.",
-  "error.provider.codexUnresponsive": "Codex berhenti merespons sehingga Friday mengakhiri prosesnya.",
-  "error.provider.acpUnresponsive": "{provider} tidak merespons tepat waktu sehingga Friday mengakhiri prosesnya.",
+    "Maverick gagal mendaftarkan Kendali Komputer di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Maverick. Anda dapat menonaktifkan Kendali Komputer di pengaturan rekan tim untuk melanjutkan tanpa fitur ini.",
+  "error.provider.codexUnresponsive": "Codex berhenti merespons sehingga Maverick mengakhiri prosesnya.",
+  "error.provider.acpUnresponsive": "{provider} tidak merespons tepat waktu sehingga Maverick mengakhiri prosesnya.",
   "error.provider.acpSignInLost":
-    "Sesi masuk {provider} terputus sehingga Friday mengakhiri prosesnya. Kirim ulang pesan Anda.",
+    "Sesi masuk {provider} terputus sehingga Maverick mengakhiri prosesnya. Kirim ulang pesan Anda.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} menolak pesan sehingga Friday mengakhiri prosesnya. Kirim ulang pesan Anda.",
+    "{provider} menolak pesan sehingga Maverick mengakhiri prosesnya. Kirim ulang pesan Anda.",
   "error.provider.acpServerLost": "Koneksi {provider} terputus. Kirim ulang pesan Anda.",
-  "error.provider.acpServerLostEnded": "Koneksi {provider} terputus sehingga Friday mengakhiri prosesnya.",
+  "error.provider.acpServerLostEnded": "Koneksi {provider} terputus sehingga Maverick mengakhiri prosesnya.",
   "error.provider.acpSettingsTimedOut": "{provider} tidak merespons tepat waktu. Coba lagi sebentar lagi.",
   "error.provider.acpPlanUsedUp":
     "Menurut {provider}, kuota paket Anda sudah habis. Pilih model lain atau tingkatkan paket {provider} Anda.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} tidak memuat alat Friday sehingga agen ini tidak dapat menggunakannya atau menghubungi rekan timnya. Kebijakan tim {provider} dapat memblokir server MCP lokal. Minta admin tim mengizinkannya, lalu coba lagi.",
+    "{provider} tidak memuat alat Maverick sehingga agen ini tidak dapat menggunakannya atau menghubungi rekan timnya. Kebijakan tim {provider} dapat memblokir server MCP lokal. Minta admin tim mengizinkannya, lalu coba lagi.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} memproses pesan ini tanpa alat Friday sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file. Coba lagi.",
+    "{provider} memproses pesan ini tanpa alat Maverick sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file. Coba lagi.",
   "error.provider.acpToolsMissingInChat":
-    "{provider} tidak memuat alat Friday di obrolan ini sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file di sini. Mulai obrolan baru untuk memuatnya lagi.",
+    "{provider} tidak memuat alat Maverick di obrolan ini sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file di sini. Mulai obrolan baru untuk memuatnya lagi.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} gagal memulai server MCP {name} sehingga balasan terhenti. Server ini ada di pengaturan {provider} Anda sendiri, bukan di Friday. Hapus atau perbaiki server di sana, lalu mulai obrolan baru.",
+    "{provider} gagal memulai server MCP {name} sehingga balasan terhenti. Server ini ada di pengaturan {provider} Anda sendiri, bukan di Maverick. Hapus atau perbaiki server di sana, lalu mulai obrolan baru.",
   "error.provider.endpointsReadOnly":
-    "Endpoint tersimpan ditulis oleh versi Friday yang lebih baru atau filenya tidak dapat dibaca. Perbarui Friday untuk mengubahnya.",
+    "Endpoint tersimpan ditulis oleh versi Maverick yang lebih baru atau filenya tidak dapat dibaca. Perbarui Maverick untuk mengubahnya.",
   "error.provider.endpointNoSecureStorage":
     "Komputer ini tidak memiliki penyimpanan aman sehingga kunci API atau header tidak dapat disimpan. Hapus keduanya atau gunakan endpoint yang tidak memerlukan kredensial.",
   "error.provider.endpointDuplicate":
@@ -37,14 +37,14 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "Komputer ini tidak dapat membaca kunci API dan header yang tersimpan. Masukkan kembali kunci API dan header agar tidak ada yang hilang.",
   "error.provider.discoveryTimeout": "{host} tidak merespons tepat waktu.",
-  "error.provider.discoveryUnreachable": "Friday gagal terhubung ke {host}.",
+  "error.provider.discoveryUnreachable": "Maverick gagal terhubung ke {host}.",
   "error.provider.discoveryRedirect": "{host} mengirim pengalihan. Masukkan alamat akhir server.",
   "error.provider.discoveryRefused": "{host} menolak permintaan. Periksa kunci API dan header.",
   "error.provider.discoveryHttp": "{host} merespons dengan HTTP {status}.",
   "error.provider.discoveryTooLarge": "Daftar model dari {host} terlalu besar.",
   "error.provider.discoveryInvalid": "{host} tidak mengirim daftar model yang kompatibel dengan OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "Pengaturan deteksi ditulis oleh versi Friday yang lebih baru atau filenya tidak dapat dibaca. Perbarui Friday untuk mengubahnya.",
+    "Pengaturan deteksi ditulis oleh versi Maverick yang lebih baru atau filenya tidak dapat dibaca. Perbarui Maverick untuk mengubahnya.",
   "error.provider.detectionEntryInvalid":
     "Alamat harus berupa URL http:// atau https:// tanpa kata sandi. Folder harus berupa jalur absolut.",
   "error.provider.detectionEntriesTooMany": "Terlalu banyak alamat atau folder.",
@@ -52,7 +52,7 @@ export const messages = {
   "error.provider.credentialFileTooLarge": "File kredensial penyedia terlalu besar.",
   "error.provider.environmentNameInvalid":
     "{name} bukan nama variabel yang valid. Gunakan huruf, angka, dan _. Jangan awali dengan angka.",
-  "error.provider.environmentNameReserved": "Friday menetapkan {name} untuk penyedia ini. Hapus variabel ini.",
+  "error.provider.environmentNameReserved": "Maverick menetapkan {name} untuk penyedia ini. Hapus variabel ini.",
   "error.provider.environmentNameDuplicate": "{name} muncul lebih dari sekali dalam daftar.",
   "error.provider.environmentValueTooLong": "Nilai {name} terlalu panjang.",
   "error.provider.environmentTooMany": "Satu penyedia dapat memiliki maksimal {limit} variabel.",
@@ -80,15 +80,15 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "Checksum lisensi Bun tidak cocok.",
   "error.provider.bunxDamaged": "Program untuk menjalankan pengelola paket Bun hilang atau rusak.",
   "error.provider.releaseSourcesUnreachable":
-    "Friday gagal menghubungi sumber rilis penyedia. Periksa koneksi dan coba lagi.",
+    "Maverick gagal menghubungi sumber rilis penyedia. Periksa koneksi dan coba lagi.",
   "error.provider.runtimesUnsupported": "Runtime penyedia tidak tersedia di platform ini.",
-  "error.provider.closing": "Friday sedang ditutup.",
+  "error.provider.closing": "Maverick sedang ditutup.",
   "error.provider.removeWhileOn": "Nonaktifkan penyedia sebelum menghapus unduhannya.",
   "error.provider.removeWhileDownloading": "Tunggu hingga unduhan selesai, lalu hapus.",
   "error.provider.removeIncomplete":
     "Ada program yang menggunakan beberapa file CLI ini. Tutup program itu, lalu coba lagi.",
   "error.provider.removeDownloadsFailed": "Gagal menghapus unduhan CLI {providers}.",
-  "error.provider.cliOverride": "Hapus pengaturan jalur CLI manual sebelum memperbarui di Friday.",
+  "error.provider.cliOverride": "Hapus pengaturan jalur CLI manual sebelum memperbarui di Maverick.",
   "error.provider.runtimeUpdateIncomplete": "Pembaruan runtime tidak selesai.",
   "error.provider.downloadHttp": "Unduhan runtime gagal dengan HTTP {status}.",
   "error.provider.downloadNoData": "Unduhan runtime tidak menghasilkan data.",
@@ -102,15 +102,15 @@ export const messages = {
   "error.provider.runtimeFilesInUse":
     "Runtime gagal diinstal karena program lain sedang membuka filenya. Tutup program itu dan coba lagi.",
   "error.provider.runtimeInstallFailed":
-    "Unduhan selesai, tetapi Friday gagal menginstal file. Antivirus atau program lain mungkin memblokirnya. Coba lagi.",
-  "error.provider.runtimeSetupFailed": "Friday gagal menyelesaikan penyiapan. Coba lagi.",
+    "Unduhan selesai, tetapi Maverick gagal menginstal file. Antivirus atau program lain mungkin memblokirnya. Coba lagi.",
+  "error.provider.runtimeSetupFailed": "Maverick gagal menyelesaikan penyiapan. Coba lagi.",
   "error.provider.metadataHttp": "Unduhan metadata runtime gagal dengan HTTP {status}.",
   "error.provider.metadataIntegrity": "Metadata runtime gagal dalam pemeriksaan integritas.",
   "error.provider.diskSpace": "Ruang disk yang tersedia tidak cukup untuk penyedia ini.",
   "error.provider.unexpectedVersion": "Runtime penyedia mengembalikan versi yang tidak sesuai.",
   "error.provider.metadataNoData": "Unduhan metadata runtime tidak menghasilkan data.",
   "error.provider.metadataTooLarge": "Metadata runtime terlalu besar.",
-  "error.provider.requestFailed": "Friday gagal mengunduh {url}. {reason}",
+  "error.provider.requestFailed": "Maverick gagal mengunduh {url}. {reason}",
   "error.provider.installRecordMismatch": "Catatan instalasi runtime tidak cocok.",
   "error.provider.runtimeChecksum": "Checksum runtime penyedia tidak cocok.",
   "error.provider.codexReleaseShape": "Struktur rilis Codex tidak sesuai.",
@@ -154,31 +154,31 @@ export const messages = {
   "error.provider.noModelNamed": "Tidak ada model yang tersedia di {provider}.",
   "error.provider.acpModelsNotLoaded": "{provider} gagal memuat modelnya. Kirim ulang pesan Anda.",
   "error.provider.acpNoModels":
-    "CLI ACP tidak mencantumkan model ACP apa pun. Friday tidak akan menebak model cadangan.",
+    "CLI ACP tidak mencantumkan model ACP apa pun. Maverick tidak akan menebak model cadangan.",
   "error.provider.endpointRemoveBusy":
     "Tunggu hingga giliran aktif dan antrean selesai sebelum menghapus endpoint ini.",
   "error.provider.codexOutdated":
-    "Versi CLI Codex {version} terlalu lama. Friday memerlukan versi 0.156.0 atau yang lebih baru.",
+    "Versi CLI Codex {version} terlalu lama. Maverick memerlukan versi 0.156.0 atau yang lebih baru.",
   "error.provider.codexNotStarted": "CLI Codex ditemukan tetapi gagal dimulai.",
   "error.provider.codexNotStartedHint":
     "CLI Codex ditemukan tetapi gagal dimulai. Jalankan `codex --version` di terminal baru.",
-  "error.provider.codexManagedNotStarted": "ChatGPT sudah diunduh tetapi gagal dimulai. Unduh lagi di Friday.",
-  "error.provider.codexMissing": "ChatGPT belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.codexManagedNotStarted": "ChatGPT sudah diunduh tetapi gagal dimulai. Unduh lagi di Maverick.",
+  "error.provider.codexMissing": "ChatGPT belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.claudeOutdated":
-    "Versi Claude Code {version} terlalu lama. Friday memerlukan versi 2.1.232 atau yang lebih baru.",
+    "Versi Claude Code {version} terlalu lama. Maverick memerlukan versi 2.1.232 atau yang lebih baru.",
   "error.provider.claudeNotStarted": "CLI Claude ditemukan tetapi gagal dimulai.",
   "error.provider.claudeNotStartedHint":
     "CLI Claude ditemukan tetapi gagal dimulai. Jalankan `claude --version` di terminal baru.",
-  "error.provider.claudeManagedNotStarted": "Claude sudah diunduh tetapi gagal dimulai. Unduh lagi di Friday.",
-  "error.provider.claudeMissing": "Claude belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.claudeManagedNotStarted": "Claude sudah diunduh tetapi gagal dimulai. Unduh lagi di Maverick.",
+  "error.provider.claudeMissing": "Claude belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.grokOutdated":
-    "Versi CLI Grok {version} terlalu lama. Friday memerlukan versi 1.0.5 atau yang lebih baru.",
+    "Versi CLI Grok {version} terlalu lama. Maverick memerlukan versi 1.0.5 atau yang lebih baru.",
   "error.provider.grokNotStarted": "CLI Grok ditemukan tetapi gagal dimulai.",
   "error.provider.grokNotStartedHint":
     "CLI Grok ditemukan tetapi gagal dimulai. Jalankan `grok --version` di terminal baru.",
-  "error.provider.grokMissing": "Grok belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.grokMissing": "Grok belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.opencodeNotStarted": "OpenCode gagal dimulai. Jalankan `opencode --version` di terminal.",
-  "error.provider.opencodeMissing": "OpenCode belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.opencodeMissing": "OpenCode belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.codexVersionUnreadable": "Gagal membaca versi CLI Codex.",
   "error.provider.claudeVersionUnreadable": "Gagal membaca versi CLI Claude.",
   "error.provider.grokVersionUnreadable": "Gagal membaca versi CLI Grok.",
@@ -187,18 +187,18 @@ export const messages = {
   "error.provider.connectBeforeProfile": "Hubungkan penyedia yang dipilih sebelum membuat profil.",
   "error.provider.cliNotReady": "CLI {provider} belum siap atau belum masuk.",
   "error.provider.cliTimedOut":
-    "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. Friday akan mencoba lagi.",
+    "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. Maverick akan mencoba lagi.",
   "error.provider.cliTimedOutRefresh":
     "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. Segarkan daftar penyedia untuk mencoba lagi.",
   "error.provider.stoppedBeforeStart": "{provider} berhenti sebelum pesan ini mulai diproses. Kirim ulang pesan.",
   "error.provider.sessionStartTimedOut":
-    "{provider} tidak membuka obrolan baru tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Friday, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
+    "{provider} tidak membuka obrolan baru tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Maverick, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Friday, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
+    "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Maverick, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Kirim ulang pesan.",
   "error.provider.serviceUnreachable":
-    "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda. Friday akan mencoba lagi.",
+    "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda. Maverick akan mencoba lagi.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda, lalu segarkan daftar penyedia.",
   "error.provider.serviceUnreachableTryAgain":
@@ -207,9 +207,9 @@ export const messages = {
   "error.provider.acpModelsTimedOut":
     "{provider} tidak menampilkan daftar model dalam {seconds} detik. Komputer mungkin sibuk.",
   "error.provider.startStopped":
-    "{provider} gagal dimulai beberapa kali berturut-turut sehingga Friday berhenti mencoba. Segarkan daftar penyedia untuk mencoba lagi.",
+    "{provider} gagal dimulai beberapa kali berturut-turut sehingga Maverick berhenti mencoba. Segarkan daftar penyedia untuk mencoba lagi.",
   "error.provider.startPaused":
-    "{provider} gagal dimulai beberapa kali berturut-turut. Friday akan mencoba lagi pada pesan atau rutinitas berikutnya. Untuk mencoba sekarang, segarkan daftar penyedia.",
+    "{provider} gagal dimulai beberapa kali berturut-turut. Maverick akan mencoba lagi pada pesan atau rutinitas berikutnya. Untuk mencoba sekarang, segarkan daftar penyedia.",
   "error.provider.tempDiskSpace":
     "{provider} memerlukan setidaknya 1 GB ruang disk kosong untuk memulai. Kosongkan ruang, lalu segarkan daftar penyedia.",
   "error.provider.noCodeSignIn": "Anda tidak dapat masuk ke {provider} dengan kode.",
@@ -222,17 +222,17 @@ export const messages = {
   "error.provider.codeLoginUnsupported":
     "Server ini tidak dapat menggunakan kode yang ditempel untuk masuk. Masuk melalui browser di komputer server.",
   "error.provider.claudeLoginNotSaved":
-    "Claude gagal menyimpan data masuk di Mac. Mulai ulang Mac yang menjalankan Friday, lalu hubungkan kembali Claude.",
+    "Claude gagal menyimpan data masuk di Mac. Mulai ulang Mac yang menjalankan Maverick, lalu hubungkan kembali Claude.",
   "error.provider.cliBusyRetry": "CLI {provider} sedang memproses giliran. Tunggu hingga selesai, lalu coba lagi.",
   "error.provider.cliSigningIn":
     "CLI {provider} sedang dalam proses masuk. Selesaikan atau batalkan proses masuk, lalu perbarui.",
   "error.provider.cliBusyUpdate": "CLI {provider} sedang memproses giliran. Tunggu hingga selesai, lalu perbarui.",
-  "error.provider.cliSelectFailed": "Friday gagal memilih CLI terkelola yang terinstal.",
+  "error.provider.cliSelectFailed": "Maverick gagal memilih CLI terkelola yang terinstal.",
   "error.provider.noAuthenticatedAccount": "{provider} tidak memberikan akun yang terautentikasi.",
   "error.provider.codexModelProvider":
     "Codex di komputer ini menggunakan penyedia model lain yang tidak menggunakan akun ChatGPT atau kunci API OpenAI. Agen ChatGPT kini dapat menggunakan penyedia itu. Untuk menggunakan akun ChatGPT Anda, kembalikan pengaturan penyedia model Codex ke OpenAI.",
   "error.provider.signInExpired": "Sesi masuk {provider} Anda kedaluwarsa. Masuk lagi untuk melanjutkan.",
-  "error.provider.cliActivateFailed": "Friday gagal mengaktifkan CLI terkelola.",
+  "error.provider.cliActivateFailed": "Maverick gagal mengaktifkan CLI terkelola.",
   "error.provider.noMainlandChinaSignIn": "{provider} tidak menyediakan metode masuk untuk Tiongkok daratan.",
   "error.provider.cliNewVersionNotStarted": "Versi baru gagal dimulai.",
   "error.provider.cliBusyReconnect":
@@ -262,19 +262,19 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     "Endpoint “{provider}” menolak tingkat upaya penalaran model ini. Di Pengaturan server → Penyedia, edit “{provider}”. Di bagian Tingkat upaya, sisakan hanya tingkat yang diterima model ini atau pilih Tanpa penalaran. Lalu coba lagi.",
   "error.provider.customEndpointNotFound":
-    "Friday tidak dapat menemukan {host}, alamat endpoint “{provider}”. Periksa URL dasar di Pengaturan server → Penyedia. Jika alamatnya benar, periksa koneksi jaringan komputer yang menjalankan Friday. Lalu coba lagi.\n{detail}",
+    "Maverick tidak dapat menemukan {host}, alamat endpoint “{provider}”. Periksa URL dasar di Pengaturan server → Penyedia. Jika alamatnya benar, periksa koneksi jaringan komputer yang menjalankan Maverick. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointRefused":
     "Endpoint “{provider}” di {host} tidak menerima koneksi atau menutupnya. Pastikan servernya berjalan dan firewall atau proksi tidak memblokirnya. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointCertificate":
-    "Sertifikat keamanan endpoint “{provider}” di {host} tidak dipercaya oleh komputer yang menjalankan Friday. Di Pengaturan server → Penyedia, gunakan alamat dengan sertifikat tepercaya atau tambahkan sertifikat ke komputer itu. Lalu coba lagi.\n{detail}",
+    "Sertifikat keamanan endpoint “{provider}” di {host} tidak dipercaya oleh komputer yang menjalankan Maverick. Di Pengaturan server → Penyedia, gunakan alamat dengan sertifikat tepercaya atau tambahkan sertifikat ke komputer itu. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "Friday gagal terhubung ke endpoint “{provider}” di {host}. Periksa URL dasar di Pengaturan server → Penyedia dan koneksi jaringan komputer yang menjalankan Friday. Lalu coba lagi.\n{detail}",
+    "Maverick gagal terhubung ke endpoint “{provider}” di {host}. Periksa URL dasar di Pengaturan server → Penyedia dan koneksi jaringan komputer yang menjalankan Maverick. Lalu coba lagi.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "Kunci API OpenCode Anda kedaluwarsa. Buat kunci baru di OpenCode Console, tempelkan di pengaturan OpenCode, lalu coba lagi.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go menolak kunci API yang tersimpan. Kunci mungkin kedaluwarsa. Buat kunci baru di OpenCode Console, tempelkan di pengaturan OpenCode, lalu coba lagi.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode tidak menggunakan kunci yang Anda simpan di Friday. OpenCode menggunakan kunci OpenCode Go lain yang disimpannya sendiri dan OpenCode Go menolak kunci itu. Untuk menghapusnya, jalankan `opencode auth logout opencode-go` di terminal pada komputer yang menjalankan agen dan pilih kuncinya. Lalu coba lagi.",
+    "OpenCode tidak menggunakan kunci yang Anda simpan di Maverick. OpenCode menggunakan kunci OpenCode Go lain yang disimpannya sendiri dan OpenCode Go menolak kunci itu. Untuk menghapusnya, jalankan `opencode auth logout opencode-go` di terminal pada komputer yang menjalankan agen dan pilih kuncinya. Lalu coba lagi.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go menolak permintaan. Kunci API baru tidak akan mengatasinya. Paket OpenCode Go Anda mungkin tidak aktif atau OpenCode Go memblokir jaringan Anda. Beberapa layanan memblokir VPN, proksi, atau negara tertentu. Pastikan paket Anda aktif di OpenCode Console atau nonaktifkan VPN, lalu coba lagi. Anda juga dapat memilih model lain.",
   "error.provider.opencodeServiceFailure":
@@ -283,7 +283,7 @@ export const messages = {
     "OpenCode gagal menyimpan giliran ini di penyimpanannya sendiri sehingga giliran terhenti. Kirim ulang pesan Anda. Jika ini sering terjadi, kurangi jumlah agen OpenCode yang bekerja bersamaan dan pastikan ada ruang disk kosong.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode berhenti karena agen membuka file yang terlalu besar. Akibatnya, pekerjaan semua agen OpenCode terhenti bersamaan. Kirim ulang pesan Anda. Minta agen Anda untuk tidak membuka file yang ukurannya melebihi sekitar 7 MB.",
-  "error.provider.opencodeStillStarting": "OpenCode tidak selesai dimuat tepat waktu. Friday akan mencoba lagi.",
+  "error.provider.opencodeStillStarting": "OpenCode tidak selesai dimuat tepat waktu. Maverick akan mencoba lagi.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode tidak dapat terhubung ke layanan lokalnya sendiri di komputer yang menjalankannya. Firewall, aplikasi keamanan, atau aplikasi proksi atau VPN dapat memblokirnya. Izinkan OpenCode di aplikasi tersebut, lalu coba lagi.",
   "error.provider.opencodeRateLimited":
@@ -293,11 +293,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "Penyedia model OpenCode melaporkan permintaan unggahan yang tidak valid. Pilih model lain dan lanjutkan. Periksa rutinitas yang tersimpan sebelum membuatnya kembali.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "Model ini tidak dapat membaca file atau gambar di obrolan ini. Friday memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model yang dapat membaca file. Jika Anda menambahkan model ini ke penyedia khusus, hapus centang Gambar di bagian Input pada pengaturannya.",
+    "Model ini tidak dapat membaca file atau gambar di obrolan ini. Maverick memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model yang dapat membaca file. Jika Anda menambahkan model ini ke penyedia khusus, hapus centang Gambar di bagian Input pada pengaturannya.",
   "error.provider.opencodeOutOfMemory":
-    "Server model kehabisan memori untuk obrolan ini. Mulai obrolan baru atau muat model dengan konteks lebih pendek dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Friday.",
+    "Server model kehabisan memori untuk obrolan ini. Mulai obrolan baru atau muat model dengan konteks lebih pendek dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Maverick.",
   "error.provider.opencodeContextTooSmall":
-    "Obrolan ini melebihi kapasitas jendela konteks model. Di Ollama atau LM Studio, muat model dengan konteks lebih panjang dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Friday. Anda juga dapat memilih model lebih besar.",
+    "Obrolan ini melebihi kapasitas jendela konteks model. Di Ollama atau LM Studio, muat model dengan konteks lebih panjang dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Maverick. Anda juga dapat memilih model lebih besar.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "Paket penyedia model hanya menerima {limit} token per menit. Pesan ini memerlukan {requested} token karena juga memuat instruksi dan alat agen. Menunggu atau mempersingkat pesan tidak akan membantu. Pilih model lain atau paket yang lebih besar di akun penyedia.",
   "error.provider.opencodeFreeLimit":
@@ -321,7 +321,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "Penyedia model memblokir pesan ini karena aturan keamanannya. Kirim ulang permintaan dengan kata-kata lain. Jika pesan berikutnya juga diblokir, mulai obrolan baru atau pilih model lain.",
   "error.provider.opencodeNetwork":
-    "OpenCode gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan Friday, lalu coba lagi.\n{detail}",
+    "OpenCode gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan Maverick, lalu coba lagi.\n{detail}",
   "error.provider.codexStateBusy":
     "ChatGPT masih menyiapkan riwayat lokalnya setelah sebelumnya dimulai. Tunggu beberapa menit, lalu coba lagi.",
   "error.provider.codexWorkspaceMissing":
@@ -329,7 +329,7 @@ export const messages = {
   "error.provider.codexThreadInUse":
     "Obrolan ini terbuka di aplikasi Codex lain, seperti aplikasi desktop Codex, CLI Codex, atau ekstensi IDE. Hanya satu aplikasi yang dapat menulis ke obrolan Codex pada saat yang sama. Tutup obrolan di aplikasi itu, lalu kirim ulang pesan Anda.",
   "error.provider.realtimeLimitZero":
-    "Linux menghentikan penyedia karena sistem Anda menetapkan batas CPU waktu nyata Friday sebesar 0. Instal dan mulai rtkit (`rtkit-daemon`), jalankan `systemctl --user restart xdg-desktop-portal`, lalu mulai ulang Friday. Memulai ulang xdg-desktop-portal saja tidak akan membantu jika rtkit belum terinstal.",
+    "Linux menghentikan penyedia karena sistem Anda menetapkan batas CPU waktu nyata Maverick sebesar 0. Instal dan mulai rtkit (`rtkit-daemon`), jalankan `systemctl --user restart xdg-desktop-portal`, lalu mulai ulang Maverick. Memulai ulang xdg-desktop-portal saja tidak akan membantu jika rtkit belum terinstal.",
   "error.provider.cpuUnsupported": "Prosesor komputer ini tidak dapat menjalankan penyedia ini. Gunakan penyedia lain.",
   "error.provider.largeMemoryPages":
     "Penyedia ini tidak dapat berjalan di kernel Linux ini karena kernel menggunakan halaman memori lebih besar dari 4 KiB, seperti pada Raspberry Pi 5 atau Asahi Linux. Gunakan kernel dengan halaman 4 KiB atau penyedia lain.",
@@ -338,7 +338,7 @@ export const messages = {
   "error.provider.windowsBlocked":
     "Pengaturan keamanan Windows seperti Smart App Control mencegah penyedia ini dimulai. Gunakan penyedia lain.",
   "error.provider.windowsBlockedUpdate":
-    "Windows atau program keamanan di komputer ini, seperti Smart App Control atau program antivirus, memblokir sebuah file dari versi baru {provider}. Friday tetap menggunakan versi saat ini.",
+    "Windows atau program keamanan di komputer ini, seperti Smart App Control atau program antivirus, memblokir sebuah file dari versi baru {provider}. Maverick tetap menggunakan versi saat ini.",
   "error.provider.opencodeDatabaseNewer":
     "OpenCode gagal membuka database karena telah diubah oleh versi OpenCode yang lebih baru. Perbarui OpenCode ke versi 2 atau yang lebih baru, lalu coba lagi.",
   "error.provider.grokDefaultModelNotAllowed":
@@ -367,20 +367,20 @@ export const messages = {
     "{provider} berhenti saat memori server ini hampir habis. Kurangi jumlah agen yang bekerja bersamaan, lalu kirim ulang pesan.",
   "error.provider.lowMemoryStoppedHosted":
     "{provider} berhenti saat memori server ini hampir habis. Kurangi jumlah agen yang bekerja bersamaan, lalu kirim ulang pesan. Paket yang lebih besar menyediakan lebih banyak memori untuk server.",
-  "error.provider.chatgptPageFailed": "Friday gagal membuka halaman koneksi ChatGPT.",
+  "error.provider.chatgptPageFailed": "Maverick gagal membuka halaman koneksi ChatGPT.",
   "error.provider.noneReady": "Belum ada penyedia agen yang siap.",
   "error.provider.claudeTurnActive": "Tunggu hingga giliran aktif Claude selesai sebelum menyegarkan konteksnya.",
   "error.provider.codexLoginRequired":
     "Codex mengharuskan Anda masuk dengan akun berlangganan ChatGPT. Jalankan `codex login`.",
-  "error.provider.cliUpdateFailed": "Friday gagal memperbarui CLI {provider}. {reason}",
+  "error.provider.cliUpdateFailed": "Maverick gagal memperbarui CLI {provider}. {reason}",
   "error.provider.tryAgain": "Coba lagi.",
   "error.provider.noAgentProcess": "Tidak ada proses {provider} yang berjalan untuk agen ini.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} berhenti sebelum proses agen dimulai.",
   "error.provider.archiveUnreadable": "Arsip runtime tidak dapat dibaca atau menggunakan format yang tidak didukung.",
-  "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.antigravityNotStarted": "Server Gemini ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.antigravityOverrideInvalid":
-    "Server Gemini di OPENBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang Friday.",
+    "Server Gemini di OPENBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang Maverick.",
   "error.provider.antigravityVersionUnreadable": "Gagal membaca versi server Gemini.",
   "error.provider.antigravitySignIn": "Masuk dengan Google untuk menggunakan Gemini.",
   "error.provider.antigravityModelAtCapacity":
@@ -403,11 +403,11 @@ export const messages = {
     "Gemini menolak permintaan ini. Pilih model lain, lalu kirim ulang pesan Anda. Jika gagal lagi, mulai obrolan baru.\n{detail}",
   "error.provider.antigravityNetwork": "Koneksi Gemini terputus. Kirim ulang pesan Anda. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini menolak permintaan ini tanpa memberikan alasan. Friday memulai sesi Gemini baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
+    "Gemini menolak permintaan ini tanpa memberikan alasan. Maverick memulai sesi Gemini baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini gagal membaca riwayat tersimpan obrolan ini. Friday memulai sesi Gemini baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+    "Gemini gagal membaca riwayat tersimpan obrolan ini. Maverick memulai sesi Gemini baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
   "error.provider.acpTurnStuck":
-    "{provider} belum mengakhiri giliran sebelumnya sehingga tidak menerima pesan ini. Friday memulai sesi {provider} baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+    "{provider} belum mengakhiri giliran sebelumnya sehingga tidak menerima pesan ini. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
   "error.provider.antigravityLicenseRefused":
     "Menurut Google, akun Anda tidak memiliki lisensi untuk menggunakan model ini. Pilih model lain, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -427,7 +427,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Arsip Cursor berisi file yang tidak sesuai.",
   "error.provider.cursorChecksum": "Checksum runtime Cursor tidak cocok.",
   "error.provider.cursorReleaseShape": "Struktur rilis Cursor tidak sesuai.",
-  "error.provider.cursorMissing": "Cursor belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.cursorMissing": "Cursor belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.cursorNotStarted": "Agen Cursor ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.cursorVersionUnreadable": "Gagal membaca versi agen Cursor.",
   "error.provider.cursorSignIn": "Masuk dengan Cursor atau atur CURSOR_API_KEY untuk menggunakan Cursor.",
@@ -443,18 +443,18 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Paket Cline tidak sesuai dengan katalog runtime.",
   "error.provider.clineChecksum": "Checksum runtime Cline tidak cocok.",
   "error.provider.clineLicenseChecksum": "Checksum lisensi Cline tidak cocok.",
-  "error.provider.clineMissing": "Cline belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.clineMissing": "Cline belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.clineOutdated":
-    "Versi CLI Cline {version} terlalu lama. Friday memerlukan versi 3.0.68 atau yang lebih baru.",
+    "Versi CLI Cline {version} terlalu lama. Maverick memerlukan versi 3.0.68 atau yang lebih baru.",
   "error.provider.clineNotStarted": "Cline gagal dimulai. Jalankan `cline --version` di terminal.",
   "error.provider.clineVersionUnreadable": "Gagal membaca versi CLI Cline.",
   "error.provider.clineSignIn": "Masuk dengan Cline atau atur CLINE_API_KEY untuk menggunakan Cline.",
   "error.provider.kimiArchivePath": "Arsip Kimi memiliki jalur yang tidak sesuai.",
   "error.provider.kimiChecksum": "Checksum runtime Kimi tidak cocok.",
   "error.provider.kimiLicenseChecksum": "Checksum lisensi Kimi tidak cocok.",
-  "error.provider.kimiMissing": "Kimi belum diunduh. Unduh di Friday untuk melanjutkan.",
+  "error.provider.kimiMissing": "Kimi belum diunduh. Unduh di Maverick untuk melanjutkan.",
   "error.provider.kimiOutdated":
-    "Versi CLI Kimi {version} terlalu lama. Friday memerlukan versi 1.52.0 atau yang lebih baru.",
+    "Versi CLI Kimi {version} terlalu lama. Maverick memerlukan versi 1.52.0 atau yang lebih baru.",
   "error.provider.kimiNotStarted": "Kimi gagal dimulai. Jalankan `kimi --version` di terminal.",
   "error.provider.kimiVersionUnreadable": "Gagal membaca versi CLI Kimi.",
   "error.provider.kimiSignIn": "Masuk dengan Kimi Code untuk menggunakan Kimi.",
@@ -480,7 +480,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes gagal menyelesaikan giliran ini karena penyedia modelnya mengembalikan kesalahan. Ikuti petunjuk dalam pesan penyedia di bawah atau pilih model lain untuk agen ini, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes menolak pesan ini sebelum mulai memprosesnya. Kirim ulang pesan. Jika Hermes menolak setiap pesan, mulai ulang Friday di komputer yang menjalankan agen ini.",
+    "Hermes menolak pesan ini sebelum mulai memprosesnya. Kirim ulang pesan. Jika Hermes menolak setiap pesan, mulai ulang Maverick di komputer yang menjalankan agen ini.",
   "error.provider.hermesConnectionLost":
     "Koneksi Hermes terputus saat memproses pesan ini sehingga Hermes tidak tahu apakah pekerjaan sudah selesai. Periksa apa yang telah dilakukan agen sebelum mengirim ulang pesan.",
   "error.provider.hermesModelSwitchFailed":
@@ -491,35 +491,35 @@ export const messages = {
     "Model berhenti sebelum jawabannya selesai. Kirim ulang pesan Anda atau pilih model lain untuk agen ini.",
   "error.provider.usageLimitReached": "Akun mencapai batas penggunaan.",
   "error.provider.claudeContextFull":
-    "Obrolan ini terlalu panjang untuk Claude. Friday memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
+    "Obrolan ini terlalu panjang untuk Claude. Maverick memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexContextFull":
-    "Obrolan ini terlalu panjang untuk {provider}. Friday memulai sesi {provider} baru dengan riwayat obrolan terbaru. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, buka pengaturan agen dan mulai obrolan baru.",
+    "Obrolan ini terlalu panjang untuk {provider}. Maverick memulai sesi {provider} baru dengan riwayat obrolan terbaru. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, buka pengaturan agen dan mulai obrolan baru.",
   "error.provider.codexContextRestarted":
-    "Obrolan ini terlalu panjang untuk {provider}. Friday memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda.",
+    "Obrolan ini terlalu panjang untuk {provider}. Maverick memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda.",
   "error.provider.claudeApiKeyNoCredit":
     "Saldo kredit kunci API Anthropic terlalu rendah. Paket Claude tidak menanggung biaya permintaan dengan kunci API. Tambahkan kredit di Anthropic Console atau masuk ke Claude di Pengaturan dan pilih akun Claude di menu model agen.",
   "error.provider.claudeAccountNoCredit":
     "Saldo kredit akun Claude Anda terlalu rendah. Beberapa permintaan, seperti mode cepat, menggunakan kredit pemakaian meskipun kuota paket Claude Anda masih tersisa. Tambahkan kredit pemakaian di akun Claude atau pilih model lain di menu model agen.",
   "error.provider.claudeEnvTokenRefused":
-    "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di lingkungan atau pengaturan Claude Code pada komputer yang menjalankan Friday, lalu mulai ulang Friday.",
+    "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di lingkungan atau pengaturan Claude Code pada komputer yang menjalankan Maverick, lalu mulai ulang Maverick.",
   "error.provider.claudeEnvTokenRefusedSetting":
     "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN, di bagian Lingkungan pada pengaturan Claude. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di sana, lalu kirim pesan Anda lagi.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code menggunakan kunci API Anthropic yang tidak valid sebagai pengganti paket Claude Anda. Hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang Friday.",
+    "Claude Code menggunakan kunci API Anthropic yang tidak valid sebagai pengganti paket Claude Anda. Hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang Maverick.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code mengirim permintaan ke {host}, bukan ke Anthropic. Alamat API ini ditetapkan di pengaturan Claude Code atau variabel lingkungan. {host} menolak permintaan karena saldo akun, bukan karena paket Claude Anda. Tambahkan dana ke akun {host} atau pilih model lain di menu model agen.\n{detail}",
   "error.provider.claudeServiceBlocked":
     "Layanan Claude memblokir permintaan ini. Biasanya ini masalah singkat di pihak Claude, bukan masalah akun Anda. Kirim ulang pesan dalam beberapa menit.",
   "error.provider.foreignReasoning":
-    "{provider} tidak menerima penalaran sebelumnya dalam obrolan ini karena penalaran itu diterima oleh akun atau kunci API lain. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "{provider} tidak menerima penalaran sebelumnya dalam obrolan ini karena penalaran itu diterima oleh akun atau kunci API lain. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.blankHistoryText":
-    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat pesan kosong. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat pesan kosong. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.duplicateToolResult":
-    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat dua hasil untuk satu panggilan alat. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat dua hasil untuk satu panggilan alat. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexHistoryItemMissing":
-    "Codex gagal melanjutkan obrolan ini karena ada item yang hilang dari riwayat tersimpan. Friday memulai sesi Codex baru dengan riwayat obrolan. Coba lagi.",
+    "Codex gagal melanjutkan obrolan ini karena ada item yang hilang dari riwayat tersimpan. Maverick memulai sesi Codex baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexRequestRefused":
-    "{provider} menolak permintaan untuk obrolan ini tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang dengan banyak gambar. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "{provider} menolak permintaan untuk obrolan ini tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang dengan banyak gambar. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexSafetyBlocked":
     "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Agen kini tidak melihat pesan ini sehingga pesan berikutnya tidak terhambat. Kirim ulang permintaan dengan kata-kata lain.",
   "error.provider.codexSafetyBlockedKept":
@@ -543,44 +543,44 @@ export const messages = {
   "error.provider.claudeSafetyBlockedLinkedChatAdvice":
     "{provider} memblokir pesan ini karena aturan keamanannya. Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, pilih penyedia lain untuk agen.",
   "error.provider.codexAudioRefused":
-    "Model ini tidak dapat mendengarkan audio sehingga tidak menerima suara dalam obrolan ini. Friday memulai sesi Codex baru dengan riwayat obrolan. Untuk melanjutkan, kirim ulang permintaan dan minta agen bekerja tanpa suara tersebut. Untuk memeriksa suara, pilih model yang dapat mendengarkan audio di menu model agen.",
+    "Model ini tidak dapat mendengarkan audio sehingga tidak menerima suara dalam obrolan ini. Maverick memulai sesi Codex baru dengan riwayat obrolan. Untuk melanjutkan, kirim ulang permintaan dan minta agen bekerja tanpa suara tersebut. Untuk memeriksa suara, pilih model yang dapat mendengarkan audio di menu model agen.",
   "error.provider.codexAudioUnreadable":
-    "Model gagal membaca audio dalam obrolan ini. Friday memulai sesi Codex baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim file audio, kirim file lain.",
+    "Model gagal membaca audio dalam obrolan ini. Maverick memulai sesi Codex baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim file audio, kirim file lain.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex gagal memuat pengaturan akun ChatGPT Anda sehingga agen berhenti. Coba lagi. Jika berhenti lagi, pilih Hubungkan kembali untuk ChatGPT di Pengaturan server → Penyedia.",
   "error.provider.imageTooSmall":
-    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu kecil. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu kecil. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageTooLarge":
-    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu besar. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu besar. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageCountLimit":
-    "Model tidak menerima obrolan ini karena terlalu banyak gambar. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena terlalu banyak gambar. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageCountLimitRepeated":
     "Model kembali menolak obrolan ini karena terlalu banyak gambar. Satu tugas membuka lebih banyak gambar daripada yang diterima model ini sehingga sesi baru tidak akan membantu. Pilih Obrolan baru dan minta agen membuka lebih sedikit gambar di setiap langkah, atau pilih model yang menerima lebih banyak gambar.",
   "error.provider.imageUnreadable":
-    "Model gagal membaca gambar di obrolan ini. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar, kirim gambar lain.",
+    "Model gagal membaca gambar di obrolan ini. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar, kirim gambar lain.",
   "error.provider.mediaUnreadable":
-    "Model gagal membaca file di obrolan ini. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar atau file, kirim file lain. Jika kesalahan berlanjut, pilih model lain.",
+    "Model gagal membaca file di obrolan ini. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar atau file, kirim file lain. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.requestTooLarge":
-    "Ukuran obrolan ini terlalu besar untuk dikirim ke model. Penyebabnya sering kali gambar di obrolan. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Ukuran obrolan ini terlalu besar untuk dikirim ke model. Penyebabnya sering kali gambar di obrolan. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode menolak permintaan tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang atau setelah pergantian model. Friday memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain atau tingkat upaya lebih rendah.",
+    "OpenCode menolak permintaan tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang atau setelah pergantian model. Maverick memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain atau tingkat upaya lebih rendah.",
   "error.provider.opencodeInputRefused":
-    "Model menolak isi obrolan ini tanpa memberikan alasan. Penyebabnya mungkin file dalam obrolan, seperti PDF atau gambar. Friday memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model lain.",
+    "Model menolak isi obrolan ini tanpa memberikan alasan. Penyebabnya mungkin file dalam obrolan, seperti PDF atau gambar. Maverick memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model lain.",
   "error.provider.opencodeCompactionFailed":
-    "Model gagal merangkum obrolan panjang ini untuk menyediakan ruang di jendela konteksnya. Friday memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model yang lebih canggih.",
+    "Model gagal merangkum obrolan panjang ini untuk menyediakan ruang di jendela konteksnya. Maverick memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model yang lebih canggih.",
   "error.provider.museMcpStartupFault":
-    "Muse gagal memulai server MCP dan memblokir MCP dalam sesi ini. Friday memulai sesi Muse baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, nonaktifkan Kendali Komputer atau server MCP yang gagal untuk agen ini.",
+    "Muse gagal memulai server MCP dan memblokir MCP dalam sesi ini. Maverick memulai sesi Muse baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, nonaktifkan Kendali Komputer atau server MCP yang gagal untuk agen ini.",
   "error.provider.claudeSessionMissing":
-    "Claude Code gagal menemukan sesi tersimpan obrolan ini. Friday memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
+    "Claude Code gagal menemukan sesi tersimpan obrolan ini. Maverick memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.claudeMcpHistoryRefused":
-    "Model gagal membaca panggilan alat sebelumnya di obrolan ini. Friday memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
+    "Model gagal membaca panggilan alat sebelumnya di obrolan ini. Maverick memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode gagal menemukan sesi tersimpan obrolan ini. Friday memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi.",
+    "OpenCode gagal menemukan sesi tersimpan obrolan ini. Maverick memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.sessionTurnLimit":
-    "Layanan model membatasi jumlah giliran per sesi dan obrolan ini telah mencapai batas tersebut. Friday memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Layanan model membatasi jumlah giliran per sesi dan obrolan ini telah mencapai batas tersebut. Maverick memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.grokSignIn": "Jalankan `grok login` atau atur XAI_API_KEY untuk menggunakan Grok.",
   "error.provider.acpSignInNoStart":
-    "Penyedia gagal dimulai sehingga proses masuk tidak dapat dimulai. Coba lagi atau mulai ulang Friday.",
+    "Penyedia gagal dimulai sehingga proses masuk tidak dapat dimulai. Coba lagi atau mulai ulang Maverick.",
   "error.provider.acpSignInTimedOut": "Waktu masuk habis.",
   "error.provider.acpSignInStopped": "Proses masuk terhenti sebelum selesai.",
   "error.provider.geminiNoBrowserUseCode":
@@ -596,7 +596,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "Proses masuk tidak selesai.",
   "error.provider.acpSignInFailedReason": "Proses masuk tidak selesai: {reason}",
   "error.provider.acpSignInNetwork":
-    "Proses masuk gagal menghubungi server penyedia. Periksa koneksi jaringan dan pengaturan DNS komputer yang menjalankan Friday, lalu coba lagi.",
+    "Proses masuk gagal menghubungi server penyedia. Periksa koneksi jaringan dan pengaturan DNS komputer yang menjalankan Maverick, lalu coba lagi.",
   "error.provider.acpSignOutFailed": "Proses keluar tidak selesai.",
   "error.provider.acpSignOutFailedReason": "Proses keluar tidak selesai: {reason}",
   "error.provider.acpSignInMethodMissing":
@@ -611,7 +611,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini tidak dapat membuka file pengaturan akun ini sehingga tidak dapat masuk. Hapus akun ini dan tambahkan kembali.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Gemini, lalu tutup dan buka kembali Friday.",
+    "Gemini tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Gemini, lalu tutup dan buka kembali Maverick.",
   "error.provider.geminiVerificationRequired":
     "Google harus memverifikasi akun Anda sebelum Gemini dapat menjawab. Verifikasi akun Google di browser, lalu kirim ulang pesan Anda.",
   "error.provider.geminiSignInVerifyAccount":
@@ -619,7 +619,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google tidak mengizinkan akun Google ini menggunakan Gemini. Tab Antigravity pertama di browser Anda menunjukkan alasannya. Perbaiki masalah di halaman itu, atau gunakan akun Google lain. Lalu coba lagi.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google menerima proses masuk, tetapi setelah itu Gemini tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan Friday, dan proksinya jika digunakan. Lalu coba lagi.",
+    "Google menerima proses masuk, tetapi setelah itu Gemini tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan Maverick, dan proksinya jika digunakan. Lalu coba lagi.",
   "error.provider.geminiSignInSetupFailed":
     "Google menerima proses masuk, tetapi tidak dapat menyiapkan Gemini untuk akun ini. Coba lagi nanti.",
   "error.provider.keyProviderRefused":
@@ -633,7 +633,7 @@ export const messages = {
   "error.provider.modelServiceRefusedReason":
     "Layanan model menolak permintaan: {reason}. Pilih model lain atau periksa akses Anda ke model ini di layanan tersebut.",
   "error.provider.messageTooLarge":
-    "Friday menghentikan {provider} karena mengirim pesan berukuran lebih dari {limit} MB.",
+    "Maverick menghentikan {provider} karena mengirim pesan berukuran lebih dari {limit} MB.",
   "error.provider.customAgentIdInvalid":
     "ID agen hanya boleh berisi huruf kecil, angka, atau `-` dan tidak boleh sama dengan ID penyedia bawaan.",
   "error.provider.customAgentEnvInvalid":
@@ -645,22 +645,22 @@ export const messages = {
   "error.provider.customAgentArgsInvalid": "Argumen tidak boleh berisi baris baru. Gunakan maksimal 32 argumen.",
   "error.provider.customAgentWindowsScript":
     "Argumen perintah .cmd atau .bat hanya boleh berisi huruf, angka, dan - _ . , : = @ + / \\.",
-  "error.provider.customAgentNotFound": "Friday tidak dapat menemukan {command}. Masukkan jalur lengkap perintah.",
+  "error.provider.customAgentNotFound": "Maverick tidak dapat menemukan {command}. Masukkan jalur lengkap perintah.",
   "error.provider.customAgentProgramMissing":
-    "Friday tidak dapat menemukan program {agent}. Di Pengaturan server → Penyedia, instal lagi dari Registri ACP, atau ubah perintahnya di Agen khusus.",
+    "Maverick tidak dapat menemukan program {agent}. Di Pengaturan server → Penyedia, instal lagi dari Registri ACP, atau ubah perintahnya di Agen khusus.",
   "error.provider.customAgentCheckTimedOut": "Agen tidak menjawab dalam 20 detik.",
   "error.provider.customAgentCheckStopped": "Agen berhenti sebelum menjawab.",
-  "error.provider.customAgentProtocolVersion": "Agen menggunakan ACP versi {version}. Friday menggunakan versi 1.",
+  "error.provider.customAgentProtocolVersion": "Agen menggunakan ACP versi {version}. Maverick menggunakan versi 1.",
   "error.provider.customAgentCheckFailed": "Agen tidak menjawab sebagai agen ACP.",
   "error.provider.customAgentRemoveBusy":
     "Tunggu hingga giliran aktif dan antrean selesai sebelum menghapus agen khusus ini.",
   "error.provider.customAgentNone": "Tidak ada agen khusus yang tersimpan.",
   "error.provider.customAgentsUnavailable":
-    "Server ini tidak dapat mengubah agen khususnya. Perbarui Friday di server tersebut.",
+    "Server ini tidak dapat mengubah agen khususnya. Perbarui Maverick di server tersebut.",
   "error.provider.customAgentMissing": "Agen khusus ini belum tersimpan. Pilih model lain.",
   "error.provider.customAgentSignIn": "Masuk dengan perintah milik agen itu sendiri, lalu coba lagi.",
   "error.provider.customAgentsReadOnly":
-    "Agen khusus yang tersimpan ditulis oleh versi Friday yang lebih baru atau filenya tidak dapat dibaca. Perbarui Friday untuk mengubahnya.",
+    "Agen khusus yang tersimpan ditulis oleh versi Maverick yang lebih baru atau filenya tidak dapat dibaca. Perbarui Maverick untuk mengubahnya.",
   "error.provider.customAgentNoSecureStorage":
     "Komputer ini tidak memiliki penyimpanan aman sehingga nilai variabel lingkungan tidak dapat disimpan. Hapus nilainya dan coba lagi.",
   "error.provider.customAgentNotSaved": "Agen khusus ini belum disimpan. Segarkan daftar dan coba lagi.",
@@ -669,18 +669,18 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} tidak menampilkan daftar modelnya. {reason}",
   "error.provider.customAgentTooMany": "Anda dapat menyimpan maksimal {count} agen khusus.",
   "error.provider.customAgentEnvValueMissing": "Masukkan nilai untuk {name}.",
-  "error.provider.off": "{provider} nonaktif di Friday. Aktifkan terlebih dahulu di pengaturan penyedia.",
+  "error.provider.off": "{provider} nonaktif di Maverick. Aktifkan terlebih dahulu di pengaturan penyedia.",
   "error.provider.inUse": "Ada agen yang menggunakan {provider}. Ganti modelnya sebelum menonaktifkan penyedia ini.",
   "error.provider.useBusy": "Tunggu hingga pemeriksaan penyedia atau proses masuk selesai, lalu coba lagi.",
   "error.provider.useSettingsReadOnly":
-    "Pengaturan penyedia yang tersimpan tidak dapat dibaca. Perbarui Friday sebelum mengubahnya.",
-  "error.provider.useChangeFailed": "Friday gagal mengubah pengaturan penyedia.",
+    "Pengaturan penyedia yang tersimpan tidak dapat dibaca. Perbarui Maverick sebelum mengubahnya.",
+  "error.provider.useChangeFailed": "Maverick gagal mengubah pengaturan penyedia.",
   "error.provider.accountsUnsupported": "{provider} hanya dapat menyimpan satu akun.",
   "error.provider.accountPoolUnsupported":
     "{provider} tidak dapat berbagi agen antar akun. Pilih akun untuk setiap agen.",
   "error.provider.accountNeedsConnection": "Hubungkan {provider} sebelum menambahkan akun lain.",
   "error.provider.usageResetUnsupported": "{provider} tidak dapat mereset batas penggunaan.",
-  "error.provider.signOutUnsupported": "Friday tidak dapat memutuskan sesi masuk {provider}.",
+  "error.provider.signOutUnsupported": "Maverick tidak dapat memutuskan sesi masuk {provider}.",
   "error.provider.usageResetNotConnected": "Masuk lagi ke akun {provider} ini sebelum mereset penggunaannya.",
   "error.provider.accountLimit": "{provider} dapat menyimpan maksimal {limit} akun.",
   "error.provider.accountNotFound": "Akun {provider} ini tidak ada di komputer ini. Segarkan dan coba lagi.",
@@ -691,15 +691,15 @@ export const messages = {
   "error.provider.accountUsesKey":
     "Akun {provider} ini menggunakan kunci API yang tersimpan dan tidak memiliki sesi masuk. Ubah kunci di Pengaturan server → Penyedia.",
   "error.provider.accountNeedsKey":
-    "Ada akun {provider} selain akun pertama yang menggunakan kunci API. Perbarui Friday di perangkat ini, lalu coba lagi.",
+    "Ada akun {provider} selain akun pertama yang menggunakan kunci API. Perbarui Maverick di perangkat ini, lalu coba lagi.",
   "error.provider.accountKeyRefused": "{provider} tidak menerima kunci API ini. Periksa kunci, lalu coba lagi.",
   "error.provider.accountKeyUnreachable":
-    "Friday gagal menghubungi {provider} untuk memeriksa kunci API. Periksa koneksi internet, lalu coba lagi.",
+    "Maverick gagal menghubungi {provider} untuk memeriksa kunci API. Periksa koneksi internet, lalu coba lagi.",
   "error.provider.accountKeySignedOut":
     "{provider} tidak lagi menerima kunci API akun ini. Berikan kunci baru untuk akun tersebut.",
   "error.provider.accountInUse": "Ada agen yang sedang bekerja di akun ini. Coba lagi setelah agen berhenti.",
   "error.provider.accountsReadOnly":
-    "Akun penyedia yang tersimpan tidak dapat dibaca. Perbarui Friday sebelum mengubahnya.",
+    "Akun penyedia yang tersimpan tidak dapat dibaca. Perbarui Maverick sebelum mengubahnya.",
   "error.provider.accountSignedOut": "Anda sudah keluar dari akun {provider} ini. Masuk lagi.",
   "error.provider.sessionSettingUnavailable": "Pengaturan ini tidak tersedia dalam sesi penyedia saat ini.",
   "error.provider.sessionSettingInvalid": "Nilai ini tidak tersedia untuk pengaturan tersebut.",
@@ -709,14 +709,14 @@ export const messages = {
     "Versi Pi {version} terlalu lama. Instal Pi 1.1.0 atau yang lebih baru untuk dukungan RPC dan MCP bawaan.",
   "error.provider.nativeMissing": "CLI {provider} belum terinstal. Unduh di Pengaturan.",
   "error.provider.nativeNotStarted":
-    "Friday menemukan {provider} yang Anda instal, tetapi gagal memulainya. Perbarui atau instal ulang {provider}, lalu coba lagi.",
+    "Maverick menemukan {provider} yang Anda instal, tetapi gagal memulainya. Perbarui atau instal ulang {provider}, lalu coba lagi.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} gagal dimulai di komputer yang menjalankan server ini. Mulai ulang Friday di komputer itu. Jika masih gagal dimulai, pilih Bantuan > Laporkan masalah.",
+    "{provider} gagal dimulai di komputer yang menjalankan server ini. Mulai ulang Maverick di komputer itu. Jika masih gagal dimulai, pilih Bantuan > Laporkan masalah.",
   "error.provider.nativeVersionUnreadable": "Gagal membaca versi CLI {provider}.",
   "error.provider.piSessionBusy": "Tunggu hingga giliran Pi saat ini selesai.",
   "error.provider.acpSessionBusy": "{provider} masih menyelesaikan giliran yang dihentikan. Coba lagi sebentar lagi.",
   "error.provider.acpSettingsConflict":
-    "{provider} mengubah obrolan ini saat Friday menerapkan pengaturannya. Coba lagi.",
+    "{provider} mengubah obrolan ini saat Maverick menerapkan pengaturannya. Coba lagi.",
   "error.provider.acpSessionStale": "{provider} gagal memuat versi terbaru obrolan ini. Kirim ulang pesan Anda.",
   "error.provider.acpModelNotOffered":
     "{provider} sedang tidak menawarkan {model}. Pilih model lain untuk agen ini, lalu coba lagi.",
@@ -750,7 +750,7 @@ export const messages = {
     "Koneksi Muse gagal. Lanjutkan percakapan untuk memulihkan riwayat yang tersimpan.",
   "error.provider.museChatStopped": "Muse berhenti saat menulis balasan ini. Kirim ulang pesan Anda.",
   "error.provider.museUnknownSession": "Sesi Muse tidak dikenal.",
-  "error.provider.museInvalidToolResult": "Hasil alat Friday tidak valid.",
+  "error.provider.museInvalidToolResult": "Hasil alat Maverick tidak valid.",
   "error.provider.museMcpRequired": "Muse harus mendukung server MCP sesi.",
   "error.provider.museSessionMismatch": "Muse mengembalikan sesi yang berbeda.",
   "error.provider.museCompactRejected": "Muse tidak menerima pemadatan.",

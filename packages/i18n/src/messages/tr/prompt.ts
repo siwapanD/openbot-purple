@@ -28,13 +28,13 @@ export const messages = {
   "prompt.approval.allowForRequest": "Bu istekte izin ver",
   "prompt.approval.deny": "Geri çevir",
   "prompt.approval.cut":
-    "Bu kart isteğin yalnızca başını gösterdiği için yalnızca Reddet sunuyor. İzin ver yakında görünmezse sunucudaki Friday'u güncelleyin.",
+    "Bu kart isteğin yalnızca başını gösterdiği için yalnızca Reddet sunuyor. İzin ver yakında görünmezse sunucudaki Maverick'i güncelleyin.",
   "prompt.approval.report.bugHeadline": "Bir hata mı buldun? Hadi düzeltelim.",
   "prompt.approval.report.ideaHeadline": "Bir fikrin mi var? Hadi hayata geçirelim.",
   "prompt.approval.report.dontSend": "Şimdi değil",
-  "prompt.approval.report.send": "Friday ekibine gönder",
+  "prompt.approval.report.send": "Maverick ekibine gönder",
   "prompt.approval.report.phoneOnly":
-    "Bu sohbeti Friday telefon uygulamasında açın ve raporu oradan gönderin. Telefon kendi sürümünü, sistemini ve destek günlüğünü ekler. Telefon bağlanamıyorsa telefon uygulamasında Ayarlar > Destek bölümünü açın ve sorunu GitHub'da bildirin.",
+    "Bu sohbeti Maverick telefon uygulamasında açın ve raporu oradan gönderin. Telefon kendi sürümünü, sistemini ve destek günlüğünü ekler. Telefon bağlanamıyorsa telefon uygulamasında Ayarlar > Destek bölümünü açın ve sorunu GitHub'da bildirin.",
   "prompt.approval.title.command": "Komut çalıştır",
   "prompt.approval.title.fileChange": "Dosyalarda değişiklik yap",
   "prompt.approval.title.permissions": "İzin ver",
@@ -51,7 +51,7 @@ export const messages = {
   "prompt.browser.title.pending": "{host} üzerindeki adımı tamamlayın",
   "prompt.browser.cancelled": "Vazgeçildi",
   "prompt.browser.reload":
-    "Friday parola veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden yazın ve sayfadaki doğrulamaları tamamlayın. Oturum açmayı bitirin, ardından “Bitirdim” seçeneğini seçmeden önce tarayıcı sayfasını yeniden yükleyin. Sayfa yeniden yüklenene kadar sayfa incelemesi engelli kalır.",
+    "Maverick parola veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden yazın ve sayfadaki doğrulamaları tamamlayın. Oturum açmayı bitirin, ardından “Bitirdim” seçeneğini seçmeden önce tarayıcı sayfasını yeniden yükleyin. Sayfa yeniden yüklenene kadar sayfa incelemesi engelli kalır.",
   "prompt.browser.continuing": "{name} sürdürüyor.",
   "prompt.browser.cancelledBody": "Tarayıcıdaki adımdan vazgeçildi.",
   "prompt.browser.pendingBody":
@@ -64,9 +64,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host}, {server} üzerinden oturum açmayı engelledi",
   "prompt.browser.signInBlocked.cancelledTitle": "{host} oturum açma işlemi iptal edildi",
   "prompt.browser.signInBlocked.body":
-    "Bu bilgisayarda oturum açın. Friday {server} sunucusuna yalnızca {host} oturumunu gönderir ve {name} devam eder.",
+    "Bu bilgisayarda oturum açın. Maverick {server} sunucusuna yalnızca {host} oturumunu gönderir ve {name} devam eder.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki Friday masaüstü uygulamasında açın ve orada oturum açın. Ardından {name} devam eder.",
+    "{host} sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki Maverick masaüstü uygulamasında açın ve orada oturum açın. Ardından {name} devam eder.",
   "prompt.browser.signInBlocked.cancelledBody": "Oturum açma iptal edildi.",
   "prompt.browser.signInBlocked.waiting": "Oturum açma bekleniyor",
   "prompt.browser.signInBlocked.waitingButton": "Oturum açma bekleniyor…",

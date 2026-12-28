@@ -9,11 +9,11 @@ export const messages = {
   "mobile.appLock.method.phone": "Odblokowanie telefonu",
   "mobile.appLock.methods.title": "Odblokuj za pomocą",
   "mobile.appLock.methods.footer":
-    "Włącz PIN, {method} lub oba. Friday zablokuje się wtedy, gdy go opuścisz, i po powrocie poprosi o jedno z nich.",
+    "Włącz PIN, {method} lub oba. Maverick zablokuje się wtedy, gdy go opuścisz, i po powrocie poprosi o jedno z nich.",
   "mobile.appLock.methods.footerPinOnly":
-    "Włącz PIN. Friday zablokuje się wtedy, gdy go opuścisz, i po powrocie poprosi o PIN.",
+    "Włącz PIN. Maverick zablokuje się wtedy, gdy go opuścisz, i po powrocie poprosi o PIN.",
   "mobile.appLock.changePin": "Zmień PIN",
-  "mobile.appLock.lockAfter.title": "Blokuj Friday",
+  "mobile.appLock.lockAfter.title": "Blokuj Maverick",
   "mobile.appLock.lockAfter.immediately": "Natychmiast",
   "mobile.appLock.lockAfter.minutes": {
     one: "Po {count} minucie",
@@ -29,8 +29,8 @@ export const messages = {
   },
   "mobile.appLock.lockWithPhone": "Gdy telefon się zablokuje",
   "mobile.appLock.lockAfter.footer":
-    "Czas liczy się od opuszczenia Friday. Friday zawsze blokuje się po ponownym uruchomieniu.",
-  "mobile.appLock.device.turnOnPrompt": "Włącz {method} dla Friday",
+    "Czas liczy się od opuszczenia Maverick. Maverick zawsze blokuje się po ponownym uruchomieniu.",
+  "mobile.appLock.device.turnOnPrompt": "Włącz {method} dla Maverick",
   "mobile.appLock.device.failed": "Nie udało się potwierdzić przez {method}. Spróbuj ponownie.",
   "mobile.appLock.device.unavailable": "Najpierw ustaw kod blokady w telefonie.",
   "mobile.appLock.pinSetup.title": "Kod PIN",
@@ -38,10 +38,10 @@ export const messages = {
   "mobile.appLock.pinSetup.confirm": "Wpisz PIN ponownie",
   "mobile.appLock.pinSetup.mismatch": "Kody PIN się różnią. Spróbuj ponownie.",
   "mobile.appLock.pinSetup.saveFailed": "Nie udało się zapisać PIN-u. Spróbuj ponownie.",
-  "mobile.appLock.lock.title": "Friday jest zablokowany",
+  "mobile.appLock.lock.title": "Maverick jest zablokowany",
   "mobile.appLock.lock.confirmTitle": "Potwierdź, że to ty",
   "mobile.appLock.lock.enterPin": "Wpisz swój PIN",
-  "mobile.appLock.lock.unlockPrompt": "Odblokuj Friday",
+  "mobile.appLock.lock.unlockPrompt": "Odblokuj Maverick",
   "mobile.appLock.lock.useDevice": "Użyj: {method}",
   "mobile.appLock.lock.unlock": "Odblokuj",
   "mobile.appLock.lock.wrongPin": "Nieprawidłowy PIN.",
@@ -65,14 +65,14 @@ export const messages = {
   },
   "mobile.appLock.lock.checkFailed": "Nie udało się sprawdzić PIN-u. Spróbuj ponownie.",
   "mobile.appLock.lock.pinMissing":
-    "Ten telefon nie ma PIN-u dla Friday. Wyloguj się, aby zresetować blokadę aplikacji.",
+    "Ten telefon nie ma PIN-u dla Maverick. Wyloguj się, aby zresetować blokadę aplikacji.",
   "mobile.appLock.lock.loadFailed": "Nie udało się odczytać ustawień blokady aplikacji.",
   "mobile.appLock.lock.retry": "Ponów",
   "mobile.appLock.lock.forgotPin": "Nie pamiętasz PIN-u?",
   "mobile.appLock.lock.signOut": "Wyloguj się",
-  "mobile.appLock.lock.signOutTitle": "Wylogować się z Friday?",
+  "mobile.appLock.lock.signOutTitle": "Wylogować się z Maverick?",
   "mobile.appLock.lock.signOutBody":
-    "Spowoduje to usunięcie blokady aplikacji i wylogowanie na tym telefonie. Połącz się ponownie, skanując nowy kod z Friday na komputerze.",
+    "Spowoduje to usunięcie blokady aplikacji i wylogowanie na tym telefonie. Połącz się ponownie, skanując nowy kod z Maverick na komputerze.",
   "mobile.appLock.lock.delete": "Usuń cyfrę",
   "mobile.appLock.lock.progress": {
     one: "Wpisano {count} z 4 cyfr",

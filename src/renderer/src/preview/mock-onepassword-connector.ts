@@ -14,7 +14,7 @@ const CONNECTED: OnePasswordConnectorStatus = {
   ...DISCONNECTED_ONEPASSWORD_CONNECTOR,
   state: "connected",
   setup: READY,
-  vaultNames: ["Shared with Friday"],
+  vaultNames: ["Shared with Maverick"],
   loginCount: 3,
 };
 

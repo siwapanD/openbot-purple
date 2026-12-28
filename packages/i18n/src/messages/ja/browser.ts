@@ -56,10 +56,10 @@ export const messages = {
   "browser.pip.reattach": "ブラウザーを右のサイドバーに戻す",
   "browser.pip.reattachTitle": "ブラウザーを戻す",
   "browser.pip.close": "ブラウザーのポップアップを閉じる",
-  "browser.pip.reattachFailed": "Friday はブラウザーをサイドバーに戻せませんでした。",
-  "browser.pip.closeFailed": "Friday はブラウザーのポップアップを閉じられませんでした。",
+  "browser.pip.reattachFailed": "Maverick はブラウザーをサイドバーに戻せませんでした。",
+  "browser.pip.closeFailed": "Maverick はブラウザーのポップアップを閉じられませんでした。",
   "browser.window.open": "ブラウザーを新しいウィンドウで開く",
-  "browser.window.openFailed": "Friday はブラウザーのウィンドウを開けませんでした。",
+  "browser.window.openFailed": "Maverick はブラウザーのウィンドウを開けませんでした。",
   "browser.popupBlocked.title": "ポップアップがブロックされました",
   "browser.popupBlocked.dismiss": "ポップアップのメッセージを閉じる",
   "browser.liveView.label": "サーバー上のページのライブビュー",
@@ -102,17 +102,17 @@ export const messages = {
   "browser.secret.failed": "リクエストを完了できませんでした。接続を確認して、もう一度お試しください。",
   "browser.secret.ended": "このサインインのリクエストは終了しました。エージェントにもう一度試すよう依頼してください。",
   "browser.secret.vaultSkip.agentScript":
-    "エージェントがこのサイトでスクリプトを実行したため、Friday は保存したログイン情報を使いませんでした。使うには、このサイトのほかのタブを閉じてから、ページを再読み込みしてもう一度試すようにエージェントに頼んでください。",
+    "エージェントがこのサイトでスクリプトを実行したため、Maverick は保存したログイン情報を使いませんでした。使うには、このサイトのほかのタブを閉じてから、ページを再読み込みしてもう一度試すようにエージェントに頼んでください。",
   "browser.secret.vaultSkip.fieldKind":
-    "エージェントがページ上の違う欄を選んだため、Friday は保存したログイン情報を使いませんでした。",
+    "エージェントがページ上の違う欄を選んだため、Maverick は保存したログイン情報を使いませんでした。",
   "browser.secret.vaultSkip.loginChoice":
-    "エージェントがこのサイトの保存済みログイン情報を選ばなかったため、Friday は保存したログイン情報を使いませんでした。どのアカウントを使うかエージェントに伝えてください。",
+    "エージェントがこのサイトの保存済みログイン情報を選ばなかったため、Maverick は保存したログイン情報を使いませんでした。どのアカウントを使うかエージェントに伝えてください。",
   "browser.secret.vaultSkip.noPassword":
-    "このサイトのパスワードがないため、Friday は保存したログイン情報を使いませんでした。",
+    "このサイトのパスワードがないため、Maverick は保存したログイン情報を使いませんでした。",
   "browser.secret.vaultSkip.noAuthenticatorKey":
-    "認証アプリのキーがないため、Friday は保存したログイン情報を使いませんでした。",
+    "認証アプリのキーがないため、Maverick は保存したログイン情報を使いませんでした。",
   "browser.secret.vaultSkip.vaultUnreadable":
-    "パスワードマネージャーを読み取れなかったため、Friday は保存したログイン情報を使いませんでした。",
+    "パスワードマネージャーを読み取れなかったため、Maverick は保存したログイン情報を使いませんでした。",
   "browser.error.openAddress": "このタブでアドレスを開けませんでした。",
   "browser.error.channelNoBrowserMember": "このチャンネルでは、新しいタブを開けるメンバーがいません。",
   "browser.error.closeTab": "ブラウザーのタブを閉じられませんでした。",
@@ -177,7 +177,7 @@ export const messages = {
   "browser.signIn.local": "このコンピュータでサインイン",
   "browser.signIn.title": "{site} にサインイン",
   "browser.signIn.description":
-    "一部のサイトはサーバーからのサインインを拒否します。このコンピュータでサインインすると、Friday が {site} のサインインを {server} に送信します。{server} のすべてのエージェントとメンバーがブラウザでそれを使用できます。",
+    "一部のサイトはサーバーからのサインインを拒否します。このコンピュータでサインインすると、Maverick が {site} のサインインを {server} に送信します。{server} のすべてのエージェントとメンバーがブラウザでそれを使用できます。",
   "browser.signIn.windowOpen":
     "開いたウィンドウでサインインし、確認コードなどのすべての手順を完了してください。その後、完了を選択してください。",
   "browser.signIn.windowClosed":
@@ -186,8 +186,8 @@ export const messages = {
   "browser.signIn.sending": "{server} に送信中…",
   "browser.signIn.sent": "{site} のサインインを {server} に送信しました",
   "browser.signIn.notFound":
-    "Friday は {site} のサインインを見つけられませんでした。ウィンドウでサインインしてから、完了を選択してください。",
-  "browser.signIn.failed": "Friday はサインインを送信できませんでした。",
+    "Maverick は {site} のサインインを見つけられませんでした。ウィンドウでサインインしてから、完了を選択してください。",
+  "browser.signIn.failed": "Maverick はサインインを送信できませんでした。",
   "browser.httpSignIn.title": "{site} にサインイン",
   "browser.httpSignIn.description": "このサイトは独自のユーザー名とパスワードを求めています。",
   "browser.httpSignIn.refused": "サイトはこのユーザー名またはパスワードを受け付けませんでした。",
@@ -196,7 +196,7 @@ export const messages = {
   "browser.httpSignIn.submit": "サインイン",
   "browser.profiles.title": "ブラウザープロファイル",
   "browser.profiles.subtitle":
-    "各プロファイルは、専用のサインイン、Cookie、サイトデータを Friday を実行しているコンピューターに保持します。",
+    "各プロファイルは、専用のサインイン、Cookie、サイトデータを Maverick を実行しているコンピューターに保持します。",
   "browser.profiles.label": "ブラウザープロファイル",
   "browser.profiles.newName": "プロファイル名",
   "browser.profiles.create": "追加",
@@ -215,8 +215,8 @@ export const messages = {
   "browser.profiles.deleteDescription":
     "プロファイルのサインイン、Cookie、サイトデータを削除します。開いているタブは閉じます。",
   "browser.profiles.deleteAgents": "次のエージェントは共有プロファイルに切り替わります: {agents}。",
-  "browser.profiles.failed": "Friday はブラウザープロファイルを変更できませんでした。",
-  "browser.profiles.loadFailed": "Friday はブラウザープロファイルを読み込めませんでした。",
+  "browser.profiles.failed": "Maverick はブラウザープロファイルを変更できませんでした。",
+  "browser.profiles.loadFailed": "Maverick はブラウザープロファイルを読み込めませんでした。",
   "browser.profiles.tabLabel": "プロファイル: {name}",
   "browser.profiles.tabLabelProxy": "プロファイル: {name} · プロキシ: {proxy}",
   "browser.profiles.agentTabLabel": "エージェント専用のプロファイル",
@@ -231,7 +231,7 @@ export const messages = {
   "browser.proxies.addTitle": "プロキシを追加",
   "browser.proxies.editTitle": "{name} を編集",
   "browser.proxies.dialogDescription":
-    "socks5、http、https を使用できます。ユーザー名とパスワードはどの種類でも任意です。パスワードは Friday を実行しているコンピューターに暗号化して保存されます。",
+    "socks5、http、https を使用できます。ユーザー名とパスワードはどの種類でも任意です。パスワードは Maverick を実行しているコンピューターに暗号化して保存されます。",
   "browser.proxies.address": "アドレス",
   "browser.proxies.addressPlaceholder": "socks5://user:password@host:1080",
   "browser.proxies.deleteUsed": {
@@ -240,7 +240,7 @@ export const messages = {
   "browser.proxies.deleteUnused": "このプロキシを使用しているプロファイルはありません。",
   "browser.proxies.failing": "{name} が応答しません",
   "browser.proxies.signInRefused": "{name} がサインインを拒否しました",
-  "browser.proxies.unsupported": "このサーバーではプロキシを使用できません。サーバーの Friday を更新してください。",
+  "browser.proxies.unsupported": "このサーバーではプロキシを使用できません。サーバーの Maverick を更新してください。",
   "browser.proxies.yourComputer": "あなたのコンピュータ",
   "browser.proxies.memberComputer": "{name} のコンピュータ",
   "browser.proxies.unknownComputer": "メンバーのコンピュータ",
@@ -251,7 +251,7 @@ export const messages = {
   "browser.proxies.offlineBadge": "{name} はオフラインです",
   "browser.proxies.shareTitle": "このコンピュータの接続を共有しますか？",
   "browser.proxies.shareDescription":
-    "あなたのコンピュータを使用するプロファイルは、このコンピュータのインターネット接続を通じて公開サイトを開きます。これは、ここで Friday が開いている間だけ機能します。サーバーはローカルネットワーク上のアドレスを開けません。",
+    "あなたのコンピュータを使用するプロファイルは、このコンピュータのインターネット接続を通じて公開サイトを開きます。これは、ここで Maverick が開いている間だけ機能します。サーバーはローカルネットワーク上のアドレスを開けません。",
   "browser.proxies.share": "共有",
   "browser.proxies.stopSharing": "共有を停止",
   "browser.proxies.closesTabs": {

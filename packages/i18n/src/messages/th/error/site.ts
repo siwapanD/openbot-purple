@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "เลือกพาธไดเรกทอรีของไซต์แบบสัมบูรณ์",
   "error.site.rootSymlink": "ไม่อนุญาตให้ใช้ลิงก์สัญลักษณ์ในไซต์ที่โฮสต์",
   "error.site.notDirectory": "แหล่งที่มาของไซต์ต้องเป็นไดเรกทอรี",
-  "error.site.outsideWorkspace": "ไซต์ต้องอยู่ในเวิร์กสเปซของเอเจนต์นี้หรือใน Friday Shared",
+  "error.site.outsideWorkspace": "ไซต์ต้องอยู่ในเวิร์กสเปซของเอเจนต์นี้หรือใน Maverick Shared",
   "error.site.packageJsonInvalid": "package.json ของไซต์ไม่ถูกต้อง",
   "error.site.astroServerOutput": "Astro ต้องใช้เอาต์พุตแบบสแตติก",
   "error.site.astroAdapter": "ไม่อนุญาตให้ใช้อะแดปเตอร์เซิร์ฟเวอร์ของ Astro และการผสานรวม React",
@@ -26,9 +26,9 @@ export const messages = {
   "error.site.fileType": "ไม่อนุญาตให้ใช้ไฟล์ประเภทนี้: {path}",
   "error.site.fileOutsideRoot": "ไฟล์ของไซต์ต้องอยู่ในรูทของแหล่งที่มา: {path}",
   "error.site.fileTooLarge": "ไฟล์มีขนาดเกินขีดจำกัด 1 MB: {path}",
-  "error.site.uploadReleased": "Friday คืนโควตาเว็บไซต์แล้ว การเผยแพร่ครั้งถัดไปจะเริ่มอัปโหลดใหม่ {reason}",
+  "error.site.uploadReleased": "Maverick คืนโควตาเว็บไซต์แล้ว การเผยแพร่ครั้งถัดไปจะเริ่มอัปโหลดใหม่ {reason}",
   "error.site.uploadUnconfirmed":
-    "ตรวจสอบรายการเว็บไซต์ หากไม่พบเว็บไซต์ ให้ลองเผยแพร่ต่อจากที่เดิมโดยไม่ต้องเริ่ม Friday ใหม่ การอัปโหลดที่ยังไม่เสร็จอาจใช้โควตาหนึ่งเว็บไซต์นานถึง {minutes} นาที การเผยแพร่อื่นอาจใช้โควตานี้ได้เร็วกว่านั้น {reason}",
+    "ตรวจสอบรายการเว็บไซต์ หากไม่พบเว็บไซต์ ให้ลองเผยแพร่ต่อจากที่เดิมโดยไม่ต้องเริ่ม Maverick ใหม่ การอัปโหลดที่ยังไม่เสร็จอาจใช้โควตาหนึ่งเว็บไซต์นานถึง {minutes} นาที การเผยแพร่อื่นอาจใช้โควตานี้ได้เร็วกว่านั้น {reason}",
   "error.site.hiddenUploadLimit":
     "การอัปโหลดที่ยังไม่เสร็จใช้โควตาหนึ่งเว็บไซต์นานถึง {minutes} นาที และไม่แสดงในรายการเว็บไซต์ หากต้องการทำให้เสร็จ ให้เผยแพร่ไฟล์เดิมอีกครั้ง {reason}",
   "error.site.serverLimit": {

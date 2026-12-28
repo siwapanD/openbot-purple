@@ -2,10 +2,10 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "Friday kan geen verbinding maken. Probeer opnieuw.",
+  "mobile.link.connectFailed": "Maverick kan geen verbinding maken. Probeer opnieuw.",
   "mobile.link.invite.signInTitle": "Log in om lid te worden van deze server",
   "mobile.link.invite.signInDescription":
-    "Scan de QR-code in Friday op je computer. Daarna kun je de uitnodiging bekijken.",
+    "Scan de QR-code in Maverick op je computer. Daarna kun je de uitnodiging bekijken.",
   "mobile.link.invite.cancel": "Annuleer uitnodiging",
   "mobile.link.pairing.title": "Verbind deze telefoon",
   "mobile.link.pairing.alreadySignedIn":
@@ -13,15 +13,15 @@ export const messages = {
   "mobile.link.pairing.description":
     "Ga alleen door als je deze Mobile Connect-link zelf hebt aangevraagd op je computer.",
   "mobile.link.pairing.accountService":
-    "Deze link maakt verbinding met de accountservice op {origin}, niet met de accountservice van Friday.",
+    "Deze link maakt verbinding met de accountservice op {origin}, niet met de accountservice van Maverick.",
   "mobile.link.pairing.connect": "Verbinden",
   "mobile.link.plugin.title": "Open pluginpagina",
-  "mobile.link.plugin.description": "Bekijk deze plug-in op de website van Friday.",
+  "mobile.link.plugin.description": "Bekijk deze plug-in op de website van Maverick.",
   "mobile.link.plugin.openFailed": "Kan de pluginpagina niet openen.",
   "mobile.link.plugin.view": "Bekijk plug-in",
   "mobile.link.email.title": "Open deze e-mail op een computer",
   "mobile.link.email.description":
-    "De e-mailpagina staat in Friday op je computer. Je kunt de e-mail ook in een browser openen.",
+    "De e-mailpagina staat in Maverick op je computer. Je kunt de e-mail ook in een browser openen.",
   "mobile.link.email.browser": "Openen in browser",
   "mobile.link.email.openFailed": "De e-mail kan niet in de browser worden geopend.",
   "mobile.link.unavailable.title": "Link niet beschikbaar",
@@ -30,7 +30,7 @@ export const messages = {
   "mobile.link.unavailable.home": "Naar start",
   "mobile.link.template.signInTitle": "Log in om deze agent toe te voegen",
   "mobile.link.template.signInDescription":
-    "Scan de QR-code in Friday op je computer. Daarna kun je de agent bekijken voordat je hem toevoegt.",
+    "Scan de QR-code in Maverick op je computer. Daarna kun je de agent bekijken voordat je hem toevoegt.",
   "mobile.link.template.loading": "Agent laden…",
   "mobile.link.template.creator": "Door {name}",
   "mobile.link.template.section.instructions": "Instructies",
@@ -42,7 +42,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "Vaardigheid uit marktplaats, versie {version}",
   "mobile.link.template.server.title": "Voeg toe aan server",
   "mobile.link.template.server.footer": "Alleen servers waar je eigenaar of beheerder bent, staan hier.",
-  "mobile.link.template.server.updateRequired": "Werk Friday bij op deze server om gedeelde agents toe te voegen.",
+  "mobile.link.template.server.updateRequired": "Werk Maverick bij op deze server om gedeelde agents toe te voegen.",
   "mobile.link.template.server.none":
     "Je moet eigenaar of beheerder van een server zijn om een gedeelde agent toe te voegen.",
   "mobile.link.template.install.action": "Voeg agent toe",
@@ -54,25 +54,25 @@ export const messages = {
   "mobile.link.template.error.title": "Kan de agent niet laden",
   "mobile.link.template.error.loadFailed": "Kan de gedeelde agent niet lezen. Probeer opnieuw.",
   "mobile.link.template.error.unsupported":
-    "Deze server kan geen gedeelde agents toevoegen. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server kan geen gedeelde agents toevoegen. Werk Maverick bij op de computer waarop de server draait.",
   "mobile.link.mcpInstall.signInTitle": "Log in om deze MCP-server toe te voegen",
   "mobile.link.mcpInstall.signInDescription":
-    "Scan de QR-code in Friday op je computer. Daarna kun je de MCP-server controleren voordat je hem toevoegt.",
+    "Scan de QR-code in Maverick op je computer. Daarna kun je de MCP-server controleren voordat je hem toevoegt.",
   "mobile.link.mcpInstall.description": "Een externe link vraagt om de MCP-server {name} op {url} toe te voegen.",
   "mobile.link.mcpInstall.notSaved":
-    "Friday bewaart niets tot je de gegevens controleert en op de volgende pagina op Toevoegen tikt. Ga alleen verder als je deze link vertrouwt.",
+    "Maverick bewaart niets tot je de gegevens controleert en op de volgende pagina op Toevoegen tikt. Ga alleen verder als je deze link vertrouwt.",
   "mobile.link.mcpInstall.server.title": "Toevoegen aan server",
   "mobile.link.mcpInstall.server.footer": "Alleen servers waar je MCP-servers kunt beheren, staan in de lijst.",
   "mobile.link.mcpInstall.server.none":
-    "Je kunt op je servers geen MCP-servers toevoegen. Vraag het aan een eigenaar of beheerder, of werk Friday op de server bij.",
+    "Je kunt op je servers geen MCP-servers toevoegen. Vraag het aan een eigenaar of beheerder, of werk Maverick op de server bij.",
   "mobile.link.mcpInstall.refused.title": "Kan deze MCP-server niet toevoegen",
-  "mobile.link.mcpInstall.refused.config": "Deze link is beschadigd of heeft een indeling die Friday niet kan lezen.",
+  "mobile.link.mcpInstall.refused.config": "Deze link is beschadigd of heeft een indeling die Maverick niet kan lezen.",
   "mobile.link.mcpInstall.refused.name": "Deze link heeft geen geldige servernaam.",
   "mobile.link.mcpInstall.refused.stdio":
     "Deze link vraagt om een opdracht uit te voeren. Links kunnen alleen externe (HTTP) MCP-servers toevoegen. Voeg een opdracht handmatig toe in de serverinstellingen.",
   "mobile.link.mcpInstall.refused.transport":
     "Deze link gebruikt het SSE-transport. Links kunnen alleen MCP-servers met Streamable HTTP toevoegen.",
   "mobile.link.mcpInstall.refused.credentials":
-    "Deze link bevat headers of omgevingswaarden, bijvoorbeeld sleutels. Friday neemt die niet over uit een link. Voeg de server handmatig toe.",
+    "Deze link bevat headers of omgevingswaarden, bijvoorbeeld sleutels. Maverick neemt die niet over uit een link. Voeg de server handmatig toe.",
   "mobile.link.mcpInstall.refused.url": "Deze link heeft geen geldig http- of https-serveradres.",
 } as const satisfies PartialTranslation<typeof source>;

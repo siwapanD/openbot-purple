@@ -4,7 +4,7 @@ export const messages = defineMessages("error.site", {
   "error.site.absolutePath": "Choose an absolute site directory path.",
   "error.site.rootSymlink": "Symlinks are not allowed in hosted sites.",
   "error.site.notDirectory": "The site source must be a directory.",
-  "error.site.outsideWorkspace": "The site must be inside this agent's workspace or Friday Shared.",
+  "error.site.outsideWorkspace": "The site must be inside this agent's workspace or Maverick Shared.",
   "error.site.packageJsonInvalid": "The site package.json is invalid.",
   "error.site.astroServerOutput": "Astro must use static output.",
   "error.site.astroAdapter": "Astro server adapters and React integration are not allowed.",
@@ -26,9 +26,9 @@ export const messages = defineMessages("error.site", {
   "error.site.fileOutsideRoot": "Site files must stay inside the source root: {path}",
   "error.site.fileTooLarge": "A file exceeds the 1 MB limit: {path}",
   "error.site.uploadReleased":
-    "Friday freed the site slot. When you publish again, the upload will start over. {reason}",
+    "Maverick freed the site slot. When you publish again, the upload will start over. {reason}",
   "error.site.uploadUnconfirmed":
-    "Check the site list. If the site is missing, keep Friday running and retry on the same computer or server with the same files and settings. An unfinished upload can hold a slot for up to {minutes} min without appearing in the list. {reason}",
+    "Check the site list. If the site is missing, keep Maverick running and retry on the same computer or server with the same files and settings. An unfinished upload can hold a slot for up to {minutes} min without appearing in the list. {reason}",
   "error.site.hiddenUploadLimit":
     "An unfinished upload holds a slot for up to {minutes} min and is not in the site list. To finish it, publish the same files again. {reason}",
   "error.site.serverLimit": {

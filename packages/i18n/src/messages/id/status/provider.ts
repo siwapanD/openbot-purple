@@ -23,13 +23,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "Penyedia model membatasi jumlah permintaan. {provider} mencoba lagi untuk ke-{attempt} kalinya.",
   "status.provider.endpointRetryNotFound":
-    "Friday tidak dapat menemukan {host}, alamat “{provider}”. Mencoba lagi untuk ke-{attempt} kalinya.",
+    "Maverick tidak dapat menemukan {host}, alamat “{provider}”. Mencoba lagi untuk ke-{attempt} kalinya.",
   "status.provider.endpointRetryRefused":
-    "“{provider}” di {host} tidak menerima koneksi. Friday mencoba lagi untuk ke-{attempt} kalinya.",
+    "“{provider}” di {host} tidak menerima koneksi. Maverick mencoba lagi untuk ke-{attempt} kalinya.",
   "status.provider.endpointRetryCertificate":
-    "Sertifikat keamanan “{provider}” di {host} tidak tepercaya. Friday mencoba lagi untuk ke-{attempt} kalinya.",
+    "Sertifikat keamanan “{provider}” di {host} tidak tepercaya. Maverick mencoba lagi untuk ke-{attempt} kalinya.",
   "status.provider.endpointRetryUnreachable":
-    "Friday tidak dapat terhubung ke “{provider}” di {host}. Mencoba lagi untuk ke-{attempt} kalinya.",
+    "Maverick tidak dapat terhubung ke “{provider}” di {host}. Mencoba lagi untuk ke-{attempt} kalinya.",
   "status.provider.modelRetryRecovered": "Penyedia model kembali merespons.",
   "status.provider.modelAttemptRetried": "Model berhenti sebelum selesai. {provider} mencoba lagi.",
   "status.provider.retryRecovered": "{provider} kembali menerima jawaban dari servernya.",
@@ -46,7 +46,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude menjawab dengan kecepatan standar. Claude Code gagal menggunakan mode cepat untuk giliran ini.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code diatur untuk menggunakan kunci API Anthropic. Anthropic membebankan biaya setiap permintaan ke kredit API kunci itu, bukan ke paket Claude Anda. Untuk menggunakan paket Anda, hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang Friday.",
+    "Claude Code diatur untuk menggunakan kunci API Anthropic. Anthropic membebankan biaya setiap permintaan ke kredit API kunci itu, bukan ke paket Claude Anda. Untuk menggunakan paket Anda, hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang Maverick.",
   "status.provider.accountRemovesAfterTurn":
-    "Friday akan menghapus akun ini saat giliran yang sedang berjalan berakhir. Agennya kemudian menggunakan akun lain.",
+    "Maverick akan menghapus akun ini saat giliran yang sedang berjalan berakhir. Agennya kemudian menggunakan akun lain.",
 } as const satisfies PartialTranslation<typeof source>;

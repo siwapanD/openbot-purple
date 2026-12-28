@@ -7,10 +7,10 @@ export const messages = {
   "status.messaging.busy": "יותר מדי בקשות ממתינות. אפשר לנסות שוב מאוחר יותר.",
   "status.messaging.requestRefused":
     "הודעה מ־{name} לא הגיעה לסוכן כי יותר מדי בקשות המתינו. אפשר לשלוח אותה שוב כשהסוכן יתפנה.",
-  "status.messaging.failed": "Friday לא הצליח לסיים את הבקשה הזו. הפרטים נמצאים במארח Friday.",
-  "status.messaging.stalled": "הסוכן לא הראה התקדמות זמן רב, ולכן Friday סיים את הבקשה הזו. שלח את ההודעה שוב.",
-  "status.messaging.noAnswer": "Friday סיים בלי תשובה כתובה.",
-  "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-Friday.",
+  "status.messaging.failed": "Maverick לא הצליח לסיים את הבקשה הזו. הפרטים נמצאים במארח Maverick.",
+  "status.messaging.stalled": "הסוכן לא הראה התקדמות זמן רב, ולכן Maverick סיים את הבקשה הזו. שלח את ההודעה שוב.",
+  "status.messaging.noAnswer": "Maverick סיים בלי תשובה כתובה.",
+  "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-Maverick.",
   "status.messaging.delegated": "חבר צוות עובד על זה. התשובה תגיע לכאן.",
   "status.messaging.delegatedBehindOtherWork":
     "חבר צוות יתחיל לעבוד על זה אחרי שיסיים את העבודה הנוכחית. התשובה תגיע לכאן.",
@@ -19,7 +19,7 @@ export const messages = {
     "חבר הצוות {agent} יתחיל לעבוד על זה אחרי שיסיים את העבודה הנוכחית. התשובה תגיע לכאן.",
   "status.messaging.stopped": "נעצר.",
   "status.messaging.stop": "עצירה",
-  "status.messaging.approvalTitle": "Friday מבקש אישור כדי להמשיך.",
+  "status.messaging.approvalTitle": "Maverick מבקש אישור כדי להמשיך.",
   "status.messaging.approvalTitleTeammate": "חבר הצוות {agent} מבקש אישור כדי להמשיך.",
   "status.messaging.approvalCommand": "הרצת פקודה",
   "status.messaging.approvalFileChange": "שינוי קבצים",
@@ -28,39 +28,39 @@ export const messages = {
   "status.messaging.deny": "דחייה",
   "status.messaging.approvedBy": "אושר על ידי {user}.",
   "status.messaging.deniedBy": "נדחה על ידי {user}.",
-  "status.messaging.answeredOnHost": "נענה במארח Friday.",
+  "status.messaging.answeredOnHost": "נענה במארח Maverick.",
   "status.messaging.requestInactive": "הבקשה הזו כבר אינה פעילה.",
-  "status.messaging.onlyRequester": "רק {user} יכול לבצע זאת. אפשר גם לענות במארח Friday.",
-  "status.messaging.hostOnly": "רק מארח Friday יכול לענות על הבקשה הזו.",
+  "status.messaging.onlyRequester": "רק {user} יכול לבצע זאת. אפשר גם לענות במארח Maverick.",
+  "status.messaging.hostOnly": "רק מארח Maverick יכול לענות על הבקשה הזו.",
   "status.messaging.filesSkipped": "חלק מהקבצים לא נשלחו: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "עונה ב-Slack ושואל את הצוות",
-  "status.messaging.discordNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Discord Orchestrator ב-Friday.",
+  "status.messaging.discordNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Discord Orchestrator ב-Maverick.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "עונה ב-Discord ושואל את הצוות",
   "status.messaging.integrationsSection": "שילובים",
-  "status.messaging.signInReceived": "Friday קיבל את התקנת Slack. אפשר לסגור את הלשונית הזו.",
-  "status.messaging.signInUnknown": "Friday לא התחיל את התקנת Slack הזו. יש להתחיל אותה שוב ב-Friday.",
+  "status.messaging.signInReceived": "Maverick קיבל את התקנת Slack. אפשר לסגור את הלשונית הזו.",
+  "status.messaging.signInUnknown": "Maverick לא התחיל את התקנת Slack הזו. יש להתחיל אותה שוב ב-Maverick.",
   "status.messaging.telegramNoAgent":
-    "עדיין אין סוכן שיכול לענות כאן. ב-Friday, יש לפתוח את חנות > אפליקציות > Telegram וללחוץ על הוספת סוכן.",
+    "עדיין אין סוכן שיכול לענות כאן. ב-Maverick, יש לפתוח את חנות > אפליקציות > Telegram וללחוץ על הוספת סוכן.",
   "status.messaging.telegramLinked":
-    "Friday מחובר לצ'אט הזה. אפשר לתייג את {bot} או להשיב להודעה של Friday כדי לשאול את הסוכנים.",
+    "Maverick מחובר לצ'אט הזה. אפשר לתייג את {bot} או להשיב להודעה של Maverick כדי לשאול את הסוכנים.",
   "status.messaging.telegramNotLinked":
-    "Friday לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית Friday, לעבור אל חנות ← אפליקציות ← Telegram ולבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
+    "Maverick לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית Maverick, לעבור אל חנות ← אפליקציות ← Telegram ולבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkTaken":
-    "חשבון Friday אחר מחובר לצ'אט הזה. כדי לחבר אותו ל-Friday שלך, קודם יש לנתק אותו בחשבון האחר: חנות ← אפליקציות ← Telegram ← „ניתוק”.",
+    "חשבון Maverick אחר מחובר לצ'אט הזה. כדי לחבר אותו ל-Maverick שלך, קודם יש לנתק אותו בחשבון האחר: חנות ← אפליקציות ← Telegram ← „ניתוק”.",
   "status.messaging.telegramLinkLimit":
-    "בשרת Friday הזה יש את המספר המרבי של צ'אטים ב-Telegram. כדי לחבר את הצ'אט הזה, יש לנתק צ'אט אחר ב-Friday: חנות ← אפליקציות ← Telegram.",
+    "בשרת Maverick הזה יש את המספר המרבי של צ'אטים ב-Telegram. כדי לחבר את הצ'אט הזה, יש לנתק צ'אט אחר ב-Maverick: חנות ← אפליקציות ← Telegram.",
   "status.messaging.telegramLinkExpired":
-    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-Friday יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
+    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-Maverick יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
   "status.messaging.telegramLinkFailed":
-    "ל-Friday לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-Friday לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
+    "ל-Maverick לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-Maverick לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "ל-Friday לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת Friday יש את המספר המרבי של צ'אטים, או שחשבון Friday אחר מחובר לקבוצה הזו. ב-Friday יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
+    "ל-Maverick לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת Maverick יש את המספר המרבי של צ'אטים, או שחשבון Maverick אחר מחובר לקבוצה הזו. ב-Maverick יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "עונה ב-Telegram ושואל את הצוות",
   "status.messaging.whatsappGroupFailed": "לא הצלחתי להשלים את הבקשה שלך.",
-  "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-Friday.",
+  "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-Maverick.",
   "status.messaging.whatsappApprovalMenu": "יש להשיב 1 לאישור או 2 לדחייה.",
   "status.messaging.whatsappStopMenu": "יש להשיב stop כדי לעצור.",
   "status.messaging.whatsappPairingCode":
@@ -68,13 +68,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "אפשר לשלוח עכשיו בקשות למספר הזה.",
   "status.messaging.whatsappOwnChat": "הודעה לעצמך",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *Friday מחובר*\n\nאפשר לכתוב כאן כדי לשאול את הסוכנים. WhatsApp Orchestrator עונה, או מעביר את העבודה לסוכן המתאים.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
+    "👋 *Maverick מחובר*\n\nאפשר לכתוב כאן כדי לשאול את הסוכנים. WhatsApp Orchestrator עונה, או מעביר את העבודה לסוכן המתאים.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Friday מחובר*\n\nהאנשים שאישרת ב-Friday יכולים עכשיו לכתוב למספר הזה. אדם חדש מקבל קוד: יש לאשר אותו ב-Friday תחת בקשות.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
+    "👋 *Maverick מחובר*\n\nהאנשים שאישרת ב-Maverick יכולים עכשיו לכתוב למספר הזה. אדם חדש מקבל קוד: יש לאשר אותו ב-Maverick תחת בקשות.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
   "status.messaging.whatsappOtherOpenBot":
-    "Friday נוסף מקושר למספר הוואטסאפ הזה, ולכן ייתכן שיתקבלו שתי תשובות. כדי לתקן זאת, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-Friday שאינו בשימוש.",
+    "Maverick נוסף מקושר למספר הוואטסאפ הזה, ולכן ייתכן שיתקבלו שתי תשובות. כדי לתקן זאת, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-Maverick שאינו בשימוש.",
   "status.messaging.whatsappPaused":
-    "Friday הפסיק לענות כאן למשך 10 דקות: הגיעו יותר מדי הודעות בזמן קצר. אם Friday נוסף מקושר למספר הזה, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-Friday שאינו בשימוש.",
+    "Maverick הפסיק לענות כאן למשך 10 דקות: הגיעו יותר מדי הודעות בזמן קצר. אם Maverick נוסף מקושר למספר הזה, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-Maverick שאינו בשימוש.",
   "status.messaging.whatsappNotDelivered": "וואטסאפ לא קיבל את התשובה הזו, ולכן האדם לא קיבל אותה.",
   "status.messaging.whatsappPartlyDelivered": "וואטסאפ לא קיבל את כל התשובה הזו, ולכן האדם קיבל רק חלק ממנה.",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Orchestrator",

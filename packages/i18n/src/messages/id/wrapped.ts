@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/wrapped";
 
 export const messages = {
-  "wrapped.title": "Setahun Bersama Friday",
-  "wrapped.shareTitle": "Tahun {year} Saya Bersama Friday",
+  "wrapped.title": "Setahun Bersama Maverick",
+  "wrapped.shareTitle": "Tahun {year} Saya Bersama Maverick",
   "wrapped.loading": "Memuat kilas balik Anda",
   "wrapped.loadFailed": "Gagal memuat kilas balik Anda.",
   "wrapped.retry": "Coba lagi",
@@ -155,11 +155,11 @@ export const messages = {
   "wrapped.share.replay": "Putar ulang",
   "wrapped.empty.title": "Cerita Anda dimulai di sini",
   "wrapped.empty.lede":
-    "Belum ada aktivitas Anda yang tercatat di server ini pada tahun {year}. Kirim pesan ke agen untuk mulai mengisi Setahun Bersama Friday.",
+    "Belum ada aktivitas Anda yang tercatat di server ini pada tahun {year}. Kirim pesan ke agen untuk mulai mengisi Setahun Bersama Maverick.",
   "wrapped.empty.start": "Mulai obrolan",
   "wrapped.entry.play": "Putar kilas balik Anda",
-  "wrapped.entry.dismiss": "Tutup Setahun Bersama Friday",
+  "wrapped.entry.dismiss": "Tutup Setahun Bersama Maverick",
   "wrapped.entry.menu": "Tahun Anda",
   "wrapped.entry.menuPlay": "Putar",
-  "wrapped.entry.menuLabel": "Putar Setahun Bersama Friday",
+  "wrapped.entry.menuLabel": "Putar Setahun Bersama Maverick",
 } as const satisfies PartialTranslation<typeof source>;

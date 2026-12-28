@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "Cari di Friday",
+  "conversation.globalSearch.title": "Cari di Maverick",
   "conversation.globalSearch.filter": "Filter hasil",
   "conversation.globalSearch.tab.all": "Semua",
   "conversation.globalSearch.tab.messages": "Pesan",
@@ -121,7 +121,8 @@ export const messages = {
   "conversation.threads.error.start": "Gagal memulai utas.",
   "conversation.threads.error.branch": "Gagal membuat cabang obrolan.",
   "conversation.threads.error.send": "Gagal mengirim pesan ke utas.",
-  "conversation.threads.error.files": "Server ini tidak menerima file dalam utas. Perbarui Friday di server tersebut.",
+  "conversation.threads.error.files":
+    "Server ini tidak menerima file dalam utas. Perbarui Maverick di server tersebut.",
   "conversation.threads.error.stop": "Gagal menghentikan utas.",
   "conversation.threads.error.archive": "Gagal mengarsipkan utas.",
   "conversation.threads.error.restore": "Gagal memulihkan utas.",

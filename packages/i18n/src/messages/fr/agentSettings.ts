@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} est dans le dossier partagé, donc {agent} peut déjà le modifier",
   "agentSettings.folders.inFolder": "{folder} est dans {parent}, qui est déjà ajouté",
   "agentSettings.folders.protected":
-    "Vous ne pouvez pas ajouter {folder}, car il contient des données Friday ou les fichiers d’autres agents",
+    "Vous ne pouvez pas ajouter {folder}, car il contient des données Maverick ou les fichiers d’autres agents",
   "agentSettings.folders.wholeDrive": "{folder} est un disque entier. Ajoutez un dossier qu’il contient",
   "agentSettings.folders.missing": "{folder} n’est pas un dossier de cet ordinateur",
   "agentSettings.folders.limit": {
@@ -177,7 +177,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "L’agent s’exécute avec un accès complet à l’ordinateur depuis son espace de travail et le dossier partagé.",
   "agentSettings.runtime.askNote":
-    "Il vous demande avant d’utiliser un outil Friday ou de publier un site, et quand son fournisseur demande une approbation.",
+    "Il vous demande avant d’utiliser un outil Maverick ou de publier un site, et quand son fournisseur demande une approbation.",
   "agentSettings.runtime.fullNote": "Il agit sans demander, sauf pour les questions qu’il vous pose.",
 
   "agentSettings.access.workspace": "Espace de travail seul",
@@ -213,12 +213,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Supprimer",
   "agentSettings.deleteHistory.confirmTitle": "Supprimer l’historique de la discussion avec {name} ?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Tous les messages et fichiers de cette discussion sont supprimés d’Friday et l’agent les oublie. Cette action est irréversible. Les fils secondaires, les instructions, le modèle, les outils, les mémoires, l’espace de travail et le navigateur ne changent pas.",
+    "Tous les messages et fichiers de cette discussion sont supprimés d’Maverick et l’agent les oublie. Cette action est irréversible. Les fils secondaires, les instructions, le modèle, les outils, les mémoires, l’espace de travail et le navigateur ne changent pas.",
   "agentSettings.deleteHistory.confirm": "Supprimer l’historique",
   "agentSettings.deleteHistory.failed": "Impossible de supprimer l’historique.",
   "agentSettings.deleteAgent.title": "Supprimer l’agent",
   "agentSettings.deleteAgent.description":
-    "L’agent, sa discussion, ses souvenirs, ses routines et son espace de travail sont retirés d’Friday.",
+    "L’agent, sa discussion, ses souvenirs, ses routines et son espace de travail sont retirés d’Maverick.",
   "agentSettings.deleteAgent.button": "Supprimer",
 
   "agentSettings.fullAccess.title": "Donner un accès complet à cet agent ?",
@@ -251,7 +251,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Une modification de fichier à l’extérieur vous demande d’abord. Une commande ne peut pas écrire à l’extérieur.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computer Use et le navigateur Friday ne sont pas limités ; vous pouvez désactiver Computer Use ci-dessous.",
+    "Computer Use et le navigateur Maverick ne sont pas limités ; vous pouvez désactiver Computer Use ci-dessous.",
   "agentSettings.computerUse.title": "Computer Use",
   "agentSettings.computerUse.description": "Autoriser cet agent à contrôler les apps de cet ordinateur",
   "agentSettings.automation.title": "Scripts locaux",
@@ -266,11 +266,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "L'agent envoie des e-mails depuis vos comptes sans carte de confirmation. Vous voyez chaque e-mail envoyé dans le chat.",
   "agentSettings.emailSendWithoutAsking.failed": "Impossible de modifier le réglage des e-mails. Réessayez.",
-  "agentSettings.builtinMemory.title": "Mémoire Friday",
+  "agentSettings.builtinMemory.title": "Mémoire Maverick",
   "agentSettings.builtinMemory.description":
     "L’agent enregistre et lit ses propres souvenirs. Désactivez-la pour utiliser seulement une app de mémoire, comme Mem0. Les souvenirs enregistrés restent.",
   "agentSettings.memorySource.title": "Mémoire",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Désactivée",
   "agentSettings.memorySource.account": "Compte {name}",
   "agentSettings.memorySource.server": "Serveur {name}",
@@ -284,10 +284,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Serveur local",
   "agentSettings.memorySource.signInTitle": "Se connecter à {name} pour {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} enregistre et retrouve ses souvenirs dans votre compte {name}. Chaque agent utilise sa propre connexion. Les souvenirs enregistrés par Friday restent.",
+    "{agent} enregistre et retrouve ses souvenirs dans votre compte {name}. Chaque agent utilise sa propre connexion. Les souvenirs enregistrés par Maverick restent.",
   "agentSettings.memorySource.localTitle": "Connecter {name} pour {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} enregistre et retrouve ses souvenirs sur votre serveur {name}. Les souvenirs enregistrés par Friday restent.",
+    "{agent} enregistre et retrouve ses souvenirs sur votre serveur {name}. Les souvenirs enregistrés par Maverick restent.",
   "agentSettings.memorySource.serverAddress": "Adresse du serveur",
   "agentSettings.memorySource.apiKey": "Clé API (facultative)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Laisser vide si inutile",

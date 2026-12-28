@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "ค้นหาใน Friday",
+  "conversation.globalSearch.title": "ค้นหาใน Maverick",
   "conversation.globalSearch.filter": "กรองผลลัพธ์",
   "conversation.globalSearch.tab.all": "ทั้งหมด",
   "conversation.globalSearch.tab.messages": "ข้อความ",
@@ -120,7 +120,7 @@ export const messages = {
   "conversation.threads.error.start": "เริ่มเธรดไม่สำเร็จ",
   "conversation.threads.error.branch": "แยกแชทไม่สำเร็จ",
   "conversation.threads.error.send": "ส่งข้อความไปยังเธรดไม่สำเร็จ",
-  "conversation.threads.error.files": "เซิร์ฟเวอร์นี้ไม่รับไฟล์ในเธรด อัปเดต Friday บนเซิร์ฟเวอร์นี้",
+  "conversation.threads.error.files": "เซิร์ฟเวอร์นี้ไม่รับไฟล์ในเธรด อัปเดต Maverick บนเซิร์ฟเวอร์นี้",
   "conversation.threads.error.stop": "หยุดเธรดไม่สำเร็จ",
   "conversation.threads.error.archive": "เก็บเธรดถาวรไม่สำเร็จ",
   "conversation.threads.error.restore": "กู้คืนเธรดไม่สำเร็จ",

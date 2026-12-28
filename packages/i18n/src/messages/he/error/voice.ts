@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "לא ניתן להוריד את מודל הקול. יש לנסות שוב.",
   "error.voice.downloadUnreachable":
-    "Friday לא הצליח להתחבר ל-huggingface.co כדי להוריד את מודל הקול. יש לבדוק את חיבור האינטרנט ואת הגדרות ה-Proxy ולנסות שוב.",
+    "Maverick לא הצליח להתחבר ל-huggingface.co כדי להוריד את מודל הקול. יש לבדוק את חיבור האינטרנט ואת הגדרות ה-Proxy ולנסות שוב.",
   "error.voice.downloadDiskSpace": "אין מספיק שטח דיסק פנוי בשביל מודל הקול. יש לפנות מקום ולנסות שוב.",
   "error.voice.downloadDamaged": "ההורדה של מודל הקול פגומה. יש לנסות שוב.",
   "error.voice.downloadUnavailable": "huggingface.co לא יכול לשלוח את מודל הקול כרגע. יש לנסות שוב מאוחר יותר.",
@@ -14,12 +14,13 @@ export const messages = {
   "error.voice.runtimeUnavailable": "תמלול קול מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.modelUnavailable": "מודל הקול אינו זמין.",
   "error.voice.transcriptionTimedOut": "תמלול הקול חרג מהזמן המותר.",
-  "error.voice.prepareRequired": "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את Friday.",
+  "error.voice.prepareRequired":
+    "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את Maverick.",
   "error.voice.runtimeLoadFailed":
-    "לא ניתן היה להפעיל תמלול קול מקומי. יש לעדכן את Friday, או לבחור מודל הכתבה בענן או שרת קול בהגדרות ← קול.",
-  "error.voice.transcriptionFailed": "Friday לא הצליח לתמלל את ההקלטה הזו.",
+    "לא ניתן היה להפעיל תמלול קול מקומי. יש לעדכן את Maverick, או לבחור מודל הכתבה בענן או שרת קול בהגדרות ← קול.",
+  "error.voice.transcriptionFailed": "Maverick לא הצליח לתמלל את ההקלטה הזו.",
   "error.voice.notUnderstood":
-    "Friday לא הצליח להבין את ההקלטה הזו. יש לדבר שוב או לבדוק את השפה ואת מודל זיהוי הדיבור בהגדרות ← קול.",
+    "Maverick לא הצליח להבין את ההקלטה הזו. יש לדבר שוב או לבדוק את השפה ואת מודל זיהוי הדיבור בהגדרות ← קול.",
   "error.voice.videoModelMissing": "לא הוגדר מודל זיהוי דיבור להקלטות בהגדרות ← קול.",
   "error.voice.videoModelMissingServer":
     "לא הוגדר מודל זיהוי דיבור בשרת הזה. בעלים או מנהל יכולים להגדיר מודל בהגדרות השרת, בזיהוי דיבור.",
@@ -34,9 +35,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "דיבור מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.speech.modelRequired": "יש להוריד את מודל הדיבור בהגדרות ← קול.",
   "error.voice.speech.timedOut": "הקראת התשובה חרגה מהזמן המותר.",
-  "error.voice.speech.failed": "Friday לא הצליח להקריא את התשובה.",
+  "error.voice.speech.failed": "Maverick לא הצליח להקריא את התשובה.",
   "error.voice.speech.providerRefused": "{provider} סירבה ליצור את השמע: {reason}",
-  "error.voice.recordingNotKept": "Friday לא הצליח לשמור את הקלטת הקול.",
+  "error.voice.recordingNotKept": "Maverick לא הצליח לשמור את הקלטת הקול.",
   "error.voice.live.timedOut": "הקול החי של Codex לא התחיל בזמן. יש לנסות שוב.",
   "error.voice.live.failed": "הקול החי נעצר: {reason}",
   "error.voice.live.disconnected": "הקול החי התנתק.",
@@ -44,7 +45,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "לא ניתן היה להפעיל את הקול החי. יש לנסות שוב מאוחר יותר, או לכבות את הקול החי בהגדרות כדי לדבר בקול. סיבה: {reason}",
   "error.voice.live.hostFailed":
-    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של Friday, בקשו מהבעלים לעדכן את Friday במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
+    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של Maverick, בקשו מהבעלים לעדכן את Maverick במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
   "error.voice.live.signIn": "יש להתחבר ל-Codex עם חשבון ChatGPT כדי להשתמש בקול חי.",
   "error.voice.live.chooseAccount":
     "חשבון ChatGPT זה לא יכול להשתמש בקול חי. בהגדרות ← קול יש לבחור חשבון שהמינוי שלו כולל קול.",
@@ -59,13 +60,13 @@ export const messages = {
     "Google לא קיבל את מפתח Gemini API של השרת הזה. הבעלים או מנהל יכולים לשנות אותו בהגדרות השרת ← ברירות מחדל של סוכנים.",
   "error.voice.geminiLive.unavailable": "מפתח Gemini API הזה לא יכול להשתמש ב-Gemini 4 Live.",
   "error.voice.geminiLive.failed": "לא ניתן היה להפעיל את הקול החי של Gemini: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google שלחה תשובה ש-Friday לא יכול לקרוא. אפשר לנסות שוב.",
+  "error.voice.geminiLive.badAnswer": "Google שלחה תשובה ש-Maverick לא יכול לקרוא. אפשר לנסות שוב.",
   "error.voice.geminiLive.connectionLost":
     "הקול החי של Gemini איבד את החיבור. יש לבטל את השתקת המיקרופון כדי להפעיל אותו שוב.",
   "error.voice.server.routeOff": "שרת הקול לא הוגדר לכך. יש לבדוק את הגדרות ← קול.",
   "error.voice.server.keyRefused": "{host} דחה את מפתח ה-API.",
   "error.voice.server.invalidAnswer": "{host} לא שלח תשובה תואמת OpenAI.",
-  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-Friday לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
+  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-Maverick לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
   "error.voice.server.tooLarge": "התשובה מ-{host} גדולה מדי.",
   "error.voice.server.modelUnsupported":
     "{host} לא יכול לתמלל עם {model}. יש לבחור מודל הכתבה אחר לשרת הקול בהגדרות ← קול.",

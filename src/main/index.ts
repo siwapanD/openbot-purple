@@ -340,6 +340,8 @@ const inviteLinkOptions = {
   allowLocalDevelopmentApiUrl: developmentRemoteRole !== null,
   selfHostedApiOrigin: selfHostedApiOrigin(process.env.OPENBOT_AUTH_API_URL),
 };
+const PRODUCT_NAME = "Maverick";
+const SAFE_STORAGE_APP_NAME = "Friday";
 const developmentRemoteDebuggingPort = !app.isPackaged
   ? readDevelopmentRemoteDebuggingPort(process.env.OPENBOT_DEV_REMOTE_DEBUGGING_PORT)
   : null;
@@ -368,9 +370,9 @@ if (commandLineUserDataDirectory) {
     ),
   );
 } else {
-  app.setPath("userData", join(app.getPath("appData"), "Friday"));
+  app.setPath("userData", join(app.getPath("appData"), SAFE_STORAGE_APP_NAME));
 }
-app.setName("Friday");
+app.setName(SAFE_STORAGE_APP_NAME);
 const systemTimezone =
   serverMode || hostedServer || localServerChild
     ? applyServerTimezone(join(app.getPath("userData"), SERVER_TIMEZONE_PREFERENCE_FILE), process.env)
@@ -479,10 +481,10 @@ const windowsGpu = configureWindowsGpu({
   server: hostedServer !== null || serverMode !== null || localServerChild !== null,
 });
 const appVariant = readAppVariant(process.env.OPENBOT_APP_VARIANT, app.isPackaged);
-const fridayDevelopmentApp =
-  process.platform === "darwin" && !app.isPackaged && app.getPath("exe").includes("/Friday.app/");
-const appIconPath = fridayDevelopmentApp
-  ? resolve(__dirname, "../../build/friday-icon.png")
+const maverickDevelopmentApp =
+  process.platform === "darwin" && !app.isPackaged && app.getPath("exe").includes("/Maverick.app/");
+const appIconPath = maverickDevelopmentApp
+  ? resolve(__dirname, "../../build/maverick-icon.png")
   : resolveAppIconPath({
       variant: appVariant,
       platform: process.platform,
@@ -750,7 +752,7 @@ function developmentWorktreeIcon(): NativeImage | null {
   const icon = appVariant === "dev" && !app.isPackaged ? nativeImage.createFromPath(appIconPath) : null;
   developmentIcon =
     icon && !icon.isEmpty()
-      ? fridayDevelopmentApp
+      ? maverickDevelopmentApp
         ? icon
         : tintDevelopmentIcon(icon, developmentWorktreeColor(resolve(__dirname, "../..")))
       : null;
@@ -1363,7 +1365,7 @@ function requestDesktopNotificationPermission(
       preference,
       showWelcome: () => {
         if (!Notification.isSupported()) return;
-        showRetainedNotification(new Notification({ title: "Friday", body: translate("notification.welcome") }));
+        showRetainedNotification(new Notification({ title: PRODUCT_NAME, body: translate("notification.welcome") }));
       },
     }),
   );
@@ -1720,6 +1722,7 @@ if (!hasSingleInstanceLock) {
   void app
     .whenReady()
     .then(async () => {
+      app.setName(PRODUCT_NAME);
       hideExceptionErrorBox();
       performance.mark("openbot:when-ready");
       replaceInvalidLinuxSystemLanguages();

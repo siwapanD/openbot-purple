@@ -2,13 +2,13 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Deze host is niet gekoppeld aan een Friday-eigenaarsaccount.",
-  "error.team.ownerEmailRequired": "Log in met het Friday-e-mailadres waarmee deze host is gemaakt.",
+  "error.team.ownerNotLinked": "Deze host is niet gekoppeld aan een Maverick-eigenaarsaccount.",
+  "error.team.ownerEmailRequired": "Log in met het Maverick-e-mailadres waarmee deze host is gemaakt.",
   "error.team.hostNotConfigured": "De teamhost is niet geconfigureerd.",
   "error.team.alreadyConfigured": "De teamserver is al geconfigureerd.",
   "error.team.identityCreateFailed": "De teamidentiteit kon niet worden gemaakt.",
   "error.team.accountChangedDuringCreate": "Het ingelogde account is gewijzigd terwijl deze server werd gemaakt.",
-  "error.team.notConfigured": "Deze Friday is niet geconfigureerd.",
+  "error.team.notConfigured": "Deze Maverick is niet geconfigureerd.",
   "error.team.keyRotationMissing": "Er wacht geen wijziging van de serversleutel.",
   "error.team.serverNotActive": "Deze server is niet meer de actieve server voor het ingelogde account.",
   "error.team.logoInvalid": "Kies een geldige PNG-, JPEG- of WebP-afbeelding van maximaal 512 KB.",
@@ -22,9 +22,9 @@ export const messages = {
   "error.team.inviteEmailMismatch": "Deze uitnodiging hoort bij een ander e-mailadres.",
   "error.team.memberDisabled": "Dit teamlid is uitgeschakeld.",
   "error.team.memberLimit": "Een host kan maximaal {limit} leden hebben.",
-  "error.team.accountNotMember": "Dit Friday-account is geen lid van het team.",
+  "error.team.accountNotMember": "Dit Maverick-account is geen lid van het team.",
   "error.team.usernameTaken": "Deze gebruikersnaam is al in gebruik.",
-  "error.team.inviteRequiresAccount": "Voor deze uitnodiging is een geverifieerd Friday-account nodig.",
+  "error.team.inviteRequiresAccount": "Voor deze uitnodiging is een geverifieerd Maverick-account nodig.",
   "error.team.loginIncorrect": "De gebruikersnaam of het wachtwoord is onjuist.",
   "error.team.currentPasswordIncorrect": "Het huidige wachtwoord is onjuist.",
   "error.team.memberNotFound": "Teamlid niet gevonden.",
@@ -46,24 +46,24 @@ export const messages = {
     "De gebruikersnaam moet 3 tot 32 letters, cijfers, punten, streepjes of underscores bevatten.",
   "error.team.passwordLength": "Het wachtwoord moet 12 tot 256 tekens bevatten.",
   "error.team.bindFailed": "Kan de team-API niet binden.",
-  "error.team.signInRequired": "Inloggen bij Friday is verplicht.",
+  "error.team.signInRequired": "Inloggen bij Maverick is verplicht.",
   "error.team.authenticationRequired": "Verificatie is verplicht.",
   "error.team.agentNotFound": "Agent niet gevonden.",
   "error.team.routeNotFound": "Route niet gevonden.",
   "error.team.requestFailed": "Verzoek mislukt.",
   "error.team.tooManySignInAttempts": "Te veel inlogpogingen. Probeer het later opnieuw.",
   "error.team.newAddressSignInLimit":
-    "Dit e-mailadres heeft nog geen Friday-account en krijgt daarom maar een paar inlogcodes. Probeer het later opnieuw.",
-  "error.team.clientUpdateRequired": "Werk deze Friday-client bij voordat je verbinding maakt met deze host.",
-  "error.team.hostUpdateRequired": "Werk Friday bij op de host voordat je verbinding maakt.",
-  "error.team.serverSafeMode": "Deze server staat in de veilige modus, omdat Friday er niet start.",
+    "Dit e-mailadres heeft nog geen Maverick-account en krijgt daarom maar een paar inlogcodes. Probeer het later opnieuw.",
+  "error.team.clientUpdateRequired": "Werk deze Maverick-client bij voordat je verbinding maakt met deze host.",
+  "error.team.hostUpdateRequired": "Werk Maverick bij op de host voordat je verbinding maakt.",
+  "error.team.serverSafeMode": "Deze server staat in de veilige modus, omdat Maverick er niet start.",
   "error.team.serverSafeModeNewerDatabase":
-    "Friday {version} op deze server kan de gegevens niet openen, omdat een nieuwere Friday-versie ze heeft opgeslagen. Een nieuwere Friday-release op de server lost dit op.",
+    "Maverick {version} op deze server kan de gegevens niet openen, omdat een nieuwere Maverick-versie ze heeft opgeslagen. Een nieuwere Maverick-release op de server lost dit op.",
   "error.team.serverSafeModeStartFailed":
-    "Friday {version} op deze server is gestopt nadat het starten vaak is mislukt. Een nieuwere Friday-release op de server lost dit op.",
+    "Maverick {version} op deze server is gestopt nadat het starten vaak is mislukt. Een nieuwere Maverick-release op de server lost dit op.",
   "error.team.sidebarLayoutUnavailable": "De indeling van de zijbalk is niet beschikbaar.",
   "error.team.providersUnsupported": "Deze verbinding ondersteunt geen instellingen voor aanbieders.",
-  "error.team.providerNotManaged": "Friday beheert de CLI van deze aanbieder niet.",
+  "error.team.providerNotManaged": "Maverick beheert de CLI van deze aanbieder niet.",
   "error.team.channelsUnsupported": "Deze verbinding ondersteunt geen kanaalchats.",
   "error.team.channelContextUnsupported":
     "Deze verbinding ondersteunt geen nieuw gesprek of comprimeren in een kanaal.",
@@ -110,11 +110,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Deze verbinding ondersteunt geen Dashboard-pagina's.",
   "error.team.workflowFoldersUnsupported": "Deze verbinding ondersteunt geen workflowmappen.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Deze server kan geen eigen meldingsniveau per agent bewaren. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server kan geen eigen meldingsniveau per agent bewaren. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.notificationRulesUnsupported":
-    "Deze server kan je meldingsregels niet bewaren. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server kan je meldingsregels niet bewaren. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.sidebarPinsUnsupported":
-    "Deze server kan je vastgezette chats niet voor al je apparaten bewaren. Werk Friday bij op de computer waarop hij draait.",
+    "Deze server kan je vastgezette chats niet voor al je apparaten bewaren. Werk Maverick bij op de computer waarop hij draait.",
   "error.team.agentInstructionsUnsupported": "Deze verbinding ondersteunt het bewerken van agentinstructies niet.",
   "error.team.agentPublishUnsupported": "Deze verbinding ondersteunt het publiceren van agents niet.",
   "error.team.agentUpdateUnsupported": "Deze verbinding ondersteunt het bijwerken van agents niet.",
@@ -127,14 +127,14 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Deze verbinding ondersteunt het zoeken in zijthreads niet.",
   "error.team.sideQuestionUnsupported": "Deze verbinding ondersteunt geen zijvragen.",
   "error.team.liveVoiceUnsupported":
-    "Deze server ondersteunt geen Codex live spraak. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen Codex live spraak. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Deze server ondersteunt geen Gemini live spraak. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen Gemini live spraak. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.clientComputerUnsupported":
-    "Deze server ondersteunt geen gedeelde computers. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen gedeelde computers. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.clientComputerCommandUnknown": "De agent wacht niet meer op deze actie op je computer.",
   "error.team.routineFlowsUnsupported":
-    "Deze server ondersteunt geen routineflows. Werk Friday bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen routineflows. Werk Maverick bij op de computer waarop de server draait.",
   "error.team.routineCanvasTooLarge":
     "Dit routinecanvas is te groot om naar dit apparaat te sturen. Maak de instructies van de routine korter op de computer waarop de server draait.",
   "error.team.conversationPageTooLarge":
@@ -194,15 +194,15 @@ export const messages = {
   "error.team.browserSessionNotFound": "Sessie van de browserweergave niet gevonden.",
   "error.team.mcpUnsupported": "Deze verbinding ondersteunt geen MCP-servers.",
   "error.team.mcpServerListNeedsUpdate":
-    "Werk Friday op dit apparaat bij om meer dan {limit} MCP-servers op deze server te gebruiken.",
+    "Werk Maverick op dit apparaat bij om meer dan {limit} MCP-servers op deze server te gebruiken.",
   "error.team.providerAccountListNeedsUpdate":
-    "Werk Friday op dit apparaat bij om meer dan {limit} accounts van één provider op deze server te gebruiken.",
+    "Werk Maverick op dit apparaat bij om meer dan {limit} accounts van één provider op deze server te gebruiken.",
   "error.team.storageUnsupported": "Deze verbinding ondersteunt geen opslag.",
   "error.team.machineResourcesUnsupported": "Deze verbinding ondersteunt geen machinegebruik.",
   "error.team.machineAlertMemberInvalid":
     "Alleen een eigenaar of beheerder van deze server kan machinealarmen krijgen.",
   "error.team.hostedSitesUnsupported": "Deze verbinding ondersteunt geen sites.",
-  "error.team.hostedSitesUnregistered": "Deze server is niet geregistreerd bij Friday, dus hij heeft geen sites.",
+  "error.team.hostedSitesUnregistered": "Deze server is niet geregistreerd bij Maverick, dus hij heeft geen sites.",
   "error.team.hostedSiteNotFound": "Site niet gevonden.",
   "error.team.markUnreadUnsupported": "Deze client ondersteunt het markeren van gesprekken als ongelezen niet.",
   "error.team.inviteServiceUnavailable": "De uitnodigingsservice is niet beschikbaar.",
@@ -227,13 +227,13 @@ export const messages = {
     "Alleen de persoon die deze MCP-server heeft toegevoegd, of een beheerder, kan hem wijzigen.",
   "error.team.ownerRequired": "Alleen de eigenaar van deze server kan dit doen.",
   "error.team.requestTooLarge": "De inhoud van het verzoek is te groot.",
-  "error.team.signInRelayUnsupported": "Deze server kan geen inlogs doorgeven. Werk Friday bij op de host.",
+  "error.team.signInRelayUnsupported": "Deze server kan geen inlogs doorgeven. Werk Maverick bij op de host.",
   "error.team.connectorsUnsupported":
-    "Deze server kan de verbindingen niet vanaf hier beheren. Werk Friday bij op de host.",
-  "error.team.vaultUnsupported": "Deze server kan zijn kluis niet vanaf hier openen. Werk Friday bij op de host.",
+    "Deze server kan de verbindingen niet vanaf hier beheren. Werk Maverick bij op de host.",
+  "error.team.vaultUnsupported": "Deze server kan zijn kluis niet vanaf hier openen. Werk Maverick bij op de host.",
   "error.team.vaultResetReadable": "De kluis op deze server is leesbaar en is daarom niet gereset.",
-  "error.team.discordAccessUnsupported": "Deze server kan geen Discord-rollen instellen. Werk Friday erop bij.",
-  "error.team.connectorPageRefused": "De server stuurde een pagina die Friday niet opent.",
+  "error.team.discordAccessUnsupported": "Deze server kan geen Discord-rollen instellen. Werk Maverick erop bij.",
+  "error.team.connectorPageRefused": "De server stuurde een pagina die Maverick niet opent.",
   "error.team.signInRelayUnknown": "Deze inlog is afgelopen of bestaat niet.",
   "error.team.signInRelayUsed": "Deze inlog is al verstuurd.",
   "error.team.signInRelayMismatch": "Dit adres hoort niet bij deze inlog.",
@@ -252,11 +252,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "Deze verbinding ondersteunt het aan- en uitzetten van aanbieders niet.",
   "error.team.providerUseInvalid": "Deze aanbieder heeft geen aan/uit-schakelaar.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Deze server ondersteunt geen modelkeuze bij mediagoedkeuringen. Werk Friday op de server bij.",
+    "Deze server ondersteunt geen modelkeuze bij mediagoedkeuringen. Werk Maverick op de server bij.",
   "error.team.mediaApprovalChoiceInvalid": "De keuze voor de mediagoedkeuring is ongeldig.",
   "error.team.remoteChatContentUnsupported":
-    "Deze verbinding ondersteunt de instelling voor externe inhoud niet. Werk Friday op de server bij.",
+    "Deze verbinding ondersteunt de instelling voor externe inhoud niet. Werk Maverick op de server bij.",
   "error.team.remoteChatContentRequired": "De instelling voor externe inhoud moet aan of uit staan.",
-  "error.team.turnRetryUnsupported": "Deze server kan een beurt niet opnieuw proberen. Werk Friday op de server bij.",
+  "error.team.turnRetryUnsupported": "Deze server kan een beurt niet opnieuw proberen. Werk Maverick op de server bij.",
   "error.team.retryModelInvalid": "Het model voor de nieuwe poging is ongeldig.",
 } as const satisfies PartialTranslation<typeof source>;

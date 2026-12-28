@@ -84,11 +84,11 @@ export const messages = {
   "import.result.channel": "Kanal adı",
   "import.result.notImportedTitle": "Aktarılamayanlar",
   "import.result.warnings": "Bazı öğeler taşınmadı",
-  "import.source.ledeServer": "Friday bunları sunucuya kopyalar. Bir şey değişmeden önce her öğeyi görürsünüz.",
+  "import.source.ledeServer": "Maverick bunları sunucuya kopyalar. Bir şey değişmeden önce her öğeyi görürsünüz.",
   "import.source.hermesNoteServer":
     "Sunucudaki Hermes klasörünü okuyun ya da Hermes'ten bir .zip dosyası dışa aktarın.",
   "import.source.hermesNoteExport": "Hermes'ten bir .zip dosyası dışa aktarın.",
   "import.hermes.notFoundServer": "Bu sunucuda Hermes profili yok",
   "import.hermes.notFoundServerNote":
-    "Friday, sunucunun Hermes klasörünü okur. Hermes'i bu bilgisayardan içe aktarmak için Hermes'ten bir .zip dosyası dışa aktarın.",
+    "Maverick, sunucunun Hermes klasörünü okur. Hermes'i bu bilgisayardan içe aktarmak için Hermes'ten bir .zip dosyası dışa aktarın.",
 } as const satisfies PartialTranslation<typeof source>;

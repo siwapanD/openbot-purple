@@ -39,7 +39,7 @@ export const messages = defineMessages("email", {
   "email.scope.removedHint": "The mail stays on the mail server.",
   "email.scope.removeTitle": "Remove {address}?",
   "email.scope.removeBody":
-    "Friday stops reading this mailbox. Agents and members on this server lose access to it. The mail stays on the mail server.",
+    "Maverick stops reading this mailbox. Agents and members on this server lose access to it. The mail stays on the mail server.",
   "email.scope.removeConfirm": "Remove mailbox",
   "email.aliases.menu": "Aliases",
   "email.aliases.title": "Aliases of {address}",
@@ -171,7 +171,7 @@ export const messages = defineMessages("email", {
   "email.toast.syncTitle": "Loading mail for {address}",
   "email.toast.syncProgress": "{loaded} of {total}",
   "email.toast.limitedTitle": "The mail server limits {address}",
-  "email.toast.limitedRetry": "Friday tries again at {time}",
+  "email.toast.limitedRetry": "Maverick tries again at {time}",
 
   "email.compose.new": "New email",
   "email.compose.from": "From",
@@ -293,7 +293,7 @@ export const messages = defineMessages("email", {
   "email.connect.appPassword": "App password",
   "email.connect.found": "Settings for {provider} found.",
   "email.connect.foundServer": "Server settings found.",
-  "email.connect.notFound": "Friday did not find the server settings. Enter them below.",
+  "email.connect.notFound": "Maverick did not find the server settings. Enter them below.",
   "email.connect.appPasswordNeeded": "This account needs an app password.",
   "email.connect.appPasswordLink": "Make an app password",
   "email.connect.servers": "Server settings",
@@ -315,7 +315,7 @@ export const messages = defineMessages("email", {
   "email.link.copied": "Link copied",
   "email.link.copyFailed": "The link could not be copied.",
   "email.link.unavailable": "This email has no message ID, so it cannot have a link.",
-  "email.link.notFound": "Friday cannot find this email. It was deleted, or it is in a mailbox that you cannot see.",
+  "email.link.notFound": "Maverick cannot find this email. It was deleted, or it is in a mailbox that you cannot see.",
   "email.link.openFailed": "The email could not be opened.",
-  "email.link.noServer": "You are not a member of the Friday server of this email.",
+  "email.link.noServer": "You are not a member of the Maverick server of this email.",
 });

@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "اختر مسارًا مطلقًا لمجلد الموقع.",
   "error.site.rootSymlink": "الروابط الرمزية غير مسموح بها في المواقع المستضافة.",
   "error.site.notDirectory": "يجب أن يكون مصدر الموقع مجلدًا.",
-  "error.site.outsideWorkspace": "يجب أن يكون الموقع داخل مساحة العمل لهذا الوكيل أو داخل Friday Shared.",
+  "error.site.outsideWorkspace": "يجب أن يكون الموقع داخل مساحة العمل لهذا الوكيل أو داخل Maverick Shared.",
   "error.site.packageJsonInvalid": "ملف package.json للموقع غير صالح.",
   "error.site.astroServerOutput": "يجب أن يستخدم Astro إخراجًا ثابتًا.",
   "error.site.astroAdapter": "محوّلات خادم Astro وتكامل React غير مسموح بها.",
@@ -26,9 +26,9 @@ export const messages = {
   "error.site.fileType": "نوع الملف هذا غير مسموح به: {path}",
   "error.site.fileOutsideRoot": "يجب أن تبقى ملفات الموقع داخل جذر المصدر: {path}",
   "error.site.fileTooLarge": "يتجاوز ملف حد 1 MB: {path}",
-  "error.site.uploadReleased": "حرّر Friday مكان الموقع. سيبدأ رفع جديد عند النشر التالي. {reason}",
+  "error.site.uploadReleased": "حرّر Maverick مكان الموقع. سيبدأ رفع جديد عند النشر التالي. {reason}",
   "error.site.uploadUnconfirmed":
-    "تحقق من قائمة المواقع. إذا لم تجد الموقع، فحاول استئناف النشر نفسه من حيث بدأ دون إعادة تشغيل Friday. قد يشغل الرفع غير المكتمل مكانًا لمدة تصل إلى {minutes} د. وقد تستخدمه عملية نشر أخرى قبل ذلك. {reason}",
+    "تحقق من قائمة المواقع. إذا لم تجد الموقع، فحاول استئناف النشر نفسه من حيث بدأ دون إعادة تشغيل Maverick. قد يشغل الرفع غير المكتمل مكانًا لمدة تصل إلى {minutes} د. وقد تستخدمه عملية نشر أخرى قبل ذلك. {reason}",
   "error.site.hiddenUploadLimit":
     "يشغل رفع غير مكتمل مكانًا لمدة تصل إلى {minutes} د ولا يظهر في قائمة المواقع. لإكماله، انشر الملفات نفسها مرة أخرى. {reason}",
   "error.site.serverLimit": {

@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Uzaktan denetim",
   "remoteDesktop.displayLabel": "Uzaktaki ekran",
   "remoteDesktop.selectDisplay": "Ekran seç",
-  "remoteDesktop.backToOpenBot": "Friday'a dön",
+  "remoteDesktop.backToOpenBot": "Maverick'e dön",
   "remoteDesktop.disconnect": "Bağlantıyı kopar",
   "remoteDesktop.viewerTitle": "Sunshine ile uzak masaüstü",
   "remoteDesktop.viewerLoadFailed": "Moonlight görüntüleyici açılamadı.",
@@ -19,7 +19,7 @@ export const messages = {
   "remoteDesktop.openFailed": "Masaüstü açılamıyor",
   "remoteDesktop.notSharingTitle": "{name} ekranı paylaşmıyor",
   "remoteDesktop.notSharingDescription":
-    "Sunucu, Friday'un ekranını kaydetmesini engelliyor. O sunucuda Sistem Ayarları → Gizlilik ve Güvenlik → Ekran Kaydı bölümünü açın, Friday'u etkinleştirin, sonra burada tekrar deneyin.",
+    "Sunucu, Maverick'in ekranını kaydetmesini engelliyor. O sunucuda Sistem Ayarları → Gizlilik ve Güvenlik → Ekran Kaydı bölümünü açın, Maverick'i etkinleştirin, sonra burada tekrar deneyin.",
   "remoteDesktop.setup.check.screenRecording": "Ekran kaydı izni",
   "remoteDesktop.setup.check.accessibility": "Erişilebilirlik izni",
   "remoteDesktop.setup.check.service": "Sunshine servisi",
@@ -39,7 +39,7 @@ export const messages = {
   "remoteDesktop.setup.startFailed": "Uzak masaüstü denemesi başlatılamadı.",
   "remoteDesktop.setup.connectionLost": "Test bağlantısı koptu.",
   "remoteDesktop.setup.hostUpdateRequired":
-    "İzinleri denetlemek ve uzak masaüstünü test etmek için sunucudaki Friday'u güncelleyin.",
+    "İzinleri denetlemek ve uzak masaüstünü test etmek için sunucudaki Maverick'i güncelleyin.",
   "remoteDesktop.setup.permissions": "Gerekli izinler",
   "remoteDesktop.setup.checked": "Bakıldı",
   "remoteDesktop.setup.checkAgain": "Yeniden denetle",
@@ -74,12 +74,12 @@ export const messages = {
   "remoteDesktop.setup.finishTest": "Denemeyi bitir",
   "remoteDesktop.host.questionTitle": "{name} bu bilgisayarı kontrol etmek istiyor",
   "remoteDesktop.host.questionDetail":
-    "{name} ekranınızı görecek ve farenizi ve klavyenizi kullanabilecek. 30 saniye içinde yanıt vermezseniz Friday isteği reddeder.",
+    "{name} ekranınızı görecek ve farenizi ve klavyenizi kullanabilecek. 30 saniye içinde yanıt vermezseniz Maverick isteği reddeder.",
   "remoteDesktop.host.allow": "İzin ver",
   "remoteDesktop.host.deny": "Reddet",
   "remoteDesktop.host.startedTitle": "Uzaktan kontrol başladı",
   "remoteDesktop.host.startedBody": "{name} şu anda bu bilgisayarı kontrol ediyor.",
-  "remoteDesktop.host.trayTooltip": "Friday: uzaktan kontrol açık",
+  "remoteDesktop.host.trayTooltip": "Maverick: uzaktan kontrol açık",
   "remoteDesktop.host.trayControlledBy": "{name} bu bilgisayarı kontrol ediyor",
   "remoteDesktop.host.stopAll": "Tüm uzaktan kontrolü durdur",
 } as const satisfies PartialTranslation<typeof source>;

@@ -4,46 +4,46 @@ import type { messages as source } from "../../en/error/update";
 export const messages = {
   "error.update.unsupported": "Gli aggiornamenti funzionano solo nelle versioni desktop installate.",
   "error.update.notReady": "Un aggiornamento non è pronto per l'installazione.",
-  "error.update.restartFailed": "Friday non è riuscito a riavviarsi per installare l’aggiornamento.",
+  "error.update.restartFailed": "Maverick non è riuscito a riavviarsi per installare l’aggiornamento.",
   "error.update.downloadStalled": "Il download dell’aggiornamento ha smesso di rispondere. Riprova.",
   "error.update.downloadStopped":
     "Il download dell'aggiornamento si è interrotto. Controlla la connessione a internet, poi riprova.",
-  "error.update.installFailed": "Impossibile installare l’aggiornamento. Chiudi e riapri Friday, poi riprova.",
+  "error.update.installFailed": "Impossibile installare l’aggiornamento. Chiudi e riapri Maverick, poi riprova.",
   "error.update.notInstalled": "L'ultimo riavvio non ha installato l'aggiornamento. Riavvia per riprovare.",
   "error.update.notInstalledAgain":
-    "L'aggiornamento non è stato installato di nuovo. Riavvia per aprire la pagina di download e installa Friday da lì.",
+    "L'aggiornamento non è stato installato di nuovo. Riavvia per aprire la pagina di download e installa Maverick da lì.",
   "error.update.needsAdministrator":
-    "Friday non è riuscito a installare l'aggiornamento da solo, perché macOS chiede una password di amministratore per sostituire Friday. Fai clic su Riavvia su questo computer, poi inserisci la password.",
+    "Maverick non è riuscito a installare l'aggiornamento da solo, perché macOS chiede una password di amministratore per sostituire Maverick. Fai clic su Riavvia su questo computer, poi inserisci la password.",
   "error.update.downloadFailed": "Impossibile scaricare l’aggiornamento. Riprova.",
   "error.update.signatureNotConfirmed":
-    "Friday non è riuscito a verificare l'aggiornamento. Riprova. Se l'errore continua, scarica Friday da openbot.run/download.",
+    "Maverick non è riuscito a verificare l'aggiornamento. Riprova. Se l'errore continua, scarica Maverick da openbot.run/download.",
   "error.update.macSignatureRejected":
-    "macOS non ha potuto verificare la firma dell’aggiornamento. Scarica Friday da openbot.run/download e installalo manualmente.",
+    "macOS non ha potuto verificare la firma dell’aggiornamento. Scarica Maverick da openbot.run/download e installalo manualmente.",
   "error.update.checkFailed": "La ricerca di aggiornamenti non è riuscita. Riprova.",
   "error.update.checkStalled": "La ricerca degli aggiornamenti ha smesso di rispondere. Riprova.",
   "error.update.checkOffline":
     "Il servizio di aggiornamento non è raggiungibile. Verifica la tua connessione a internet e riprova.",
   "error.update.checkUnavailable":
-    "Il servizio di aggiornamento non ha dato risposta. Friday ritenta in automatico fra pochi minuti.",
+    "Il servizio di aggiornamento non ha dato risposta. Maverick ritenta in automatico fra pochi minuti.",
   "error.update.checkNoRelease":
-    "Non è stato trovato alcun aggiornamento pubblicato per questa piattaforma. Friday riprova da solo tra qualche minuto.",
-  "error.update.managedByNix": "Nix installa gli aggiornamenti di questa copia di Friday. Aggiornala con Nix.",
+    "Non è stato trovato alcun aggiornamento pubblicato per questa piattaforma. Maverick riprova da solo tra qualche minuto.",
+  "error.update.managedByNix": "Nix installa gli aggiornamenti di questa copia di Maverick. Aggiornala con Nix.",
   "error.update.managedByHost":
     "Gli aggiornamenti su questo Mac sono installati dall'host. L'aggiornamento resta pronto finché non si esegue la manutenzione dell'host.",
   "error.update.siblingSession":
-    "Un'altra sessione di Friday è ancora in esecuzione da questa applicazione. Chiudi prima Friday in ogni altro account utente di macOS, poi installa di nuovo l'aggiornamento.",
+    "Un'altra sessione di Maverick è ancora in esecuzione da questa applicazione. Chiudi prima Maverick in ogni altro account utente di macOS, poi installa di nuovo l'aggiornamento.",
   "error.update.siblingSessionSameAccount":
-    "Un altro processo di Friday è ancora in esecuzione in questo account utente. Chiudilo, poi installa di nuovo l'aggiornamento.",
+    "Un altro processo di Maverick è ancora in esecuzione in questo account utente. Chiudilo, poi installa di nuovo l'aggiornamento.",
   "error.update.siblingCheckFailed":
-    "Non è stato possibile verificare le altre sessioni di Friday. Riprova prima di installare.",
+    "Non è stato possibile verificare le altre sessioni di Maverick. Riprova prima di installare.",
   "error.update.readOnlyLocation":
-    "Friday non può installare aggiornamenti da questa posizione. Esci da Friday. Nel Finder, trascina Friday nella cartella Applicazioni (se è già lì, trascinalo fuori e poi di nuovo dentro). Quindi apri Friday e installa di nuovo l’aggiornamento.",
+    "Maverick non può installare aggiornamenti da questa posizione. Esci da Maverick. Nel Finder, trascina Maverick nella cartella Applicazioni (se è già lì, trascinalo fuori e poi di nuovo dentro). Quindi apri Maverick e installa di nuovo l’aggiornamento.",
   "error.update.appImageMissing":
-    "Friday non può installare l'aggiornamento perché il suo file AppImage è stato spostato, rinominato o sostituito. Chiudi Friday, poi apri di nuovo il file AppImage.",
+    "Maverick non può installare l'aggiornamento perché il suo file AppImage è stato spostato, rinominato o sostituito. Chiudi Maverick, poi apri di nuovo il file AppImage.",
   "error.update.appImageReadOnly":
-    "Friday non può installare aggiornamenti nella cartella del suo file AppImage. Chiudi Friday, sposta il file AppImage in una cartella della tua cartella home, poi aprilo e installa di nuovo l'aggiornamento.",
+    "Maverick non può installare aggiornamenti nella cartella del suo file AppImage. Chiudi Maverick, sposta il file AppImage in una cartella della tua cartella home, poi aprilo e installa di nuovo l'aggiornamento.",
   "error.update.remoteDisabled":
     "Gli aggiornamenti richiesti dagli amministratori del server sono disattivati su questo computer.",
-  "error.update.restartStarted": "Friday si sta già riavviando per installare l’aggiornamento.",
-  "error.update.alreadyRestarting": "Friday è già in fase di riavvio.",
+  "error.update.restartStarted": "Maverick si sta già riavviando per installare l’aggiornamento.",
+  "error.update.alreadyRestarting": "Maverick è già in fase di riavvio.",
 } as const satisfies PartialTranslation<typeof source>;

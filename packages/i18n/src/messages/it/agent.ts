@@ -70,12 +70,12 @@ export const messages = {
   "agent.screenAsk.cover": "Nascondi dettagli",
   "agent.screenAsk.shortcut": "Fai clic sui tasti per impostare una scorciatoia che funzioni in tutte le app.",
   "agent.screenAsk.taken": "{shortcut} non è disponibile. Prova un’altra scorciatoia.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} non apre Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} non apre Maverick",
   "agent.screenAsk.takenNotice.description":
     "Un’altra app usa {shortcut}. Scegli un’altra scorciatoia per chiedere dello schermo.",
   "agent.screenAsk.takenNotice.action": "Scegli scorciatoia",
   "agent.screenAsk.permission":
-    "In Impostazioni di Sistema, consenti a Friday di registrare lo schermo. Poi esci da Friday e riaprilo.",
+    "In Impostazioni di Sistema, consenti a Maverick di registrare lo schermo. Poi esci da Maverick e riaprilo.",
   "agent.dock.label": "Dock degli agenti",
   "agent.dock.chatWith": "Chatta con {name}",
   "agent.dock.add": "Aggiungi al dock",

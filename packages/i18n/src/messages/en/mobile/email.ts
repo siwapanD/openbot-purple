@@ -6,7 +6,7 @@ export const messages = defineMessages("mobile.email", {
   "mobile.email.mailboxes.done": "Done editing",
   "mobile.email.title": "Email",
   "mobile.email.title.switch": "{place}. Choose a mailbox",
-  "mobile.email.unsupported": "Update Friday on this server to use email on the phone.",
+  "mobile.email.unsupported": "Update Maverick on this server to use email on the phone.",
   "mobile.email.offline": "Connect to this server to see its email.",
   "mobile.email.folder.title": "Folder",
   "mobile.email.folderIcon.title": "Icon",
@@ -164,5 +164,5 @@ export const messages = defineMessages("mobile.email", {
   "mobile.email.toast.syncTitle": "Loading mail for {address}",
   "mobile.email.toast.syncProgress": "{loaded} of {total}",
   "mobile.email.toast.limitedTitle": "The mail server limits {address}",
-  "mobile.email.toast.limitedRetry": "Friday tries again at {time}",
+  "mobile.email.toast.limitedRetry": "Maverick tries again at {time}",
 });

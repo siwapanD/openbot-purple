@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Friday のロゴを動かす",
+  "mobile.auth.logo.animate": "Maverick のロゴを動かす",
   "mobile.auth.logo.animateHint": "ロゴがウインクします",
   "mobile.auth.scanQrCode": "QR コードをスキャン",
   "mobile.auth.closeScanner": "スキャナーを閉じる",
@@ -16,20 +16,20 @@ export const messages = {
   "mobile.auth.scanner.verifying": "ワンタイムコードを確認しています。",
   "mobile.auth.scanner.checkingServer": "サーバーの ID を確認しています。",
   "mobile.auth.scanner.keepCentered": "QR コードを枠の中央に合わせてください。",
-  "mobile.auth.scanner.connectFallback": "Friday はこのスマートフォンを接続できませんでした。",
+  "mobile.auth.scanner.connectFallback": "Maverick はこのスマートフォンを接続できませんでした。",
   "mobile.auth.scanner.cameraFailed": "カメラを起動できませんでした。もう一度お試しください。",
   "mobile.auth.camera.pairingReason":
-    "Friday はデスクトップアプリに表示されるワンタイム QR コードをスキャンするためにのみカメラを使用します。",
-  "mobile.auth.camera.invitationReason": "Friday は招待の QR コードをスキャンするためにのみカメラを使用します。",
+    "Maverick はデスクトップアプリに表示されるワンタイム QR コードをスキャンするためにのみカメラを使用します。",
+  "mobile.auth.camera.invitationReason": "Maverick は招待の QR コードをスキャンするためにのみカメラを使用します。",
   "mobile.auth.signIn.title": "エージェントを、どこでも。",
-  "mobile.auth.signIn.subtitle": "コンピューターの Friday に接続します。",
+  "mobile.auth.signIn.subtitle": "コンピューターの Maverick に接続します。",
   "mobile.auth.signIn.helpTitle": "QR コードはどこにありますか？",
-  "mobile.auth.signIn.helpStep1": "1. コンピューターで Friday を開きます。",
+  "mobile.auth.signIn.helpStep1": "1. コンピューターで Maverick を開きます。",
   "mobile.auth.signIn.helpStep2": "2. 設定 → Mobile Connect に移動します。",
   "mobile.auth.signIn.helpStep3":
     "3. 「スマートフォンを追加」→「はい、サインイン」を選択して、ここでコードをスキャンします。",
   "mobile.auth.signIn.helpEmail":
-    "ブラウザーやサーバーで Friday を使っている場合は、「メールで続ける」をタップします。Friday アカウントのメールアドレスを使います。",
+    "ブラウザーやサーバーで Maverick を使っている場合は、「メールで続ける」をタップします。Maverick アカウントのメールアドレスを使います。",
   "mobile.auth.signIn.emailButton": "メールで続ける",
   "mobile.auth.done.title": "接続しました",
   "mobile.auth.done.body": "サインインしました。",
@@ -70,26 +70,26 @@ export const messages = {
     "このアドレスへのメールは届きませんでした。アドレスを確認するか、別のメールアドレスを使ってください。",
   "mobile.auth.email.error.wait": "しばらく待ってから、別のコードをリクエストしてください。",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "コードが送信されたことを Friday で確認できませんでした。別のコードを送信する前に、配信を確認してください。",
-  "mobile.auth.email.error.sendFailed": "Friday はコードを送信できませんでした。もう一度お試しください。",
+    "コードが送信されたことを Maverick で確認できませんでした。別のコードを送信する前に、配信を確認してください。",
+  "mobile.auth.email.error.sendFailed": "Maverick はコードを送信できませんでした。もう一度お試しください。",
   "mobile.auth.email.error.codeIncorrect": "コードが正しくありません。もう一度お試しください。",
   "mobile.auth.email.error.codeExpired": "このコードは有効期限が切れています。新しいコードを送信してください。",
   "mobile.auth.email.error.tooManyAttempts": "誤ったコードが多すぎます。新しいコードを送信してください。",
-  "mobile.auth.email.error.verifyFailed": "Friday はコードを確認できませんでした。もう一度お試しください。",
+  "mobile.auth.email.error.verifyFailed": "Maverick はコードを確認できませんでした。もう一度お試しください。",
   "mobile.auth.error.sessionEnded": "セッションが終了しました。もう一度サインインしてください。",
   "mobile.auth.error.connectionInProgress": "別の接続が進行中です。完了するまでお待ちください。",
-  "mobile.auth.error.invalidCode": "これは有効な Friday Mobile Connect コードではありません。",
+  "mobile.auth.error.invalidCode": "これは有効な Maverick Mobile Connect コードではありません。",
   "mobile.auth.error.codeOutdated": "最新のデスクトップアプリで新しい Mobile Connect コードを生成してください。",
   "mobile.auth.error.alreadySignedIn":
     "すでにサインインしています。別のアカウントを接続する前にサインアウトしてください。",
   "mobile.auth.error.desktopUnreachable":
-    "Friday はデスクトップに接続できませんでした。両方の端末を同じ Wi-Fi ネットワークに接続し、ローカルネットワークへのアクセスを許可してください。",
+    "Maverick はデスクトップに接続できませんでした。両方の端末を同じ Wi-Fi ネットワークに接続し、ローカルネットワークへのアクセスを許可してください。",
   "mobile.auth.error.accountServiceUnreachable":
-    "Friday はアカウントサービスに接続できませんでした。接続を確認して、もう一度お試しください。",
+    "Maverick はアカウントサービスに接続できませんでした。接続を確認して、もう一度お試しください。",
   "mobile.auth.error.codeExpired": "この Mobile Connect コードは無効か、有効期限が切れています。",
   "mobile.auth.error.revokePreviousFailed":
     "以前のモバイルセッションを取り消せませんでした。接続を確認して、もう一度スキャンしてください。",
-  "mobile.auth.error.verifyFailed": "Friday はこのモバイルセッションを確認できませんでした。",
+  "mobile.auth.error.verifyFailed": "Maverick はこのモバイルセッションを確認できませんでした。",
   "mobile.auth.error.sessionsLoadFailed": "アカウントのセッションを読み込めませんでした。もう一度お試しください。",
   "mobile.auth.error.useSignOut": "この端末の接続を解除するには「サインアウト」を使用してください。",
   "mobile.auth.error.desktopSession": "デスクトップのセッションはモバイルから接続解除できません。",
@@ -118,9 +118,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "再びオンにするまで",
   "mobile.auth.extensionSignIn.snoozedTitle": "サインインリクエストをスヌーズしました",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "Friday はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは {time} まで表示されません。",
+    "Maverick はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは {time} まで表示されません。",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "Friday はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは、設定 > プロフィール で再びオンにするまで表示されません。",
+    "Maverick はこのリクエストを拒否しました。拡張機能からの新しいサインインリクエストは、設定 > プロフィール で再びオンにするまで表示されません。",
   "mobile.auth.extensionSignIn.undo": "元に戻す",
   "mobile.auth.extensionSignIn.approvedTitle": "拡張機能にサインインしました",
   "mobile.auth.extensionSignIn.approvedBody": "拡張機能は {email} を使用しています。",
@@ -129,7 +129,7 @@ export const messages = {
     "番号が一致しなかったため、サインインは行われませんでした。心当たりがない場合は無視してかまいません。",
   "mobile.auth.extensionSignIn.failedTitle": "応答できませんでした",
   "mobile.auth.extensionSignIn.failedBody":
-    "Friday がアカウントサービスに接続できませんでした。拡張機能はまだ待機しています。",
+    "Maverick がアカウントサービスに接続できませんでした。拡張機能はまだ待機しています。",
   "mobile.auth.extensionSignIn.expiredTitle": "リクエストの期限が切れました",
   "mobile.auth.extensionSignIn.expiredBody": "拡張機能は待機を終了しました。拡張機能でもう一度始めてください。",
 } as const satisfies PartialTranslation<typeof source>;

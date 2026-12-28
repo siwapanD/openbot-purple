@@ -10,7 +10,7 @@ export const messages = {
   "routine.kind.yearly": "Jährlich",
   "routine.kind.custom": "Benutzerdefiniert",
   "routine.kind.interval": "Intervall",
-  "routine.feed.calendarName": "Friday-Routinen",
+  "routine.feed.calendarName": "Maverick-Routinen",
   "routine.feed.eventAgent": "Agent: {name}",
   "routine.feed.eventChannel": "Kanal: {name}",
   "routine.feed.eventTimezone": "Zeitzone: {timezone}",
@@ -155,7 +155,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "die Verbindung ist aus oder entfernt",
   "routine.delivery.reason.refused": "kann an diesem Ort nicht posten",
   "routine.delivery.reason.sendFailed": "die Plattform hat es nicht angenommen",
-  "routine.delivery.reason.restart": "Friday wurde während des Sendens beendet",
+  "routine.delivery.reason.restart": "Maverick wurde während des Sendens beendet",
   "routine.delivery.reason.stopped": "das Senden an diesen Ort wurde ausgeschaltet",
   "routine.delivery.resend": "Erneut senden",
   "routine.delivery.resending": "Wird gesendet…",
@@ -308,9 +308,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "Der Host ist offline. Anfragen an diesen Endpunkt schlagen fehl, bis er sich verbindet.",
   "routine.webhook.hostRemoved":
-    "Dieser Friday wurde aus deinem Konto entfernt, daher funktioniert dieser Endpunkt nicht mehr. Verbinde ihn erneut, um einen neuen Endpunkt zu erhalten, und gib ihn dem Absender.",
+    "Dieser Maverick wurde aus deinem Konto entfernt, daher funktioniert dieser Endpunkt nicht mehr. Verbinde ihn erneut, um einen neuen Endpunkt zu erhalten, und gib ihn dem Absender.",
   "routine.webhook.connectAgain": "Neu verbinden",
-  "routine.webhook.connectAgainFailed": "Dieser Friday konnte nicht neu verbunden werden. Versuche es erneut.",
+  "routine.webhook.connectAgainFailed": "Dieser Maverick konnte nicht neu verbunden werden. Versuche es erneut.",
   "routine.webhook.events": "Ereignisse",
   "routine.webhook.filterEvents": "Ereignisse filtern",
   "routine.webhook.eventsAll": "Alle Ereignisse",
@@ -336,7 +336,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL mit Geheimnis",
   "routine.webhook.copySecretUrl": "URL mit Geheimnis kopieren",
   "routine.webhook.secretUrlHint":
-    "Gib diese URL einem Absender, der die Friday-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
+    "Gib diese URL einem Absender, der die Maverick-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
   "routine.webhook.regenerateSecret": "Signaturgeheimnis neu erstellen",
   "routine.webhook.regenerateTitle": "Signaturgeheimnis neu erstellen?",
   "routine.webhook.regenerateDescription":
@@ -365,16 +365,16 @@ export const messages = {
   "routine.settings.limitPolicy": "Wenn die Kontogrenze erreicht ist",
   "routine.settings.limitPolicy.wait": "Warten und nach dem Zurücksetzen ausführen",
   "routine.settings.limitPolicy.skip": "Diese Ausführung überspringen",
-  "routine.settings.missedPolicy": "Wenn Friday zur geplanten Zeit geschlossen war",
+  "routine.settings.missedPolicy": "Wenn Maverick zur geplanten Zeit geschlossen war",
   "routine.settings.missedPolicy.skip": "Diese Ausführung überspringen",
-  "routine.settings.missedPolicy.runOnce": "Einmal ausführen, wenn Friday öffnet",
+  "routine.settings.missedPolicy.runOnce": "Einmal ausführen, wenn Maverick öffnet",
   "routine.settings.runInThread": "In einem eigenen Thread ausführen",
   "routine.settings.keepReportsInThread": "Berichte im Thread der Routine behalten",
   "routine.settings.runInSaveFailed":
     "Die Routine ist gespeichert, die Einstellung für den eigenen Thread aber nicht. Versuche es erneut.",
   "routine.settings.checkScript.label": "Prüfskript",
   "routine.settings.checkScript.help":
-    "Vor jedem geplanten Lauf führt Friday dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
+    "Vor jedem geplanten Lauf führt Maverick dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
   "routine.settings.checkScript.remove": "Skript entfernen",
   "routine.settings.checkScript.removeFailed": "Das Prüfskript wurde nicht entfernt. Versuche es erneut.",
   "routine.settings.resultDestination": "Antworten senden an",
@@ -400,7 +400,7 @@ export const messages = {
     "Die Routine „{name}“ hat ihre Endzeit erreicht und wurde beendet. Es laufen keine weiteren Prüfungen.",
   "routine.settings.endTime.label": "Endzeit",
   "routine.settings.endTime.help":
-    "Zu dieser Zeit beendet Friday die Routine und schreibt ein Update in den Chat. Der Agent kann sie früher beenden, wenn die Aufgabe erledigt ist.",
+    "Zu dieser Zeit beendet Maverick die Routine und schreibt ein Update in den Chat. Der Agent kann sie früher beenden, wenn die Aufgabe erledigt ist.",
   "routine.settings.endTime.add": "Endzeit hinzufügen",
   "routine.settings.endTime.remove": "Endzeit entfernen",
   "routine.settings.endsAt": "Endet {time}",

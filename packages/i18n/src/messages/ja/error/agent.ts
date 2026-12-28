@@ -13,7 +13,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "ツール検出の引数が無効です。宣言されたスキーマと、元の修飾されたツール名を使用してください。",
   "error.agent.mcpTaskToolsOff":
-    "ツールは実行されませんでした。別のサーバーまたはアプリが送ったタスクでは、Friday のツールはオフです。送信者のアクセスが許可する場合の委任だけが実行されます。このタスクでは他の Friday のツールを試さないでください。回答はテキストで返してください。タスクを送ったサーバーのツールがファイルを受け付ける場合は、そのツールでファイルを送れます。",
+    "ツールは実行されませんでした。別のサーバーまたはアプリが送ったタスクでは、Maverick のツールはオフです。送信者のアクセスが許可する場合の委任だけが実行されます。このタスクでは他の Maverick のツールを試さないでください。回答はテキストで返してください。タスクを送ったサーバーのツールがファイルを受け付ける場合は、そのツールでファイルを送れます。",
   "error.agent.toolCallArgumentsNotObject":
     "ツールは実行されませんでした。tool_call の arguments はテキストではなく JSON オブジェクトにする必要があります。arguments をオブジェクトにして、もう一度呼び出してください。",
   "error.agent.toolCallDiscoveryTool":
@@ -29,7 +29,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "ツールは実行されませんでした。{name} は {paths} にオブジェクトまたはリストを必要としますが、これらのリスト項目はすべて null として届きました。もう一度呼び出し、それぞれの項目をその JSON を含む文字列として渡してください。",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe は {names} という名前の Friday ツールを見つけられませんでした。openbot.tool_search が一覧にする Friday とブラウザーのツールだけを説明し、MCP ツールは説明しません。",
+    "tool_describe は {names} という名前の Maverick ツールを見つけられませんでした。openbot.tool_search が一覧にする Maverick とブラウザーのツールだけを説明し、MCP ツールは説明しません。",
   "error.agent.toolDescribeDiscoveryNames":
     "{names} は直接呼び出してください。tool_describe は検索ツールを説明しません。",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -54,7 +54,7 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "指示ファイルが大きすぎるため、ここでは開けません。テキストエディタで短くしてください。",
   "error.agent.instructionsOutside":
-    "指示ファイルがエージェントのワークスペース外を指しているため、Friday では開きません。",
+    "指示ファイルがエージェントのワークスペース外を指しているため、Maverick では開きません。",
   "error.agent.instructionsReadFailed": "指示ファイルを読み込めませんでした。",
   "error.agent.instructionsSaveFailed": "指示ファイルを保存できませんでした。",
   "error.agent.profileGenerationBusy": "プロフィールの生成中です。しばらくしてからもう一度お試しください。",
@@ -121,23 +121,23 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "複製中にエージェントが変更されました。もう一度お試しください。",
   "error.agent.duplicatedAgentGone": "複製したエージェントはもう存在しません。",
   "error.agent.stateCorrupt":
-    "エージェントの状態が破損しているか、新しいバージョンの Friday のものです。上書きしません。",
+    "エージェントの状態が破損しているか、新しいバージョンの Maverick のものです。上書きしません。",
   "error.agent.oldRoleField":
-    "保存されたエージェントのプロフィールは古い role フィールドを使用しています。Friday を起動する前にデータを更新してください。",
+    "保存されたエージェントのプロフィールは古い role フィールドを使用しています。Maverick を起動する前にデータを更新してください。",
   "error.agent.duplicateIds": "エージェントの状態に重複したエージェント ID があります。上書きしません。",
-  "error.agent.copyNameFailed": "Friday はエージェントのコピーに固有の名前を作成できませんでした。",
+  "error.agent.copyNameFailed": "Maverick はエージェントのコピーに固有の名前を作成できませんでした。",
   "error.agent.endpointRemoved":
     "このエージェントが使用していたエンドポイントは削除されました。別のモデルを選択してください。",
   "error.agent.turnStalled":
-    "{provider} が応答しなくなったため、Friday はこのターンを終了しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
+    "{provider} が応答しなくなったため、Maverick はこのターンを終了しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
   "error.agent.stepStalled":
-    "ステップ「{detail}」が長い間進まなかったため、Friday はこのターンを終了しました。メッセージをもう一度送信してください。",
+    "ステップ「{detail}」が長い間進まなかったため、Maverick はこのターンを終了しました。メッセージをもう一度送信してください。",
   "error.agent.promptCancelled":
     "{provider} が開始前にこのメッセージをキャンセルしました。メッセージをもう一度送信してください。",
   "error.agent.toolLoopStopped":
-    "{provider} が失敗した手順を何度も繰り返したため、Friday はこのターンを停止しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
+    "{provider} が失敗した手順を何度も繰り返したため、Maverick はこのターンを停止しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
   "error.agent.repeatedStepStopped":
-    "{provider} が同じ手順を何度も繰り返したため、Friday はこのターンを停止しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
+    "{provider} が同じ手順を何度も繰り返したため、Maverick はこのターンを停止しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
   "error.agent.answerCutOff":
     "エージェントが回答を終える前に停止したため、回答は完全ではありません。メッセージをもう一度送信してください。",
   "error.agent.compactionConnectionLost":
@@ -145,11 +145,11 @@ export const messages = {
   "error.agent.compactionConnectionLostAddress":
     "エージェントがコンテキストを圧縮している間に接続が切れたため、タスクが停止しました。インターネット接続を確認してください。{provider} の設定の「変数」にある {variable} が、モデルサービスの API アドレス（多くの場合 /v1 で終わります）であることも確認してください。その後、メッセージを送信してください。",
   "error.agent.compactionLoopStopped":
-    "{provider} がコンテキストを何度も圧縮しましたが、毎回いっぱいのままで続行できなかったため、Friday はこのターンを停止しました。より大きなコンテキストウィンドウを持つモデルを選んでください。{provider} が圧縮するタイミングをあなたかエージェントが変更した場合は、その変更を元に戻してください。",
+    "{provider} がコンテキストを何度も圧縮しましたが、毎回いっぱいのままで続行できなかったため、Maverick はこのターンを停止しました。より大きなコンテキストウィンドウを持つモデルを選んでください。{provider} が圧縮するタイミングをあなたかエージェントが変更した場合は、その変更を元に戻してください。",
   "error.agent.compactionLoopFreshSession":
-    "{provider} がコンテキストを何度も圧縮しましたが、毎回いっぱいのままで続行できなかったため、Friday はこのターンを停止しました。次のメッセージで、このチャットに新しい {provider} セッションが始まります。エージェントは以前の作業の一部の詳細を忘れることがあるため、重要なことはもう一度伝えてください。",
+    "{provider} がコンテキストを何度も圧縮しましたが、毎回いっぱいのままで続行できなかったため、Maverick はこのターンを停止しました。次のメッセージで、このチャットに新しい {provider} セッションが始まります。エージェントは以前の作業の一部の詳細を忘れることがあるため、重要なことはもう一度伝えてください。",
   "error.agent.compactionRepeatStopped":
-    "ファイルまたはツールの結果がモデルのコンテキストウィンドウに収まらないため、{provider} は 1 回のターンでこのチャットを何度も短縮する必要がありました。Friday はこのターンを停止しました。ファイルの小さな部分を読むようにエージェントに依頼するか、より大きなコンテキストウィンドウを持つモデルを選択してください。",
+    "ファイルまたはツールの結果がモデルのコンテキストウィンドウに収まらないため、{provider} は 1 回のターンでこのチャットを何度も短縮する必要がありました。Maverick はこのターンを停止しました。ファイルの小さな部分を読むようにエージェントに依頼するか、より大きなコンテキストウィンドウを持つモデルを選択してください。",
   "error.agent.selectedGone": "選択したエージェントはもう存在しません。",
   "error.agent.profileEndpointsChanged": "生成中にカスタムエンドポイントが変更されました。もう一度お試しください。",
   "error.agent.profileInvalid": "プロバイダーが無効なプロフィールを返しました。指示を修正してみてください。",
@@ -163,25 +163,25 @@ export const messages = {
   "error.agent.profileNotStarted": "プロバイダーはプロフィールの生成を開始できませんでした。",
   "error.agent.deletionBusy": "エージェントの削除はすでに実行中です。",
   "error.agent.stopBeforeDelete": "削除する前に、エージェントを停止し、キュー内のメッセージをキャンセルしてください。",
-  "error.agent.setupGuideProtected": "Friday エージェントは非表示にしたり移動したりできます。削除はできません。",
+  "error.agent.setupGuideProtected": "Maverick エージェントは非表示にしたり移動したりできます。削除はできません。",
   "error.agent.deleteIncomplete":
     "エージェントのデータを完全には削除できませんでした。エージェントの削除を再試行してください。",
   "error.agent.deleteFolderInUse":
-    "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わったとき、または Friday を再起動したあとに、もう一度削除してください。",
+    "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わったとき、または Maverick を再起動したあとに、もう一度削除してください。",
   "error.agent.deleteFolderLocked":
     "別のプログラム（エージェントが起動したプログラムなど）がまだこのエージェントのフォルダを使っています。そのプログラムを閉じるか、このエージェントが動いているコンピューターを再起動してから、もう一度エージェントを削除してください。",
   "error.agent.deleteFolderNoPermission":
-    "Friday には、このエージェントのフォルダにある一部のファイルを削除する権限がありません。このエージェントが動いているコンピューターの管理者にそれらのファイルを削除してもらってから、もう一度エージェントを削除してください。",
+    "Maverick には、このエージェントのフォルダにある一部のファイルを削除する権限がありません。このエージェントが動いているコンピューターの管理者にそれらのファイルを削除してもらってから、もう一度エージェントを削除してください。",
   "error.agent.deleteWhenFolderFree":
-    "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わると、Friday がこのエージェントを削除します。",
+    "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わると、Maverick がこのエージェントを削除します。",
   "error.agent.duplicationBusy": "このエージェントはすでに複製中です。",
   "error.agent.waitBeforeDuplicate": "複製する前に、エージェントが終わるまで待ち、キューを空にしてください。",
   "error.agent.saveOtherAgent": "この保存は別のエージェントのものです。",
   "error.agent.savedGone": "保存したエージェントはもう存在しません。",
   "error.agent.storedProfileUnreadable":
-    "保存されたエージェントのプロフィールに読み取れない「{field}」の値があります。Friday を起動する前にデータを更新してください。",
+    "保存されたエージェントのプロフィールに読み取れない「{field}」の値があります。Maverick を起動する前にデータを更新してください。",
   "error.agent.storedProfileUnreadableId":
-    "保存されたエージェントのプロフィール {id} に読み取れない「{field}」の値があります。Friday を起動する前にデータを更新してください。",
+    "保存されたエージェントのプロフィール {id} に読み取れない「{field}」の値があります。Maverick を起動する前にデータを更新してください。",
   "error.agent.queueEditRejected": "キューの編集が拒否されました: {reason}",
   "error.agent.computerUseLocalOnly": "Computer Use は、エージェントを実行しているコンピューターでのみ変更できます。",
   "error.agent.automationLocalOnly":
@@ -218,7 +218,7 @@ export const messages = {
   "error.agent.lowMemoryServer":
     "このサーバーはメモリーが不足しています。メッセージはキューで待機し、メモリーが空くと開始します。",
   "error.agent.workspaceOnlyToolMissing":
-    "「ワークスペースのみ」には {tool} が必要ですが、Friday は見つけられませんでした。インストールするか、エージェントの設定で「フルアクセス」を選んでください。",
+    "「ワークスペースのみ」には {tool} が必要ですが、Maverick は見つけられませんでした。インストールするか、エージェントの設定で「フルアクセス」を選んでください。",
   "error.agent.codexSandboxUnavailable":
     "「ワークスペースのみ」には Codex のサンドボックスが必要ですが、このコンピューターでは Codex がサンドボックスを開始できないため、エージェントのコマンドが失敗します。エージェントの設定で「事前に確認」か「フルアクセス」を選んでください。",
   "error.agent.codexSandboxLinkRefused":
@@ -239,7 +239,7 @@ export const messages = {
   "error.agent.screenCaptureDeclined":
     "ユーザーはこの画面キャプチャを許可しませんでした。何もキャプチャされていません。",
   "error.agent.creditMediaDeclined": "ユーザーはこの生成を許可しませんでした。クレジットは使われていません。",
-  "error.agent.creditMediaNotSaved": "ファイルは作成されましたが、Friday はチャットに保存できませんでした。",
+  "error.agent.creditMediaNotSaved": "ファイルは作成されましたが、Maverick はチャットに保存できませんでした。",
   "error.agent.mcpToolDeclined":
     "ユーザーはこの MCP ツールの呼び出しを許可しませんでした。ツールは実行されていません。",
   "error.agent.screenCaptureWindowMissing":
@@ -249,16 +249,16 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "この領域は 1 つのディスプレイの中に収まっていません。list_capture_sources が返す 1 つのディスプレイの範囲内で、デスクトップのポイント座標を使ってください。",
   "error.agent.screenCapturePermissionMissing":
-    "Friday に画面収録の権限がありません。ユーザーに「システム設定」→「プライバシーとセキュリティ」→「画面収録とシステムオーディオ録音」を開いて Friday をオンにし、Friday を終了してから再度開くよう依頼してください。",
+    "Maverick に画面収録の権限がありません。ユーザーに「システム設定」→「プライバシーとセキュリティ」→「画面収録とシステムオーディオ録音」を開いて Maverick をオンにし、Maverick を終了してから再度開くよう依頼してください。",
   "error.agent.screenCaptureListPermission":
-    "Friday にはまだ画面収録の権限がないため、ウインドウを一覧表示できません。ディスプレイをキャプチャするには、target screen で capture_screen を呼び出してください。ユーザーが先にキャプチャを承認し、その後 macOS がユーザーに権限を求めることがあります。",
+    "Maverick にはまだ画面収録の権限がないため、ウインドウを一覧表示できません。ディスプレイをキャプチャするには、target screen で capture_screen を呼び出してください。ユーザーが先にキャプチャを承認し、その後 macOS がユーザーに権限を求めることがあります。",
   "error.agent.screenCaptureEmptyWindows":
     "Windows が空の画像を返しました。コンピューターのロックを解除し、保護されたコンテンツを閉じるようユーザーに依頼してください。組織のポリシーによって画面キャプチャが止められている場合もあります。",
   "error.agent.screenCaptureFailed": "画面キャプチャに失敗しました。もう一度お試しください。",
   "error.agent.screenCaptureDenied":
-    "デスクトップが Friday のスクリーンショットを許可しませんでした。デスクトップのプライバシー設定で Friday のスクリーンショットを許可してから、もう一度お試しください。",
+    "デスクトップが Maverick のスクリーンショットを許可しませんでした。デスクトップのプライバシー設定で Maverick のスクリーンショットを許可してから、もう一度お試しください。",
   "error.agent.screenCaptureMonitorUnknown":
-    "システムがどのモニターをキャプチャしたか、Friday では判別できません。代わりにスクリーンショットをチャットに添付してください。",
+    "システムがどのモニターをキャプチャしたか、Maverick では判別できません。代わりにスクリーンショットをチャットに添付してください。",
   "error.agent.terminalNoAgent": "このエージェントのフォルダーはこのコンピューターにありません。",
   "error.agent.terminalFailed": "ターミナルを起動できませんでした。",
   "error.agent.retryUnavailable": "このターンは今は再試行できません。",

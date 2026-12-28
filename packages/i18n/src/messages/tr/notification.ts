@@ -17,8 +17,8 @@ export const messages = {
   "notification.channelMessage": "Bir mesaj gönderdi.",
   "notification.usageLimit.title": "{provider} hesabı sınırına ulaştı",
   "notification.usageLimit.body": {
-    one: "{count} ajan bekliyor. Friday daha sonra tekrar deneyecek.",
-    other: "{count} ajan bekliyor. Friday daha sonra tekrar deneyecek.",
+    one: "{count} ajan bekliyor. Maverick daha sonra tekrar deneyecek.",
+    other: "{count} ajan bekliyor. Maverick daha sonra tekrar deneyecek.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} ajan bekliyor. Sıfırlanma: {reset}.",
@@ -29,7 +29,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU {percent} meşgul",
   "notification.machineAlert.body": "{level} uyarı seviyesi aşıldı. Sunucu ayarları > Depolama bölümüne bakın.",
   "notification.test": "Bildirimler sorunsuz çalışıyor.",
-  "notification.welcome": "Bir ajanın size ihtiyacı olduğunda Friday bunu burada bildirir.",
+  "notification.welcome": "Bir ajanın size ihtiyacı olduğunda Maverick bunu burada bildirir.",
   "notification.toast.region": "Bildirim alanı",
   "notification.toast.close": "Bildirimi gizle",
 } as const satisfies PartialTranslation<typeof source>;

@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Sitenin dizini için mutlak bir yol seçin.",
   "error.site.rootSymlink": "Barındırılan sitelerde sembolik bağlantı kullanılamaz.",
   "error.site.notDirectory": "Site kaynağı bir dizin olmalı.",
-  "error.site.outsideWorkspace": "Site, bu ajanın çalışma alanı veya Friday Shared içinde olmalı.",
+  "error.site.outsideWorkspace": "Site, bu ajanın çalışma alanı veya Maverick Shared içinde olmalı.",
   "error.site.packageJsonInvalid": "Sitenin package.json dosyası geçerli değil.",
   "error.site.astroServerOutput": "Astro statik çıktı kullanmalı.",
   "error.site.astroAdapter": "Astro sunucu bağdaştırıcıları ve React entegrasyonu kullanılamaz.",
@@ -27,9 +27,9 @@ export const messages = {
   "error.site.fileOutsideRoot": "Site dosyaları kaynak kökünün içinde kalmalı: {path}",
   "error.site.fileTooLarge": "Bir dosyanın boyutu 1 MB sınırının üzerinde: {path}",
   "error.site.uploadReleased":
-    "Friday site için ayrılan yeri boşalttı. Bir sonraki yayında yeni bir yükleme başlayacak. {reason}",
+    "Maverick site için ayrılan yeri boşalttı. Bir sonraki yayında yeni bir yükleme başlayacak. {reason}",
   "error.site.uploadUnconfirmed":
-    "Site listesini kontrol edin. Site yoksa Friday’u yeniden başlatmadan aynı yayınlama işlemine başladığınız yerde devam etmeyi deneyin. Tamamlanmamış bir yükleme en fazla {minutes} dk. boyunca bir yer tutabilir. Başka bir yayın bu yeri daha erken kullanabilir. {reason}",
+    "Site listesini kontrol edin. Site yoksa Maverick’i yeniden başlatmadan aynı yayınlama işlemine başladığınız yerde devam etmeyi deneyin. Tamamlanmamış bir yükleme en fazla {minutes} dk. boyunca bir yer tutabilir. Başka bir yayın bu yeri daha erken kullanabilir. {reason}",
   "error.site.hiddenUploadLimit":
     "Tamamlanmamış bir yükleme en fazla {minutes} dk. boyunca bir yer tutar ve site listesinde görünmez. Tamamlamak için aynı dosyaları yeniden yayınlayın. {reason}",
   "error.site.serverLimit": {

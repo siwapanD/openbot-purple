@@ -17,11 +17,11 @@ export const messages = {
   "connector.github.connectedAs": "@{login} として接続済み",
   "connector.github.repositoriesTitle": "リポジトリ",
   "connector.github.repositoriesDescription":
-    "エージェントが使えるのは、Friday GitHub App がインストールされたリポジトリだけです。",
+    "エージェントが使えるのは、Maverick GitHub App がインストールされたリポジトリだけです。",
   "connector.github.chooseRepositories": "リポジトリを選ぶ",
   "connector.github.repositoriesLoading": "GitHub からリポジトリを読み込んでいます",
-  "connector.github.repositoriesFailed": "Friday は GitHub からリポジトリを読み込めませんでした。",
-  "connector.github.noRepositories": "Friday GitHub App はまだどのリポジトリにもインストールされていません。",
+  "connector.github.repositoriesFailed": "Maverick は GitHub からリポジトリを読み込めませんでした。",
+  "connector.github.noRepositories": "Maverick GitHub App はまだどのリポジトリにもインストールされていません。",
   "connector.github.moreRepositories": { other: "ほか {count} 件のリポジトリ" },
   "connector.github.private": "非公開",
   "connector.github.disconnect": "切断",
@@ -32,7 +32,7 @@ export const messages = {
   "connector.github.expiredDescription":
     "エージェントが再び GitHub を使えるように、@{login} としてもう一度接続してください。",
   "connector.github.reconnect": "再接続",
-  "connector.github.actionFailed": "Friday は GitHub の接続を変更できませんでした。",
+  "connector.github.actionFailed": "Maverick は GitHub の接続を変更できませんでした。",
   "connector.github.statusConnected": "接続済み",
   "connector.github.statusConnecting": "接続中",
   "connector.github.statusExpired": "期限切れ",
@@ -42,7 +42,7 @@ export const messages = {
   "connector.github.noMatch": "「{query}」に一致するリポジトリはありません。",
   "connector.github.stepSignIn": "サインイン",
   "connector.github.stepConnected": "接続済み",
-  "connector.github.requestingCode": "Friday が GitHub にコードを要求しています。",
+  "connector.github.requestingCode": "Maverick が GitHub にコードを要求しています。",
   "connector.github.codeLabel": "コード {code}",
   "connector.github.failedTitle": "GitHub に接続できませんでした",
   "connector.github.cancelConnecting": "GitHub の接続をキャンセル",
@@ -55,7 +55,7 @@ export const messages = {
   "connector.github.disconnectConfirmDescription":
     "切断すると、@{login} のサインイン情報がこのコンピューターから削除されます。",
   "connector.github.disconnectEffectTools": "すべてのエージェントが GitHub のツール、gh、git を使えなくなります。",
-  "connector.github.disconnectEffectRevoke": "その後 GitHub が開き、Friday のアクセスを取り消せます。",
+  "connector.github.disconnectEffectRevoke": "その後 GitHub が開き、Maverick のアクセスを取り消せます。",
   "connector.github.disconnectEffectKept": "チャット、ファイル、エージェントのメモリーはこのコンピューターに残ります。",
   "connector.github.descriptionHost":
     "{host} のすべてのエージェントが、GitHub のリポジトリ、Issue、プルリクエスト、gh と git を使えます。",
@@ -83,11 +83,11 @@ export const messages = {
   "connector.github.disconnectAllDescriptionHost": "切断すると、{host} からすべての GitHub アカウントが削除されます。",
   "connector.dangerZone": "危険な操作",
   "connector.statusUnknown": "不明",
-  "connector.readFailed": "Friday はこの接続の状態を読み取れませんでした。",
+  "connector.readFailed": "Maverick はこの接続の状態を読み取れませんでした。",
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Slack で @Friday をメンションするか、ダイレクトメッセージを送ります。Slack Orchestrator が適切なエージェントに依頼して回答します。",
+    "Slack で @Maverick をメンションするか、ダイレクトメッセージを送ります。Slack Orchestrator が適切なエージェントに依頼して回答します。",
   "connector.slack.statusConnected": "接続済み",
   "connector.slack.statusAttention": "対応が必要",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator が回答します",
@@ -100,15 +100,15 @@ export const messages = {
   "connector.slack.addAgent": "エージェントを追加",
   "connector.slack.actionFailed": "Slack は変更を受け付けませんでした",
   "connector.slack.workspaceTitle": "ワークスペース",
-  "connector.slack.workspaceDescription": "@Friday をメンションするか、ダイレクトメッセージを送ります。",
+  "connector.slack.workspaceDescription": "@Maverick をメンションするか、ダイレクトメッセージを送ります。",
   "connector.slack.disconnectWorkspace": "切断",
   "connector.slack.disconnectAllTitle": "Slack を切断",
   "connector.slack.disconnectAllSummary":
-    "すべてのワークスペースが切断されます。@Friday からエージェントに連絡できなくなります。",
+    "すべてのワークスペースが切断されます。@Maverick からエージェントに連絡できなくなります。",
   "connector.slack.disconnectAllSummaryOrchestrator":
-    "すべてのワークスペースが切断されます。Slack Orchestrator とその会話は Friday から削除されます。",
+    "すべてのワークスペースが切断されます。Slack Orchestrator とその会話は Maverick から削除されます。",
   "connector.slack.missingScopes":
-    "Friday には Slack で次の権限がありません: {scopes}。ワークスペースを切断してから、もう一度接続してください。",
+    "Maverick には Slack で次の権限がありません: {scopes}。ワークスペースを切断してから、もう一度接続してください。",
   "connector.slack.retryAt": "Slack から待機するよう求められました。{time} に再試行します。",
   "connector.slack.reconnect": "再接続",
   "connector.slack.pause": "一時停止",
@@ -121,12 +121,12 @@ export const messages = {
   "connector.slack.orchestratorNoneDescription":
     "Slack Orchestrator を追加してください。追加しないと、Slack に回答が届きません。",
   "connector.slack.inviteNote":
-    "Friday はすべての公開チャンネルと新しいチャンネルに自動で参加します。非公開チャンネルには招待してください: /invite @Friday",
+    "Maverick はすべての公開チャンネルと新しいチャンネルに自動で参加します。非公開チャンネルには招待してください: /invite @Maverick",
   "connector.slack.stepWorkspace": "ワークスペース",
   "connector.slack.stepAgent": "エージェント",
   "connector.slack.connectTitle": "Slack ワークスペースを接続",
   "connector.slack.connectDescription":
-    "Friday はワークスペースに Friday という名前のアプリを 1 つインストールし、そのアプリはすべての公開チャンネルに参加します。",
+    "Maverick はワークスペースに Maverick という名前のアプリを 1 つインストールし、そのアプリはすべての公開チャンネルに参加します。",
   "connector.slack.connectStepBrowser": "ブラウザーで Slack が開きます",
   "connector.slack.connectStepAllow": "右上でワークスペースを選び、「許可する」を押します",
   "connector.slack.connectStepReturn": "Slack での操作が終わると、このダイアログが続行します",
@@ -134,26 +134,26 @@ export const messages = {
   "connector.slack.connectWaiting": "Slack を待っています。ブラウザーでインストールを完了してください。",
   "connector.slack.agentStepTitle": "Slack Orchestrator を追加",
   "connector.slack.agentStepDescription":
-    "この新しいエージェントは、{workspace} で @Friday に送られたすべてのメッセージに回答します。",
+    "この新しいエージェントは、{workspace} で @Maverick に送られたすべてのメッセージに回答します。",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Slack で回答し、チームに依頼します",
   "connector.slack.orchestratorDoesReceive": "Slack のすべてのリクエストを最初に受け取ります",
   "connector.slack.orchestratorDoesDelegate": "各タスクを最も適したエージェントに任せます",
   "connector.slack.orchestratorDoesAnswer": "回答を Slack のスレッドに投稿します",
   "connector.slack.orchestratorModel": "モデル",
-  "connector.slack.doneTitle": "Friday が {workspace} に参加しました",
+  "connector.slack.doneTitle": "Maverick が {workspace} に参加しました",
   "connector.slack.doneDescription":
-    "公開チャンネルで @Friday をメンションするか、ダイレクトメッセージを送ってください。",
+    "公開チャンネルで @Maverick をメンションするか、ダイレクトメッセージを送ってください。",
   "connector.slack.done": "完了",
   "connector.slack.disconnectTitle": "{workspace} を切断しますか？",
   "connector.slack.disconnectDescription":
-    "Friday は {workspace} での回答を停止し、Slack のトークンをこのコンピューターから削除します。",
+    "Maverick は {workspace} での回答を停止し、Slack のトークンをこのコンピューターから削除します。",
   "connector.slack.disconnectDescriptionHost":
-    "Friday は {workspace} での回答を停止し、Slack のトークンを {host} から削除します。",
+    "Maverick は {workspace} での回答を停止し、Slack のトークンを {host} から削除します。",
   "connector.slack.disconnectEffect":
-    "{workspace} のメンバーは、@Friday からあなたのエージェントに連絡できなくなります。",
-  "connector.slack.removeEffectKept": "会話と Slack Orchestrator は Friday に残ります。",
-  "connector.slack.removeEffectDeleted": "Slack Orchestrator とその会話は Friday から削除されます。",
+    "{workspace} のメンバーは、@Maverick からあなたのエージェントに連絡できなくなります。",
+  "connector.slack.removeEffectKept": "会話と Slack Orchestrator は Maverick に残ります。",
+  "connector.slack.removeEffectDeleted": "Slack Orchestrator とその会話は Maverick から削除されます。",
   "connector.slack.keep": "接続を維持",
   "connector.slack.close": "閉じる",
   "connector.slack.addWorkspace": "ワークスペースを追加",
@@ -166,7 +166,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Discord サーバーのチャンネルで @Friday をメンションします。Discord Orchestrator が適切なエージェントに依頼して回答します。",
+    "Discord サーバーのチャンネルで @Maverick をメンションします。Discord Orchestrator が適切なエージェントに依頼して回答します。",
   "connector.discord.statusConnected": "接続済み",
   "connector.discord.statusAttention": "対応が必要",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator が回答します",
@@ -179,15 +179,16 @@ export const messages = {
   "connector.discord.addAgent": "エージェントを追加",
   "connector.discord.actionFailed": "Discord は変更を受け付けませんでした",
   "connector.discord.workspaceTitle": "Discord サーバー",
-  "connector.discord.workspaceDescription": "チャンネルで @Friday をメンションします。続けるには Friday に返信します。",
+  "connector.discord.workspaceDescription":
+    "チャンネルで @Maverick をメンションします。続けるには Maverick に返信します。",
   "connector.discord.disconnectWorkspace": "切断",
   "connector.discord.disconnectAllTitle": "Discord を切断",
   "connector.discord.disconnectAllSummary":
-    "すべてのサーバーが切断されます。@Friday からエージェントに連絡できなくなります。",
+    "すべてのサーバーが切断されます。@Maverick からエージェントに連絡できなくなります。",
   "connector.discord.disconnectAllSummaryOrchestrator":
-    "すべてのサーバーが切断されます。Discord Orchestrator とその会話は Friday から削除されます。",
+    "すべてのサーバーが切断されます。Discord Orchestrator とその会話は Maverick から削除されます。",
   "connector.discord.missingScopes":
-    "Friday には Discord で次の権限がありません: {scopes}。Discord サーバーを切断してから、もう一度接続してください。",
+    "Maverick には Discord で次の権限がありません: {scopes}。Discord サーバーを切断してから、もう一度接続してください。",
   "connector.discord.retryAt": "Discord から待機するよう求められました。{time} に再試行します。",
   "connector.discord.reconnect": "再接続",
   "connector.discord.pause": "一時停止",
@@ -199,11 +200,12 @@ export const messages = {
   "connector.discord.orchestratorNone": "回答するエージェントはまだいません",
   "connector.discord.orchestratorNoneDescription":
     "Discord Orchestrator を追加してください。追加しないと、Discord に回答が届きません。",
-  "connector.discord.channelsNote": "Friday には、そのロールが閲覧できるチャンネルが見えます。",
+  "connector.discord.channelsNote": "Maverick には、そのロールが閲覧できるチャンネルが見えます。",
   "connector.discord.stepWorkspace": "Discord サーバー",
   "connector.discord.stepAgent": "エージェント",
   "connector.discord.connectTitle": "Discord サーバーを接続",
-  "connector.discord.connectDescription": "Friday は Discord サーバーに Friday という名前のボットを 1 つ追加します。",
+  "connector.discord.connectDescription":
+    "Maverick は Discord サーバーに Maverick という名前のボットを 1 つ追加します。",
   "connector.discord.connectStepBrowser": "ブラウザーで Discord が開きます",
   "connector.discord.connectStepAllow": "サーバーを選び、「認証」を押します",
   "connector.discord.connectStepReturn": "Discord での操作が終わると、このダイアログが続行します",
@@ -211,26 +213,26 @@ export const messages = {
   "connector.discord.connectWaiting": "Discord を待っています。ブラウザーで認証を完了してください。",
   "connector.discord.agentStepTitle": "Discord Orchestrator を追加",
   "connector.discord.agentStepDescription":
-    "この新しいエージェントは、{workspace} で @Friday に送られたすべてのメッセージに回答します。",
+    "この新しいエージェントは、{workspace} で @Maverick に送られたすべてのメッセージに回答します。",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Discord で回答し、チームに依頼します",
   "connector.discord.orchestratorDoesReceive": "Discord のすべてのリクエストを最初に受け取ります",
   "connector.discord.orchestratorDoesDelegate": "各タスクを最も適したエージェントに任せます",
   "connector.discord.orchestratorDoesAnswer": "Discord のチャンネルで回答を返信します",
   "connector.discord.orchestratorModel": "モデル",
-  "connector.discord.doneTitle": "Friday が {workspace} に参加しました",
+  "connector.discord.doneTitle": "Maverick が {workspace} に参加しました",
   "connector.discord.doneDescription":
-    "チャンネルで @Friday をメンションしてください。続けるには Friday に返信してください。",
+    "チャンネルで @Maverick をメンションしてください。続けるには Maverick に返信してください。",
   "connector.discord.done": "完了",
   "connector.discord.disconnectTitle": "{workspace} を切断しますか？",
   "connector.discord.disconnectDescription":
-    "Friday は {workspace} での回答を停止し、Discord の接続をこのコンピューターから削除します。",
+    "Maverick は {workspace} での回答を停止し、Discord の接続をこのコンピューターから削除します。",
   "connector.discord.disconnectDescriptionHost":
-    "Friday は {workspace} での回答を停止し、Discord の接続を {host} から削除します。",
+    "Maverick は {workspace} での回答を停止し、Discord の接続を {host} から削除します。",
   "connector.discord.disconnectEffect":
-    "{workspace} のメンバーは、@Friday からあなたのエージェントに連絡できなくなります。",
-  "connector.discord.removeEffectKept": "会話と Discord Orchestrator は Friday に残ります。",
-  "connector.discord.removeEffectDeleted": "Discord Orchestrator とその会話は Friday から削除されます。",
+    "{workspace} のメンバーは、@Maverick からあなたのエージェントに連絡できなくなります。",
+  "connector.discord.removeEffectKept": "会話と Discord Orchestrator は Maverick に残ります。",
+  "connector.discord.removeEffectDeleted": "Discord Orchestrator とその会話は Maverick から削除されます。",
   "connector.discord.keep": "接続を維持",
   "connector.discord.close": "閉じる",
   "connector.discord.addWorkspace": "Discord サーバーを追加",
@@ -240,25 +242,26 @@ export const messages = {
   "connector.discord.summaryMany": {
     other: "Discord サーバー {count} 件 · Discord Orchestrator が回答します",
   },
-  "connector.discord.accessTitle": "Friday を使える人",
-  "connector.discord.accessDescription": "Friday はこれらの人にだけ回答します。ほかの人からのメンションは無視します。",
+  "connector.discord.accessTitle": "Maverick を使える人",
+  "connector.discord.accessDescription":
+    "Maverick はこれらの人にだけ回答します。ほかの人からのメンションは無視します。",
   "connector.discord.accessEveryone": "サーバーの全員",
   "connector.discord.accessEveryoneDescription":
-    "Friday が見えるチャンネルに投稿できる人なら、誰でもメンションできます。",
+    "Maverick が見えるチャンネルに投稿できる人なら、誰でもメンションできます。",
   "connector.discord.accessRoles": "{roles} を持つメンバー",
   "connector.discord.accessChoose": "ロールを選択",
-  "connector.discord.accessDialogTitle": "{workspace} で Friday を使えるのは誰ですか？",
-  "connector.discord.accessDialogDescription": "ロールを選択しない場合は、全員が Friday をメンションできます。",
+  "connector.discord.accessDialogTitle": "{workspace} で Maverick を使えるのは誰ですか？",
+  "connector.discord.accessDialogDescription": "ロールを選択しない場合は、全員が Maverick をメンションできます。",
   "connector.discord.accessLoading": "ロールを読み込んでいます…",
   "connector.discord.accessLoadFailed": "Discord のロールを読み込めませんでした",
   "connector.discord.accessNoRoles": "このサーバーには選択できるロールがありません。",
   "connector.discord.accessRoleDeleted": "{role}（削除済み）",
   "connector.discord.accessSave": "保存",
-  "connector.discord.accessHostUpdate": "ロールを選択するには、{host} の Friday を更新してください。",
+  "connector.discord.accessHostUpdate": "ロールを選択するには、{host} の Maverick を更新してください。",
 
   "connector.telegram.title": "Telegram",
   "connector.telegram.description":
-    "Friday ボットを Telegram グループに追加するか、ボットとのダイレクトチャットを開きます。Telegram Orchestrator が適切なエージェントに依頼して回答します。",
+    "Maverick ボットを Telegram グループに追加するか、ボットとのダイレクトチャットを開きます。Telegram Orchestrator が適切なエージェントに依頼して回答します。",
   "connector.telegram.statusConnected": "接続済み",
   "connector.telegram.statusAttention": "対応が必要",
   "connector.telegram.summaryConnected": {
@@ -280,10 +283,10 @@ export const messages = {
   "connector.telegram.helpRemoved":
     "ボットが削除されたか、グループがスーパーグループになりました。「チャットをリンク」でもう一度リンクしてください。",
   "connector.telegram.helpRelayUnavailable":
-    "このコンピューターでは Friday が Telegram のメッセージを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Friday を開いたままにしてください。",
+    "このコンピューターでは Maverick が Telegram のメッセージを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、Maverick を開いたままにしてください。",
   "connector.telegram.helpRelayUnavailableHost":
-    "{host} の Friday は Telegram のメッセージを受信できません。{host} でサインインし、サーバーの設定でサーバーに名前を付けて、Friday を開いたままにしてください。",
-  "connector.telegram.helpError": "Friday はこのチャットに接続できません。再接続するか、チャットを切断してください。",
+    "{host} の Maverick は Telegram のメッセージを受信できません。{host} でサインインし、サーバーの設定でサーバーに名前を付けて、Maverick を開いたままにしてください。",
+  "connector.telegram.helpError": "Maverick はこのチャットに接続できません。再接続するか、チャットを切断してください。",
   "connector.telegram.helpNotLinked":
     "このチャットはこのサーバーにリンクされていません。リンクするには「再接続」を選択してください。",
   "connector.telegram.retryAt": "Telegram から待機するよう求められました。{time} に再試行します。",
@@ -293,16 +296,16 @@ export const messages = {
   "connector.telegram.disconnectChat": "切断",
   "connector.telegram.disconnectAllTitle": "Telegram を切断",
   "connector.telegram.disconnectAllSummary":
-    "すべてのチャットが切断されます。Friday ボットからエージェントに連絡できなくなります。",
+    "すべてのチャットが切断されます。Maverick ボットからエージェントに連絡できなくなります。",
   "connector.telegram.disconnectAllSummaryOrchestrator":
-    "すべてのチャットが切断されます。Telegram Orchestrator とその会話は Friday から削除されます。",
+    "すべてのチャットが切断されます。Telegram Orchestrator とその会話は Maverick から削除されます。",
   "connector.telegram.rowAction": "{action}: {name}",
   "connector.telegram.linkChat": "チャットをリンク",
   "connector.telegram.addToGroup": "グループに追加",
   "connector.telegram.openDirectChat": "ダイレクトチャットを開く",
   "connector.telegram.orchestratorTitle": "Telegram Orchestrator",
   "connector.telegram.orchestratorDescription":
-    "このエージェントは、すべての Telegram チャットから Friday 宛てのメッセージを受け取ります。短いものには自分で回答し、その他の作業は適切なエージェントに任せて、回答をチャットに投稿します。",
+    "このエージェントは、すべての Telegram チャットから Maverick 宛てのメッセージを受け取ります。短いものには自分で回答し、その他の作業は適切なエージェントに任せて、回答をチャットに投稿します。",
   "connector.telegram.orchestratorNone": "回答するエージェントはまだいません",
   "connector.telegram.orchestratorNoneDescription":
     "Telegram Orchestrator を追加してください。追加しないと、Telegram に回答が届きません。",
@@ -312,29 +315,29 @@ export const messages = {
   "connector.telegram.stepAgent": "エージェント",
   "connector.telegram.connectTitle": "Telegram チャットをリンク",
   "connector.telegram.connectDescription":
-    "Friday ボットをグループに追加するか、ボットとのダイレクトチャットを開きます。1 つのボットがすべてのチャットに対応します。",
+    "Maverick ボットをグループに追加するか、ボットとのダイレクトチャットを開きます。1 つのボットがすべてのチャットに対応します。",
   "connector.telegram.connectStepBrowser": "ブラウザーで Telegram が開きます",
   "connector.telegram.connectStepPick": "グループを選ぶか、ダイレクトチャットで「開始」を押します",
   "connector.telegram.connectStepReturn": "チャットがリンクされると、このダイアログが続行します",
   "connector.telegram.connectWaiting": "Telegram を待っています。Telegram でチャットを選んでください。",
   "connector.telegram.agentStepTitle": "Telegram Orchestrator を追加",
   "connector.telegram.agentStepDescription":
-    "この新しいエージェントは、{chat} と、あとでリンクする各チャットで、Friday 宛てのメッセージに回答します。",
+    "この新しいエージェントは、{chat} と、あとでリンクする各チャットで、Maverick 宛てのメッセージに回答します。",
   "connector.telegram.orchestratorName": "Telegram Orchestrator",
   "connector.telegram.orchestratorRole": "Telegram で回答し、チームに依頼します",
-  "connector.telegram.orchestratorDoesReceive": "Friday 宛ての Telegram のメッセージをすべて最初に受け取ります",
+  "connector.telegram.orchestratorDoesReceive": "Maverick 宛ての Telegram のメッセージをすべて最初に受け取ります",
   "connector.telegram.orchestratorDoesDelegate": "各タスクを最も適したエージェントに任せます",
   "connector.telegram.orchestratorDoesAnswer": "回答を Telegram のチャットに投稿します",
   "connector.telegram.orchestratorModel": "モデル",
-  "connector.telegram.doneTitle": "Friday が {chat} に参加しました",
+  "connector.telegram.doneTitle": "Maverick が {chat} に参加しました",
   "connector.telegram.done": "完了",
   "connector.telegram.disconnectTitle": "{chat} を切断しますか？",
-  "connector.telegram.leaveDescription": "Friday ボットは {chat} から退出し、Friday はそこでの回答を停止します。",
+  "connector.telegram.leaveDescription": "Maverick ボットは {chat} から退出し、Maverick はそこでの回答を停止します。",
   "connector.telegram.disconnectEffect":
-    "{chat} のメンバーは、Friday ボットからあなたのエージェントに連絡できなくなります。",
-  "connector.telegram.removeEffectKept": "会話と Telegram Orchestrator は Friday に残ります。",
+    "{chat} のメンバーは、Maverick ボットからあなたのエージェントに連絡できなくなります。",
+  "connector.telegram.removeEffectKept": "会話と Telegram Orchestrator は Maverick に残ります。",
   "connector.telegram.removeEffectDeleted":
-    "これが最後のチャットのため、Telegram Orchestrator とその会話は Friday から削除されます。",
+    "これが最後のチャットのため、Telegram Orchestrator とその会話は Maverick から削除されます。",
   "connector.telegram.keep": "接続を維持",
   "connector.telegram.close": "閉じる",
   "connector.whatsapp.title": "WhatsApp",
@@ -351,7 +354,7 @@ export const messages = {
   "connector.whatsapp.summaryNoAgent": {
     other: "番号 {count} 件 · 回答するエージェントはまだいません",
   },
-  "connector.whatsapp.summaryReconnecting": "Friday が WhatsApp に再接続しています",
+  "connector.whatsapp.summaryReconnecting": "Maverick が WhatsApp に再接続しています",
   "connector.whatsapp.attentionTitle": {
     other: "{count} 件の番号に対応が必要です",
   },
@@ -361,19 +364,19 @@ export const messages = {
   "connector.whatsapp.actionFailed": "WhatsApp は変更を受け付けませんでした",
   "connector.whatsapp.numbersTitle": "番号",
   "connector.whatsapp.linkNumber": "番号をリンク",
-  "connector.whatsapp.ownNumberNote": "あなたの「自分にメッセージ」チャットと、許可した人が Friday に連絡できます。",
+  "connector.whatsapp.ownNumberNote": "あなたの「自分にメッセージ」チャットと、許可した人が Maverick に連絡できます。",
   "connector.whatsapp.dedicatedNote":
-    "あなたの「自分にメッセージ」チャットと、許可した人が Friday に連絡できます。ほかの人には、あなたに伝えるためのコードが届きます。",
+    "あなたの「自分にメッセージ」チャットと、許可した人が Maverick に連絡できます。ほかの人には、あなたに伝えるためのコードが届きます。",
   "connector.whatsapp.helpLoggedOut":
     "WhatsApp がこのコンピューターをリンク済みデバイスから削除しました。番号をもう一度リンクしてください。",
   "connector.whatsapp.helpLoggedOutHost":
     "WhatsApp がこのサーバーをリンク済みデバイスから削除しました。番号をもう一度リンクしてください。",
   "connector.whatsapp.helpError":
-    "Friday はこの番号で WhatsApp に接続できません。再接続するか、番号を切断してください。",
+    "Maverick はこの番号で WhatsApp に接続できません。再接続するか、番号を切断してください。",
   "connector.whatsapp.helpReconnecting":
-    "Friday は WhatsApp との接続が切れたため、自動で再接続しています。エージェントの投稿は数分間待機します。",
+    "Maverick は WhatsApp との接続が切れたため、自動で再接続しています。エージェントの投稿は数分間待機します。",
   "connector.whatsapp.helpKeysUnreadable":
-    "Friday はこの番号の保存済みキーを読み取れません。番号をもう一度リンクしてください。",
+    "Maverick はこの番号の保存済みキーを読み取れません。番号をもう一度リンクしてください。",
   "connector.whatsapp.retryAt": "WhatsApp から待機するよう求められました。{time} に再試行します。",
   "connector.whatsapp.pause": "一時停止",
   "connector.whatsapp.resume": "再開",
@@ -384,24 +387,24 @@ export const messages = {
   "connector.whatsapp.disconnectAllSummary":
     "すべての番号が切断されます。WhatsApp からエージェントに連絡できなくなります。",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
-    "すべての番号が切断されます。WhatsApp Orchestrator とその会話は Friday から削除されます。",
+    "すべての番号が切断されます。WhatsApp Orchestrator とその会話は Maverick から削除されます。",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "個人の番号",
   "connector.whatsapp.ownNumberDescription":
-    "あなたの「自分にメッセージ」チャットと、許可した人だけが書き込めます。それ以外の人には返信しません。オフにすると、Friday は知らない人にコードを返信します。",
+    "あなたの「自分にメッセージ」チャットと、許可した人だけが書き込めます。それ以外の人には返信しません。オフにすると、Maverick は知らない人にコードを返信します。",
   "connector.whatsapp.workingMessage": "「対応しています…」メッセージ",
   "connector.whatsapp.workingMessageDescription":
-    "エージェントの作業中に Friday が送信し、その後、回答に置き換えます。前のリクエストを待っているリクエストには、待機中のメッセージも送信します。これらのメッセージを受け取るのは、あなたの「自分にメッセージ」チャットだけです。ほかのチャットやグループには送信しません。回答だけを送信するにはオフにしてください。",
+    "エージェントの作業中に Maverick が送信し、その後、回答に置き換えます。前のリクエストを待っているリクエストには、待機中のメッセージも送信します。これらのメッセージを受け取るのは、あなたの「自分にメッセージ」チャットだけです。ほかのチャットやグループには送信しません。回答だけを送信するにはオフにしてください。",
   "connector.whatsapp.statusReactions": "ステータスのリアクション",
   "connector.whatsapp.statusReactionsDescription":
-    "メッセージが届くと Friday が 👀 で、回答の準備ができると ✅ でリアクションします。リアクションを送信しないにはオフにしてください。",
+    "メッセージが届くと Maverick が 👀 で、回答の準備ができると ✅ でリアクションします。リアクションを送信しないにはオフにしてください。",
   "connector.whatsapp.privateGroupFailures": "グループでの失敗を自分だけに通知",
   "connector.whatsapp.privateGroupFailuresDescription":
-    "Friday は通知、グループ名、時刻を「自分にメッセージ」に送信します。グループには通知も ❌ のリアクションも送りません。",
+    "Maverick は通知、グループ名、時刻を「自分にメッセージ」に送信します。グループには通知も ❌ のリアクションも送りません。",
   "connector.whatsapp.failureLanguage": "通知の言語",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorDescription":
-    "このエージェントは、リンクしたすべての番号から Friday 宛てのメッセージを受け取ります。短いものには自分で回答し、その他の作業は適切なエージェントに任せて、WhatsApp で回答します。",
+    "このエージェントは、リンクしたすべての番号から Maverick 宛てのメッセージを受け取ります。短いものには自分で回答し、その他の作業は適切なエージェントに任せて、WhatsApp で回答します。",
   "connector.whatsapp.orchestratorNone": "回答するエージェントはまだいません",
   "connector.whatsapp.orchestratorNoneDescription":
     "WhatsApp Orchestrator を追加してください。追加しないと、WhatsApp に回答が届きません。",
@@ -417,10 +420,10 @@ export const messages = {
   "connector.whatsapp.kindLabel": "番号",
   "connector.whatsapp.kindPersonal": "自分の個人番号",
   "connector.whatsapp.kindPersonalDescription":
-    "Friday は、あなたの「自分にメッセージ」チャットと、許可した人にだけ回答します。それ以外の人には返信しません。",
-  "connector.whatsapp.kindDedicated": "Friday 専用の番号",
+    "Maverick は、あなたの「自分にメッセージ」チャットと、許可した人にだけ回答します。それ以外の人には返信しません。",
+  "connector.whatsapp.kindDedicated": "Maverick 専用の番号",
   "connector.whatsapp.kindDedicatedDescription":
-    "Friday はこの番号から、知らない人それぞれに、あなたに伝えるためのコードを返信します。ここでその人を承認します。",
+    "Maverick はこの番号から、知らない人それぞれに、あなたに伝えるためのコードを返信します。ここでその人を承認します。",
   "connector.whatsapp.methodLabel": "リンク方法",
   "connector.whatsapp.methodQr": "QR コード",
   "connector.whatsapp.methodCode": "ペアリングコード",
@@ -445,26 +448,27 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "スマートフォンで使われる前に、コードの有効期限が切れました。",
   "connector.whatsapp.failedRefused": "WhatsApp がリンクを拒否しました。数分待ってから、もう一度お試しください。",
   "connector.whatsapp.failedBusy": "別のリンクを実行中です。終わるのを待ってから、もう一度お試しください。",
-  "connector.whatsapp.failedUnavailable": "Friday は WhatsApp に接続できません。インターネット接続を確認してください。",
+  "connector.whatsapp.failedUnavailable":
+    "Maverick は WhatsApp に接続できません。インターネット接続を確認してください。",
   "connector.whatsapp.tryAgain": "もう一度試す",
   "connector.whatsapp.agentStepTitle": "WhatsApp Orchestrator を追加",
   "connector.whatsapp.agentStepDescription":
-    "この新しいエージェントは、{number} と、あとでリンクする各番号で、Friday 宛てのメッセージに回答します。",
+    "この新しいエージェントは、{number} と、あとでリンクする各番号で、Maverick 宛てのメッセージに回答します。",
   "connector.whatsapp.orchestratorName": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorRole": "WhatsApp で回答し、チームに依頼します",
-  "connector.whatsapp.orchestratorDoesReceive": "Friday 宛ての WhatsApp のメッセージをすべて最初に受け取ります",
+  "connector.whatsapp.orchestratorDoesReceive": "Maverick 宛ての WhatsApp のメッセージをすべて最初に受け取ります",
   "connector.whatsapp.orchestratorDoesDelegate": "各タスクを最も適したエージェントに任せます",
   "connector.whatsapp.orchestratorDoesAnswer": "WhatsApp のチャットで回答します",
   "connector.whatsapp.orchestratorModel": "モデル",
-  "connector.whatsapp.doneTitle": "Friday が {number} にリンクされました",
+  "connector.whatsapp.doneTitle": "Maverick が {number} にリンクされました",
   "connector.whatsapp.done": "完了",
   "connector.whatsapp.disconnectTitle": "{number} を切断しますか？",
   "connector.whatsapp.disconnectDescription":
-    "Friday は {number} の WhatsApp からログアウトします。Friday がオフだった場合は、WhatsApp の「リンク済みデバイス」からもデバイスを削除してください。",
+    "Maverick は {number} の WhatsApp からログアウトします。Maverick がオフだった場合は、WhatsApp の「リンク済みデバイス」からもデバイスを削除してください。",
   "connector.whatsapp.disconnectEffect": "{number} からあなたのエージェントに連絡できなくなります。",
-  "connector.whatsapp.removeEffectKept": "会話と WhatsApp Orchestrator は Friday に残ります。",
+  "connector.whatsapp.removeEffectKept": "会話と WhatsApp Orchestrator は Maverick に残ります。",
   "connector.whatsapp.removeEffectDeleted":
-    "これが最後の番号のため、WhatsApp Orchestrator とその会話は Friday から削除されます。",
+    "これが最後の番号のため、WhatsApp Orchestrator とその会話は Maverick から削除されます。",
   "connector.whatsapp.keep": "リンクを維持",
   "connector.whatsapp.close": "閉じる",
   "connector.whatsapp.sendersTitle": "{number} に書き込める人",
@@ -490,7 +494,7 @@ export const messages = {
     "このグループのメンバーは、この番号をメンションするか、そのメッセージに返信すると、エージェントに作業を依頼できます。",
   "connector.whatsapp.groupSearch": "グループを検索",
   "connector.whatsapp.groupsLoading": "グループを読み込んでいます…",
-  "connector.whatsapp.groupsLoadFailed": "Friday はグループを読み込めませんでした",
+  "connector.whatsapp.groupsLoadFailed": "Maverick はグループを読み込めませんでした",
   "connector.whatsapp.groupsEmpty": "この番号はどのグループにも参加していません。",
   "connector.whatsapp.groupsNoMatch": "この名前のグループはありません。",
   "connector.whatsapp.groupAdded": "追加済み",
@@ -505,9 +509,9 @@ export const messages = {
   "connector.whatsapp.deniedToastDetail": "この人がもう一度書き込むと、ここに新しいリクエストが表示されます。",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
-    "専用の 1Password 保管庫をサービスアカウント経由で Friday と共有すると、エージェントが Friday のブラウザーでサイトにサインインできます。",
+    "専用の 1Password 保管庫をサービスアカウント経由で Maverick と共有すると、エージェントが Maverick のブラウザーでサイトにサインインできます。",
   "connector.onePassword.howItWorks":
-    "接続すると、1Password アカウントに「Shared with Friday」保管庫と、その保管庫だけを読み取れるサービスアカウントが設定されます。Friday はこのコンピューターの自分のブラウザーで保存済みのログイン情報を入力するので、共有されるのはその保管庫に移動した項目だけです。エージェントがパスワードを見ることはありません。",
+    "接続すると、1Password アカウントに「Shared with Maverick」保管庫と、その保管庫だけを読み取れるサービスアカウントが設定されます。Maverick はこのコンピューターの自分のブラウザーで保存済みのログイン情報を入力するので、共有されるのはその保管庫に移動した項目だけです。エージェントがパスワードを見ることはありません。",
   "connector.onePassword.connect": "1Password を接続",
   "connector.onePassword.setupTitle": "設定",
   "connector.onePassword.stepCliTitle": "1Password CLI をインストール",
@@ -515,20 +519,20 @@ export const messages = {
   "connector.onePassword.stepCliInstalling": "1Password から 1Password CLI をダウンロードしています",
   "connector.onePassword.stepCliReady": "バージョン {version} がインストールされています。",
   "connector.onePassword.stepCliMissing":
-    "Friday は 1Password から専用のフォルダーにダウンロードします。管理者パスワードは不要です。",
+    "Maverick は 1Password から専用のフォルダーにダウンロードします。管理者パスワードは不要です。",
   "connector.onePassword.stepCliManual":
-    "Friday はこのコンピューターにインストールできません。1Password からインストールしてから、このページに戻ってください。",
+    "Maverick はこのコンピューターにインストールできません。1Password からインストールしてから、このページに戻ってください。",
   "connector.onePassword.installCli": "インストール",
   "connector.onePassword.stepAppTitle": "CLI 連携をオンにする",
   "connector.onePassword.stepAppDescription":
     "1Password アプリで「設定」>「開発者」を開き、「1Password CLI と連携」をオンにしてください。",
   "connector.onePassword.stepAppReady": "1Password アプリで、CLI が共有保管庫を作成できるようになっています。",
   "connector.onePassword.openApp": "1Password を開く",
-  "connector.onePassword.openAppFailed": "Friday は 1Password を開けませんでした。",
+  "connector.onePassword.openAppFailed": "Maverick は 1Password を開けませんでした。",
   "connector.onePassword.checkAgain": "再確認",
   "connector.onePassword.stepVaultTitle": "共有保管庫を作成",
   "connector.onePassword.stepVaultDescription":
-    "Friday は「Shared with Friday」保管庫と、それを読み取ることだけができるサービスアカウントを作成します。1Password から承認を求められます。",
+    "Maverick は「Shared with Maverick」保管庫と、それを読み取ることだけができるサービスアカウントを作成します。1Password から承認を求められます。",
   "connector.onePassword.useTokenDescription":
     "これらの手順の代わりに、1Password.com のサービスアカウントのトークンを貼り付けます。",
   "connector.onePassword.useTokenAction": "トークンを使う",
@@ -538,7 +542,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "1Password アプリでリクエストを承認してください",
   "connector.onePassword.cancel": "キャンセル",
   "connector.onePassword.chooseAccountTitle": "アカウントを選ぶ",
-  "connector.onePassword.chooseAccountDescription": "Friday は選んだアカウントに共有保管庫を作成します。",
+  "connector.onePassword.chooseAccountDescription": "Maverick は選んだアカウントに共有保管庫を作成します。",
   "connector.onePassword.useAccount": "このアカウントを使う",
   "connector.onePassword.vaultTitle": "共有保管庫",
   "connector.onePassword.vaultDescription":
@@ -548,47 +552,47 @@ export const messages = {
   "connector.onePassword.disconnect": "切断",
   "connector.onePassword.disconnectTitle": "1Password を切断",
   "connector.onePassword.disconnectSummary":
-    "Friday はトークンを破棄します。保管庫とサービスアカウントは 1Password に残ります。不要になったら 1Password で削除してください。",
-  "connector.onePassword.actionFailed": "Friday は 1Password の接続を変更できませんでした。",
+    "Maverick はトークンを破棄します。保管庫とサービスアカウントは 1Password に残ります。不要になったら 1Password で削除してください。",
+  "connector.onePassword.actionFailed": "Maverick は 1Password の接続を変更できませんでした。",
   "connector.onePassword.statusConnected": "接続済み",
   "connector.onePassword.statusConnecting": "接続中",
   "connector.onePassword.descriptionHost":
-    "サービスアカウントを通じて専用の 1Password 保管庫を {host} 上の Friday と共有すると、{host} のエージェントがそのブラウザーでサイトにサインインできます。",
+    "サービスアカウントを通じて専用の 1Password 保管庫を {host} 上の Maverick と共有すると、{host} のエージェントがそのブラウザーでサイトにサインインできます。",
   "connector.onePassword.howItWorksHost":
-    "{host} はサービスアカウントのトークンで接続します。1Password.com で、Friday と共有する保管庫だけを読み取れるサービスアカウントを作成し、そのトークンをここに貼り付けてください。{host} がトークンを確認して保存します。このコンピューターには保存されません。エージェントがパスワードを見ることはありません。",
+    "{host} はサービスアカウントのトークンで接続します。1Password.com で、Maverick と共有する保管庫だけを読み取れるサービスアカウントを作成し、そのトークンをここに貼り付けてください。{host} がトークンを確認して保存します。このコンピューターには保存されません。エージェントがパスワードを見ることはありません。",
   "connector.onePassword.disconnectSummaryHost":
     "{host} はトークンを削除します。保管庫とサービスアカウントは 1Password に残ります。不要になった場合は 1Password で削除してください。",
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Bitwarden のログイン情報をブラウザーに入力します。",
   "connector.bitwarden.setup":
-    "Bitwarden CLI をインストールし、bw login でサインインしてください。Shared with Friday という名前のフォルダーを作成し、エージェントに使わせてよいログイン情報だけを入れてください。bw unlock --raw を実行し、表示されたセッションキーを下に貼り付けてください。マスターパスワードは貼り付けないでください。",
+    "Bitwarden CLI をインストールし、bw login でサインインしてください。Shared with Maverick という名前のフォルダーを作成し、エージェントに使わせてよいログイン情報だけを入れてください。bw unlock --raw を実行し、表示されたセッションキーを下に貼り付けてください。マスターパスワードは貼り付けないでください。",
   "connector.bitwarden.scope":
-    "このコンピューターのすべてのエージェントが、Shared with Friday 内の一致するログイン情報を使えます。Friday は HTTPS のオリジンが完全に一致する場合にのみ使います。マスターパスワードの再入力が必要な項目や、カスタムの URI 一致ルールがある項目は使いません。",
+    "このコンピューターのすべてのエージェントが、Shared with Maverick 内の一致するログイン情報を使えます。Maverick は HTTPS のオリジンが完全に一致する場合にのみ使います。マスターパスワードの再入力が必要な項目や、カスタムの URI 一致ルールがある項目は使いません。",
   "connector.bitwarden.session":
-    "セッションキーはメモリーにのみ保持されます。保管庫を 8 時間使わなかった場合や Friday を終了した場合は、もう一度接続してください。切断すると Friday のアクセスは停止しますが、他の Bitwarden クライアントはロックされません。",
+    "セッションキーはメモリーにのみ保持されます。保管庫を 8 時間使わなかった場合や Maverick を終了した場合は、もう一度接続してください。切断すると Maverick のアクセスは停止しますが、他の Bitwarden クライアントはロックされません。",
   "connector.bitwarden.sessionKey": "Bitwarden のセッションキー",
   "connector.bitwarden.connect": "Bitwarden を接続",
   "connector.bitwarden.disconnect": "Bitwarden を切断",
   "connector.bitwarden.disconnectAction": "切断",
   "connector.bitwarden.disconnectSummary":
-    "Friday はセッションキーを破棄します。エージェントは Bitwarden からログインを入力できなくなります。他の Bitwarden クライアントはロック解除されたままです。",
+    "Maverick はセッションキーを破棄します。エージェントは Bitwarden からログインを入力できなくなります。他の Bitwarden クライアントはロック解除されたままです。",
   "connector.bitwarden.disconnectSummaryHost":
     "{host} は API キーとマスターパスワードを削除します。{host} のエージェントは Bitwarden からログインを入力できなくなります。",
   "connector.bitwarden.connected": "接続済み",
-  "connector.bitwarden.actionFailed": "Friday は Bitwarden の接続を変更できませんでした。",
+  "connector.bitwarden.actionFailed": "Maverick は Bitwarden の接続を変更できませんでした。",
   "connector.bitwarden.descriptionHost":
     "{host} のブラウザーのログインを Bitwarden または Vaultwarden から入力します。",
   "connector.bitwarden.setupHost":
-    "{host} は自分の Bitwarden CLI でサインインします。保管庫に Shared with Friday という名前のフォルダーを作成し、エージェントが使ってよいログインだけを入れてください。ウェブ保管庫で 設定 › セキュリティ › キー を開き、API キーを表示します。下にサーバーのアドレス、client_id、client_secret、マスターパスワードを入力してください。",
+    "{host} は自分の Bitwarden CLI でサインインします。保管庫に Shared with Maverick という名前のフォルダーを作成し、エージェントが使ってよいログインだけを入れてください。ウェブ保管庫で 設定 › セキュリティ › キー を開き、API キーを表示します。下にサーバーのアドレス、client_id、client_secret、マスターパスワードを入力してください。",
   "connector.bitwarden.scopeHost":
-    "{host} のすべてのエージェントが Shared with Friday の一致するログインを使えます。Friday は完全に一致する HTTPS オリジンを使います。マスターパスワードの再入力が必要なアイテムや、カスタムの URI 一致ルールを持つアイテムは使いません。",
+    "{host} のすべてのエージェントが Shared with Maverick の一致するログインを使えます。Maverick は完全に一致する HTTPS オリジンを使います。マスターパスワードの再入力が必要なアイテムや、カスタムの URI 一致ルールを持つアイテムは使いません。",
   "connector.bitwarden.sessionHost":
     "{host} は API キーとマスターパスワードを暗号化して保存し、再起動の後にもう一度ロックを解除できます。このコンピューターには保存しません。切断すると {host} から削除されます。{host} は HTTPS でサーバーのアドレスに接続できる必要があります。",
   "connector.bitwarden.serverUrl": "サーバーのアドレス",
   "connector.bitwarden.folderTitle": "共有フォルダ",
   "connector.bitwarden.folderDescription":
     "エージェントにログイン情報でサインインさせるには、Bitwarden でそのログイン情報をこのフォルダに移動してください。やめるには削除してください。",
-  "connector.bitwarden.folderName": "Shared with Friday",
+  "connector.bitwarden.folderName": "Shared with Maverick",
   "connector.bitwarden.folderKind": "Bitwarden のフォルダー",
   "connector.bitwarden.clientId": "API キーの client_id",
   "connector.bitwarden.clientSecret": "API キーの client_secret",
@@ -606,19 +610,19 @@ export const messages = {
   "connector.protonPass.keyPlaceholder": "pst_…",
   "connector.protonPass.setupTitle": "設定",
   "connector.protonPass.setupDescription":
-    "「接続」でブラウザーに Proton のサインインが開きます。その後、Friday が共有保管庫を作成し、読み取り専用キーだけを保持します。",
+    "「接続」でブラウザーに Proton のサインインが開きます。その後、Maverick が共有保管庫を作成し、読み取り専用キーだけを保持します。",
   "connector.protonPass.setupDescriptionHost":
     "「接続」でブラウザーに Proton のサインインが開きます。その後、{host} が共有保管庫を作成し、読み取り専用キーだけを保持します。",
-  "connector.protonPass.vaultName": "Shared with Friday",
+  "connector.protonPass.vaultName": "Shared with Maverick",
   "connector.protonPass.vaultSetup":
-    "接続すると Friday がこの保管庫を作成します。共有するログイン情報をここに移動してください。",
+    "接続すると Maverick がこの保管庫を作成します。共有するログイン情報をここに移動してください。",
   "connector.protonPass.showSteps": "手順を表示",
   "connector.protonPass.stepsLabel": "接続の手順",
   "connector.protonPass.stepSignIn": "サインイン",
   "connector.protonPass.stepVault": "共有保管庫を作成",
   "connector.protonPass.stepDone": "完了",
   "connector.protonPass.signInTitle": "Proton にサインイン",
-  "connector.protonPass.signInStarting": "Friday がサインインを開始します。Proton のページがブラウザーで開きます。",
+  "connector.protonPass.signInStarting": "Maverick がサインインを開始します。Proton のページがブラウザーで開きます。",
   "connector.protonPass.signInDescription":
     "サインインがブラウザーで開いています。Proton がパスワードと 2 要素目を求めます。",
   "connector.protonPass.signInDescriptionHost":
@@ -629,7 +633,7 @@ export const messages = {
   "connector.protonPass.continue": "続ける",
   "connector.protonPass.setupStepTitle": "共有保管庫を作成中",
   "connector.protonPass.setupStepDescription":
-    "Friday が保管庫「{vault}」と読み取り専用キーを作成します。その後、Proton のセッションからサインアウトします。",
+    "Maverick が保管庫「{vault}」と読み取り専用キーを作成します。その後、Proton のセッションからサインアウトします。",
   "connector.protonPass.doneTitle": "Proton Pass に接続しました",
   "connector.protonPass.doneDescription":
     "ログイン情報を「{vault}」に移動すると、エージェントがそれでサインインできます。",
@@ -659,9 +663,9 @@ export const messages = {
   "connector.protonPass.keyNoExpiry": "読み取り専用。期限なし。",
   "connector.protonPass.disconnectTitle": "Proton Pass を切断",
   "connector.protonPass.disconnectSummary":
-    "Friday はこのコンピューター上のアクセスキーを削除します。保管庫とそのログイン情報は Proton アカウントに残ります。",
+    "Maverick はこのコンピューター上のアクセスキーを削除します。保管庫とそのログイン情報は Proton アカウントに残ります。",
   "connector.protonPass.disconnectSummaryHost":
-    "Friday は {host} 上のアクセスキーを削除します。保管庫とそのログイン情報は Proton アカウントに残ります。",
+    "Maverick は {host} 上のアクセスキーを削除します。保管庫とそのログイン情報は Proton アカウントに残ります。",
   "connector.protonPass.disconnect": "切断",
-  "connector.protonPass.actionFailed": "Friday は Proton Pass の接続を変更できませんでした。",
+  "connector.protonPass.actionFailed": "Maverick は Proton Pass の接続を変更できませんでした。",
 } as const satisfies PartialTranslation<typeof source>;

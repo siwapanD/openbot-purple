@@ -17,7 +17,7 @@ export const messages = {
   "mobile.chat.meet.thread": "Buka utas kerja",
   "mobile.chat.meet.transcript": "Transkrip Google Meet",
   "mobile.chat.meet.unknownSpeaker": "Pembicara tidak dikenal",
-  "mobile.chat.meet.openbot": "Friday",
+  "mobile.chat.meet.openbot": "Maverick",
   "mobile.chat.meet.partial": "Sebagian",
   "mobile.chat.meet.joining": "Bergabung",
   "mobile.chat.meet.live": "Langsung",
@@ -33,7 +33,7 @@ export const messages = {
   "mobile.chat.meet.controlFailed": "Gagal mengubah panggilan. Periksa status panggilan dan coba lagi.",
   "mobile.chat.dictation.microphoneOffTitle": "Akses mikrofon nonaktif",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Untuk mendiktekan pesan, izinkan Friday menggunakan mikrofon dan pengenalan ucapan di Pengaturan.",
+    "Untuk mendiktekan pesan, izinkan Maverick menggunakan mikrofon dan pengenalan ucapan di Pengaturan.",
   "mobile.chat.dictation.stopped": "Dikte berhenti",
   "mobile.chat.dictation.tryAgain": "Coba lagi.",
   "mobile.chat.dictation.unavailable": "Dikte tidak tersedia",
@@ -246,9 +246,9 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: pilih gambar, audio MP3, video MOV atau MP4, arsip ZIP, PDF, dokumen Office, EML, teks, Markdown, data, atau file sumber.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: komputer host tidak menerima file {type}. Perbarui Friday di sana untuk melampirkannya.",
+    "{name}: komputer host tidak menerima file {type}. Perbarui Maverick di sana untuk melampirkannya.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: komputer host tidak menerima file ini. Perbarui Friday di sana untuk melampirkannya.",
+    "{name}: komputer host tidak menerima file ini. Perbarui Maverick di sana untuk melampirkannya.",
   "mobile.chat.attachment.nameTooLong": "Pilih file dengan nama yang lebih pendek.",
   "mobile.chat.attachment.damaged": "Lampiran rusak. Pilih lagi.",
   "mobile.chat.attachment.tooLarge": "{name} lebih besar dari {limit}.",
@@ -307,13 +307,13 @@ export const messages = {
   "mobile.chat.liveVoice.voiceServerFailed":
     "Server suara Anda gagal membacakan balasan. Periksa di Pengaturan > Suara.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Server ini tidak mendukung suara langsung GPT. Perbarui Friday di komputer yang menjalankannya.",
+    "Server ini tidak mendukung suara langsung GPT. Perbarui Maverick di komputer yang menjalankannya.",
   "mobile.chat.liveVoice.gptFailed": "Suara langsung GPT gagal dimulai. Aktifkan mikrofon untuk mencoba lagi.",
   "mobile.chat.liveVoice.gptEnded": "Suara langsung GPT berhenti. Aktifkan mikrofon untuk memulainya lagi.",
   "mobile.chat.liveVoice.gptFailedTitle": "Suara langsung GPT gagal dimulai",
   "mobile.chat.liveVoice.gptEndedTitle": "Suara langsung GPT berhenti",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Izinkan Friday menggunakan mikrofon di Pengaturan. Lalu aktifkan mikrofon untuk mencoba lagi.",
+    "Izinkan Maverick menggunakan mikrofon di Pengaturan. Lalu aktifkan mikrofon untuk mencoba lagi.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "Suara langsung GPT tidak tersedia di server ini",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT belum diunduh di komputer yang menjalankan server ini sehingga suara langsung GPT tidak dapat dimulai. Obrolan ini menggunakan suara ponsel ini.",
@@ -377,7 +377,7 @@ export const messages = {
     "Pertanyaan dan jawabannya hanya ada di ponsel ini. Anda tidak dapat memulihkannya.",
   "mobile.chat.sideQuestion.notFound": "Agen ini sudah tidak ada di server.",
   "mobile.chat.sideQuestion.unsupported":
-    "Host ini tidak dapat menjawab pertanyaan sampingan. Perbarui Friday di host.",
+    "Host ini tidak dapat menjawab pertanyaan sampingan. Perbarui Maverick di host.",
   "mobile.chat.pins.title": "Pesan tersemat",
   "mobile.chat.pins.emptyTitle": "Tidak ada pesan tersemat",
   "mobile.chat.pins.emptyBody": "Sentuh dan tahan pesan, lalu ketuk Sematkan untuk menyimpannya di sini.",
@@ -386,7 +386,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Lepas sematan",
   "mobile.chat.pins.failed": "Sematan tidak berubah.",
   "mobile.chat.pins.loadFailed": "Gagal memuat pesan yang disematkan.",
-  "mobile.chat.pins.unsupported": "Host ini tidak dapat menyematkan pesan. Perbarui Friday di host.",
+  "mobile.chat.pins.unsupported": "Host ini tidak dapat menyematkan pesan. Perbarui Maverick di host.",
   "mobile.chat.pins.mainChat": "Obrolan utama",
   "mobile.chat.pins.thread": "Utas samping",
   "mobile.chat.pins.pinnedBy": "Disematkan oleh {name}",
@@ -513,28 +513,28 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Permintaan masuk ini sudah berakhir. Minta agen mencoba lagi.",
   "mobile.chat.browserSecret.oneTimeCode": "Kode sekali pakai",
   "mobile.chat.browserSecret.takeoverTitle": "Pengambilalihan browser",
-  "mobile.chat.browserSecret.takeoverBody": "Selesaikan langkah ini di browser komputer yang menjalankan Friday.",
+  "mobile.chat.browserSecret.takeoverBody": "Selesaikan langkah ini di browser komputer yang menjalankan Maverick.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Masuk di komputer Anda",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Situs ini tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop Friday di komputer Anda dan masuk di sana.",
+    "Situs ini tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop Maverick di komputer Anda dan masuk di sana.",
   "mobile.chat.browserSecret.takeoverReload":
-    "Friday gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai, selesaikan pemeriksaan yang diminta di halaman, lalu masuk. Muat ulang halaman sebelum memilih Saya sudah selesai.",
+    "Maverick gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai, selesaikan pemeriksaan yang diminta di halaman, lalu masuk. Muat ulang halaman sebelum memilih Saya sudah selesai.",
   "mobile.chat.browserSecret.takeoverFailed": "Permintaan gagal diselesaikan.",
   "mobile.chat.browserSecret.done": "Saya sudah selesai",
   "mobile.chat.browserSecret.submitOnce": "Kirim sekali ke {origin}. Nilai ini tidak dimasukkan ke obrolan.",
   "mobile.chat.browserSecret.submitFailed": "Permintaan tidak dapat diselesaikan. Periksa koneksi dan coba lagi.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Friday tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di halaman ini. Untuk menggunakannya, minta agen memuat ulang halaman dan mencoba lagi.",
+    "Maverick tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di halaman ini. Untuk menggunakannya, minta agen memuat ulang halaman dan mencoba lagi.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Friday tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
+    "Maverick tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Friday tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
+    "Maverick tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Friday tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
+    "Maverick tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Friday tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
+    "Maverick tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Friday tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
+    "Maverick tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
   "mobile.chat.browserSecret.submit": "Kirim",
   "mobile.chat.browserSecret.takeOver": "Ambil alih",
   "mobile.chat.starter.title": "Apa yang akan kita kerjakan dahulu?",
@@ -607,14 +607,14 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "Pilih Izinkan untuk memberikan izin ini kepada {name} di {server}. Pilih Tolak untuk mempertahankan izin saat ini.",
   "mobile.chat.approval.partial":
-    "{server} hanya mengirim bagian awal permintaan ini ke ponsel. Untuk mengizinkannya, perbarui Friday di {server} atau buka obrolan ini di aplikasi desktop Friday. Anda dapat menolaknya di sini.",
+    "{server} hanya mengirim bagian awal permintaan ini ke ponsel. Untuk mengizinkannya, perbarui Maverick di {server} atau buka obrolan ini di aplikasi desktop Maverick. Anda dapat menolaknya di sini.",
   "mobile.chat.approval.loading": "Memuat permintaan lengkap…",
   "mobile.chat.approval.loadFailed": "Gagal memuat permintaan lengkap. Anda dapat menolaknya di sini.",
   "mobile.chat.approval.retry": "Coba lagi",
   "mobile.chat.approval.report.bugHeadline": "Menemukan bug? Mari kita perbaiki.",
   "mobile.chat.approval.report.ideaHeadline": "Punya ide? Mari kita wujudkan.",
   "mobile.chat.approval.report.dontSend": "Nanti saja",
-  "mobile.chat.approval.report.send": "Kirim ke tim Friday",
+  "mobile.chat.approval.report.send": "Kirim ke tim Maverick",
   "mobile.chat.approval.report.phoneAdds": "Ponsel ini menambahkan data berikut ke laporan:",
   "mobile.chat.approval.allow": "Izinkan",
   "mobile.chat.approval.allowForRequest": "Izinkan untuk permintaan ini",
@@ -712,7 +712,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Kirim sekarang memerlukan giliran yang sedang berjalan.",
   "mobile.chat.queue.stillHoldingTitle": "Pesan masih ditahan",
   "mobile.chat.queue.stillHoldingMessage":
-    "Friday gagal melepas pesan ini sehingga agen masih menunggunya. Coba lagi setelah ponsel terhubung kembali.",
+    "Maverick gagal melepas pesan ini sehingga agen masih menunggunya. Coba lagi setelah ponsel terhubung kembali.",
   "mobile.chat.queue.keepEditing": "Lanjutkan mengedit",
   "mobile.chat.queue.leaveAnyway": "Tetap keluar",
   "mobile.chat.queue.discardTitle": "Buang perubahan?",
@@ -722,7 +722,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Agen sudah menerima pesan ini sehingga pesan tidak dapat diubah. Saat Anda menutup layar ini, teks Anda masuk ke kotak pesan.",
   "mobile.chat.queue.holding": "Menahan pesan untuk Anda…",
-  "mobile.chat.queue.holdFailed": "Friday gagal menahan pesan ini untuk diedit.",
+  "mobile.chat.queue.holdFailed": "Maverick gagal menahan pesan ini untuk diedit.",
   "mobile.chat.queue.messageLabel": "Pesan",
   "mobile.chat.queue.messagePlaceholder": "Teks pesan",
   "mobile.chat.queue.save": "Simpan pesan dalam antrean",
@@ -753,13 +753,14 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Simpan",
   "mobile.chat.threads.name": "Nama utas",
   "mobile.chat.threads.renameUnavailable":
-    "Anda tidak dapat mengubah nama utas ini sekarang. Hubungkan ke server atau perbarui Friday di host.",
+    "Anda tidak dapat mengubah nama utas ini sekarang. Hubungkan ke server atau perbarui Maverick di host.",
   "mobile.chat.threads.delete.action": "Hapus",
   "mobile.chat.threads.delete.title": "Hapus utas ini?",
   "mobile.chat.threads.delete.body":
-    "Friday menghapus utas beserta pesan dan filenya secara permanen. Obrolan utama tidak berubah.",
-  "mobile.chat.threads.filesUnsupported": "Host ini tidak dapat menerima file dalam utas. Perbarui Friday di host.",
-  "mobile.chat.threads.unsupported": "Host ini tidak dapat mengubah nama atau menghapus utas. Perbarui Friday di host.",
+    "Maverick menghapus utas beserta pesan dan filenya secara permanen. Obrolan utama tidak berubah.",
+  "mobile.chat.threads.filesUnsupported": "Host ini tidak dapat menerima file dalam utas. Perbarui Maverick di host.",
+  "mobile.chat.threads.unsupported":
+    "Host ini tidak dapat mengubah nama atau menghapus utas. Perbarui Maverick di host.",
   "mobile.chat.threads.error.rename": "Gagal mengganti nama utas.",
   "mobile.chat.threads.error.delete": "Gagal menghapus utas.",
   "mobile.chat.channelWork.working": "Bekerja di {channel}",
@@ -786,7 +787,7 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Lokasi dibagikan",
   "mobile.chat.locationRequest.declined": "Tidak dibagikan",
   "mobile.chat.locationRequest.unavailable": "Ponsel gagal menemukan lokasi Anda. Coba lagi.",
-  "mobile.chat.locationRequest.denied": "Untuk membagikan lokasi, izinkan Friday menggunakannya di Pengaturan.",
+  "mobile.chat.locationRequest.denied": "Untuk membagikan lokasi, izinkan Maverick menggunakannya di Pengaturan.",
   "mobile.chat.healthRequest.appName": "Apple Health",
   "mobile.chat.healthRequest.share": "Bagikan sekali",
   "mobile.chat.healthRequest.save": "Simpan sekali",
@@ -803,7 +804,7 @@ export const messages = {
   "mobile.chat.healthRequest.notLoaded": "Gagal memuat permintaan Apple Health. Coba lagi.",
   "mobile.chat.healthRequest.saving": "Menyimpan ke Apple Health…",
   "mobile.chat.healthRequest.readPrivate": "Ponsel menjumlahkan data ini dan mengirim hasilnya ke agen ini satu kali.",
-  "mobile.chat.healthRequest.writePrivate": "Friday menyimpan entri ini di Apple Health di ponsel ini.",
+  "mobile.chat.healthRequest.writePrivate": "Maverick menyimpan entri ini di Apple Health di ponsel ini.",
   "mobile.chat.healthRequest.shared": "Data kesehatan dibagikan",
   "mobile.chat.healthRequest.saved": "Disimpan ke Apple Health",
   "mobile.chat.healthRequest.declined": "Tidak dibagikan",
@@ -812,7 +813,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Apple Health tidak merespons. Coba lagi.",
   "mobile.chat.healthRequest.deniedTitle": "Akses Apple Health nonaktif",
   "mobile.chat.healthRequest.denied":
-    "Beberapa entri tidak tersimpan. Untuk menyimpannya, izinkan Friday di pengaturan Kesehatan.",
+    "Beberapa entri tidak tersimpan. Untuk menyimpannya, izinkan Maverick di pengaturan Kesehatan.",
   "mobile.chat.healthRequest.openSettings": "Buka Pengaturan",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

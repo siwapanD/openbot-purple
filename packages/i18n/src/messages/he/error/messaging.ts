@@ -5,22 +5,22 @@ export const messages = {
   "error.messaging.notConnected": "סביבת העבודה הזו של Slack אינה מחוברת.",
   "error.messaging.unsupported": "המחשב הזה אינו יכול להתחבר ל-Slack.",
   "error.messaging.relayUnavailable":
-    "Friday אינו יכול לקבל אירועי Slack במחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
+    "Maverick אינו יכול לקבל אירועי Slack במחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
   "error.messaging.discordNotConnected": "שרת ה-Discord הזה אינו מחובר.",
   "error.messaging.discordUnsupported": "המחשב הזה אינו יכול להתחבר ל-Discord.",
   "error.messaging.discordRelayUnavailable":
-    "Friday אינו יכול לקבל אירועי Discord במחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
+    "Maverick אינו יכול לקבל אירועי Discord במחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
   "error.messaging.discordRolesUnsupported":
-    "Friday עדיין אינו יכול להציג את התפקידים ב-Discord. אפשר לנסות שוב מאוחר יותר.",
+    "Maverick עדיין אינו יכול להציג את התפקידים ב-Discord. אפשר לנסות שוב מאוחר יותר.",
   "error.messaging.telegramNotConnected": "הצ'אט הזה ב-Telegram אינו מחובר.",
   "error.messaging.telegramUnsupported": "המחשב הזה אינו יכול להתחבר ל-Telegram.",
   "error.messaging.telegramRelayUnavailable":
-    "Friday אינו יכול להגיע ל-Telegram מהמחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
+    "Maverick אינו יכול להגיע ל-Telegram מהמחשב הזה. יש להתחבר, לתת שם למחשב הזה ולנסות שוב.",
   "error.messaging.telegramRelayUnreachable":
-    "Friday לא יכול להתחבר לשירות שלו מהמחשב הזה. יש לבדוק את החיבור לאינטרנט, את ה-VPN, את ה-proxy או את חומת האש, ולנסות שוב.",
+    "Maverick לא יכול להתחבר לשירות שלו מהמחשב הזה. יש לבדוק את החיבור לאינטרנט, את ה-VPN, את ה-proxy או את חומת האש, ולנסות שוב.",
   "error.messaging.telegramRelayCertificate":
-    "Friday לא יכול ליצור חיבור מאובטח לשירות שלו מהמחשב הזה. תוכנת אבטחה שסורקת תעבורת HTTPS, או תאריך ושעה שגויים במחשב הזה, יכולים לגרום לכך. בדקו אותם ונסו שוב.",
-  "error.messaging.telegramServiceUnavailable": "Friday אינו יכול לחבר את Telegram כרגע. אפשר לנסות שוב מאוחר יותר.",
+    "Maverick לא יכול ליצור חיבור מאובטח לשירות שלו מהמחשב הזה. תוכנת אבטחה שסורקת תעבורת HTTPS, או תאריך ושעה שגויים במחשב הזה, יכולים לגרום לכך. בדקו אותם ונסו שוב.",
+  "error.messaging.telegramServiceUnavailable": "Maverick אינו יכול לחבר את Telegram כרגע. אפשר לנסות שוב מאוחר יותר.",
   "error.messaging.whatsappNotConnected": "מספר ה-WhatsApp הזה אינו מחובר.",
   "error.messaging.whatsappUnsupported": "המחשב הזה אינו יכול להתחבר ל-WhatsApp.",
   "error.messaging.whatsappTooManySenders": "מספר WhatsApp יכול לאשר עד 200 אנשי קשר וקבוצות.",

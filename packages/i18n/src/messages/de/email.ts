@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "Die E-Mails bleiben auf dem Mailserver.",
   "email.scope.removeTitle": "{address} entfernen?",
   "email.scope.removeBody":
-    "Friday liest dieses Postfach nicht mehr. Agenten und Mitglieder auf diesem Server verlieren den Zugriff. Die E-Mails bleiben auf dem Mailserver.",
+    "Maverick liest dieses Postfach nicht mehr. Agenten und Mitglieder auf diesem Server verlieren den Zugriff. Die E-Mails bleiben auf dem Mailserver.",
   "email.scope.removeConfirm": "Postfach entfernen",
   "email.aliases.menu": "Aliasse",
   "email.aliases.title": "Aliasse von {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "E-Mails für {address} werden geladen",
   "email.toast.syncProgress": "{loaded} von {total}",
   "email.toast.limitedTitle": "Der Mailserver begrenzt {address}",
-  "email.toast.limitedRetry": "Friday versucht es um {time} erneut",
+  "email.toast.limitedRetry": "Maverick versucht es um {time} erneut",
 
   "email.compose.new": "Neue E-Mail",
   "email.compose.from": "Von",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "App-Passwort",
   "email.connect.found": "Einstellungen für {provider} gefunden.",
   "email.connect.foundServer": "Servereinstellungen gefunden.",
-  "email.connect.notFound": "Friday hat die Servereinstellungen nicht gefunden. Gib sie unten ein.",
+  "email.connect.notFound": "Maverick hat die Servereinstellungen nicht gefunden. Gib sie unten ein.",
   "email.connect.appPasswordNeeded": "Dieses Konto braucht ein App-Passwort.",
   "email.connect.appPasswordLink": "App-Passwort erstellen",
   "email.connect.servers": "Servereinstellungen",
@@ -318,7 +318,7 @@ export const messages = {
   "email.link.copyFailed": "Der Link konnte nicht kopiert werden.",
   "email.link.unavailable": "Diese E-Mail hat keine Message-ID und kann daher keinen Link haben.",
   "email.link.notFound":
-    "Friday findet diese E-Mail nicht. Sie wurde gelöscht oder liegt in einem Postfach, das du nicht sehen kannst.",
+    "Maverick findet diese E-Mail nicht. Sie wurde gelöscht oder liegt in einem Postfach, das du nicht sehen kannst.",
   "email.link.openFailed": "Die E-Mail konnte nicht geöffnet werden.",
-  "email.link.noServer": "Du bist kein Mitglied des Friday-Servers dieser E-Mail.",
+  "email.link.noServer": "Du bist kein Mitglied des Maverick-Servers dieser E-Mail.",
 } as const satisfies PartialTranslation<typeof source>;

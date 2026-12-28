@@ -7,20 +7,20 @@ export const messages = {
   "error.workflow.annotation": "Teks, catatan, dan bentuk tidak dapat memiliki koneksi.",
   "error.workflow.port": "Salah satu langkah tidak dapat menerima jenis masukan ini.",
   "error.workflow.unknownValue":
-    "Friday ini tidak mengenali salah satu pengaturan langkah. Perbarui Friday, lalu coba lagi.",
+    "Maverick ini tidak mengenali salah satu pengaturan langkah. Perbarui Maverick, lalu coba lagi.",
   "error.workflow.branch": "Hanya kondisi yang dapat memiliki koneksi ya dan tidak.",
   "error.workflow.conditionBranch": "Setiap koneksi dari kondisi harus berupa ya atau tidak.",
   "error.workflow.duplicateEdge": "Kedua langkah ini sudah memiliki koneksi ini.",
   "error.workflow.serverTooOld":
-    "Server ini tidak mendukung alur kerja. Perbarui Friday di komputer yang menjalankannya.",
+    "Server ini tidak mendukung alur kerja. Perbarui Maverick di komputer yang menjalankannya.",
   "error.workflow.newerSteps":
-    "Alur kerja ini berisi langkah dari versi Friday yang lebih baru. Perbarui Friday untuk mengubahnya.",
-  "error.workflow.nodeUnsupported": "Versi Friday ini belum dapat menjalankan langkah gambar, file, dan pesan.",
+    "Alur kerja ini berisi langkah dari versi Maverick yang lebih baru. Perbarui Maverick untuk mengubahnya.",
+  "error.workflow.nodeUnsupported": "Versi Maverick ini belum dapat menjalankan langkah gambar, file, dan pesan.",
   "error.workflow.approvalAlone":
     "Langkah persetujuan tidak dapat dijalankan sendiri. Jalankan seluruh alur kerja atau jalankan mulai dari langkah ini.",
-  "error.workflow.interrupted": "Friday berhenti saat langkah ini berjalan. Jalankan lagi.",
+  "error.workflow.interrupted": "Maverick berhenti saat langkah ini berjalan. Jalankan lagi.",
   "error.workflow.agentMissing": "Pilih agen untuk langkah ini.",
-  "error.workflow.handoffFailed": "Friday gagal mengirim langkah ini ke agennya.",
+  "error.workflow.handoffFailed": "Maverick gagal mengirim langkah ini ke agennya.",
   "error.workflow.agentStepEnded": "Pesan agen untuk langkah ini dihapus sebelum agen menjawab.",
   "error.workflow.agentStepStopped": "Agen berhenti sebelum menjawab langkah ini. Jalankan langkah ini lagi.",
   "error.workflow.conditionUnclear": "Model tidak menjawab ya atau tidak.",
@@ -47,7 +47,7 @@ export const messages = {
   "error.workflow.modelUnavailable": "Model pada langkah ini tidak tersedia. Pilih model lain untuk langkah ini.",
   "error.workflow.providerBusy": "Penyedia sedang sibuk. Tunggu beberapa menit, lalu jalankan langkah ini lagi.",
   "error.workflow.providerOffline":
-    "Friday gagal menghubungi penyedia. Periksa koneksi internet, lalu jalankan langkah ini lagi.",
+    "Maverick gagal menghubungi penyedia. Periksa koneksi internet, lalu jalankan langkah ini lagi.",
   "error.workflow.providerBilling":
     "Akun tidak memiliki kredit atau paketnya tidak mencakup model ini. Periksa paket atau pilih model lain.",
   "error.workflow.modelRefused": "Penyedia tidak mengizinkan akun ini menggunakan model tersebut. Pilih model lain.",
@@ -90,7 +90,7 @@ export const messages = {
   "error.workflow.noDecision": "Langkah ini tidak menunggu keputusan.",
   "error.workflow.outputPlaceMissing": "Pilih tujuan pesan untuk keluaran ini.",
   "error.workflow.outputChannelMissing": "Pilih saluran untuk keluaran ini.",
-  "error.workflow.outputChannelFailed": "Friday gagal mengirim hasil ke saluran. Jalankan langkah ini lagi.",
+  "error.workflow.outputChannelFailed": "Maverick gagal mengirim hasil ke saluran. Jalankan langkah ini lagi.",
   "error.workflow.discordNoMessage":
     "Keluaran ini menindaklanjuti pesan Discord yang memulai pelaksanaan. Mulai pelaksanaan dari sebutan di Discord atau pilih Kirim ke saluran.",
   "error.workflow.slackNoMessage":
@@ -103,7 +103,7 @@ export const messages = {
   "error.workflow.emailNoSubject": "Tambahkan subjek email.",
   "error.workflow.emailMailboxGone": "Kotak surat untuk keluaran ini telah dihapus. Pilih kotak surat lagi.",
   "error.workflow.emailOff":
-    "Friday belum dapat terhubung ke kotak surat. Periksa kotak surat di Email, lalu coba lagi.",
+    "Maverick belum dapat terhubung ke kotak surat. Periksa kotak surat di Email, lalu coba lagi.",
   "error.workflow.emailRefused": "Server email menolak email ini. Periksa alamat dan ukuran email.",
   "error.workflow.emailUncertain":
     "Pengiriman email terhenti. Email mungkin sudah terkirim. Periksa folder Terkirim sebelum mencoba lagi.",
@@ -112,7 +112,7 @@ export const messages = {
   "error.workflow.outputConnectionOff":
     "Koneksi perpesanan untuk keluaran ini nonaktif atau sudah dihapus. Pilih tujuan lagi.",
   "error.workflow.outputNotRunning": "Koneksi perpesanan sedang tidak berjalan. Coba lagi saat koneksi berjalan.",
-  "error.workflow.outputRefused": "Tujuan menolak pesan. Pastikan Friday dapat mengirim pesan ke sana.",
+  "error.workflow.outputRefused": "Tujuan menolak pesan. Pastikan Maverick dapat mengirim pesan ke sana.",
   "error.workflow.outputUncertain":
     "Pengiriman pesan terhenti. Sebagian pesan mungkin sudah sampai di tujuan. Periksa di sana sebelum mencoba lagi.",
   "error.workflow.tooLarge":
@@ -133,12 +133,12 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Model tidak memilih label atau orang dari repositori ini.",
   "error.workflow.githubNotConnected": "Hubungkan GitHub di komputer yang menjalankan alur kerja ini.",
   "error.workflow.githubNoAccess":
-    "GitHub App Friday tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
+    "GitHub App Maverick tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubNoWrite":
-    "GitHub App Friday tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
+    "GitHub App Maverick tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubLocked": "Percakapan ini terkunci di GitHub.",
   "error.workflow.githubRefused": "GitHub menolak perubahan: {detail}",
-  "error.workflow.githubUnreachable": "Friday gagal menghubungi GitHub. Jalankan langkah ini lagi.",
+  "error.workflow.githubUnreachable": "Maverick gagal menghubungi GitHub. Jalankan langkah ini lagi.",
   "error.workflow.githubUncertain":
     "Pengiriman perubahan terhenti. Perubahan mungkin sudah ada di GitHub. Periksa di sana sebelum menjalankan langkah ini lagi.",
   "error.workflow.githubNoEvent": "Tidak ada isu atau pull request di GitHub yang dapat mengaktifkan pemicu ini.",
@@ -151,7 +151,7 @@ export const messages = {
     "Sunra hanya dapat menggunakan gambar masukan dengan akun Personal. Pilih akun Personal di Sunra atau hapus koneksi gambar.",
   "error.workflow.sunraFailed": "Sunra gagal membuat file: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra tidak menyelesaikan file tepat waktu. Periksa proyek Friday di sunra.ai sebelum menjalankan langkah ini lagi.",
+    "Sunra tidak menyelesaikan file tepat waktu. Periksa proyek Maverick di sunra.ai sebelum menjalankan langkah ini lagi.",
   "error.workflow.higgsfieldSignIn": "Masuk ke Higgsfield di Aplikasi untuk menggunakan model Higgsfield.",
   "error.workflow.higgsfieldNoCredits":
     "Kredit akun Higgsfield Anda tidak cukup. Tambahkan kredit di higgsfield.ai/pricing, lalu jalankan langkah ini lagi.",
