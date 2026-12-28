@@ -56,9 +56,16 @@ export interface LocalSkillListing {
   unreadable: UnreadableLocalSkill[];
 }
 
+export interface FoundSkill {
+  skillId: string;
+  name: string;
+  description: string;
+  revision: number;
+}
+
 export interface FoundSkills {
   total: number;
-  skills: { skillId: string; name: string; description: string; revision: number }[];
+  skills: FoundSkill[];
 }
 
 export interface UsedSkill {
@@ -88,6 +95,7 @@ export interface LocalSkillTools {
   ): Effect.Effect<InstalledSkill, ToolOperationFailed>;
   listInstalled(agentId: string): Effect.Effect<InstalledSkill[], ToolOperationFailed>;
   find(task: string): Effect.Effect<FoundSkills, ToolOperationFailed>;
+  suggest(agentId: string, task: string): Effect.Effect<FoundSkill[], ToolOperationFailed>;
   use(agentId: string, skillId: string): Effect.Effect<UsedSkill, ToolOperationFailed>;
   setEnabled(input: SetEnabledSkillInput): Effect.Effect<InstalledSkill, ToolOperationFailed>;
   uninstall(input: UninstallSkillInput): Effect.Effect<void, ToolOperationFailed>;

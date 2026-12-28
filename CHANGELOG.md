@@ -6,6 +6,15 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.95.3] - 2026-12-28
+
+### Changed
+
+- Agents pick skills from the Skill Hub more often. Maverick now searches the hub for each message and shows the
+  agent the skills that fit, so you do not have to name one.
+- The search for skills ignores common Thai and English words, so it finds the right skill for a Thai message.
+- The skills in the details of a task now include the skills that OpenCode loads itself.
+
 ## [0.95.2] - 2026-12-28
 
 ### Added

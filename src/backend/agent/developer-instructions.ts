@@ -47,6 +47,7 @@ import {
   TURN_STYLE_START,
 } from "./openbot-personality";
 import { ROUTINE_NO_UPDATE_MARKER, ROUTINE_NO_UPDATE_TOOL } from "./routine-quiet-runs";
+import { SKILL_HUB_NOTE_START } from "./skill-hub-note";
 import type { PromptInstructionsFile } from "./workspace-instructions";
 import { existingAgentFolders, workspaceExcludedFolders } from "./workspace-sandbox";
 
@@ -307,7 +308,7 @@ function sharedNotesInstructions(sharedRoot: string): string {
 }
 
 const SKILL_HUB_INSTRUCTIONS =
-  " All agents share the user's Skill Hub. When the user asks you to make, write, check, plan or change something, call openbot.find_skills with a short description of the task as your first step, also for a small task. Call it also before you say that you do not know the user's format, template or way of working. Skip it only for small talk and for a question that you can answer at once. When a skill fits, call openbot.use_skill and follow its instructions. When none fits, continue without one, and do not tell the user about the search.";
+  " All agents share the user's Skill Hub. When the user asks you to make, write, check, plan or change something, call openbot.find_skills with a short description of the task as your first step, also for a small task. Call it also before you say that you do not know the user's format, template or way of working. When a message comes with an <openbot_skill_hub> block, Maverick already did this search: choose from that block. When a skill fits, call openbot.use_skill and follow its instructions. When none fits, continue without one, and do not tell the user about the search.";
 
 function sectionTeammateInstructions(section: SectionTeammates): string[] {
   return [
@@ -536,12 +537,13 @@ export function isTurnContextBlock(text: string): boolean {
     BACKGROUND_WAKE_START,
     SESSION_RELOAD_START,
     OPENBOT_STOP_START,
+    SKILL_HUB_NOTE_START,
   ].some((start) => text.startsWith(`${start}\n`));
 }
 
 export function withoutTurnContext(text: string): string {
   return text.replace(
-    /^(?:<(openbot_api_reference|openbot_saved_memories|openbot_saved_memories_update|openbot_section_teammates|openbot_agent_instructions|openbot_saved_logins|openbot_agent_context|openbot_turn_style|openbot_reply_language|openbot_steer|openbot_background_wake|openbot_session_reload|openbot_stop)>\n[\s\S]*?\n<\/\1>\n*)+/u,
+    /^(?:<(openbot_api_reference|openbot_saved_memories|openbot_saved_memories_update|openbot_section_teammates|openbot_agent_instructions|openbot_saved_logins|openbot_agent_context|openbot_turn_style|openbot_reply_language|openbot_steer|openbot_background_wake|openbot_session_reload|openbot_stop|openbot_skill_hub)>\n[\s\S]*?\n<\/\1>\n*)+/u,
     "",
   );
 }

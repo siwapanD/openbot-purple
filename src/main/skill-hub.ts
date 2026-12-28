@@ -12,17 +12,18 @@ import {
 import { isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect, Semaphore } from "effect";
-import type { FoundSkills, UsedSkill } from "../backend/agent/skill-tools";
+import type { FoundSkill, FoundSkills, UsedSkill } from "../backend/agent/skill-tools";
 import { writeJsonFileAtomically } from "../backend/atomic-json-file";
 import { readVersionedJsonFile, type VersionedJsonFormat } from "../backend/versioned-json-store";
 import { newSkillBundle, revisedSkillBundle } from "./local-skill-learner";
 import type { LocalSkillLibrary } from "./local-skill-library";
 import { type SkillMarketplaceFailure, skillSync, toSkillMarketplaceFailure } from "./skill-marketplace-effects";
 import type { SkillMarketplaceService } from "./skill-marketplace-service";
-import { rankSkills } from "./skill-ranking";
+import { matchingSkills, rankSkills } from "./skill-ranking";
 
 const HUB_FILE = "openbot-skill-hub-v1.json";
 const FOUND_LIMIT = 12;
+const SUGGESTED_LIMIT = 4;
 
 interface StoredHub {
   offSkillIds: string[];
@@ -137,10 +138,20 @@ export class SkillHub {
     const offered = (yield* library.list().pipe(toSkillMarketplaceFailure)).filter((skill) => !off.has(skill.id));
     return {
       total: offered.length,
-      skills: rankSkills(offered, task)
-        .slice(0, FOUND_LIMIT)
-        .map(({ id, name, description, version }) => ({ skillId: id, name, description, revision: version })),
+      skills: rankSkills(offered, task).slice(0, FOUND_LIMIT).map(foundSkill),
     };
+  }).bind(this);
+
+  readonly suggest = Effect.fn("SkillHub.suggest")(function* (
+    this: SkillHub,
+    agentId: string,
+    task: string,
+  ): Effect.fn.Return<FoundSkill[], SkillMarketplaceFailure> {
+    const library = yield* this.#library();
+    const { off } = yield* this.#stored(library);
+    for (const skill of yield* this.#skills.listInstalled(agentId)) if (!skill.enabled) off.add(skill.skillId);
+    const offered = (yield* library.list().pipe(toSkillMarketplaceFailure)).filter((skill) => !off.has(skill.id));
+    return matchingSkills(offered, task).slice(0, SUGGESTED_LIMIT).map(foundSkill);
   }).bind(this);
 
   readonly use = Effect.fn("SkillHub.use")(function* (
@@ -184,6 +195,13 @@ const refused = (message: string) =>
   skillSync<never>(() => {
     throw new Error(message);
   });
+
+const foundSkill = ({ id, name, description, version }: MarketplaceSkillDetail): FoundSkill => ({
+  skillId: id,
+  name,
+  description,
+  revision: version,
+});
 
 function hubSkill(
   detail: MarketplaceSkillDetail,

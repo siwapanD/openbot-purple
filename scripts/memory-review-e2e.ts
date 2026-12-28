@@ -250,6 +250,7 @@ const LOCAL_SKILL_TOOLS: LocalSkillTools = {
   get: unused,
   install: unused,
   find: unused,
+  suggest: () => Effect.succeed([]),
   use: unused,
   listInstalled: unused,
   setEnabled: unused,

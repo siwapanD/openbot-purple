@@ -82,6 +82,7 @@ import type { ProviderRuntime } from "./provider-runtime";
 import type { RoutineScheduler } from "./routine-scheduler";
 import { RoutineStartRetry } from "./routine-start-retry";
 import { longChatEnabled, sessionSettingsOverrides } from "./session-settings";
+import { skillHubTask } from "./skill-hub-note";
 import {
   isCodexCompactionRefusal,
   isCodexThreadInUse,
@@ -125,6 +126,7 @@ interface SessionRetry {
 
 export interface DrainHooks {
   apiReference: typeof automaticApiReference;
+  suggestSkills: (agentId: string, task: string) => Effect.Effect<string | null>;
   emitError(code: string, error: unknown, agentId?: string): void;
   isStopping(): boolean;
   isDeleting(agentId: string): boolean;
@@ -1320,6 +1322,12 @@ export class DrainScheduler {
         reference = yield* this.#hooks.apiReference(client, delivery.text).pipe(Effect.interruptible);
         if (this.#hooks.isStopping() || this.#mailbox.getDelivery(delivery.id)?.delivery.status !== "starting") return;
       }
+      let skillHub: string | null = null;
+      if (!reminder && planNote === undefined) {
+        const task = skillHubTask(batch.map((item) => item.delivery.text));
+        if (task) skillHub = yield* this.#hooks.suggestSkills(agent.id, task).pipe(Effect.interruptible);
+        if (this.#hooks.isStopping() || this.#mailbox.getDelivery(delivery.id)?.delivery.status !== "starting") return;
+      }
       const userText =
         reminder || channelDelivery || messagingDelivery
           ? undefined
@@ -1367,6 +1375,7 @@ export class DrainScheduler {
             ...this.#threads.writeAreasParam(agent, client),
             input: yield* drainStep(() => inputForThread(providerThreadId)),
             ...(reference ? { openBotApiReference: referenceBlock(reference) } : {}),
+            ...(skillHub ? { openBotSkillHub: skillHub } : {}),
             ...(userText ? { userLanguageSample: userLanguageSample(userText) } : {}),
             ...stopNoteFor(providerThreadId),
             cwd,

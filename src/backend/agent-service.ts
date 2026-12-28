@@ -405,6 +405,7 @@ import type { ScreenCaptureHost } from "./agent/screen-capture";
 import { longChatEnabled, SessionSettings } from "./agent/session-settings";
 import { SIDE_QUESTION_CHAT_MESSAGES, sideQuestionPrompt } from "./agent/side-question";
 import type { AgentSidebar } from "./agent/sidebar-tools";
+import { skillHubNote } from "./agent/skill-hub-note";
 import type { SkillInstallSource, SkillLearner } from "./agent/skill-learning";
 import type { LocalSkillTools } from "./agent/skill-tools";
 import type { NewChatStart } from "./agent/start-new-chat-tool";
@@ -2488,6 +2489,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       tasks: this.#tasks,
       hooks: {
         apiReference: options.apiReference ?? automaticApiReference,
+        suggestSkills: (agentId, task) => this.#suggestSkills(agentId, task),
         emitError: (code, error, agentId) => this.#emitError(code, error, agentId),
         redactMcp: (text) => this.#mcp.redact(text),
         tagReferences: (agentId, threadId) => this.#tagReferences(agentId, threadId),
@@ -3668,6 +3670,18 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       payload: "",
       platform: process.platform,
     });
+  }
+
+  #suggestSkills(agentId: string, task: string): Effect.Effect<string | null> {
+    return Effect.suspend(() => this.#localSkillTools?.().suggest(agentId, task) ?? Effect.succeed([])).pipe(
+      Effect.map(skillHubNote),
+      Effect.catchCause((cause) =>
+        Effect.sync(() => {
+          logger.warn("Could not search the Skill Hub for a message.", { agentId, error: Cause.squash(cause) });
+          return null;
+        }),
+      ),
+    );
   }
 
   #requireAutomationAllowed(agentId: string): void {
