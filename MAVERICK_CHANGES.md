@@ -4,14 +4,14 @@ Read this file before you change this fork. It says what differs from OpenBot, a
 must stay.
 
 Maverick is a fork of [OpenBot](https://github.com/openbot-hub/openbot). It was called Friday until
-2026-12-28. This file describes version 0.95.1 on 2026-12-28. Maverick
-0.95.1 is a version of this fork. It has OpenBot 0.95.0 and is not OpenBot 0.95.1.
+2026-12-28. This file describes version 0.95.2 on 2026-12-28. Maverick
+0.95.2 is a version of this fork. It has OpenBot 0.95.0 and is not OpenBot 0.95.2.
 
 ## Branches
 
 | Branch or tag | Content |
 | --- | --- |
-| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0` and `maverick-0.95.1`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. |
+| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0` and `maverick-0.95.1`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. 0.95.2 has no tag. |
 | `maverick/rename-0.92.0` | The first rename, on 0.92.0. Its changes are in `maverick/v0.95.0`. |
 | `friday/upstream-v0.95.0` | OpenBot 0.95.0 merged into Friday, before the rename. |
 | `remaster` | The fork's main line. It is at 0.92.0 on GitHub and does not have the rename. |
@@ -62,11 +62,17 @@ are still from OpenBot.
   (`packages/ui/src/features/tasks/TasksPage.tsx`, `src/renderer/src/features/agent-tasks/tasks-to-review.ts`).
 - Team work on the board: a request that several agents of a channel do, or that starts on the board, is
   one card (`src/backend/channel-board.ts`, `packages/ui/src/features/tasks/TeamTasks.tsx`, capability
-  `channel-board-v1`). The phone app does not show it.
+  `channel-board-v1`). `WorkCard.tsx` and `WorkDetailDialog.tsx` show solo and team work the same way. The
+  details come from `src/backend/work-report.ts` (capability `work-report-v1`).
 - Shared notes: all agents of a server read and write linked Markdown notes in `~/Friday/Shared/Notes`.
   The Notes tab of the Tasks page shows them with their links and backlinks (`src/backend/shared-notes.ts`,
-  `packages/ui/src/features/tasks/SharedNotes.tsx`, capability `shared-notes-v1`). The app does not edit
-  notes. The phone app does not show them.
+  `packages/ui/src/features/tasks/SharedNotes.tsx`, capability `shared-notes-v1`). Owners and
+  admins can write notes (`shared-notes-write-v1`). The graph is `SharedNotesGraph.tsx`.
+- Skill Hub: agents find and use a skill of the local skill library with `find_skills` and `use_skill`
+  (`src/main/skill-hub.ts`, `src/main/skill-ranking.ts`, `packages/ui/src/features/tasks/SkillHub.tsx`,
+  capability `skill-hub-v1`). It never downloads a skill. The phone app does not show it.
+- Phone app: the Tasks board (`apps/mobile/src/features/servers/screens/server-board-screen.tsx`) and the
+  shared notes (`apps/mobile/src/features/notes/`). It does not show the task details.
 - Long-conversation setting, on desktop and mobile.
 - Different colors for the 5-hour and weekly usage rings.
 - Unsigned Windows installer workflow, and an iOS build with its own bundle ID and team.
@@ -116,5 +122,6 @@ the full repository.
 - Android and iOS builds with the new name and icon.
 - The Windows installer on a Windows computer.
 - The full CI run, and the E2E scripts whose expected text changed.
-- The Notes tab and the team cards in the web client and on a real joined server. The host routes are tested
-  (`scripts/team-api-routes-e2e.ts`).
+- The Tasks board and the notes of the phone app on a phone or a simulator. Only the types are checked.
+- A joined server on another computer. `scripts/tasks-notes-clients-e2e.ts` tests a joined desktop client and
+  the web client with a host on the same computer.

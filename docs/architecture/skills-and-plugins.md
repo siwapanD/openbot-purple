@@ -274,6 +274,8 @@ A pack is one bundle that holds skills of its own in `skills/<slug>-<name>/SKILL
 
 The backend local skill tools derive the agent from the calling provider session. Main-process IPC validates local library inputs independently of sender validation. The renderer reads local previews through that bridge. The released Team API adapters are unchanged; local creation and revision are not exposed as remote operations.
 
+The Skill Hub (`src/main/skill-hub.ts`) is a view of the same local library. `find_skills` ranks the skills by the words of the task (`src/main/skill-ranking.ts`), and `use_skill` returns the instructions and installs the skill for the calling agent. The use counts come from the usage activity in the database. `openbot-skill-hub-v1.json` in the user-data directory holds the skills that the user turned off; `find_skills` does not list those. The hub never downloads a skill. The optional `skill-hub-v1` capability gives owners and admins the list, the text, the switch and the save action over the Team API.
+
 ## Plugin distribution
 
 A plugin is one developer's bundle: an MCP server, shown as an app, the skills that drive it, and the listing text. The catalog of available plugins is a static file set that the Account Worker serves from `openbot.run` without an account, and the main process keeps a copy in the user-data directory rather than in SQLite, because a remote catalog is a cache and not the source of truth. An install saves the app as a host-global MCP server and installs the pinned skills into the chosen agent. A share link at `openbot.run/plugins/<slug>` opens a public page, and `openbot://plugins/<slug>` opens the listing in the app; neither one installs anything.

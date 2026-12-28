@@ -1628,6 +1628,12 @@ The optional `shared-notes-v1` capability (protocol 10 only, host route `src/mai
 `POST /v1/shared-notes/list` and `/v1/shared-notes/read`. Each member can read the notes, as with other shared
 files. The list has the newest 1,000 notes and at most 1 MiB, and a note shows its first 200,000 characters. Hidden
 folders and symbolic links are not listed or read. The files are the only copy: there is no index in the database.
+The optional `shared-notes-write-v1` capability adds `POST /v1/shared-notes/save` for owners and admins. A save gives
+the time of the version that the user read, and the host refuses it when the note changed after that.
+
+A work report (`src/backend/work-report.ts`, optional capability `work-report-v1`) gives the result, the steps, the
+skills and the notes of one side thread or one channel task. The host makes it from the saved messages and tool
+calls when a client asks. It adds no table.
 
 On desktop and the web, a task opens as a thread in the chat header. The Tasks rail page
 (`packages/ui/src/features/tasks/TasksPage.tsx`, `src/renderer/src/features/tasks/`) lists the tasks of all

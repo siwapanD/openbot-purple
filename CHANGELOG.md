@@ -6,6 +6,24 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.95.2] - 2026-12-28
+
+### Added
+
+- Select a task on the board to see its result, who did each part, and the skills and notes that it used.
+- Agents now look in the Skill Hub for a skill that fits their task, and use it without a request from you.
+  The Skill Hub tab of the Tasks page shows your skills and the agents that use them. You can read, write
+  and turn off a skill there. It has only the skills of your own library.
+- Write and change shared notes in the app, and see how they are linked in a graph. A skill can link to a
+  note with `[[note name]]`.
+- The mobile app has a Tasks board with the work of agents and channels, and the shared notes. A joined
+  server must also be on this version.
+
+### Changed
+
+- The Tasks page has a new design: four full-height columns, larger cards with the progress of each agent,
+  and tabs for the board, the notes and the skills.
+
 ## [0.95.1] - 2026-12-28
 
 ### Added
