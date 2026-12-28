@@ -1,5 +1,8 @@
 # Repository guidance
 
+This repository is Maverick, a fork of OpenBot. Read [MAVERICK_CHANGES.md](MAVERICK_CHANGES.md) before
+you start: it lists what changed and which Friday and OpenBot names must stay.
+
 ## Communication
 
 Use ASD-STE100 Simplified Technical English for all text you write: questions, updates,
