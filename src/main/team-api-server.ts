@@ -774,6 +774,7 @@ import { routeSideQuestion } from "./team-api/route-side-question";
 import { routeSidebarFolders } from "./team-api/route-sidebar-folders";
 import { peerSidebarPins, routeSidebarPins } from "./team-api/route-sidebar-pins";
 import { routeSignInRelay } from "./team-api/route-sign-in-relay";
+import { routeSkillHub } from "./team-api/route-skill-hub";
 import { routeSkillLearning } from "./team-api/route-skill-learning";
 import { routeSkillLibrary } from "./team-api/route-skill-library";
 import { routeSkillSuggestionSave } from "./team-api/route-skill-suggestion-save";
@@ -797,6 +798,7 @@ import { routeWhatsAppFailureNotices } from "./team-api/route-whatsapp-failure-n
 import { routeWhatsAppReadOnly } from "./team-api/route-whatsapp-read-only";
 import { routeWhatsAppStatusReactions } from "./team-api/route-whatsapp-status-reactions";
 import { routeWhatsAppWorkingMessage } from "./team-api/route-whatsapp-working-message";
+import { routeWorkReport } from "./team-api/route-work-report";
 import { routeWorkflowBuilder } from "./team-api/route-workflow-builder";
 import { routeWorkflowFolders } from "./team-api/route-workflow-folders";
 import { routeWorkflows } from "./team-api/route-workflows";
@@ -2023,6 +2025,17 @@ export class TeamApiServer {
       if ((await routeAgentThreadPages(context, this.#options.agentTasks, hidden)) === "handled") return;
       if ((await routeAgentArchivedThreads(context, this.#options.agentTasks, hidden)) === "handled") return;
       if ((await routeSharedNotes(context, this.#options.agents)) === "handled") return;
+      if (
+        (await routeWorkReport(
+          context,
+          this.#options.agents,
+          this.#options.agentTasks,
+          this.#options.channels,
+          hidden,
+        )) === "handled"
+      )
+        return;
+      if ((await routeSkillHub(context, this.#options.admin, this.#options.agents, hidden)) === "handled") return;
       if ((await routeSkillsAdmin(context, this.#options.admin, hidden)) === "handled") return;
       if ((await routeSkillLibrary(context, this.#options.admin, hidden)) === "handled") return;
       if ((await routeGithubSkills(context, this.#options.admin)) === "handled") return;

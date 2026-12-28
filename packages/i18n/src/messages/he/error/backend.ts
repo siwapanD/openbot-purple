@@ -598,6 +598,12 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} לא שולח בקשות Webhook ללא שינוי אל hooks.openbot.run. בדוק את הפרוקסי, ונסה שוב.",
   "error.backend.dashboardPageChanged": "דף לוח הבקרה השתנה. יש לבדוק אותו ולנסות שוב.",
+  "error.backend.workReportUnsupported": "השרת הזה עדיין לא יכול להציג פרטי משימה. יש לעדכן אותו קודם.",
   "error.backend.sharedNoteMissing": "הפתק הזה כבר לא קיים.",
   "error.backend.sharedNotesRemoteUnsupported": "בשרת הזה עדיין אין פתקים משותפים. צריך לעדכן אותו קודם.",
+  "error.backend.sharedNoteChanged": "הפתק השתנה אחרי שנפתח. יש להעתיק את הטקסט, לבטל ולפתוח את הפתק שוב.",
+  "error.backend.sharedNoteExists": "כבר קיים פתק בשם הזה.",
+  "error.backend.sharedNoteName":
+    'יש לבחור שם אחר. שם לא יכול להתחיל או להסתיים בנקודה או להכיל \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "השרת הזה עדיין לא יכול לשמור פתקים מהאפליקציה. יש לעדכן אותו קודם.",
 } as const satisfies PartialTranslation<typeof source>;

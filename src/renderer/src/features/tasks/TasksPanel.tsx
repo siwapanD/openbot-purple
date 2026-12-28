@@ -1,5 +1,6 @@
-import { type AgentApproval, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
+import { type AgentApproval, canAdministerServer, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
 import { SHARED_NOTES_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-v1";
+import { SHARED_NOTES_WRITE_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
 import { currentText } from "@openbot/ui/text";
 import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
 import { createEffect, createSignal, onCleanup } from "solid-js";
@@ -87,6 +88,11 @@ export function TasksPanel(props: TasksPanelProps) {
     available: () => props.serverId === LOCAL_SERVER_ID || activeServerSupportsCapability(SHARED_NOTES_CAPABILITY),
     list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
     read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
+    writable: () =>
+      props.serverId === LOCAL_SERVER_ID ||
+      (activeServerSupportsCapability(SHARED_NOTES_WRITE_CAPABILITY) &&
+        canAdministerServer(servers().find((server) => server.id === props.serverId)?.role)),
+    save: (note, serverId) => window.openbot.agent.saveSharedNote(note, serverId),
     get openFolder() {
       return props.serverId === LOCAL_SERVER_ID ? openNotesFolder : undefined;
     },

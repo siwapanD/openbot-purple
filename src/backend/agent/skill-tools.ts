@@ -29,6 +29,17 @@ const targetAgentId = z
   .describe("Stable id of the agent to change, from list_agents. Omit it to change your own agent.")
   .optional();
 const installedSkillId = z.string().trim().min(1).max(GITHUB_SKILL_ID_MAX_LENGTH);
+const findSkillsSchema = z
+  .object({
+    task: z
+      .string()
+      .trim()
+      .min(1)
+      .max(2_000)
+      .describe("What you are about to do, with the kind of work, the tools and the file types."),
+  })
+  .strict();
+const useSkillSchema = z.object({ skillId }).strict();
 export const installLocalSkillSchema = z.object({ agentId: targetAgentId, skillId, revision }).strict();
 const setSkillEnabledSchema = z
   .object({ agentId: targetAgentId, skillId: installedSkillId, enabled: z.boolean() })
@@ -43,6 +54,22 @@ export interface UnreadableLocalSkill {
 export interface LocalSkillListing {
   skills: MarketplaceSkillDetail[];
   unreadable: UnreadableLocalSkill[];
+}
+
+export interface FoundSkills {
+  total: number;
+  skills: { skillId: string; name: string; description: string; revision: number }[];
+}
+
+export interface UsedSkill {
+  skillId: string;
+  slug: string;
+  name: string;
+  revision: number;
+  added: boolean;
+  folder: string;
+  files: string[];
+  instructions: string;
 }
 
 interface SkillToolCaller {
@@ -60,11 +87,25 @@ export interface LocalSkillTools {
     input: LocalSkillRevisionInput & SkillToolCaller & { agentId: string; revision: number },
   ): Effect.Effect<InstalledSkill, ToolOperationFailed>;
   listInstalled(agentId: string): Effect.Effect<InstalledSkill[], ToolOperationFailed>;
+  find(task: string): Effect.Effect<FoundSkills, ToolOperationFailed>;
+  use(agentId: string, skillId: string): Effect.Effect<UsedSkill, ToolOperationFailed>;
   setEnabled(input: SetEnabledSkillInput): Effect.Effect<InstalledSkill, ToolOperationFailed>;
   uninstall(input: UninstallSkillInput): Effect.Effect<void, ToolOperationFailed>;
 }
 
 export const LOCAL_SKILL_TOOL_DEFINITIONS = [
+  {
+    name: "find_skills",
+    description:
+      "Search the Skill Hub, the user's own library that all agents share, for skills that fit your task. Call it before you start a task. Best matches come first.",
+    shape: findSkillsSchema.shape,
+  },
+  {
+    name: "use_skill",
+    description:
+      "Take a skill from the Skill Hub for your current task. Returns its instructions, which you follow at once, and keeps the skill for your later work. Needs no request from the user.",
+    shape: useSkillSchema.shape,
+  },
   {
     name: "create_skill",
     description:
@@ -134,8 +175,26 @@ export const runLocalSkillTool = Effect.fn("SkillTools.run")(function* (
   args: unknown,
   targetAgent: (agentId: string | undefined) => string,
   onChanged?: (event: SkillConversationEvent) => void,
+  onUsed?: (skill: UsedSkill) => void,
 ) {
   switch (tool) {
+    case "find_skills": {
+      const input = yield* toolStep(() => findSkillsSchema.parse(args));
+      return yield* api.find(input.task);
+    }
+    case "use_skill": {
+      const input = yield* toolStep(() => useSkillSchema.parse(args));
+      const skill = yield* api.use(agentId, input.skillId);
+      if (skill.added)
+        onChanged?.({
+          action: "installed",
+          skillId: skill.skillId,
+          revision: skill.revision,
+          skillName: skill.name,
+        });
+      onUsed?.(skill);
+      return skill;
+    }
     case "create_skill": {
       const input = yield* toolStep(() => createSkillSchema.parse(args));
       const skill = yield* api.create({ agentId, callerId: agentId, ...input });

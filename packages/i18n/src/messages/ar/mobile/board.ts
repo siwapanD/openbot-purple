@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "المهام",
+  "mobile.board.review.pass": "قبول",
+  "mobile.board.review.revise": "تعديل",
+  "mobile.board.review.feedback": "ما الذي يجب تغييره؟",
+  "mobile.board.review.send": "إعادة للتعديل",
+  "mobile.board.review.reopen": "إعادة فتح",
+  "mobile.board.section.needsYou": "بانتظار المراجعة",
+  "mobile.board.section.waiting": "قائمة الانتظار",
+  "mobile.board.section.working": "قيد التنفيذ",
+  "mobile.board.section.done": "مكتملة",
+  "mobile.board.section.empty": "لا توجد مهام",
+  "mobile.board.state.completed": "تمت الإجابة",
+  "mobile.board.state.failed": "فشلت",
+  "mobile.board.state.interrupted": "متوقفة",
+  "mobile.board.state.new": "لم تبدأ",
+  "mobile.board.state.queued": "قيد الانتظار",
+  "mobile.board.state.running": "قيد العمل",
+  "mobile.board.team.all": "كل العمل",
+  "mobile.board.team.assign": "إسناد إلى",
+  "mobile.board.team.parts": "اكتمل {done} من {total}",
+  "mobile.board.team.show": "عرض عمل",
+  "mobile.board.page.ask": "ما الذي تريد إنجازه؟",
+  "mobile.board.page.start": "بدء المهمة",
+  "mobile.board.error.load": "تعذّر تحميل سلاسل هذا الوكيل.",
+  "mobile.board.error.pass": "تعذّر وضع علامة مكتملة على المهمة.",
+  "mobile.board.error.send": "تعذّر إرسال الرسالة إلى السلسلة.",
+  "mobile.board.error.start": "تعذّر بدء السلسلة.",
+  "mobile.board.offline": "اتصل بهذا الخادم لرؤية مهامه.",
+} as const satisfies PartialTranslation<typeof source>;

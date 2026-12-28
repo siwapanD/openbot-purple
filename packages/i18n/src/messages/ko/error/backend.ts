@@ -617,6 +617,13 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain}이(가) 웹훅 요청을 변경하지 않고 hooks.openbot.run으로 보내지 않습니다. 프록시를 확인한 후 다시 시도하세요.",
   "error.backend.dashboardPageChanged": "대시보드 페이지가 변경되었습니다. 확인하고 다시 시도하세요.",
+  "error.backend.workReportUnsupported": "이 서버는 아직 작업 세부 정보를 표시할 수 없습니다. 먼저 업데이트하세요.",
   "error.backend.sharedNoteMissing": "이 노트는 더 이상 없어요.",
   "error.backend.sharedNotesRemoteUnsupported": "이 서버에는 아직 공유 노트가 없어요. 먼저 업데이트하세요.",
+  "error.backend.sharedNoteChanged":
+    "노트를 연 뒤에 내용이 변경되었습니다. 텍스트를 복사하고 취소한 다음 노트를 다시 여세요.",
+  "error.backend.sharedNoteExists": "같은 이름의 노트가 이미 있습니다.",
+  "error.backend.sharedNoteName":
+    '다른 이름을 사용하세요. 이름은 점으로 시작하거나 끝날 수 없으며 다음 문자를 포함할 수 없습니다: \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "이 서버는 아직 앱에서 노트를 저장할 수 없습니다. 먼저 업데이트하세요.",
 } as const satisfies PartialTranslation<typeof source>;

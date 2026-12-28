@@ -1,9 +1,17 @@
 const CODE_OR_LINK =
   /(?<code>```[\s\S]*?(?:```|$)|~~~[\s\S]*?(?:~~~|$)|`[^`\n]*`)|!?\[\[(?<target>[^[\]|#\n]+)(?:#[^[\]|\n]*)?(?:\|(?<label>[^[\]\n]+))?\]\]/gu;
 const NOTE_EXTENSION = /\.md$/iu;
+const REFUSED_NAME = /[\p{Cc}\\/:*?"<>|#^[\]]|^\.|[. ]$/u;
+const NAME_BYTES = 200;
 
 export function sharedNoteTitle(path: string): string {
   return (path.split("/").at(-1) ?? path).replace(NOTE_EXTENSION, "");
+}
+
+export function sharedNotePath(title: string): string | null {
+  const name = title.trim().normalize("NFC").replace(NOTE_EXTENSION, "");
+  if (!name || REFUSED_NAME.test(name) || new TextEncoder().encode(name).length > NAME_BYTES) return null;
+  return `${name}.md`;
 }
 
 export function sharedNoteLinks(body: string): string[] {
@@ -27,11 +35,24 @@ export function findSharedNote<Note extends { path: string }>(
   notes: readonly Note[],
   target: string,
 ): Note | undefined {
-  const wanted = noteKey(target);
-  return (
-    notes.find((note) => noteKey(note.path) === wanted) ??
-    notes.find((note) => noteKey(sharedNoteTitle(note.path)) === wanted)
-  );
+  return sharedNoteFinder(notes)(target);
+}
+
+export function sharedNoteFinder<Note extends { path: string }>(
+  notes: readonly Note[],
+): (target: string) => Note | undefined {
+  const byPath = new Map<string, Note>();
+  const byTitle = new Map<string, Note>();
+  for (const note of notes) {
+    const path = noteKey(note.path);
+    const title = noteKey(sharedNoteTitle(note.path));
+    if (!byPath.has(path)) byPath.set(path, note);
+    if (!byTitle.has(title)) byTitle.set(title, note);
+  }
+  return (target) => {
+    const wanted = noteKey(target);
+    return byPath.get(wanted) ?? byTitle.get(wanted);
+  };
 }
 
 function noteKey(value: string): string {

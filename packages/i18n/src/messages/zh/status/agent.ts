@@ -124,6 +124,7 @@ export const messages = {
   "status.agent.backdropSetting": "正在更改背景…",
   "status.agent.dashboardUpdating": "正在更新仪表板…",
   "status.agent.widgetUpdating": "正在更新主屏幕小组件…",
+  "status.agent.skillsSearching": "正在查找合适的技能…",
   "status.agent.skillReading": "正在阅读技能…",
   "status.agent.toolStepFailed": "一个工具步骤失败；正在查看结果并决定下一步尝试什么…",
   "status.agent.toolResultReviewing": "正在分析刚才的工具结果…",

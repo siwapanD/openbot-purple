@@ -19,6 +19,8 @@ import {
   type ConversationWithReadState,
   type DraftAttachment,
   type FilePreview,
+  type HubSkill,
+  type HubSkillContent,
   isAgentApproval,
   isAgentTask,
   isAgentTaskPage,
@@ -35,18 +37,26 @@ import {
   isConversationWithReadState,
   isFilePreviewKind,
   isFilePreviewPageUrl,
+  isHubSkill,
+  isHubSkillContent,
   isPinnedMessagesSnapshot,
   isQueuedMessageReceipt,
   isQueueSnapshot,
+  isSavedSharedNote,
   isSharedNoteContent,
   isSharedNotesSnapshot,
+  isSkillHubSnapshot,
+  isWorkReport,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type QueueSnapshot,
+  type SavedSharedNote,
   type SharedNoteContent,
   type SharedNotesSnapshot,
+  type SkillHubSnapshot,
   WITHDRAW_FEEDBACK_STATUSES,
   type WithdrawFeedbackResult,
+  type WorkReport,
 } from "@openbot/contracts/ipc";
 import {
   decodeRecord,
@@ -264,6 +274,31 @@ export function decodeChannelBoard(value: unknown): ChannelBoardSnapshot {
 
 export function decodeSharedNotes(value: unknown): SharedNotesSnapshot {
   if (!isSharedNotesSnapshot(value)) throw new Error("Invalid shared notes response.");
+  return value;
+}
+
+export function decodeWorkReport(value: unknown): WorkReport {
+  if (!isWorkReport(value)) throw new Error("Invalid work report response.");
+  return value;
+}
+
+export function decodeSkillHub(value: unknown): SkillHubSnapshot {
+  if (!isSkillHubSnapshot(value)) throw new Error("Invalid skill hub response.");
+  return value;
+}
+
+export function decodeHubSkill(value: unknown): HubSkill {
+  if (!isHubSkill(value)) throw new Error("Invalid hub skill response.");
+  return value;
+}
+
+export function decodeHubSkillContent(value: unknown): HubSkillContent {
+  if (!isHubSkillContent(value)) throw new Error("Invalid hub skill text response.");
+  return value;
+}
+
+export function decodeSavedNote(value: unknown): SavedSharedNote {
+  if (!isSavedSharedNote(value)) throw new Error("Invalid saved note response.");
   return value;
 }
 

@@ -3,6 +3,8 @@ import { mkdir, open, readdir, stat } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import {
+  type SavedSharedNote,
+  type SaveSharedNoteInput,
   SHARED_NOTE_BODY_LENGTH,
   SHARED_NOTE_LINK_LENGTH,
   SHARED_NOTE_LINKS_LIMIT,
@@ -12,9 +14,10 @@ import {
   type SharedNoteContent,
   type SharedNotesSnapshot,
 } from "@openbot/contracts/ipc";
-import { sharedNoteLinks } from "@openbot/contracts/shared-note-links";
+import { sharedNoteLinks, sharedNotePath } from "@openbot/contracts/shared-note-links";
 import { sourceText } from "@openbot/i18n/source";
-import { Effect } from "effect";
+import { Effect, Semaphore } from "effect";
+import { writeFileAtomically } from "./atomic-json-file";
 import { type AttachmentOperationError, attachmentCall, attachmentFailure } from "./attachment-effects";
 import { isWithin, resolveSharedFile, WorkspacePathRefused } from "./workspace-paths";
 
@@ -33,6 +36,7 @@ interface NoteFile {
 
 export class SharedNotes {
   readonly #sharedRoot: string;
+  readonly #saves = Semaphore.makeUnsafe(1);
   #links = new Map<string, { modified: number; size: number; links: string[] }>();
 
   constructor(sharedRoot: string) {
@@ -57,18 +61,61 @@ export class SharedNotes {
     this: SharedNotes,
     path: string,
   ): Effect.fn.Return<SharedNoteContent, AttachmentOperationError> {
+    const file = yield* this.#file(path);
+    const { text, whole } = yield* attachmentCall(() => readText(file)).pipe(Effect.catch(() => noteMissing()));
+    return {
+      path,
+      body: text.slice(0, SHARED_NOTE_BODY_LENGTH),
+      truncated: !whole || text.length > SHARED_NOTE_BODY_LENGTH,
+    };
+  }).bind(this);
+
+  save(input: SaveSharedNoteInput): Effect.Effect<SavedSharedNote, AttachmentOperationError> {
+    return this.#saves.withPermit(input.expectedUpdatedAt === null ? this.#create(input) : this.#replace(input));
+  }
+
+  readonly #create = Effect.fn("SharedNotes.create")(function* (
+    this: SharedNotes,
+    { path, body }: SaveSharedNoteInput,
+  ): Effect.fn.Return<SavedSharedNote, AttachmentOperationError> {
+    if (sharedNotePath(path) !== path) return yield* noteRefused("not-file", "error.backend.sharedNoteName");
+    const file = join(yield* this.#root(), path);
+    yield* attachmentCall(() => createText(file, body)).pipe(
+      Effect.catch((error) =>
+        isExisting(error.cause) ? noteRefused("changed", "error.backend.sharedNoteExists") : Effect.fail(error),
+      ),
+    );
+    return yield* savedNote(path, file);
+  }).bind(this);
+
+  readonly #replace = Effect.fn("SharedNotes.replace")(function* (
+    this: SharedNotes,
+    { path, body, expectedUpdatedAt }: SaveSharedNoteInput,
+  ): Effect.fn.Return<SavedSharedNote, AttachmentOperationError> {
+    const file = yield* this.#file(path);
+    const current = yield* attachmentCall(() => stat(file));
+    const { text, whole } = yield* attachmentCall(() => readText(file));
+    if (
+      !whole ||
+      text.length > SHARED_NOTE_BODY_LENGTH ||
+      new Date(current.mtimeMs).toISOString() !== expectedUpdatedAt
+    )
+      return yield* noteRefused("changed", "error.backend.sharedNoteChanged");
+    yield* writeFileAtomically(file, body).pipe(Effect.mapError(({ cause }) => attachmentFailure(cause)));
+    return yield* savedNote(path, file);
+  }).bind(this);
+
+  readonly #file = Effect.fn("SharedNotes.file")(function* (
+    this: SharedNotes,
+    path: string,
+  ): Effect.fn.Return<string, AttachmentOperationError> {
     const root = yield* this.#root();
     if (!isNotePath(path)) return yield* noteMissing();
     const file = yield* resolveSharedFile(this.#sharedRoot, join(root, ...path.split("/"))).pipe(
       Effect.catch(() => noteMissing()),
     );
     if (!isWithin(root, file.path) || !isNotePath(notePath(root, file.path))) return yield* noteMissing();
-    const { text, whole } = yield* attachmentCall(() => readText(file.path)).pipe(Effect.catch(() => noteMissing()));
-    return {
-      path,
-      body: text.slice(0, SHARED_NOTE_BODY_LENGTH),
-      truncated: !whole || text.length > SHARED_NOTE_BODY_LENGTH,
-    };
+    return file.path;
   }).bind(this);
 
   readonly #root = Effect.fn("SharedNotes.root")(function* (
@@ -105,10 +152,33 @@ function withinListSize(notes: SharedNote[]): { notes: SharedNote[]; whole: bool
   return end === -1 ? { notes, whole: true } : { notes: notes.slice(0, end), whole: false };
 }
 
+function noteRefused(
+  reason: WorkspacePathRefused["reason"],
+  text: Extract<Parameters<typeof sourceText>[0], `error.backend.sharedNote${string}`>,
+) {
+  return Effect.fail(attachmentFailure(new WorkspacePathRefused(reason, sourceText(text))));
+}
+
 function noteMissing() {
-  return Effect.fail(
-    attachmentFailure(new WorkspacePathRefused("missing", sourceText("error.backend.sharedNoteMissing"))),
-  );
+  return noteRefused("missing", "error.backend.sharedNoteMissing");
+}
+
+function savedNote(path: string, file: string): Effect.Effect<SavedSharedNote, AttachmentOperationError> {
+  return attachmentCall(async () => ({ path, updatedAt: new Date((await stat(file)).mtimeMs).toISOString() }));
+}
+
+function isExisting(cause: unknown): boolean {
+  return cause instanceof Error && "code" in cause && cause.code === "EEXIST";
+}
+
+async function createText(file: string, body: string): Promise<void> {
+  const handle = await open(file, "wx", 0o600);
+  try {
+    await handle.writeFile(body);
+    await handle.sync();
+  } finally {
+    await handle.close();
+  }
 }
 
 function notePath(root: string, file: string): string {

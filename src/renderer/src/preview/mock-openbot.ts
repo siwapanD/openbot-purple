@@ -158,6 +158,7 @@ import {
   folderInside,
   type HostedSiteSummary,
   type HostStatus,
+  type HubSkill,
   hostAgentMemoryLimit,
   hostBrowsingMemory,
   hostMemoryReview,
@@ -241,6 +242,7 @@ import {
   type UpdateQueuedMessageInput,
   type UpdateStatus,
   WORKFLOW_BUILDER_AGENT_ID,
+  type WorkReport,
   type WorkspaceDirectory,
   withAgentVoiceChange,
 } from "@openbot/contracts/ipc";
@@ -363,6 +365,8 @@ export interface MockOpenBotOptions
   tasks?: Record<string, AgentTask[]>;
   taskConversations?: Record<string, ConversationSnapshot>;
   sharedNotes?: { path: string; updatedAt: string; body: string }[];
+  hubSkills?: (HubSkill & { instructions: string })[];
+  workReports?: Record<string, WorkReport>;
   pinnedMessages?: Record<string, (string | { messageId: string; pinnedBy: MessagePinner })[]>;
   taskUnread?: Record<string, number>;
   updateStatus?: UpdateStatus;
@@ -570,7 +574,13 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     if (url) URL.revokeObjectURL(url);
     avatarUrls.delete(agentId);
   }
-  const sharedNotes = options.sharedNotes ?? [];
+  const sharedNotes = clone(options.sharedNotes ?? []);
+  const hubSkills = clone(options.hubSkills ?? []);
+  const hubSkill = (skillId: string) => {
+    const skill = hubSkills.find((candidate) => candidate.id === skillId);
+    if (!skill) throw new Error("This skill does not exist anymore.");
+    return skill;
+  };
   const channelBoard = clone(options.channelBoard ?? []);
   const appInfo = clone(options.appInfo ?? STORY_APP_INFO);
   let setupState = clone<AppSetupState>(
@@ -4145,6 +4155,43 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         const note = sharedNotes.find((candidate) => candidate.path === path);
         if (!note) throw new Error("This note does not exist anymore.");
         return { path, body: note.body, truncated: false };
+      },
+      saveSharedNote: async ({ path, body, expectedUpdatedAt }) => {
+        const updatedAt = new Date().toISOString();
+        const note = sharedNotes.find((candidate) => candidate.path === path);
+        if (expectedUpdatedAt === null) {
+          if (note) throw new Error("A note with this name already exists.");
+          sharedNotes.unshift({ path, updatedAt, body });
+        } else {
+          if (note?.updatedAt !== expectedUpdatedAt) throw new Error("This note changed after you opened it.");
+          Object.assign(note, { body, updatedAt });
+        }
+        return { path, updatedAt };
+      },
+      readWorkReport: async ({ taskId }) =>
+        clone(options.workReports?.[taskId] ?? { result: null, steps: [], skills: [], notes: [] }),
+      listSkillHub: async () => ({
+        skills: hubSkills.map(({ instructions: _instructions, ...skill }) => ({ ...skill })),
+      }),
+      readHubSkill: async ({ skillId }) => {
+        const { id, revision, instructions } = hubSkill(skillId);
+        return { id, revision, instructions, truncated: false, files: ["SKILL.md"] };
+      },
+      setHubSkillAutomatic: async ({ skillId, automatic }) => {
+        hubSkill(skillId).automatic = automatic;
+      },
+      saveHubSkill: async ({ skillId, expectedRevision, name, description, instructions }) => {
+        const updatedAt = new Date().toISOString();
+        if (skillId === null) {
+          const created = { id: crypto.randomUUID(), revision: 1, automatic: true, agentIds: [], uses: 0 };
+          const skill = { ...created, name, description, instructions, updatedAt };
+          hubSkills.unshift(skill);
+          return clone(skill);
+        }
+        const skill = hubSkill(skillId);
+        if (skill.revision !== expectedRevision) throw new Error("This skill changed after you opened it.");
+        Object.assign(skill, { name, description, instructions, updatedAt, revision: skill.revision + 1 });
+        return clone(skill);
       },
       listArchivedTasks: async (input) => archivedTaskPage(input),
       readTask: async (input) => {

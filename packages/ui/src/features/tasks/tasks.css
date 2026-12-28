@@ -603,6 +603,140 @@ html.panel-resizing .tasks-page-side {
   margin-inline-start: 0;
 }
 
+.shared-notes-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--openbot-space-2);
+  margin-bottom: var(--openbot-space-4);
+}
+
+.shared-notes-bar > .ui-input {
+  width: auto;
+  min-width: 10rem;
+  max-width: 20rem;
+  flex: 1 1 14rem;
+}
+
+.shared-notes-bar > .ui-button {
+  margin-inline-start: auto;
+}
+
+.shared-notes-editor {
+  display: grid;
+  gap: var(--openbot-space-2);
+}
+
+.shared-notes-editor > h3 {
+  margin: 0;
+  font-size: var(--openbot-text-xl);
+  font-weight: var(--openbot-weight-semibold);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.shared-notes-editor-body.ui-textarea {
+  min-height: 50vh;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.shared-notes-editor-actions {
+  display: flex;
+  gap: var(--openbot-space-2);
+}
+
+.shared-notes-graph {
+  position: relative;
+}
+
+.shared-notes-graph-frame {
+  position: relative;
+  overflow: hidden;
+  height: max(20rem, 65vh);
+  border: 1px solid var(--openbot-border);
+  border-radius: var(--openbot-radius-lg);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.shared-notes-graph-frame:active {
+  cursor: grabbing;
+}
+
+.shared-notes-graph-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shared-notes-graph-lines > path {
+  fill: none;
+  stroke: var(--openbot-text-muted);
+  stroke-opacity: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.shared-notes-graph-node.ui-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  justify-items: center;
+  gap: var(--openbot-space-0-5);
+  padding: var(--openbot-space-1);
+  transform: translate(var(--note-x), var(--note-y))
+    translate(-50%, calc(-0.5 * var(--note-dot) - var(--openbot-space-1)));
+  transition: none;
+  --note-dot: calc(0.625rem + var(--note-links) * 0.0625rem);
+}
+
+.shared-notes-graph-dot {
+  width: var(--note-dot);
+  height: var(--note-dot);
+  border-radius: var(--openbot-radius-full);
+  background: var(--openbot-text-secondary);
+}
+
+.shared-notes-graph-node[aria-current="true"] .shared-notes-graph-dot,
+.shared-notes-graph-node[data-match] .shared-notes-graph-dot {
+  background: var(--openbot-accent);
+}
+
+.shared-notes-graph-node[data-faded] {
+  opacity: 0.35;
+}
+
+.shared-notes-graph-label {
+  overflow: hidden;
+  max-width: 10rem;
+  color: var(--openbot-text-primary);
+  font-size: var(--openbot-text-xs);
+  font-weight: var(--openbot-weight-regular);
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shared-notes-graph-node:not([data-labelled], :hover, :focus-visible) .shared-notes-graph-label {
+  display: none;
+}
+
+.shared-notes-graph-controls {
+  position: absolute;
+  display: grid;
+  gap: var(--openbot-space-1);
+  inset-block-end: var(--openbot-space-3);
+  inset-inline-end: var(--openbot-space-3);
+}
+
 .shared-notes {
   display: grid;
   align-items: start;
@@ -625,8 +759,7 @@ html.panel-resizing .tasks-page-side {
   justify-items: start;
 }
 
-.shared-notes-list > ul,
-.shared-notes-list > .ui-input {
+.shared-notes-list > ul {
   width: 100%;
 }
 
@@ -673,6 +806,10 @@ html.panel-resizing .tasks-page-side {
   margin-bottom: var(--openbot-space-3);
 }
 
+.shared-notes-reader-header > .ui-button:last-child {
+  margin-inline-start: auto;
+}
+
 .shared-notes-reader-header > h3 {
   margin: 0;
   font-size: var(--openbot-text-xl);
@@ -691,6 +828,10 @@ html.panel-resizing .tasks-page-side {
   color: var(--openbot-text-secondary);
   font-size: var(--openbot-text-sm);
   line-height: 1.6;
+}
+
+.shared-notes-error {
+  color: var(--openbot-danger-text);
 }
 
 .shared-notes-backlinks {

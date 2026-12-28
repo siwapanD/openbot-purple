@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Tareas",
+  "mobile.board.review.pass": "Aprobar",
+  "mobile.board.review.revise": "Corregir",
+  "mobile.board.review.feedback": "¿Qué hay que cambiar?",
+  "mobile.board.review.send": "Devolver",
+  "mobile.board.review.reopen": "Reabrir",
+  "mobile.board.section.needsYou": "Por revisar",
+  "mobile.board.section.waiting": "En cola",
+  "mobile.board.section.working": "En curso",
+  "mobile.board.section.done": "Hecho",
+  "mobile.board.section.empty": "No hay tareas",
+  "mobile.board.state.completed": "Respondida",
+  "mobile.board.state.failed": "Fallida",
+  "mobile.board.state.interrupted": "Detenida",
+  "mobile.board.state.new": "Sin iniciar",
+  "mobile.board.state.queued": "En espera",
+  "mobile.board.state.running": "Trabajando",
+  "mobile.board.team.all": "Todo el trabajo",
+  "mobile.board.team.assign": "Asignar a",
+  "mobile.board.team.parts": "{done} de {total} partes listas",
+  "mobile.board.team.show": "Mostrar el trabajo de",
+  "mobile.board.page.ask": "¿Qué quieres que se haga?",
+  "mobile.board.page.start": "Iniciar tarea",
+  "mobile.board.error.load": "No se pudieron cargar los hilos de este agente.",
+  "mobile.board.error.pass": "No se pudo marcar la tarea como hecha.",
+  "mobile.board.error.send": "No se pudo enviar el mensaje al hilo.",
+  "mobile.board.error.start": "No se pudo iniciar el hilo.",
+  "mobile.board.offline": "Conéctate a este servidor para ver sus tareas.",
+} as const satisfies PartialTranslation<typeof source>;

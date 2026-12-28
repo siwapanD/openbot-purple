@@ -718,10 +718,23 @@ import type {
 } from "./ipc-selection-speech";
 import type { ServerAuditLog } from "./ipc-server-audit";
 import type { ServerRecap, ServerRecapRequest } from "./ipc-server-recap";
-import type { ReadSharedNoteInput, SharedNoteContent, SharedNotesSnapshot } from "./ipc-shared-notes";
+import type {
+  ReadSharedNoteInput,
+  SavedSharedNote,
+  SaveSharedNoteInput,
+  SharedNoteContent,
+  SharedNotesSnapshot,
+} from "./ipc-shared-notes";
 import type { DeleteSharedTableInput, SharedTable } from "./ipc-shared-tables";
 import type { SidebarLayoutAction, SidebarLayoutSnapshot } from "./ipc-sidebar-layout";
 import type { SetSidebarPinsInput, SidebarPinsSnapshot } from "./ipc-sidebar-pins";
+import type {
+  HubSkill,
+  HubSkillContent,
+  SaveHubSkillInput,
+  SetHubSkillAutomaticInput,
+  SkillHubSnapshot,
+} from "./ipc-skill-hub";
 import type {
   CreateLocalSkillInput,
   DeleteLibrarySkillsInput,
@@ -840,6 +853,7 @@ import type {
   VoiceTranscriptionInput,
   VoiceTranscriptionResult,
 } from "./ipc-voice";
+import type { WorkReport, WorkReportInput } from "./ipc-work-report";
 import type {
   OpenWorkflowBuilderInput,
   SendWorkflowBuilderInput,
@@ -2020,6 +2034,12 @@ export const IPC_ENDPOINTS = {
     setMessagePinned: scopedRequest<SetMessagePinnedInput, PinnedMessagesSnapshot>()("agent:set-message-pinned"),
     listSharedNotes: scopedQuery<SharedNotesSnapshot>()("agent:list-shared-notes"),
     readSharedNote: scopedRequest<ReadSharedNoteInput, SharedNoteContent>()("agent:read-shared-note"),
+    readWorkReport: scopedRequest<WorkReportInput, WorkReport>()("agent:read-work-report"),
+    listSkillHub: scopedQuery<SkillHubSnapshot>()("agent:list-skill-hub"),
+    readHubSkill: scopedRequest<{ skillId: string }, HubSkillContent>()("agent:read-hub-skill"),
+    setHubSkillAutomatic: scopedRequest<SetHubSkillAutomaticInput, void>()("agent:set-hub-skill-automatic"),
+    saveHubSkill: scopedRequest<SaveHubSkillInput, HubSkill>()("agent:save-hub-skill"),
+    saveSharedNote: scopedRequest<SaveSharedNoteInput, SavedSharedNote>()("agent:save-shared-note"),
     listTasks: scopedRequest<string, AgentTasksSnapshot>()("agent:tasks:list"),
     listArchivedTasks: scopedRequest<ListArchivedAgentTasksInput, ArchivedAgentTasksPage>()(
       "agent:tasks:list-archived",

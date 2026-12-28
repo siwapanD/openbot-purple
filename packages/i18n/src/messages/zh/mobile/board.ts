@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "任务",
+  "mobile.board.review.pass": "通过",
+  "mobile.board.review.revise": "修改",
+  "mobile.board.review.feedback": "需要改什么？",
+  "mobile.board.review.send": "退回修改",
+  "mobile.board.review.reopen": "重新打开",
+  "mobile.board.section.needsYou": "待审核",
+  "mobile.board.section.waiting": "排队中",
+  "mobile.board.section.working": "进行中",
+  "mobile.board.section.done": "已完成",
+  "mobile.board.section.empty": "没有任务",
+  "mobile.board.state.completed": "已回答",
+  "mobile.board.state.failed": "失败",
+  "mobile.board.state.interrupted": "已停止",
+  "mobile.board.state.new": "未开始",
+  "mobile.board.state.queued": "等待中",
+  "mobile.board.state.running": "处理中",
+  "mobile.board.team.all": "全部工作",
+  "mobile.board.team.assign": "分配给",
+  "mobile.board.team.parts": "已完成 {done}/{total} 部分",
+  "mobile.board.team.show": "显示以下工作",
+  "mobile.board.page.ask": "你想让助手做什么？",
+  "mobile.board.page.start": "开始任务",
+  "mobile.board.error.load": "无法加载该助手的话题。",
+  "mobile.board.error.pass": "无法将任务标记为已完成。",
+  "mobile.board.error.send": "无法把消息发送到话题。",
+  "mobile.board.error.start": "无法启动话题。",
+  "mobile.board.offline": "连接到此服务器以查看其任务。",
+} as const satisfies PartialTranslation<typeof source>;

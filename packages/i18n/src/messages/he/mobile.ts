@@ -4,6 +4,7 @@ import { messages as mobileAgent } from "./mobile/agent";
 import { messages as mobileApp } from "./mobile/app";
 import { messages as mobileAppLock } from "./mobile/appLock";
 import { messages as mobileAuth } from "./mobile/auth";
+import { messages as mobileBoard } from "./mobile/board";
 import { messages as mobileBrowser } from "./mobile/browser";
 import { messages as mobileCar } from "./mobile/car";
 import { messages as mobileChannel } from "./mobile/channel";
@@ -14,6 +15,7 @@ import { messages as mobileEmailCompose } from "./mobile/emailCompose";
 import { messages as mobileLink } from "./mobile/link";
 import { messages as mobileLiveActivity } from "./mobile/liveActivity";
 import { messages as mobileMarketplace } from "./mobile/marketplace";
+import { messages as mobileNotes } from "./mobile/notes";
 import { messages as mobileOnboarding } from "./mobile/onboarding";
 import { messages as mobileSearch } from "./mobile/search";
 import { messages as mobileServer } from "./mobile/server";
@@ -54,4 +56,6 @@ export const heMobile = {
   ...mobileWatch,
   ...mobileCar,
   ...mobileWidget,
+  ...mobileBoard,
+  ...mobileNotes,
 } as const satisfies PartialTranslation<AppMobileMessages>;

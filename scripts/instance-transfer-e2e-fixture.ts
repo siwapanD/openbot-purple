@@ -10,7 +10,7 @@ import {
 import { Effect } from "effect";
 import { type InstanceTransferOptions, InstanceTransferService } from "../src/main/instance-transfer-service";
 import { LocalSkillFailure } from "../src/main/local-skill-library";
-import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-service";
+import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-effects";
 
 function unexpected(operation: string): Error {
   return new Error(`Unexpected boundary call: ${operation}`);

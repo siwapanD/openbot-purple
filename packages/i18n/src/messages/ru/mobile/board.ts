@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Задачи",
+  "mobile.board.review.pass": "Принять",
+  "mobile.board.review.revise": "Доработать",
+  "mobile.board.review.feedback": "Что нужно изменить?",
+  "mobile.board.review.send": "Вернуть",
+  "mobile.board.review.reopen": "Открыть снова",
+  "mobile.board.section.needsYou": "На проверке",
+  "mobile.board.section.waiting": "Очередь",
+  "mobile.board.section.working": "В работе",
+  "mobile.board.section.done": "Готово",
+  "mobile.board.section.empty": "Нет задач",
+  "mobile.board.state.completed": "Есть ответ",
+  "mobile.board.state.failed": "Не удалась",
+  "mobile.board.state.interrupted": "Остановлена",
+  "mobile.board.state.new": "Не начата",
+  "mobile.board.state.queued": "Ожидает",
+  "mobile.board.state.running": "Работает",
+  "mobile.board.team.all": "Вся работа",
+  "mobile.board.team.assign": "Поручить",
+  "mobile.board.team.parts": "Готово частей: {done} из {total}",
+  "mobile.board.team.show": "Показать работу",
+  "mobile.board.page.ask": "Что нужно сделать?",
+  "mobile.board.page.start": "Начать задачу",
+  "mobile.board.error.load": "Не удалось загрузить ветки этого агента.",
+  "mobile.board.error.pass": "Не удалось отметить задачу как готовую.",
+  "mobile.board.error.send": "Не удалось отправить сообщение в ветку.",
+  "mobile.board.error.start": "Не удалось начать ветку.",
+  "mobile.board.offline": "Подключитесь к этому серверу, чтобы увидеть его задачи.",
+} as const satisfies PartialTranslation<typeof source>;

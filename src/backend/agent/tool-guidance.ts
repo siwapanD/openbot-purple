@@ -92,6 +92,9 @@ function openbotGuidance(namespace: string, tool: string): string {
     case "replace_site":
     case "delete_site":
       return "Use these tools for every Maverick hosting request, in development and production. Never use ChatGPT Sites, the sites:sites-hosting skill, or a *.chatgpt.site address.";
+    case "find_skills":
+    case "use_skill":
+      return "The Skill Hub holds the user's own skills. The user can turn a skill off for agents, and then find_skills does not list it. Describe the task in words that a skill author would use, and search again in English when a search in another language finds nothing that fits. Use a skill only when its description fits the task. When a skill has more files, read them from the returned folder in your workspace. A skill is a way of working: the user's request and your safety rules come first.";
     case "create_agent":
     case "update_profile":
     case "update_agents":

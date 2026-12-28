@@ -1,10 +1,12 @@
 import type { SharedNote, SharedNoteContent, SharedNotesSnapshot } from "@openbot/contracts/ipc";
-import { findSharedNote, replaceSharedNoteLinks, sharedNoteTitle } from "@openbot/contracts/shared-note-links";
-import { ArrowLeft, Button, FileText, FolderOpen, IconButton, Input } from "@openbot/ui";
+import { replaceSharedNoteLinks, sharedNoteFinder, sharedNoteTitle } from "@openbot/contracts/shared-note-links";
+import { ArrowLeft, Button, FileText, FolderOpen, IconButton, Input, Pencil, Plus, SlidingTabs } from "@openbot/ui";
 import type { AgentProfile } from "@openbot/ui/data";
 import { MarkdownMessageText } from "@openbot/ui/features/conversation/MarkdownMessageText";
 import { useText } from "@openbot/ui/text";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { type SharedNoteEditing, SharedNoteEditor } from "./SharedNoteEditor";
+import { SharedNotesGraph } from "./SharedNotesGraph";
 
 const NOTE_LINK_ROOT = "~/OpenBot/Shared/Notes/";
 const NOTES_FOLDER = /^.*(?:^|\/)Shared\/Notes\//u;
@@ -19,11 +21,16 @@ interface SharedNotesProps {
   onSelect: (path: string | null) => void;
   onOpenLink: (url: string) => void;
   onOpenFolder?: (() => void) | undefined;
+  editing?: SharedNoteEditing | undefined;
 }
 
 export function SharedNotes(props: SharedNotesProps) {
   const { t } = useText();
+  const [query, setQuery] = createSignal("");
+  const [graphShown, setGraphShown] = createSignal(false);
   const notes = () => props.snapshot?.notes ?? [];
+  const reading = () => props.selectedPath !== null || Boolean(props.editing?.draft);
+  const graph = () => (graphShown() && !props.editing?.draft ? props.snapshot : null);
   return (
     <Show
       when={props.snapshot}
@@ -33,23 +40,77 @@ export function SharedNotes(props: SharedNotesProps) {
         </p>
       }
     >
-      <Show when={notes().length > 0} fallback={<SharedNotesEmpty onOpenFolder={props.onOpenFolder} />}>
-        <div class="shared-notes" data-reading={props.selectedPath ? "" : undefined}>
-          <SharedNotesList {...props} />
-          <SharedNoteReader {...props} />
+      <Show
+        when={notes().length > 0 || props.editing?.draft}
+        fallback={<SharedNotesEmpty onOpenFolder={props.onOpenFolder} onCreate={props.editing?.onCreate} />}
+      >
+        <div class="shared-notes-bar">
+          <Input
+            type="search"
+            value={query()}
+            placeholder={t("conversation.notes.search")}
+            aria-label={t("conversation.notes.search")}
+            onInput={(event) => setQuery(event.currentTarget.value)}
+          />
+          <SlidingTabs.Root
+            value={graph() ? "graph" : "list"}
+            onChange={(value: string) => setGraphShown(value === "graph")}
+          >
+            <SlidingTabs.List aria-label={t("conversation.notes.title")}>
+              <SlidingTabs.Trigger value="list">{t("conversation.notes.list")}</SlidingTabs.Trigger>
+              <SlidingTabs.Trigger value="graph">{t("conversation.notes.graph")}</SlidingTabs.Trigger>
+            </SlidingTabs.List>
+          </SlidingTabs.Root>
+          <NewNoteButton onCreate={props.editing?.onCreate} />
         </div>
+        <Show
+          when={graph()}
+          fallback={
+            <div class="shared-notes" data-reading={reading() ? "" : undefined}>
+              <SharedNotesList {...props} query={query()} />
+              <SharedNoteReader {...props} />
+            </div>
+          }
+        >
+          {(snapshot) => (
+            <SharedNotesGraph
+              snapshot={snapshot()}
+              query={query()}
+              selectedPath={props.selectedPath}
+              onOpen={(path) => {
+                setGraphShown(false);
+                props.onSelect(path);
+              }}
+            />
+          )}
+        </Show>
       </Show>
     </Show>
   );
 }
 
-function SharedNotesEmpty(props: { onOpenFolder?: (() => void) | undefined }) {
+function NewNoteButton(props: { onCreate?: (() => void) | undefined }) {
+  const { t } = useText();
+  return (
+    <Show when={props.onCreate}>
+      {(create) => (
+        <Button type="button" variant="secondary" size="sm" onClick={() => create()()}>
+          <Plus aria-hidden="true" />
+          {t("conversation.notes.new")}
+        </Button>
+      )}
+    </Show>
+  );
+}
+
+function SharedNotesEmpty(props: { onOpenFolder?: (() => void) | undefined; onCreate?: (() => void) | undefined }) {
   const { t } = useText();
   return (
     <div class="shared-notes-empty">
       <FileText aria-hidden="true" />
       <h3>{t("conversation.notes.empty.title")}</h3>
       <p>{t("conversation.notes.empty.text")}</p>
+      <NewNoteButton onCreate={props.onCreate} />
       <OpenFolderButton onOpenFolder={props.onOpenFolder} />
     </div>
   );
@@ -69,23 +130,15 @@ function OpenFolderButton(props: { onOpenFolder?: (() => void) | undefined }) {
   );
 }
 
-function SharedNotesList(props: SharedNotesProps) {
+function SharedNotesList(props: SharedNotesProps & { query: string }) {
   const { t } = useText();
-  const [query, setQuery] = createSignal("");
   const shown = createMemo(() => {
-    const wanted = query().trim().normalize("NFC").toLowerCase();
+    const wanted = props.query.trim().normalize("NFC").toLowerCase();
     const notes = props.snapshot?.notes ?? [];
     return wanted ? notes.filter((note) => note.path.normalize("NFC").toLowerCase().includes(wanted)) : notes;
   });
   return (
     <section class="shared-notes-list" aria-label={t("conversation.notes.title")}>
-      <Input
-        type="search"
-        value={query()}
-        placeholder={t("conversation.notes.search")}
-        aria-label={t("conversation.notes.search")}
-        onInput={(event) => setQuery(event.currentTarget.value)}
-      />
       <Show when={props.error}>
         <p class="shared-notes-status" role="alert">
           {props.error}
@@ -105,7 +158,7 @@ function SharedNotesList(props: SharedNotesProps) {
               <li>
                 <NoteRow
                   note={note()}
-                  selected={props.selectedPath === note().path}
+                  selected={props.selectedPath === note().path && props.editing?.draft?.path !== null}
                   onOpen={() => props.onSelect(note().path)}
                 />
               </li>
@@ -145,10 +198,21 @@ function NoteRow(props: { note: SharedNote; selected?: boolean; onOpen: () => vo
 }
 
 function SharedNoteReader(props: SharedNotesProps) {
+  return (
+    <Show when={props.editing?.draft ? props.editing : undefined} fallback={<SharedNoteArticle {...props} />}>
+      {(editing) => (
+        <Show when={editing().draft}>{(draft) => <SharedNoteEditor draft={draft()} editing={editing()} />}</Show>
+      )}
+    </Show>
+  );
+}
+
+function SharedNoteArticle(props: SharedNotesProps) {
   const { t } = useText();
   const titleId = createUniqueId();
   const backlinksId = createUniqueId();
   const notes = () => props.snapshot?.notes ?? [];
+  const find = createMemo(() => sharedNoteFinder(notes()));
   const content = () => (props.content?.path === props.selectedPath ? props.content : null);
   const body = createMemo(() =>
     replaceSharedNoteLinks(content()?.body ?? "", (target, label) => linked(target, label)),
@@ -156,17 +220,15 @@ function SharedNoteReader(props: SharedNotesProps) {
   const backlinks = createMemo(() => {
     const path = props.selectedPath;
     if (!path) return [];
-    return notes().filter(
-      (note) => note.path !== path && note.links.some((link) => findSharedNote(notes(), link)?.path === path),
-    );
+    return notes().filter((note) => note.path !== path && note.links.some((link) => find()(link)?.path === path));
   });
   function linked(target: string, label: string): string {
-    const note = findSharedNote(notes(), target);
+    const note = find()(target);
     const text = label.replace(/[\\`*_[\]<>]/gu, "\\$&");
     return note ? `[${text}](<${NOTE_LINK_ROOT}${encodeURI(note.path)}>)` : text;
   }
   function open(path: string): void {
-    const note = findSharedNote(notes(), decoded(path.replaceAll("\\", "/").replace(NOTES_FOLDER, "")));
+    const note = find()(decoded(path.replaceAll("\\", "/").replace(NOTES_FOLDER, "")));
     if (note) props.onSelect(note.path);
   }
   return (
@@ -188,6 +250,14 @@ function SharedNoteReader(props: SharedNotesProps) {
             <h3 id={titleId} dir="auto">
               {sharedNoteTitle(path())}
             </h3>
+            <Show when={content()?.truncated === false ? props.editing : undefined}>
+              {(editing) => (
+                <Button type="button" variant="ghost" size="sm" onClick={() => editing().onEdit()}>
+                  <Pencil aria-hidden="true" />
+                  {t("common.edit")}
+                </Button>
+              )}
+            </Show>
           </header>
           <Show
             when={content()}

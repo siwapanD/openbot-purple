@@ -247,6 +247,7 @@ export const messages = {
   "status.agent.backdropSetting": "Mengubah latar jendela…",
   "status.agent.dashboardUpdating": "Memperbarui Dasbor…",
   "status.agent.widgetUpdating": "Memperbarui widget Layar Utama…",
+  "status.agent.skillsSearching": "Mencari skill yang cocok…",
   "status.agent.skillReading": "Membaca keahlian…",
   "status.agent.toolStepFailed": "Salah satu langkah alat gagal. Meninjau hasil dan menentukan langkah berikutnya…",
   "status.agent.toolResultReviewing": "Meninjau hasil alat terbaru…",

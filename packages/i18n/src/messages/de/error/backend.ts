@@ -683,7 +683,16 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} sendet Webhook-Anfragen nicht unverändert an hooks.openbot.run. Prüfe den Proxy und versuche es erneut.",
   "error.backend.dashboardPageChanged": "Die Dashboard-Seite hat sich geändert. Prüfe sie und versuche es erneut.",
+  "error.backend.workReportUnsupported":
+    "Dieser Server kann die Details einer Aufgabe noch nicht anzeigen. Aktualisiere ihn zuerst.",
   "error.backend.sharedNoteMissing": "Diese Notiz gibt es nicht mehr.",
   "error.backend.sharedNotesRemoteUnsupported":
     "Dieser Server hat noch keine geteilten Notizen. Aktualisiere ihn zuerst.",
+  "error.backend.sharedNoteChanged":
+    "Diese Notiz wurde geändert, nachdem du sie geöffnet hast. Kopiere deinen Text, brich ab und öffne die Notiz erneut.",
+  "error.backend.sharedNoteExists": "Eine Notiz mit diesem Namen gibt es bereits.",
+  "error.backend.sharedNoteName":
+    'Verwende einen anderen Namen. Ein Name darf nicht mit einem Punkt beginnen oder enden und diese Zeichen nicht enthalten: \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported":
+    "Dieser Server kann noch keine Notizen aus der App speichern. Aktualisiere ihn zuerst.",
 } as const satisfies PartialTranslation<typeof source>;

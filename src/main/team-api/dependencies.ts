@@ -201,6 +201,9 @@ type TeamApiAgentMethods = Pick<
   | "resolveSharedFile"
   | "listSharedNotes"
   | "readSharedNote"
+  | "saveSharedNote"
+  | "readWorkReport"
+  | "skillLoadCounts"
   | "resolveWorkspaceFile"
   | "resolveLocalWorkspaceFile"
   | "listWorkspaceDirectory"
@@ -584,6 +587,7 @@ export interface TeamApiAdmin {
     | "listLibrary"
     | "deleteLibrarySkills"
     | "localLibrary"
+    | "hub"
   >;
   sharedTables?: Pick<AgentService, "listTables" | "deleteTable">;
   marketplaceAgents?: Pick<AgentMarketplaceService, "install">;

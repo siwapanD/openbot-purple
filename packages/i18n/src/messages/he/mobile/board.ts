@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "משימות",
+  "mobile.board.review.pass": "אישור",
+  "mobile.board.review.revise": "תיקון",
+  "mobile.board.review.feedback": "מה צריך לשנות?",
+  "mobile.board.review.send": "החזרה לתיקון",
+  "mobile.board.review.reopen": "פתיחה מחדש",
+  "mobile.board.section.needsYou": "ממתין לבדיקה",
+  "mobile.board.section.waiting": "בתור",
+  "mobile.board.section.working": "בביצוע",
+  "mobile.board.section.done": "הושלם",
+  "mobile.board.section.empty": "אין משימות",
+  "mobile.board.state.completed": "נענה",
+  "mobile.board.state.failed": "נכשל",
+  "mobile.board.state.interrupted": "נעצר",
+  "mobile.board.state.new": "לא התחיל",
+  "mobile.board.state.queued": "ממתין",
+  "mobile.board.state.running": "בעבודה",
+  "mobile.board.team.all": "כל העבודה",
+  "mobile.board.team.assign": "הקצאה אל",
+  "mobile.board.team.parts": "הושלמו {done} מתוך {total} חלקים",
+  "mobile.board.team.show": "הצגת העבודה של",
+  "mobile.board.page.ask": "מה לבצע?",
+  "mobile.board.page.start": "התחלת משימה",
+  "mobile.board.error.load": "לא ניתן לטעון את השרשורים של הסוכן הזה.",
+  "mobile.board.error.pass": "לא ניתן לסמן את המשימה כהושלמה.",
+  "mobile.board.error.send": "לא ניתן לשלוח את ההודעה לשרשור.",
+  "mobile.board.error.start": "לא ניתן להתחיל את השרשור.",
+  "mobile.board.offline": "יש להתחבר לשרת הזה כדי לראות את המשימות שלו.",
+} as const satisfies PartialTranslation<typeof source>;

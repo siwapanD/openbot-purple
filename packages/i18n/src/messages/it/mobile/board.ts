@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Attività",
+  "mobile.board.review.pass": "Approva",
+  "mobile.board.review.revise": "Correggi",
+  "mobile.board.review.feedback": "Che cosa va cambiato?",
+  "mobile.board.review.send": "Rimanda",
+  "mobile.board.review.reopen": "Riapri",
+  "mobile.board.section.needsYou": "Da rivedere",
+  "mobile.board.section.waiting": "In coda",
+  "mobile.board.section.working": "In corso",
+  "mobile.board.section.done": "Fatto",
+  "mobile.board.section.empty": "Nessuna attività",
+  "mobile.board.state.completed": "Risposta",
+  "mobile.board.state.failed": "Non riuscita",
+  "mobile.board.state.interrupted": "Interrotta",
+  "mobile.board.state.new": "Non avviata",
+  "mobile.board.state.queued": "In attesa",
+  "mobile.board.state.running": "In corso",
+  "mobile.board.team.all": "Tutto il lavoro",
+  "mobile.board.team.assign": "Assegna a",
+  "mobile.board.team.parts": "{done} parti su {total} completate",
+  "mobile.board.team.show": "Mostra il lavoro di",
+  "mobile.board.page.ask": "Cosa vuoi che venga fatto?",
+  "mobile.board.page.start": "Avvia attività",
+  "mobile.board.error.load": "Impossibile caricare i thread di questo agente.",
+  "mobile.board.error.pass": "Impossibile segnare l'attività come fatta.",
+  "mobile.board.error.send": "Impossibile inviare il messaggio al thread.",
+  "mobile.board.error.start": "Impossibile avviare il thread.",
+  "mobile.board.offline": "Connettiti a questo server per vedere le sue attività.",
+} as const satisfies PartialTranslation<typeof source>;

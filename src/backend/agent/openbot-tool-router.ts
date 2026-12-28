@@ -2663,6 +2663,29 @@ export class OpenBotToolRouter {
     return agentAccessSummary(summary, this.#permissionLevels(caller, this.#permissionLevel(caller)));
   }
 
+  #recordUsedSkill(client: AgentClient, agentId: string, params: DynamicToolCallParams, skill: string): void {
+    const { database } = this.#store;
+    const session = database
+      .listProviderSessions(this.#conversation.publicThreadId(agentId, params.threadId))
+      .find((entry) => entry.externalSessionId === params.threadId && entry.provider === client.provider);
+    const sessionId = session?.id ?? `routine:${params.threadId}`;
+    try {
+      database.usage.recordSkillLoad({
+        agentId,
+        sessionId,
+        turnId: params.turnId,
+        itemId: params.callId,
+        provider: client.provider,
+        model: database.usage.turnModel(agentId, sessionId, params.turnId) ?? this.#requireAgent(agentId).model,
+        skill,
+        tokens: null,
+        occurredAt: new Date().toISOString(),
+      });
+    } catch {
+      this.#hooks.emitError("usage_collection_failed", new Error("Usage data could not be saved."), agentId);
+    }
+  }
+
   #requireAgent(agentId: string, senderAgentId: string = agentId): AgentSummary {
     const agents = this.#peerAgents(senderAgentId);
     const agent = agents.find((candidate) => candidate.id === agentId);
@@ -2806,6 +2829,7 @@ export class OpenBotToolRouter {
               this.#conversation.setSnapshot(senderAgentId, persisted);
               this.#conversation.publishConversation(persisted);
             },
+            ({ slug }) => this.#recordUsedSkill(client, senderAgentId, params, slug),
           ),
         );
         return {

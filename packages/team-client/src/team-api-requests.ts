@@ -41,6 +41,8 @@ import {
   decodeRemoteInstanceTransferResult,
   decodeRemoteInstanceTransferSummary,
   type ExportInstanceInput,
+  type HubSkill,
+  type HubSkillContent,
   INSTANCE_TRANSFER_LIMITS,
   type InstalledSkill,
   type InstanceTransferPreview,
@@ -57,12 +59,17 @@ import {
   isAttachmentSummary,
   isChannelBoardSnapshot,
   isConversationSnapshot,
+  isHubSkill,
+  isHubSkillContent,
   isQueuedMessageReceipt,
   isRoutine,
   isRoutinePausedByRun,
   isRoutineRun,
+  isSavedSharedNote,
   isSharedNoteContent,
   isSharedNotesSnapshot,
+  isSkillHubSnapshot,
+  isWorkReport,
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
@@ -83,15 +90,22 @@ import {
   type RoutineRunPlace,
   type RoutineSchedule,
   remoteBrowserSecretResponse,
+  type SavedSharedNote,
+  type SaveHubSkillInput,
+  type SaveSharedNoteInput,
   type SetAgentMemoryInclusionInput,
+  type SetHubSkillAutomaticInput,
   type SetMessagePinnedInput,
   type SharedNoteContent,
   type SharedNotesSnapshot,
+  type SkillHubSnapshot,
   type StartAgentTaskInput,
   type SteerQueuedMessageInput,
   type StopRoutineRunInput,
   type UpdateQueuedMessageInput,
   type UpdateRoutineInput,
+  type WorkReport,
+  type WorkReportInput,
 } from "@openbot/contracts/ipc";
 import { guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
@@ -193,8 +207,11 @@ import {
   type RoutineRunPlaceEntry,
 } from "@openbot/contracts/team-protocol/routine-run-place-v1";
 import { SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
+import { SHARED_NOTES_WRITE_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
+import { SKILL_HUB_ROUTES } from "@openbot/contracts/team-protocol/skill-hub-v1";
 import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
 import { VOICE_AGENT_PREPARE_ROUTE } from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
+import { WORK_REPORT_ROUTES } from "@openbot/contracts/team-protocol/work-report-v1";
 import { WORKFLOW_BUILDER_ROUTES } from "@openbot/contracts/team-protocol/workflow-builder-v1";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect, Schema } from "effect";
@@ -449,6 +466,54 @@ export const readSharedNote = Effect.fn("TeamClient.readSharedNote")(function* (
   path: string,
 ): Effect.fn.Return<SharedNoteContent, TeamRequestError> {
   return yield* teamCall(() => request("POST", SHARED_NOTES_ROUTES.read, decodeSharedNote, { path }));
+});
+
+const decodeSavedNote = guardedDecoder(isSavedSharedNote, "saved note response");
+
+const decodeWorkReport = guardedDecoder(isWorkReport, "work report response");
+const decodeSkillHub = guardedDecoder(isSkillHubSnapshot, "skill hub response");
+const decodeHubSkill = guardedDecoder(isHubSkill, "hub skill response");
+const decodeHubSkillContent = guardedDecoder(isHubSkillContent, "hub skill text response");
+
+export const readWorkReport = Effect.fn("TeamClient.readWorkReport")(function* (
+  request: TeamApiRequest,
+  input: WorkReportInput,
+): Effect.fn.Return<WorkReport, TeamRequestError> {
+  return yield* teamCall(() => request("POST", WORK_REPORT_ROUTES.read, decodeWorkReport, { ...input }));
+});
+
+export const listSkillHub = Effect.fn("TeamClient.listSkillHub")(function* (
+  request: TeamApiRequest,
+): Effect.fn.Return<SkillHubSnapshot, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SKILL_HUB_ROUTES.list, decodeSkillHub, {}));
+});
+
+export const readHubSkill = Effect.fn("TeamClient.readHubSkill")(function* (
+  request: TeamApiRequest,
+  skillId: string,
+): Effect.fn.Return<HubSkillContent, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SKILL_HUB_ROUTES.read, decodeHubSkillContent, { skillId }));
+});
+
+export const setHubSkillAutomatic = Effect.fn("TeamClient.setHubSkillAutomatic")(function* (
+  request: TeamApiRequest,
+  input: SetHubSkillAutomaticInput,
+): Effect.fn.Return<void, TeamRequestError> {
+  yield* teamCall(() => request("POST", SKILL_HUB_ROUTES.setAutomatic, () => undefined, { ...input }));
+});
+
+export const saveHubSkill = Effect.fn("TeamClient.saveHubSkill")(function* (
+  request: TeamApiRequest,
+  input: SaveHubSkillInput,
+): Effect.fn.Return<HubSkill, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SKILL_HUB_ROUTES.save, decodeHubSkill, { ...input }));
+});
+
+export const saveSharedNote = Effect.fn("TeamClient.saveSharedNote")(function* (
+  request: TeamApiRequest,
+  note: SaveSharedNoteInput,
+): Effect.fn.Return<SavedSharedNote, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SHARED_NOTES_WRITE_ROUTES.save, decodeSavedNote, { ...note }));
 });
 
 export const readAgentTask = Effect.fn("TeamClient.readAgentTask")(function* (

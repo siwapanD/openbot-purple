@@ -67,15 +67,20 @@ import {
   isClientAgentSummary,
   isConversationSnapshot,
   isHiddenAgentsSnapshot,
+  isHubSkill,
+  isHubSkillContent,
   isNotificationRules,
   isQueuedMessageReceipt,
   isQueueSnapshot,
   isRoutine,
   isRoutineRun,
+  isSavedSharedNote,
   isSharedNoteContent,
   isSharedNotesSnapshot,
   isSidebarLayoutSnapshot,
   isSidebarPinsSnapshot,
+  isSkillHubSnapshot,
+  isWorkReport,
 } from "@openbot/contracts/ipc";
 import { decodeRecord, guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
@@ -109,6 +114,11 @@ export const decodeRemoteAgentTasks = guardedDecoder(isAgentTasksSnapshot, "remo
 export const decodeRemoteArchivedAgentTasks = guardedDecoder(isArchivedAgentTasksPage, "remote archived threads");
 export const decodeRemoteChannelBoard = guardedDecoder(isChannelBoardSnapshot, "remote team tasks");
 export const decodeRemoteSharedNotes = guardedDecoder(isSharedNotesSnapshot, "remote shared notes");
+export const decodeRemoteWorkReport = guardedDecoder(isWorkReport, "remote work report");
+export const decodeRemoteSkillHub = guardedDecoder(isSkillHubSnapshot, "remote skill hub");
+export const decodeRemoteHubSkill = guardedDecoder(isHubSkill, "remote hub skill");
+export const decodeRemoteHubSkillContent = guardedDecoder(isHubSkillContent, "remote hub skill text");
+export const decodeRemoteSavedNote = guardedDecoder(isSavedSharedNote, "remote saved note");
 export const decodeRemoteSharedNote = guardedDecoder(isSharedNoteContent, "remote shared note");
 export const decodeRemoteAgentTask = guardedDecoder(isAgentTask, "remote agent task");
 export const decodeRemoteAgentThreadBranches = guardedDecoder(isAgentThreadBranchLinks, "remote thread branches");

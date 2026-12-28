@@ -199,6 +199,7 @@ import { SERVER_AUDIT_CODECS } from "./server-audit-v1";
 import { SERVER_RECAP_CODECS } from "./server-recap-v1";
 import { SERVER_SAFE_MODE_CODECS } from "./server-safe-mode-v1";
 import { SHARED_NOTES_CODECS } from "./shared-notes-v1";
+import { SHARED_NOTES_WRITE_CODECS } from "./shared-notes-write-v1";
 import { SHARED_TABLES_CODECS } from "./shared-tables-v1";
 import { SIDE_QUESTION_CODECS } from "./side-question-v1";
 import { SIDEBAR_FOLDERS_CODECS } from "./sidebar-folders-v1";
@@ -206,6 +207,7 @@ import { SIDEBAR_PINS_CODECS } from "./sidebar-pins-v1";
 import { SIGN_IN_RELAY_DEEP_LINK_CODECS } from "./sign-in-relay-deep-link-v1";
 import { SIGN_IN_RELAY_RETURN_CODECS } from "./sign-in-relay-return-v1";
 import { SIGN_IN_RELAY_CODECS } from "./sign-in-relay-v1";
+import { SKILL_HUB_CODECS } from "./skill-hub-v1";
 import { SKILL_LEARNING_CODECS } from "./skill-learning-v1";
 import { SKILL_LIBRARY_CODECS } from "./skill-library-v1";
 import { SKILLS_ADMIN_CODECS } from "./skills-admin-v1";
@@ -237,6 +239,7 @@ import { WHATSAPP_FAILURE_NOTICES_CODECS } from "./whatsapp-failure-notices-v1";
 import { WHATSAPP_READ_ONLY_CODECS } from "./whatsapp-read-only-v1";
 import { WHATSAPP_STATUS_REACTIONS_CODECS } from "./whatsapp-status-reactions-v1";
 import { WHATSAPP_WORKING_MESSAGE_CODECS } from "./whatsapp-working-message-v1";
+import { WORK_REPORT_CODECS } from "./work-report-v1";
 import { WORKFLOW_BUILDER_CODECS } from "./workflow-builder-v1";
 import { WORKFLOW_FOLDERS_CODECS } from "./workflow-folders-v1";
 import { WORKFLOWS_CONCURRENCY_CODECS } from "./workflows-concurrency-v1";
@@ -377,6 +380,9 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...GITHUB_SKILLS_CODECS,
   ...AGENT_ARCHIVED_THREADS_CODECS,
   ...SHARED_NOTES_CODECS,
+  ...SHARED_NOTES_WRITE_CODECS,
+  ...SKILL_HUB_CODECS,
+  ...WORK_REPORT_CODECS,
   ...CHANNEL_BOARD_CODECS,
   ...AGENT_THREAD_QUEUE_CODECS,
   ...AGENT_THREAD_REQUESTS_CODECS,

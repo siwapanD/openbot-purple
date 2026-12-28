@@ -1,5 +1,5 @@
 import { INPUT_LIMITS } from "./input-limits";
-import { isBoundedString } from "./ipc-bounded-values";
+import { isBoundedString, isNullableBoundedString } from "./ipc-bounded-values";
 import { isBoolean, isDynamicRecord } from "./runtime-values";
 
 export const SHARED_NOTES_DIRECTORY = "Notes";
@@ -27,6 +27,34 @@ export interface SharedNoteContent {
   path: string;
   body: string;
   truncated: boolean;
+}
+
+export interface SaveSharedNoteInput {
+  path: string;
+  body: string;
+  expectedUpdatedAt: string | null;
+}
+
+export interface SavedSharedNote {
+  path: string;
+  updatedAt: string;
+}
+
+export function isSavedSharedNote(value: unknown): value is SavedSharedNote {
+  return (
+    isDynamicRecord(value) && isBoundedString(value.path, INPUT_LIMITS.path) && isBoundedString(value.updatedAt, 160)
+  );
+}
+
+export function parseSaveSharedNote(value: unknown): SaveSharedNoteInput {
+  if (
+    isDynamicRecord(value) &&
+    isBoundedString(value.path, INPUT_LIMITS.path) &&
+    isBoundedString(value.body, SHARED_NOTE_BODY_LENGTH) &&
+    isNullableBoundedString(value.expectedUpdatedAt, 160)
+  )
+    return { path: value.path, body: value.body, expectedUpdatedAt: value.expectedUpdatedAt };
+  throw new Error("Provide a valid shared note.");
 }
 
 export function isSharedNotesSnapshot(value: unknown): value is SharedNotesSnapshot {

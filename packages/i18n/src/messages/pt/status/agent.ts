@@ -135,6 +135,7 @@ export const messages = {
   "status.agent.backdropSetting": "Mudando o fundo…",
   "status.agent.dashboardUpdating": "Atualizando o Painel…",
   "status.agent.widgetUpdating": "Atualizando um widget da tela de início…",
+  "status.agent.skillsSearching": "Procurando uma habilidade adequada…",
   "status.agent.skillReading": "Lendo uma habilidade…",
   "status.agent.toolStepFailed":
     "Uma etapa de ferramenta falhou; revisando o resultado e decidindo o que tentar em seguida…",

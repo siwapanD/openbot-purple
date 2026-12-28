@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Tarefas",
+  "mobile.board.review.pass": "Aprovar",
+  "mobile.board.review.revise": "Corrigir",
+  "mobile.board.review.feedback": "O que precisa mudar?",
+  "mobile.board.review.send": "Devolver",
+  "mobile.board.review.reopen": "Reabrir",
+  "mobile.board.section.needsYou": "Para revisar",
+  "mobile.board.section.waiting": "Fila",
+  "mobile.board.section.working": "Em andamento",
+  "mobile.board.section.done": "Concluído",
+  "mobile.board.section.empty": "Nenhuma tarefa",
+  "mobile.board.state.completed": "Respondida",
+  "mobile.board.state.failed": "Falhou",
+  "mobile.board.state.interrupted": "Interrompida",
+  "mobile.board.state.new": "Não iniciada",
+  "mobile.board.state.queued": "Em espera",
+  "mobile.board.state.running": "Trabalhando",
+  "mobile.board.team.all": "Todo o trabalho",
+  "mobile.board.team.assign": "Atribuir a",
+  "mobile.board.team.parts": "{done} de {total} partes concluídas",
+  "mobile.board.team.show": "Mostrar o trabalho de",
+  "mobile.board.page.ask": "O que você quer que seja feito?",
+  "mobile.board.page.start": "Iniciar tarefa",
+  "mobile.board.error.load": "Não foi possível carregar os tópicos deste agente.",
+  "mobile.board.error.pass": "Não foi possível marcar a tarefa como concluída.",
+  "mobile.board.error.send": "Não foi possível enviar a mensagem para o tópico.",
+  "mobile.board.error.start": "Não foi possível iniciar o tópico.",
+  "mobile.board.offline": "Conecte-se a este servidor para ver as tarefas.",
+} as const satisfies PartialTranslation<typeof source>;

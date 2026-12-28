@@ -12,7 +12,7 @@ import type {
 import { Effect, Exit, Schema } from "effect";
 import { type AgentMarketplaceFailure, AgentMarketplaceService } from "../src/main/agent-marketplace-service";
 import { CentralAuthOperationError } from "../src/main/central-auth-effects";
-import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-service";
+import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-effects";
 
 type AgentMarketplaceDependencies = ConstructorParameters<typeof AgentMarketplaceService>;
 type AgentStore = AgentMarketplaceDependencies[1];

@@ -48,7 +48,7 @@ import {
 import { validTimezone } from "./agent-marketplace-service";
 import { type ArchiveOperationError, archiveCall, archiveFailure, archiveSync } from "./archive-effects";
 import type { LocalSkillLibrary } from "./local-skill-library";
-import type { SkillMarketplaceFailure } from "./skill-marketplace-service";
+import type { SkillMarketplaceFailure } from "./skill-marketplace-effects";
 import { inspectArchive, SKILL_FRONTMATTER } from "./skill-package";
 
 const SKILL_STAGING = ".openbot/import-skills";

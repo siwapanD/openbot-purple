@@ -232,4 +232,5 @@ export const messages = {
   "status.agent.questionLateSkipped": "我跳過了這個問題。",
   "status.agent.channelAssignedTo": "已分配給 {name}。",
   "status.agent.channelContinuedWith": "{name} 繼續進行現有工作。",
+  "status.agent.skillsSearching": "正在查詢合適的技能…",
 } as const satisfies PartialTranslation<typeof source>;

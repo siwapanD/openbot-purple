@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Aufgaben",
+  "mobile.board.review.pass": "Annehmen",
+  "mobile.board.review.revise": "Ändern",
+  "mobile.board.review.feedback": "Was soll geändert werden?",
+  "mobile.board.review.send": "Zurückgeben",
+  "mobile.board.review.reopen": "Wieder öffnen",
+  "mobile.board.section.needsYou": "Zu prüfen",
+  "mobile.board.section.waiting": "Warteschlange",
+  "mobile.board.section.working": "In Arbeit",
+  "mobile.board.section.done": "Fertig",
+  "mobile.board.section.empty": "Keine Aufgaben",
+  "mobile.board.state.completed": "Beantwortet",
+  "mobile.board.state.failed": "Fehlgeschlagen",
+  "mobile.board.state.interrupted": "Gestoppt",
+  "mobile.board.state.new": "Nicht gestartet",
+  "mobile.board.state.queued": "Wartet",
+  "mobile.board.state.running": "Arbeitet",
+  "mobile.board.team.all": "Alle Arbeiten",
+  "mobile.board.team.assign": "Zuweisen an",
+  "mobile.board.team.parts": "{done} von {total} Teilen fertig",
+  "mobile.board.team.show": "Arbeit anzeigen von",
+  "mobile.board.page.ask": "Was soll erledigt werden?",
+  "mobile.board.page.start": "Aufgabe starten",
+  "mobile.board.error.load": "Die Threads dieses Agenten konnten nicht geladen werden.",
+  "mobile.board.error.pass": "Die Aufgabe konnte nicht als fertig markiert werden.",
+  "mobile.board.error.send": "Die Nachricht konnte nicht an den Thread gesendet werden.",
+  "mobile.board.error.start": "Der Thread konnte nicht gestartet werden.",
+  "mobile.board.offline": "Verbinde dich mit diesem Server, um seine Aufgaben zu sehen.",
+} as const satisfies PartialTranslation<typeof source>;

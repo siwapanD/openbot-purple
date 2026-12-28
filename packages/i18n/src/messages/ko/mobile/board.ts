@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "작업",
+  "mobile.board.review.pass": "통과",
+  "mobile.board.review.revise": "수정",
+  "mobile.board.review.feedback": "무엇을 바꿀까요?",
+  "mobile.board.review.send": "돌려보내기",
+  "mobile.board.review.reopen": "다시 열기",
+  "mobile.board.section.needsYou": "검토 대기",
+  "mobile.board.section.waiting": "대기열",
+  "mobile.board.section.working": "진행 중",
+  "mobile.board.section.done": "완료",
+  "mobile.board.section.empty": "작업 없음",
+  "mobile.board.state.completed": "답변 완료",
+  "mobile.board.state.failed": "실패",
+  "mobile.board.state.interrupted": "중지됨",
+  "mobile.board.state.new": "시작 전",
+  "mobile.board.state.queued": "대기 중",
+  "mobile.board.state.running": "작업 중",
+  "mobile.board.team.all": "모든 작업",
+  "mobile.board.team.assign": "맡길 대상",
+  "mobile.board.team.parts": "{total}개 중 {done}개 완료",
+  "mobile.board.team.show": "표시할 작업",
+  "mobile.board.page.ask": "무엇을 할까요?",
+  "mobile.board.page.start": "작업 시작",
+  "mobile.board.error.load": "이 에이전트의 스레드를 불러올 수 없어요.",
+  "mobile.board.error.pass": "작업을 완료로 표시하지 못했어요.",
+  "mobile.board.error.send": "스레드에 메시지를 보낼 수 없어요.",
+  "mobile.board.error.start": "스레드를 시작할 수 없어요.",
+  "mobile.board.offline": "작업을 보려면 이 서버에 연결하세요.",
+} as const satisfies PartialTranslation<typeof source>;

@@ -296,6 +296,8 @@ function TasksPageStory(props: {
             available: () => true,
             list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
             read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
+            writable: () => true,
+            save: (note, serverId) => window.openbot.agent.saveSharedNote(note, serverId),
             openFolder: fn(),
           }}
           teams={{

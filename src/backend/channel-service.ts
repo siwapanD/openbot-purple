@@ -43,6 +43,7 @@ import {
   sameAgentModelChoice,
   settingLinkEvent,
   type UpdateChannelMemoryInput,
+  type WorkReport,
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { isFixedSourceText, matchingSourceKeys, type SourceMessages, sourceText } from "@openbot/i18n/source";
@@ -102,6 +103,7 @@ import type { CommittedChannelAttachments, DeliveryContext, MailboxStore } from 
 import { type MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
 import type { OpenBotDatabase } from "./openbot-database";
 import { extractJsonObject, StructuredOutputError } from "./structured-output";
+import { channelWorkReport } from "./work-report";
 
 const logger = createOpenBotLogger("channel-service");
 
@@ -338,6 +340,31 @@ export class ChannelService {
       this.store,
       shownTasks,
       this.hooks.agents().map((agent) => agent.name),
+    );
+  }
+
+  workReport(
+    channelId: string,
+    taskId: string,
+    sources: Parameters<typeof channelWorkReport>[4],
+    shownTasks: (channelId: string, tasks: readonly ChannelTask[]) => readonly ChannelTask[] = (_id, tasks) => tasks,
+  ): WorkReport {
+    const tasks = shownTasks(channelId, this.store.tasks(channelId));
+    const work = channelRequestTasks(tasks, channelRequestRoots(tasks, taskId));
+    if (work.length === 0) throw new Error(sourceText("error.backend.threadNotFound"));
+    const taskIds = new Set(work.map((task) => task.id));
+    return channelWorkReport(
+      work,
+      this.store.messagesMentioning(
+        channelId,
+        0,
+        work.flatMap((task) => [task.id, task.requestMessageId]),
+      ),
+      this.store
+        .assignments(channelId)
+        .flatMap((assignment) => (taskIds.has(assignment.taskId) && assignment.turnId ? [assignment.turnId] : [])),
+      this.hooks.agents().map((agent) => agent.name),
+      sources,
     );
   }
 

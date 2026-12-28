@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "タスク",
+  "mobile.board.review.pass": "承認",
+  "mobile.board.review.revise": "修正",
+  "mobile.board.review.feedback": "どこを直しますか？",
+  "mobile.board.review.send": "差し戻す",
+  "mobile.board.review.reopen": "再開",
+  "mobile.board.section.needsYou": "確認待ち",
+  "mobile.board.section.waiting": "待機中",
+  "mobile.board.section.working": "作業中",
+  "mobile.board.section.done": "完了",
+  "mobile.board.section.empty": "タスクはありません",
+  "mobile.board.state.completed": "回答済み",
+  "mobile.board.state.failed": "失敗",
+  "mobile.board.state.interrupted": "停止",
+  "mobile.board.state.new": "未開始",
+  "mobile.board.state.queued": "待機中",
+  "mobile.board.state.running": "作業中",
+  "mobile.board.team.all": "すべての作業",
+  "mobile.board.team.assign": "割り当て先",
+  "mobile.board.team.parts": "{total}件中{done}件完了",
+  "mobile.board.team.show": "表示する作業",
+  "mobile.board.page.ask": "何をしてほしいですか？",
+  "mobile.board.page.start": "タスクを開始",
+  "mobile.board.error.load": "このエージェントのスレッドを読み込めませんでした。",
+  "mobile.board.error.pass": "タスクを完了にできませんでした。",
+  "mobile.board.error.send": "スレッドにメッセージを送信できませんでした。",
+  "mobile.board.error.start": "スレッドを開始できませんでした。",
+  "mobile.board.offline": "タスクを見るには、このサーバーに接続してください。",
+} as const satisfies PartialTranslation<typeof source>;

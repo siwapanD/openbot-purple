@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "งาน",
+  "mobile.board.review.pass": "ผ่าน",
+  "mobile.board.review.revise": "ให้แก้",
+  "mobile.board.review.feedback": "อยากให้แก้อะไร",
+  "mobile.board.review.send": "ส่งกลับไปแก้",
+  "mobile.board.review.reopen": "เปิดงานอีกครั้ง",
+  "mobile.board.section.needsYou": "รอตรวจ",
+  "mobile.board.section.waiting": "รอคิว",
+  "mobile.board.section.working": "กำลังทำ",
+  "mobile.board.section.done": "เสร็จ",
+  "mobile.board.section.empty": "ไม่มีงาน",
+  "mobile.board.state.completed": "ตอบแล้ว",
+  "mobile.board.state.failed": "ล้มเหลว",
+  "mobile.board.state.interrupted": "หยุดแล้ว",
+  "mobile.board.state.new": "ยังไม่เริ่ม",
+  "mobile.board.state.queued": "กำลังรอ",
+  "mobile.board.state.running": "กำลังทำงาน",
+  "mobile.board.team.all": "งานทั้งหมด",
+  "mobile.board.team.assign": "มอบงานให้",
+  "mobile.board.team.parts": "เสร็จ {done} จาก {total} ส่วน",
+  "mobile.board.team.show": "แสดงงานของ",
+  "mobile.board.page.ask": "อยากให้ทำอะไร",
+  "mobile.board.page.start": "สั่งงาน",
+  "mobile.board.error.load": "โหลดงานของเอเจนต์นี้ไม่สำเร็จ",
+  "mobile.board.error.pass": "ทำเครื่องหมายว่างานเสร็จไม่สำเร็จ",
+  "mobile.board.error.send": "ส่งข้อความไปยังงานไม่สำเร็จ",
+  "mobile.board.error.start": "สั่งงานไม่สำเร็จ",
+  "mobile.board.offline": "เชื่อมต่อเซิร์ฟเวอร์นี้เพื่อดูงาน",
+} as const satisfies PartialTranslation<typeof source>;

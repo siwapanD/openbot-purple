@@ -653,6 +653,13 @@ export const messages = defineMessages("error.backend", {
   "error.backend.webhookDomainNotForwarded":
     "{domain} does not send webhook requests unchanged to hooks.openbot.run. Check the proxy, then try again.",
   "error.backend.dashboardPageChanged": "The Dashboard page changed. Review it and try again.",
+  "error.backend.workReportUnsupported": "This server cannot show the details of a task yet. Update it first.",
   "error.backend.sharedNoteMissing": "This note does not exist anymore.",
   "error.backend.sharedNotesRemoteUnsupported": "This server does not have shared notes yet. Update it first.",
+  "error.backend.sharedNoteChanged":
+    "This note changed after you opened it. Copy your text, cancel, and open the note again.",
+  "error.backend.sharedNoteExists": "A note with this name already exists.",
+  "error.backend.sharedNoteName":
+    'Use a different name. A name cannot start with a dot, end with a dot or contain \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "This server cannot save notes from the app yet. Update it first.",
 });

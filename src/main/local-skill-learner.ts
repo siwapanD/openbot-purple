@@ -3,7 +3,7 @@ import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-
 import { Effect } from "effect";
 import { type Zippable, zipSync } from "fflate";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
-import type { LearnedSkillDraft, SkillLearner } from "../backend/agent/skill-learning";
+import type { SkillLearner } from "../backend/agent/skill-learning";
 import { LocalSkillFailure, type LocalSkillLibrary, withQuotedFrontmatter } from "./local-skill-library";
 import type { SkillMarketplaceService } from "./skill-marketplace-service";
 import { readSkillArchive, SKILL_FRONTMATTER, skillZippable } from "./skill-package";
@@ -23,11 +23,11 @@ export function localSkillLearner(skills: SkillMarketplaceService): SkillLearner
       Effect.gen(function* () {
         const saved =
           draft.action === "create"
-            ? yield* library.createFromBundle(yield* newBundle(draft))
+            ? yield* library.createFromBundle(yield* newSkillBundle(draft))
             : yield* library.reviseFromBundle(
                 draft.skillId,
                 draft.expectedRevision,
-                yield* revisedBundle(library, draft),
+                yield* revisedSkillBundle(library, draft),
               );
         yield* skills
           .installLocal({ agentId, skillId: saved.id, revision: saved.version }, source)
@@ -57,13 +57,22 @@ function withdrawUninstalled(
   );
 }
 
-function newBundle(draft: Extract<LearnedSkillDraft, { action: "create" }>) {
+interface SkillText {
+  name?: string;
+  description: string;
+  instructions: string;
+}
+
+export function newSkillBundle(draft: SkillText & { name: string }) {
   return bundleSync(() => ({
     "SKILL.md": skillMarkdown({ name: draft.name, description: draft.description }, draft.instructions),
   }));
 }
 
-function revisedBundle(library: LocalSkillLibrary, draft: Extract<LearnedSkillDraft, { action: "update" }>) {
+export function revisedSkillBundle(
+  library: LocalSkillLibrary,
+  draft: SkillText & { skillId: string; expectedRevision: number },
+) {
   return Effect.gen(function* () {
     const bytes = yield* library.bundle(draft.skillId, draft.expectedRevision);
     return yield* bundleSync(() => {
@@ -72,7 +81,13 @@ function revisedBundle(library: LocalSkillLibrary, draft: Extract<LearnedSkillDr
       const metadata = parseYaml(text.match(SKILL_FRONTMATTER)?.[1] ?? "");
       if (!isDynamicRecord(metadata)) throw new Error("The skill has no frontmatter to keep.");
       return skillZippable(
-        { ...files, "SKILL.md": skillMarkdown({ ...metadata, description: draft.description }, draft.instructions) },
+        {
+          ...files,
+          "SKILL.md": skillMarkdown(
+            { ...metadata, ...(draft.name ? { name: draft.name } : {}), description: draft.description },
+            draft.instructions,
+          ),
+        },
         executable,
       );
     });

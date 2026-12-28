@@ -294,6 +294,28 @@ export class AgentUsage {
       );
   }
 
+  skillsOfTurns(turnIds: readonly string[]): { agentId: string; skill: string }[] {
+    if (turnIds.length === 0) return [];
+    return databaseRows(
+      this.#core.connection
+        .prepare(
+          `SELECT agent_id, skill, MIN(occurred_at) AS first_at FROM agent_usage_skill_loads
+            WHERE turn_id IN (SELECT value FROM json_each(?)) GROUP BY agent_id, skill ORDER BY first_at`,
+        )
+        .all(JSON.stringify(turnIds)),
+    ).map((row) => ({ agentId: requiredStringColumn(row, "agent_id"), skill: requiredStringColumn(row, "skill") }));
+  }
+
+  skillLoadCounts(): Map<string, number> {
+    return new Map(
+      databaseRows(
+        this.#core.connection
+          .prepare("SELECT skill, COUNT(DISTINCT turn_id) AS loads FROM agent_usage_skill_loads GROUP BY skill")
+          .all(),
+      ).map((row) => [requiredStringColumn(row, "skill"), requiredNumberColumn(row, "loads")]),
+    );
+  }
+
   startTurn(agentId: string, sessionId: string, turnId: string, provider: string, model: string): void {
     this.#core.connection
       .prepare("INSERT OR IGNORE INTO agent_usage_activity VALUES (?, ?, ?, ?, ?, ?, 'turn', ?)")

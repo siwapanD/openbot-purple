@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Tâches",
+  "mobile.board.review.pass": "Valider",
+  "mobile.board.review.revise": "Corriger",
+  "mobile.board.review.feedback": "Que faut-il changer ?",
+  "mobile.board.review.send": "Renvoyer",
+  "mobile.board.review.reopen": "Rouvrir",
+  "mobile.board.section.needsYou": "À valider",
+  "mobile.board.section.waiting": "En file",
+  "mobile.board.section.working": "En cours",
+  "mobile.board.section.done": "Terminé",
+  "mobile.board.section.empty": "Aucune tâche",
+  "mobile.board.state.completed": "Répondue",
+  "mobile.board.state.failed": "Échouée",
+  "mobile.board.state.interrupted": "Arrêtée",
+  "mobile.board.state.new": "Non démarrée",
+  "mobile.board.state.queued": "En attente",
+  "mobile.board.state.running": "En cours",
+  "mobile.board.team.all": "Tout le travail",
+  "mobile.board.team.assign": "Confier à",
+  "mobile.board.team.parts": "{done} parties sur {total} terminées",
+  "mobile.board.team.show": "Afficher le travail de",
+  "mobile.board.page.ask": "Que faut-il faire ?",
+  "mobile.board.page.start": "Lancer la tâche",
+  "mobile.board.error.load": "Impossible de charger les fils de cet agent.",
+  "mobile.board.error.pass": "Impossible de marquer la tâche comme terminée.",
+  "mobile.board.error.send": "Impossible d’envoyer le message au fil.",
+  "mobile.board.error.start": "Impossible de démarrer le fil.",
+  "mobile.board.offline": "Connectez-vous à ce serveur pour voir ses tâches.",
+} as const satisfies PartialTranslation<typeof source>;

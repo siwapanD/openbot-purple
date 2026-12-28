@@ -142,6 +142,7 @@ export const messages = {
   "status.agent.backdropSetting": "Changement de l’arrière-plan…",
   "status.agent.dashboardUpdating": "Mise à jour du Tableau de bord…",
   "status.agent.widgetUpdating": "Mise à jour d’un widget d’écran d’accueil…",
+  "status.agent.skillsSearching": "Recherche d’une compétence adaptée…",
   "status.agent.skillReading": "Lecture d’une compétence…",
   "status.agent.toolStepFailed":
     "Une étape avec un outil a échoué ; j’examine le résultat et je décide de la suite à essayer…",

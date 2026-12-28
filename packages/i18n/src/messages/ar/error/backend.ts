@@ -607,6 +607,12 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "لا يرسل {domain} طلبات الويب هوك دون تغيير إلى hooks.openbot.run. تحقق من الوكيل، ثم حاول مرة أخرى.",
   "error.backend.dashboardPageChanged": "تغيرت صفحة لوحة المعلومات. راجعها وحاول مرة أخرى.",
+  "error.backend.workReportUnsupported": "لا يمكن لهذا الخادم عرض تفاصيل المهمة بعد. حدّثه أولاً.",
   "error.backend.sharedNoteMissing": "لم تعد هذه الملاحظة موجودة.",
   "error.backend.sharedNotesRemoteUnsupported": "لا يدعم هذا الخادم الملاحظات المشتركة بعد. حدّثه أولًا.",
+  "error.backend.sharedNoteChanged": "تغيّرت هذه الملاحظة بعد أن فتحتها. انسخ نصك، ثم ألغِ وافتح الملاحظة من جديد.",
+  "error.backend.sharedNoteExists": "توجد ملاحظة بهذا الاسم بالفعل.",
+  "error.backend.sharedNoteName":
+    'استخدم اسمًا آخر. لا يمكن أن يبدأ الاسم أو ينتهي بنقطة أو أن يحتوي على \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "لا يمكن لهذا الخادم حفظ الملاحظات من التطبيق بعد. حدّثه أولًا.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -860,7 +860,9 @@ export function toolProgressText(item: ThreadItem, completed: boolean): string |
   if (openBot === "set_backdrop") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.backdropSetting");
   if (openBot === "home_screen_widget")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.widgetUpdating");
-  if (openBot === "read_local_skill") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.skillReading");
+  if (openBot === "find_skills") return completed ? null : sourceText("status.agent.skillsSearching");
+  if (openBot === "read_local_skill" || openBot === "use_skill")
+    return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.skillReading");
   if (openBot === "send_feedback")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.feedbackPreparing");
   if (openBot === "withdraw_feedback")
@@ -907,6 +909,8 @@ const READING_OPENBOT_TOOLS = new Set([
   "search_memories",
   "list_memories",
   "read_local_skill",
+  "find_skills",
+  "use_skill",
   "history_search",
   "history_read",
 ]);

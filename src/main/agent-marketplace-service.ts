@@ -29,7 +29,7 @@ import { Effect, Result, Schema } from "effect";
 import type { AgentLifecycleFailed } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
 import type { CentralAuthOperationError } from "./central-auth-effects";
-import type { SkillMarketplaceFailure } from "./skill-marketplace-service";
+import type { SkillMarketplaceFailure } from "./skill-marketplace-effects";
 
 interface AgentMarketplaceAuth {
   requestAuthorized<T>(

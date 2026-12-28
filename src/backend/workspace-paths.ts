@@ -122,7 +122,7 @@ export const resolveSharedFile = Effect.fn("Workspace.resolveSharedFile")(functi
 });
 export class WorkspacePathRefused extends Error {
   constructor(
-    readonly reason: "missing" | "outside" | "not-file" | "not-directory",
+    readonly reason: "missing" | "outside" | "not-file" | "not-directory" | "changed",
     message: string,
     readonly memberMessage = message,
   ) {

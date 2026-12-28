@@ -660,6 +660,14 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} non invia le richieste webhook senza modifiche a hooks.openbot.run. Controlla il proxy, poi riprova.",
   "error.backend.dashboardPageChanged": "La pagina della dashboard è cambiata. Controllala e riprova.",
+  "error.backend.workReportUnsupported":
+    "Questo server non può ancora mostrare i dettagli di un’attività. Aggiornalo prima.",
   "error.backend.sharedNoteMissing": "Questa nota non esiste più.",
   "error.backend.sharedNotesRemoteUnsupported": "Questo server non ha ancora note condivise. Aggiornalo prima.",
+  "error.backend.sharedNoteChanged":
+    "Questa nota è cambiata dopo che l'hai aperta. Copia il tuo testo, annulla e riapri la nota.",
+  "error.backend.sharedNoteExists": "Esiste già una nota con questo nome.",
+  "error.backend.sharedNoteName":
+    'Usa un altro nome. Un nome non può iniziare o finire con un punto né contenere \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "Questo server non può ancora salvare note dall'app. Aggiornalo prima.",
 } as const satisfies PartialTranslation<typeof source>;

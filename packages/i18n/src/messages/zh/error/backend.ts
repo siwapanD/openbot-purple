@@ -555,6 +555,11 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} 没有将 Webhook 请求原样发送到 hooks.openbot.run。请检查代理，然后重试。",
   "error.backend.dashboardPageChanged": "仪表盘页面已更改。请检查后重试。",
+  "error.backend.workReportUnsupported": "此服务器还不能显示任务详情。请先更新。",
   "error.backend.sharedNoteMissing": "这条笔记已不存在。",
   "error.backend.sharedNotesRemoteUnsupported": "此服务器还没有共享笔记。请先更新服务器。",
+  "error.backend.sharedNoteChanged": "你打开这篇笔记后，它已被更改。请复制你的文本，取消，然后重新打开笔记。",
+  "error.backend.sharedNoteExists": "已有同名笔记。",
+  "error.backend.sharedNoteName": '请使用其他名称。名称不能以点开头或结尾，也不能包含 \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "此服务器还不能保存来自应用的笔记。请先更新它。",
 } as const satisfies PartialTranslation<typeof source>;

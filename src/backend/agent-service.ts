@@ -50,6 +50,7 @@ import type {
   ChannelMemory,
   ChannelRoutine,
   ChannelRoutineRun,
+  ChannelTask,
   CodexLiveVoice,
   CompleteMcpSignInRelayInput,
   ConversationFileSearchPage,
@@ -120,8 +121,10 @@ import type {
   RunQueuedMessageAsTaskInput,
   SaveAgentProfileInput,
   SaveAgentProfileResult,
+  SavedSharedNote,
   SaveMcpServerInput,
   SaveMcpSignInAppInput,
+  SaveSharedNoteInput,
   SaveSkillSuggestionInput,
   SendMessageInput,
   SendWorkflowBuilderInput,
@@ -133,6 +136,7 @@ import type {
   SetMessagePinnedInput,
   SetMessageReactionInput,
   SetWorkflowBuilderRuntimeInput,
+  SharedNote,
   SharedNoteContent,
   SharedNotesSnapshot,
   SharedTable,
@@ -156,6 +160,8 @@ import type {
   WithdrawFeedbackInput,
   WithdrawFeedbackResult,
   WorkflowBuilderSession,
+  WorkReport,
+  WorkReportInput,
 } from "@openbot/contracts/ipc";
 import {
   AGENT_MEMORY_APPS,
@@ -532,6 +538,7 @@ import { shortenDiagnostic } from "./stderr-diagnostics";
 import { extractJsonObject } from "./structured-output";
 import type { UserBrowsingLog } from "./user-browsing-log";
 import type { VaultItems } from "./vault-items";
+import { agentWorkReport } from "./work-report";
 import { type CreditMediaGateway, CreditMediaWorkflows } from "./workflows/credit-media";
 import { generateHiggsfieldMedia, HIGGSFIELD_MCP_HOST, readHiggsfieldCredits } from "./workflows/higgsfield-media";
 import { WorkflowMediaCatalogCache } from "./workflows/media-catalog";
@@ -6854,6 +6861,43 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       .read(path)
       .pipe(
         Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "readSharedNote", cause: failure.cause })),
+      );
+  }
+
+  skillLoadCounts(): ReadonlyMap<string, number> {
+    return this.#store.database.usage.skillLoadCounts();
+  }
+
+  readWorkReport(
+    input: WorkReportInput,
+    shownTasks?: (channelId: string, tasks: readonly ChannelTask[]) => readonly ChannelTask[],
+  ): Effect.Effect<WorkReport, AgentLifecycleFailed> {
+    return this.#sharedNotes.list().pipe(
+      Effect.map(({ notes }) => notes),
+      Effect.orElseSucceed((): SharedNote[] => []),
+      Effect.flatMap((notes) =>
+        Effect.try({
+          try: () => {
+            const sources = {
+              notes,
+              skillsOfTurns: (turnIds: readonly string[]) => this.#store.database.usage.skillsOfTurns(turnIds),
+            };
+            if (input.kind === "channel")
+              return this.channels.workReport(input.channelId, input.taskId, sources, shownTasks);
+            const { messages, activeTurnId } = this.#tasks.read(input.agentId, input.taskId);
+            return agentWorkReport(input.agentId, messages, activeTurnId, sources);
+          },
+          catch: (cause) => new AgentLifecycleFailed({ operation: "readWorkReport", cause }),
+        }),
+      ),
+    );
+  }
+
+  saveSharedNote(input: SaveSharedNoteInput): Effect.Effect<SavedSharedNote, AgentLifecycleFailed> {
+    return this.#sharedNotes
+      .save(input)
+      .pipe(
+        Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "saveSharedNote", cause: failure.cause })),
       );
   }
 

@@ -249,6 +249,8 @@ const LOCAL_SKILL_TOOLS: LocalSkillTools = {
   list: unused,
   get: unused,
   install: unused,
+  find: unused,
+  use: unused,
   listInstalled: unused,
   setEnabled: unused,
   uninstall: unused,

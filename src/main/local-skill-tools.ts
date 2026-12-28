@@ -93,6 +93,9 @@ export function localSkillTools(skills: SkillMarketplaceService): LocalSkillTool
       ),
     listInstalled: (agentId) =>
       skills.listInstalled(agentId).pipe(Effect.tap(keepSkillIdsReadable), toToolOperationFailed),
+    find: (task) => skills.hub.find(task).pipe(toToolOperationFailed),
+    use: (agentId, skillId) =>
+      skills.hub.use(agentId, skillId).pipe(toToolOperationFailed, explainLostSkill(agentId, agentId, skillId)),
     setEnabled: (input) =>
       skills.setEnabled(input).pipe(
         Effect.tap((skill) => keepSkillIdsReadable([skill])),

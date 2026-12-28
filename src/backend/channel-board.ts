@@ -66,7 +66,7 @@ function boardOfChannel(
     const first = group[0];
     const work = channelRequestTasks(tasks, group);
     const agentIds = [...new Set(work.flatMap((task) => (task.ownerAgentId ? [task.ownerAgentId] : [])))];
-    const title = first ? boardTitle(first.instruction, names) : "";
+    const title = first ? workTitle(first.instruction, names) : "";
     if (!first || !title || (!group.some((task) => task.board) && agentIds.length < 2)) return [];
     const updatedAt = lastWorkAt(work, messages);
     if (updatedAt === null) return [];
@@ -91,12 +91,12 @@ function boardPart(task: ChannelTask, names: readonly string[]): ChannelBoardPar
   return {
     id: task.id,
     agentId: task.ownerAgentId,
-    title: boardTitle(task.instruction, names),
+    title: workTitle(task.instruction, names),
     state: groupState([task]),
   };
 }
 
-function boardTitle(instruction: string, names: readonly string[]): string {
+export function workTitle(instruction: string, names: readonly string[]): string {
   const text = expandAttachmentReferences(instruction);
   const title = withoutTypedAddress(plainTaskTitle(text), names) || text;
   return markdownPreviewText(title).replace(/\s+/gu, " ").trim().slice(0, CHANNEL_BOARD_TITLE_LIMIT);

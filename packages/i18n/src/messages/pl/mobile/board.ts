@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Zadania",
+  "mobile.board.review.pass": "Zatwierdź",
+  "mobile.board.review.revise": "Popraw",
+  "mobile.board.review.feedback": "Co trzeba zmienić?",
+  "mobile.board.review.send": "Odeślij",
+  "mobile.board.review.reopen": "Otwórz ponownie",
+  "mobile.board.section.needsYou": "Do sprawdzenia",
+  "mobile.board.section.waiting": "Kolejka",
+  "mobile.board.section.working": "W toku",
+  "mobile.board.section.done": "Gotowe",
+  "mobile.board.section.empty": "Brak zadań",
+  "mobile.board.state.completed": "Odpowiedziano",
+  "mobile.board.state.failed": "Nie powiodło się",
+  "mobile.board.state.interrupted": "Zatrzymano",
+  "mobile.board.state.new": "Nie rozpoczęto",
+  "mobile.board.state.queued": "Czeka",
+  "mobile.board.state.running": "Pracuje",
+  "mobile.board.team.all": "Cała praca",
+  "mobile.board.team.assign": "Przydziel do",
+  "mobile.board.team.parts": "Gotowe części: {done} z {total}",
+  "mobile.board.team.show": "Pokaż pracę",
+  "mobile.board.page.ask": "Co ma zostać zrobione?",
+  "mobile.board.page.start": "Rozpocznij zadanie",
+  "mobile.board.error.load": "Nie udało się wczytać wątków tego agenta.",
+  "mobile.board.error.pass": "Nie udało się oznaczyć zadania jako gotowe.",
+  "mobile.board.error.send": "Nie udało się wysłać wiadomości do wątku.",
+  "mobile.board.error.start": "Nie udało się rozpocząć wątku.",
+  "mobile.board.offline": "Połącz się z tym serwerem, aby zobaczyć jego zadania.",
+} as const satisfies PartialTranslation<typeof source>;

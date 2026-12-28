@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Tugas",
+  "mobile.board.review.pass": "Terima",
+  "mobile.board.review.revise": "Revisi",
+  "mobile.board.review.feedback": "Apa yang perlu diubah?",
+  "mobile.board.review.send": "Kembalikan",
+  "mobile.board.review.reopen": "Buka lagi",
+  "mobile.board.section.needsYou": "Perlu ditinjau",
+  "mobile.board.section.waiting": "Antrean",
+  "mobile.board.section.working": "Dikerjakan",
+  "mobile.board.section.done": "Selesai",
+  "mobile.board.section.empty": "Tidak ada tugas",
+  "mobile.board.state.completed": "Sudah dijawab",
+  "mobile.board.state.failed": "Gagal",
+  "mobile.board.state.interrupted": "Dihentikan",
+  "mobile.board.state.new": "Belum dimulai",
+  "mobile.board.state.queued": "Menunggu",
+  "mobile.board.state.running": "Sedang bekerja",
+  "mobile.board.team.all": "Semua pekerjaan",
+  "mobile.board.team.assign": "Tugaskan ke",
+  "mobile.board.team.parts": "{done} dari {total} bagian selesai",
+  "mobile.board.team.show": "Tampilkan pekerjaan",
+  "mobile.board.page.ask": "Apa yang ingin Anda kerjakan?",
+  "mobile.board.page.start": "Mulai tugas",
+  "mobile.board.error.load": "Gagal memuat utas agen ini.",
+  "mobile.board.error.pass": "Tidak dapat menandai tugas sebagai selesai.",
+  "mobile.board.error.send": "Gagal mengirim pesan ke utas.",
+  "mobile.board.error.start": "Gagal memulai utas.",
+  "mobile.board.offline": "Hubungkan ke server ini untuk melihat tugasnya.",
+} as const satisfies PartialTranslation<typeof source>;

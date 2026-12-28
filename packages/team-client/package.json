@@ -62,6 +62,7 @@
     "./profile-stats": "./src/profile-stats.ts",
     "./plan-limits": "./src/plan-limits.ts",
     "./agent-tasks": "./src/agent-tasks.ts",
+    "./shared-note-graph": "./src/shared-note-graph.ts",
     "./stored-files": "./src/stored-files.ts",
     "./workflow-decoding": "./src/workflow-decoding.ts",
     "./crm-decoding": "./src/crm-decoding.ts",

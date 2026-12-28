@@ -673,6 +673,14 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} tidak meneruskan permintaan webhook secara utuh ke hooks.openbot.run. Periksa proksi, lalu coba lagi.",
   "error.backend.dashboardPageChanged": "Halaman Dasbor berubah. Tinjau dan coba lagi.",
+  "error.backend.workReportUnsupported": "Server ini belum bisa menampilkan detail tugas. Perbarui dulu.",
   "error.backend.sharedNoteMissing": "Catatan ini sudah tidak ada.",
   "error.backend.sharedNotesRemoteUnsupported": "Server ini belum memiliki catatan bersama. Perbarui dahulu.",
+  "error.backend.sharedNoteChanged":
+    "Catatan ini berubah setelah Anda membukanya. Salin teks Anda, batalkan, lalu buka lagi catatannya.",
+  "error.backend.sharedNoteExists": "Catatan dengan nama ini sudah ada.",
+  "error.backend.sharedNoteName":
+    'Gunakan nama lain. Nama tidak boleh diawali atau diakhiri titik, atau berisi \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported":
+    "Server ini belum dapat menyimpan catatan dari aplikasi. Perbarui dahulu.",
 } as const satisfies PartialTranslation<typeof source>;

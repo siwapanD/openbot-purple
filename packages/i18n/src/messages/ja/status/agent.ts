@@ -137,6 +137,7 @@ export const messages = {
   "status.agent.backdropSetting": "背景を変更しています…",
   "status.agent.dashboardUpdating": "ダッシュボードを更新しています…",
   "status.agent.widgetUpdating": "ホーム画面ウィジェットを更新しています…",
+  "status.agent.skillsSearching": "合うスキルを探しています…",
   "status.agent.skillReading": "スキルを読み込んでいます…",
   "status.agent.toolStepFailed": "ツールの手順が失敗しました。結果を確認して、次に試すことを考えています…",
   "status.agent.toolResultReviewing": "最新のツールの結果を確認しています…",

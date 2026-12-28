@@ -630,6 +630,14 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain}, webhook isteklerini değiştirmeden hooks.openbot.run adresine göndermiyor. Proxy'yi denetleyip yeniden deneyin.",
   "error.backend.dashboardPageChanged": "Pano sayfası değişti. Kontrol edip tekrar deneyin.",
+  "error.backend.workReportUnsupported": "Bu sunucu henüz görev ayrıntılarını gösteremiyor. Önce güncelleyin.",
   "error.backend.sharedNoteMissing": "Bu not artık yok.",
   "error.backend.sharedNotesRemoteUnsupported": "Bu sunucuda henüz paylaşılan notlar yok. Önce sunucuyu güncelleyin.",
+  "error.backend.sharedNoteChanged":
+    "Bu not, siz açtıktan sonra değişti. Metninizi kopyalayın, iptal edin ve notu yeniden açın.",
+  "error.backend.sharedNoteExists": "Bu adda bir not zaten var.",
+  "error.backend.sharedNoteName":
+    'Başka bir ad kullanın. Ad noktayla başlayamaz veya bitemez ve şunları içeremez: \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported":
+    "Bu sunucu henüz uygulamadan not kaydedemiyor. Önce sunucuyu güncelleyin.",
 } as const satisfies PartialTranslation<typeof source>;

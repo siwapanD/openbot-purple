@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Görevler",
+  "mobile.board.review.pass": "Onayla",
+  "mobile.board.review.revise": "Düzelt",
+  "mobile.board.review.feedback": "Ne değişmeli?",
+  "mobile.board.review.send": "Geri gönder",
+  "mobile.board.review.reopen": "Yeniden aç",
+  "mobile.board.section.needsYou": "İnceleme bekliyor",
+  "mobile.board.section.waiting": "Sırada",
+  "mobile.board.section.working": "Sürüyor",
+  "mobile.board.section.done": "Bitti",
+  "mobile.board.section.empty": "Görev yok",
+  "mobile.board.state.completed": "Yanıtlandı",
+  "mobile.board.state.failed": "Başarısız",
+  "mobile.board.state.interrupted": "Durduruldu",
+  "mobile.board.state.new": "Başlamadı",
+  "mobile.board.state.queued": "Bekliyor",
+  "mobile.board.state.running": "Çalışıyor",
+  "mobile.board.team.all": "Tüm işler",
+  "mobile.board.team.assign": "Şuna ata",
+  "mobile.board.team.parts": "{total} bölümden {done} tanesi bitti",
+  "mobile.board.team.show": "Şunun işlerini göster",
+  "mobile.board.page.ask": "Ne yapılsın?",
+  "mobile.board.page.start": "Görevi başlat",
+  "mobile.board.error.load": "Bu ajanın mesaj dizileri yüklenemedi.",
+  "mobile.board.error.pass": "Görev bitti olarak işaretlenemedi.",
+  "mobile.board.error.send": "Mesaj, mesaj dizisine gönderilemedi.",
+  "mobile.board.error.start": "Mesaj dizisi başlatılamadı.",
+  "mobile.board.offline": "Görevlerini görmek için bu sunucuya bağlanın.",
+} as const satisfies PartialTranslation<typeof source>;

@@ -134,6 +134,7 @@ export const messages = {
   "status.agent.backdropSetting": "Arka plan değiştiriliyor…",
   "status.agent.dashboardUpdating": "Pano güncelleniyor…",
   "status.agent.widgetUpdating": "Ana Ekran widget'ı güncelleniyor…",
+  "status.agent.skillsSearching": "Uygun bir beceri aranıyor…",
   "status.agent.skillReading": "Bir beceri okuyor…",
   "status.agent.toolStepFailed":
     "Bir araç adımı başarısız oldu; sonuç inceleniyor ve sırada neyin deneneceğine karar veriliyor…",

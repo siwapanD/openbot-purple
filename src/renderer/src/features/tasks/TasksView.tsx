@@ -1006,6 +1006,7 @@ export function TasksView(props: TasksViewProps) {
           onSelect={notes.select}
           onOpenLink={props.onOpenLink}
           onOpenFolder={props.notes?.openFolder}
+          editing={notes.editing()}
         />
       }
       agents={props.agents}

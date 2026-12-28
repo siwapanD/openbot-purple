@@ -34,12 +34,11 @@ import {
 } from "@openbot/contracts/ipc";
 import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { Cache, Effect, Exit, Result, Schema, Semaphore } from "effect";
+import { Cache, Effect, Exit, Result, Semaphore } from "effect";
 import { parse as parseYaml } from "yaml";
 import type { SkillInstallSource } from "../backend/agent/skill-learning";
 import type { AgentLifecycleFailed } from "../backend/agent-service";
 import { isHeldTargetError, writeFileAtomically } from "../backend/atomic-json-file";
-import { causeHelpers } from "../backend/effect-boundary";
 import { toArrayBuffer } from "./agent-marketplace-service";
 import type { CentralAuthManager } from "./central-auth-manager";
 import type { GithubSkillSourceReader } from "./github-skill-source";
@@ -51,6 +50,8 @@ import {
 } from "./local-skill-library";
 import { listManagedSkillsForChat, MANAGED_SKILL_SLUGS } from "./managed-skill-service";
 import { listFolderSkills, listHomeFolderSkills } from "./skill-folder-discovery";
+import { SkillHub } from "./skill-hub";
+import { SkillMarketplaceFailure, skillIO, skillSync, toSkillMarketplaceFailure } from "./skill-marketplace-effects";
 import {
   archiveDirectory,
   FINDER_METADATA_FILE,
@@ -99,6 +100,7 @@ interface SkillsLock {
 }
 
 export class SkillMarketplaceService {
+  readonly hub = new SkillHub(this);
   readonly #drafts = new Map<string, Draft>();
   readonly #writes = new Map<string, { gate: Semaphore.Semaphore; users: number }>();
   readonly #catalogVersions = Effect.runSync(
@@ -1444,9 +1446,3 @@ const assertSkillPaths = Effect.fn("SkillMarketplace.checkPaths")(function* (wor
     }
   }
 });
-
-export class SkillMarketplaceFailure extends Schema.TaggedError<SkillMarketplaceFailure>()("SkillMarketplaceFailure", {
-  cause: Schema.Defect(),
-}) {}
-
-const { io: skillIO, sync: skillSync, rewrap: toSkillMarketplaceFailure } = causeHelpers(SkillMarketplaceFailure);

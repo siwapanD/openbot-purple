@@ -242,6 +242,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.backdropSetting": "Changing the backdrop…",
   "status.agent.dashboardUpdating": "Updating the Dashboard…",
   "status.agent.widgetUpdating": "Updating a Home Screen widget…",
+  "status.agent.skillsSearching": "Looking for a skill that fits…",
   "status.agent.skillReading": "Reading a skill…",
   "status.agent.toolStepFailed": "A tool step failed; reviewing the result and deciding what to try next…",
   "status.agent.toolResultReviewing": "Reviewing the latest tool result…",

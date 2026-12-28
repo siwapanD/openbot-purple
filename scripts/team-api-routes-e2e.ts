@@ -160,6 +160,9 @@ import {
   AGENT_ACTIVE_QUEUES_ROUTES,
 } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
 import { SHARED_NOTES_CAPABILITY, SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
+import { SKILL_HUB_CAPABILITY, SKILL_HUB_ROUTES } from "@openbot/contracts/team-protocol/skill-hub-v1";
+import { WORK_REPORT_CAPABILITY, WORK_REPORT_ROUTES } from "@openbot/contracts/team-protocol/work-report-v1";
+import { SHARED_NOTES_WRITE_CAPABILITY, SHARED_NOTES_WRITE_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
 import {
   AGENT_ARCHIVED_THREADS_CAPABILITY,
   AGENT_ARCHIVED_THREADS_ROUTES,
@@ -1034,7 +1037,9 @@ import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { ServerSharedInstructionsPreferenceStore } from "../src/main/server-shared-instructions-preference-store";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import { SkillLearningPreferenceStore } from "../src/main/skill-learning-preference-store";
-import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skill-marketplace-service";
+import { SkillHub } from "../src/main/skill-hub";
+import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-effects";
+import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";
 import type {
   TeamApiAgentAccess,
   TeamApiAgents,
@@ -2179,6 +2184,22 @@ const fakeAgents: TeamApiAgents = {
     return sharedNotesOnDisk
       .read(path)
       .pipe(Effect.mapError(({ cause }) => new AgentLifecycleFailed({ operation: "readSharedNote", cause })));
+  },
+  skillLoadCounts: () => new Map([["weekly-report", 3]]),
+  readWorkReport: (input) => {
+    record("readWorkReport", input);
+    return Effect.succeed({
+      result: { agentId: "agent-ada", text: "The report is ready.", truncated: false },
+      steps: [{ id: "step-1", agentId: "agent-ada", title: "Write it", state: "completed", text: "Done." }],
+      skills: [{ name: "weekly-report", agentIds: ["agent-ada"] }],
+      notes: ["Office move.md"],
+    });
+  },
+  saveSharedNote: (note) => {
+    record("saveSharedNote", note);
+    return sharedNotesOnDisk
+      .save(note)
+      .pipe(Effect.mapError(({ cause }) => new AgentLifecycleFailed({ operation: "saveSharedNote", cause })));
   },
   resolveSharedFile: (path) =>
     Effect.sync(() => {
@@ -3894,6 +3915,17 @@ const githubReader = githubSkillSource(async (url) => {
   return json(404, { message: "Not Found" });
 });
 const LIBRARY_SKILL_ID = "local-skill-6445a000-0000-4000-8000-000000000001";
+const hubLibrary = new LocalSkillLibrary(join(root, "skill-hub-library"), () => agents);
+const skillHub = new SkillHub({
+  requireLocalLibrary: () => hubLibrary,
+  listLibrary: () =>
+    hubLibrary.list().pipe(
+      Effect.map((skills) => skills.map(({ id, name, description }) => ({ id, name, description, agentIds: ["agent-ada"] }))),
+      Effect.mapError(({ cause }) => new SkillMarketplaceFailure({ cause })),
+    ),
+  listInstalled: () => Effect.succeed([]),
+  installLocal: () => Effect.die("The routes install no skill."),
+});
 const githubSkillsAdmin: Pick<
   SkillMarketplaceService,
   | "listInstalled"
@@ -3904,7 +3936,9 @@ const githubSkillsAdmin: Pick<
   | "listLibrary"
   | "deleteLibrarySkills"
   | "localLibrary"
+  | "hub"
 > = {
+  hub: skillHub,
   localLibrary: new LocalSkillLibrary(join(root, "skill-library"), () => agents),
   listLibrary: () =>
     Effect.succeed([
@@ -13541,6 +13575,137 @@ try {
       "a path outside the notes, a linked file, a hidden file, another file type and a missing note all get 404",
       refused.every((reply) => errorIs(reply, 404, sourceText("error.backend.sharedNoteMissing"))),
       refused.map(summary),
+    );
+
+    const writeCapabilities = [SHARED_NOTES_CAPABILITY, SHARED_NOTES_WRITE_CAPABILITY];
+    const admin = { token: owner.sessionToken, capabilities: writeCapabilities, protocol: TEAM_PROTOCOL_V10 };
+    const save = (json: Record<string, unknown>, options = admin) =>
+      call("POST", SHARED_NOTES_WRITE_ROUTES.save, { ...options, json });
+    const created = { path: "Plan.md", body: "See [[Budget]].\n", expectedUpdatedAt: null };
+    const noCapability = await save(created, { ...admin, capabilities: [SHARED_NOTES_CAPABILITY] });
+    const byMember = await save(created, { ...admin, token: bobToken });
+    check(
+      "saving a note needs its capability and an administrator, and a refused request writes nothing",
+      errorIs(noCapability, 400, sourceText("error.backend.sharedNotesWriteUnsupported")) &&
+        errorIs(byMember, 403, sourceText("error.team.adminRequired")) &&
+        callsOf("saveSharedNote").length === 0 &&
+        !existsSync(join(notesRoot, "Plan.md")),
+      [summary(noCapability), summary(byMember)],
+    );
+    const made = await save(created);
+    const again = await save(created);
+    const edited = await save({ ...created, body: "Changed.\n", expectedUpdatedAt: field(made.body, "updatedAt") });
+    const stale = await save({ ...created, body: "Lost.\n", expectedUpdatedAt: "2020-01-01T00:00:00.000Z" });
+    check(
+      "an administrator creates and edits a note, and a second create or an edit of an old copy gets 409",
+      made.status === 200 &&
+        edited.status === 200 &&
+        errorIs(again, 409, sourceText("error.backend.sharedNoteExists")) &&
+        errorIs(stale, 409, sourceText("error.backend.sharedNoteChanged")) &&
+        readFileSync(join(notesRoot, "Plan.md"), "utf8") === "Changed.\n",
+      [summary(made), summary(again), summary(edited), summary(stale)],
+    );
+    const badNames = await Promise.all(
+      ["../escape.md", "Finance/New.md", ".hidden.md", "a#b.md", "plain.txt", " .md"].map((path) =>
+        save({ ...created, path }),
+      ),
+    );
+    const badEdits = await Promise.all(
+      ["../outside.md", "linked.md", "gone.md"].map((path) =>
+        save({ ...created, path, expectedUpdatedAt: new Date().toISOString() }),
+      ),
+    );
+    check(
+      "a note cannot be created with an unsafe name or saved outside the notes",
+      badNames.every((reply) => errorIs(reply, 400, sourceText("error.backend.sharedNoteName"))) &&
+        badEdits.every((reply) => errorIs(reply, 404, sourceText("error.backend.sharedNoteMissing"))) &&
+        readFileSync(join(files, "outside.md"), "utf8") === "outside the notes\n",
+      [...badNames, ...badEdits].map(summary),
+    );
+  }
+
+  {
+    const v10 = { token: bobToken, capabilities: [WORK_REPORT_CAPABILITY], protocol: TEAM_PROTOCOL_V10 };
+    const task = { kind: "agent", agentId: "agent-ada", taskId: "task-1" };
+    const noCapability = await call("POST", WORK_REPORT_ROUTES.read, { token: bobToken, json: task });
+    const unknownAgent = await call("POST", WORK_REPORT_ROUTES.read, {
+      ...v10,
+      json: { ...task, agentId: "agent-none" },
+    });
+    const noTask = await call("POST", WORK_REPORT_ROUTES.read, { ...v10, json: { kind: "agent", agentId: "agent-ada" } });
+    check(
+      "a work report needs its capability, a listed agent and a task, and a refused request reads nothing",
+      errorIs(noCapability, 400, sourceText("error.backend.workReportUnsupported")) &&
+        errorIs(unknownAgent, 404, sourceText("error.team.agentNotFound")) &&
+        noTask.status === 400 &&
+        callsOf("readWorkReport").length === 0,
+      [noCapability, unknownAgent, noTask].map(summary),
+    );
+    const report = await call("POST", WORK_REPORT_ROUTES.read, { ...v10, json: task });
+    check(
+      "a member reads the result, the steps, the skills and the notes of a task",
+      report.status === 200 &&
+        field(field(report.body, "result"), "text") === "The report is ready." &&
+        list(field(report.body, "steps")).length === 1 &&
+        isDeepStrictEqual(field(report.body, "notes"), ["Office move.md"]),
+      summary(report),
+    );
+  }
+
+  {
+    const admin = { token: owner.sessionToken, capabilities: [SKILL_HUB_CAPABILITY], protocol: TEAM_PROTOCOL_V10 };
+    const hub = (path: string, json: Record<string, unknown>, options = admin) =>
+      call("POST", path, { ...options, json });
+    const byMember = await hub(SKILL_HUB_ROUTES.list, {}, { ...admin, token: bobToken });
+    const noCapability = await hub(SKILL_HUB_ROUTES.list, {}, { ...admin, capabilities: [] });
+    check(
+      "the skill hub needs its capability and an administrator",
+      errorIs(byMember, 403, sourceText("error.team.adminRequired")) &&
+        errorIs(noCapability, 400, sourceText("error.team.skillsUnsupported")),
+      [byMember, noCapability].map(summary),
+    );
+    const draft = {
+      skillId: null,
+      expectedRevision: null,
+      name: "Weekly report",
+      description: "Write the weekly report.",
+      instructions: "1. Collect the numbers.",
+    };
+    const saved = await hub(SKILL_HUB_ROUTES.save, draft);
+    const skillId = field(saved.body, "id");
+    const twice = await hub(SKILL_HUB_ROUTES.save, draft);
+    const revised = await hub(SKILL_HUB_ROUTES.save, {
+      ...draft,
+      skillId,
+      expectedRevision: 1,
+      instructions: "1. Collect the numbers.\n2. Write three lines.",
+    });
+    const stale = await hub(SKILL_HUB_ROUTES.save, { ...draft, skillId, expectedRevision: 1 });
+    check(
+      "an administrator creates and changes a hub skill, and a second create or a change of an old copy gets 409",
+      saved.status === 200 &&
+        field(saved.body, "automatic") === true &&
+        field(saved.body, "uses") === 3 &&
+        twice.status === 409 &&
+        field(revised.body, "revision") === 2 &&
+        stale.status === 409,
+      [saved, twice, revised, stale].map(summary),
+    );
+    const read = await hub(SKILL_HUB_ROUTES.read, { skillId });
+    const off = await hub(SKILL_HUB_ROUTES.setAutomatic, { skillId, automatic: false });
+    const found = await Effect.runPromise(skillHub.find("weekly report"));
+    const listed = await hub(SKILL_HUB_ROUTES.list, {});
+    const on = await hub(SKILL_HUB_ROUTES.setAutomatic, { skillId, automatic: true });
+    const foundAgain = await Effect.runPromise(skillHub.find("weekly report"));
+    check(
+      "an administrator reads a hub skill, and agents find it only while it is on",
+      field(read.body, "instructions") === "1. Collect the numbers.\n2. Write three lines." &&
+        off.status === 200 &&
+        found.total === 0 &&
+        field(list(field(listed.body, "skills"))[0], "automatic") === false &&
+        on.status === 200 &&
+        foundAgain.skills[0]?.skillId === skillId,
+      [read, off, listed, on].map(summary),
     );
   }
 

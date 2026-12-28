@@ -642,6 +642,14 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} не отправляет запросы вебхуков без изменений на hooks.openbot.run. Проверьте прокси, затем повторите попытку.",
   "error.backend.dashboardPageChanged": "Страница панели изменилась. Проверьте её и повторите попытку.",
+  "error.backend.workReportUnsupported": "Этот сервер пока не показывает сведения о задаче. Сначала обновите его.",
   "error.backend.sharedNoteMissing": "Этой заметки больше нет.",
   "error.backend.sharedNotesRemoteUnsupported": "На этом сервере пока нет общих заметок. Сначала обновите его.",
+  "error.backend.sharedNoteChanged":
+    "Эта заметка изменилась после того, как вы её открыли. Скопируйте свой текст, нажмите «Отмена» и откройте заметку снова.",
+  "error.backend.sharedNoteExists": "Заметка с таким названием уже есть.",
+  "error.backend.sharedNoteName":
+    'Выберите другое название. Оно не может начинаться или заканчиваться точкой и содержать \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported":
+    "Этот сервер пока не может сохранять заметки из приложения. Сначала обновите его.",
 } as const satisfies PartialTranslation<typeof source>;

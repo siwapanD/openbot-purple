@@ -40,20 +40,25 @@ import {
   parseHostAnalyticsInput,
   parseLocalBrowserSecretResponse,
   parseMeetModelRequest,
+  parseReadHubSkill,
   parseReadMediaApprovalInput,
   parseRemoveNotificationExceptionInput,
   parseResetAgentSessionSetting,
   parseRespondToCreditsHoldInput,
   parseRespondToMediaApprovalInput,
   parseSaveAgentProfile,
+  parseSaveHubSkill,
+  parseSaveSharedNote,
   parseSaveSkillSuggestion,
   parseServerRecapRequest,
   parseSetAgentHiddenInput,
   parseSetAgentNotificationLevelInput,
   parseSetAgentSessionSetting,
+  parseSetHubSkillAutomatic,
   parseSetNotificationDefaultsInput,
   parseSetNotificationExceptionInput,
   parseSetSidebarPinsInput,
+  parseWorkReportInput,
   remoteBrowserSecretResponse,
   type SetSidebarPinsInput,
   SIGNED_OUT_CHANNEL_MEMBER_ID,
@@ -247,6 +252,10 @@ import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routi
 import { SERVER_RECAP_CAPABILITY, SERVER_RECAP_ROUTES } from "@openbot/contracts/team-protocol/server-recap-v1";
 import { SHARED_NOTES_CAPABILITY, SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import {
+  SHARED_NOTES_WRITE_CAPABILITY,
+  SHARED_NOTES_WRITE_ROUTES,
+} from "@openbot/contracts/team-protocol/shared-notes-write-v1";
+import {
   decodeSideQuestionResponse,
   SIDE_QUESTION_CAPABILITY,
   SIDE_QUESTION_ROUTES,
@@ -261,6 +270,7 @@ import {
   SIDEBAR_PINS_CAPABILITY,
   SIDEBAR_PINS_ROUTES,
 } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+import { SKILL_HUB_CAPABILITY, SKILL_HUB_ROUTES } from "@openbot/contracts/team-protocol/skill-hub-v1";
 import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@openbot/contracts/team-protocol/skill-learning-v1";
 import { SPOKEN_MESSAGE_CAPABILITY, SPOKEN_MESSAGE_ROUTES } from "@openbot/contracts/team-protocol/spoken-message-v1";
 import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@openbot/contracts/team-protocol/usage-credits-v1";
@@ -268,6 +278,7 @@ import {
   VOICE_MESSAGE_AUDIO_CAPABILITY,
   VOICE_MESSAGE_AUDIO_ROUTES,
 } from "@openbot/contracts/team-protocol/voice-message-audio-v1";
+import { WORK_REPORT_CAPABILITY, WORK_REPORT_ROUTES } from "@openbot/contracts/team-protocol/work-report-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/workspace-only-process-limit-v1";
 import { sourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger } from "@openbot/logging";
@@ -313,13 +324,18 @@ import {
   decodeRemoteAgentThreadRequests,
   decodeRemoteArchivedAgentTasks,
   decodeRemoteChannelBoard,
+  decodeRemoteHubSkill,
+  decodeRemoteHubSkillContent,
+  decodeRemoteSavedNote,
   decodeRemoteSharedNote,
   decodeRemoteSharedNotes,
+  decodeRemoteSkillHub,
   decodeRemoteTaskConversation,
   decodeRemoteTaskPage,
   decodeRemoteTaskReadState,
   decodeRemoteTaskReadStates,
   decodeRemoteTaskWindow,
+  decodeRemoteWorkReport,
   decodeSidebarLayoutSnapshot,
   decodeSidebarPinsFromHost,
   decodeUsageCreditsList,
@@ -468,6 +484,11 @@ export function agentIpcHandlers({
   const requireChannelBoard = (serverId: string) => {
     if (!remoteServers.supportsCapability(serverId, CHANNEL_BOARD_CAPABILITY))
       throw new Error(sourceText("error.team.channelsUnsupported"));
+  };
+  const remoteSkillHub = <T>(serverId: string, path: string, decoder: ResponseDecoder<T>, body: object) => {
+    if (!remoteServers.supportsCapability(serverId, SKILL_HUB_CAPABILITY))
+      throw new Error(sourceText("error.agent.skillsLocalOnly"));
+    return runCauseEffect(remoteServers.request(serverId, path, decoder, { method: "POST", body: { ...body } }));
   };
   const requireSharedNotes = (serverId: string) => {
     if (!remoteServers.supportsCapability(serverId, SHARED_NOTES_CAPABILITY))
@@ -1887,6 +1908,51 @@ export function agentIpcHandlers({
             remoteServers.request(serverId, SHARED_NOTES_ROUTES.read, decodeRemoteSharedNote, {
               method: "POST",
               body: { path },
+            }),
+          );
+        },
+      }),
+      readWorkReport: scopedHandler(parseWorkReportInput, {
+        local: (input) => runCauseEffect(service.readWorkReport(input)),
+        remote: (input, serverId) => {
+          if (!remoteServers.supportsCapability(serverId, WORK_REPORT_CAPABILITY))
+            throw new Error(sourceText("error.backend.workReportUnsupported"));
+          return runCauseEffect(
+            remoteServers.request(serverId, WORK_REPORT_ROUTES.read, decodeRemoteWorkReport, {
+              method: "POST",
+              body: { ...input },
+            }),
+          );
+        },
+      }),
+      listSkillHub: scopedQueryHandler({
+        local: () => runCauseEffect(skills.hub.list(service.skillLoadCounts())),
+        remote: (serverId) => remoteSkillHub(serverId, SKILL_HUB_ROUTES.list, decodeRemoteSkillHub, {}),
+      }),
+      readHubSkill: scopedHandler(parseReadHubSkill, {
+        local: ({ skillId }) => runCauseEffect(skills.hub.read(skillId)),
+        remote: (input, serverId) =>
+          remoteSkillHub(serverId, SKILL_HUB_ROUTES.read, decodeRemoteHubSkillContent, input),
+      }),
+      setHubSkillAutomatic: scopedHandler(parseSetHubSkillAutomatic, {
+        local: (input) => runCauseEffect(skills.hub.setAutomatic(input)),
+        remote: async (input, serverId) => {
+          await remoteSkillHub(serverId, SKILL_HUB_ROUTES.setAutomatic, decodeVoid, input);
+        },
+      }),
+      saveHubSkill: scopedHandler(parseSaveHubSkill, {
+        local: (input) => runCauseEffect(skills.hub.save(input, service.skillLoadCounts())),
+        remote: (input, serverId) => remoteSkillHub(serverId, SKILL_HUB_ROUTES.save, decodeRemoteHubSkill, input),
+      }),
+      saveSharedNote: scopedHandler(parseSaveSharedNote, {
+        local: (note) => runCauseEffect(service.saveSharedNote(note)),
+        remote: (note, serverId) => {
+          if (!remoteServers.supportsCapability(serverId, SHARED_NOTES_WRITE_CAPABILITY))
+            throw new Error(sourceText("error.backend.sharedNotesWriteUnsupported"));
+          return runCauseEffect(
+            remoteServers.request(serverId, SHARED_NOTES_WRITE_ROUTES.save, decodeRemoteSavedNote, {
+              method: "POST",
+              body: { ...note },
             }),
           );
         },

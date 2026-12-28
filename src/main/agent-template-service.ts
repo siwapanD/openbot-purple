@@ -37,7 +37,7 @@ import { imageMimeType, localSchedule, toArrayBuffer, validTimezone } from "./ag
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import type { LocalSkillLibrary } from "./local-skill-library";
 import { MANAGED_SKILL_SLUGS } from "./managed-skill-service";
-import type { SkillMarketplaceFailure } from "./skill-marketplace-service";
+import type { SkillMarketplaceFailure } from "./skill-marketplace-effects";
 import { inspectSkillMarkdown, normalizedFiles } from "./skill-package";
 
 function snapshotProblemText(problem: AgentTemplateSnapshotProblem): string {

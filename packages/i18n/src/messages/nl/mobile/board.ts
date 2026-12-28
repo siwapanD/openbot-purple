@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/mobile/board";
+
+export const messages = {
+  "mobile.board.title": "Taken",
+  "mobile.board.review.pass": "Goedkeuren",
+  "mobile.board.review.revise": "Aanpassen",
+  "mobile.board.review.feedback": "Wat moet er anders?",
+  "mobile.board.review.send": "Terugsturen",
+  "mobile.board.review.reopen": "Heropenen",
+  "mobile.board.section.needsYou": "Te beoordelen",
+  "mobile.board.section.waiting": "Wachtrij",
+  "mobile.board.section.working": "Bezig",
+  "mobile.board.section.done": "Klaar",
+  "mobile.board.section.empty": "Geen taken",
+  "mobile.board.state.completed": "Beantwoord",
+  "mobile.board.state.failed": "Mislukt",
+  "mobile.board.state.interrupted": "Gestopt",
+  "mobile.board.state.new": "Niet gestart",
+  "mobile.board.state.queued": "Wacht",
+  "mobile.board.state.running": "Bezig",
+  "mobile.board.team.all": "Al het werk",
+  "mobile.board.team.assign": "Toewijzen aan",
+  "mobile.board.team.parts": "{done} van {total} onderdelen klaar",
+  "mobile.board.team.show": "Toon werk van",
+  "mobile.board.page.ask": "Wat moet er gebeuren?",
+  "mobile.board.page.start": "Taak starten",
+  "mobile.board.error.load": "Kan de threads van deze agent niet laden.",
+  "mobile.board.error.pass": "Kan de taak niet als klaar markeren.",
+  "mobile.board.error.send": "Kan het bericht niet naar de thread sturen.",
+  "mobile.board.error.start": "Kan de thread niet starten.",
+  "mobile.board.offline": "Maak verbinding met deze server om de taken te zien.",
+} as const satisfies PartialTranslation<typeof source>;

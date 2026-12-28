@@ -140,6 +140,7 @@ export const messages = {
   "status.agent.backdropSetting": "Achtergrond wordt gewijzigd…",
   "status.agent.dashboardUpdating": "Dashboard bijwerken…",
   "status.agent.widgetUpdating": "Widget voor het beginscherm bijwerken…",
+  "status.agent.skillsSearching": "Een passende skill zoeken…",
   "status.agent.skillReading": "Leest een vaardigheid…",
   "status.agent.toolStepFailed":
     "Een stap met een tool is mislukt; ik bekijk het resultaat en bepaal wat ik hierna probeer…",

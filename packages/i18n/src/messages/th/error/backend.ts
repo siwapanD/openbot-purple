@@ -583,6 +583,11 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} ไม่ได้ส่งคำขอเว็บฮุกไปยัง hooks.openbot.run โดยไม่เปลี่ยนแปลง ตรวจสอบพร็อกซีแล้วลองอีกครั้ง",
   "error.backend.dashboardPageChanged": "หน้าแดชบอร์ดมีการเปลี่ยนแปลง โปรดตรวจสอบแล้วลองอีกครั้ง",
+  "error.backend.workReportUnsupported": "เซิร์ฟเวอร์นี้ยังแสดงรายละเอียดงานไม่ได้ โปรดอัปเดตก่อน",
   "error.backend.sharedNoteMissing": "ไม่มีโน้ตนี้แล้ว",
   "error.backend.sharedNotesRemoteUnsupported": "เซิร์ฟเวอร์นี้ยังไม่มีโน้ตที่ใช้ร่วมกัน โปรดอัปเดตก่อน",
+  "error.backend.sharedNoteChanged": "โน้ตนี้ถูกแก้หลังจากที่คุณเปิด คัดลอกข้อความของคุณไว้ กดยกเลิก แล้วเปิดโน้ตใหม่อีกครั้ง",
+  "error.backend.sharedNoteExists": "มีโน้ตชื่อนี้อยู่แล้ว",
+  "error.backend.sharedNoteName": 'โปรดใช้ชื่ออื่น ชื่อต้องไม่ขึ้นต้นหรือลงท้ายด้วยจุด และต้องไม่มี \\ / : * ? " < > | # ^ [ ]',
+  "error.backend.sharedNotesWriteUnsupported": "เซิร์ฟเวอร์นี้ยังบันทึกโน้ตจากแอปไม่ได้ โปรดอัปเดตก่อน",
 } as const satisfies PartialTranslation<typeof source>;
