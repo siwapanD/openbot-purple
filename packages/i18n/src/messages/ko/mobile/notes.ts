@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "노트 내용",
   "mobile.notes.linkHint": "[[노트 이름]]으로 다른 노트에 링크하세요.",
   "mobile.notes.graph": "그래프",
-  "mobile.notes.list": "목록",
   "mobile.notes.graphLabel": "연결된 노트 그래프",
   "mobile.notes.fit": "모든 노트 보기",
   "mobile.notes.error.save": "노트를 저장하지 못했습니다.",
   "mobile.notes.offline": "노트를 보려면 이 서버에 연결하세요.",
+  "mobile.notes.links": "연결된 노트",
 } as const satisfies PartialTranslation<typeof source>;

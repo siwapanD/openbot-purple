@@ -125,6 +125,7 @@ export const messages = {
   "status.agent.backdropSetting": "正在更改背景…",
   "status.agent.dashboardUpdating": "正在更新儀表板…",
   "status.agent.widgetUpdating": "正在更新主螢幕小元件…",
+  "status.agent.skillsSearching": "正在查詢合適的技能…",
   "status.agent.skillReading": "正在閱讀技能…",
   "status.agent.toolStepFailed": "一個工具步驟失敗；正在檢視結果並決定下一步嘗試什麼…",
   "status.agent.toolResultReviewing": "正在分析剛才的工具結果…",
@@ -232,5 +233,4 @@ export const messages = {
   "status.agent.questionLateSkipped": "我跳過了這個問題。",
   "status.agent.channelAssignedTo": "已分配給 {name}。",
   "status.agent.channelContinuedWith": "{name} 繼續進行現有工作。",
-  "status.agent.skillsSearching": "正在查詢合適的技能…",
 } as const satisfies PartialTranslation<typeof source>;

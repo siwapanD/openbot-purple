@@ -17,9 +17,9 @@ export const messages = defineMessages("mobile.notes", {
   "mobile.notes.body": "Note text",
   "mobile.notes.linkHint": "Link to another note with [[note name]].",
   "mobile.notes.graph": "Graph",
-  "mobile.notes.list": "List",
   "mobile.notes.graphLabel": "Graph of linked notes",
   "mobile.notes.fit": "Show all notes",
   "mobile.notes.error.save": "Could not save the note.",
   "mobile.notes.offline": "Connect to this server to see its notes.",
+  "mobile.notes.links": "Links to",
 });

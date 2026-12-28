@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Treść notatki",
   "mobile.notes.linkHint": "Połącz z inną notatką, wpisując [[nazwa notatki]].",
   "mobile.notes.graph": "Graf",
-  "mobile.notes.list": "Lista",
   "mobile.notes.graphLabel": "Graf połączonych notatek",
   "mobile.notes.fit": "Pokaż wszystkie notatki",
   "mobile.notes.error.save": "Nie udało się zapisać notatki.",
   "mobile.notes.offline": "Połącz się z tym serwerem, aby zobaczyć jego notatki.",
+  "mobile.notes.links": "Odsyła do",
 } as const satisfies PartialTranslation<typeof source>;

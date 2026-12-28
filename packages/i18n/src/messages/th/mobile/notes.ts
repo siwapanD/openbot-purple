@@ -17,9 +17,9 @@ export const messages = {
   "mobile.notes.body": "เนื้อหาโน้ต",
   "mobile.notes.linkHint": "ลิงก์ไปโน้ตอื่นด้วย [[ชื่อโน้ต]]",
   "mobile.notes.graph": "แผนภาพ",
-  "mobile.notes.list": "รายการ",
   "mobile.notes.graphLabel": "แผนภาพของโน้ตที่ลิงก์ถึงกัน",
   "mobile.notes.fit": "แสดงโน้ตทั้งหมด",
   "mobile.notes.error.save": "บันทึกโน้ตไม่สำเร็จ",
   "mobile.notes.offline": "เชื่อมต่อเซิร์ฟเวอร์นี้เพื่อดูโน้ต",
+  "mobile.notes.links": "ลิงก์ไปที่",
 } as const satisfies PartialTranslation<typeof source>;

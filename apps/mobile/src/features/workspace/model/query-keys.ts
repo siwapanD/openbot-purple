@@ -305,6 +305,13 @@ export const queryKeys = {
     ownerKey,
   ],
   serverTasks: (scope: QueryScope, serverId: string) => ["server-tasks", ...scope, serverId],
+  channelBoard: (scope: QueryScope, serverId: string) => ["channel-board", ...scope, serverId],
+  sharedNotes: (scope: QueryScope, serverId: string) => ["shared-notes", ...scope, serverId],
+  sharedNote: (scope: QueryScope, serverId: string, path: string) => [
+    ...queryKeys.sharedNotes(scope, serverId),
+    "note",
+    path,
+  ],
   assistance: (scope: QueryScope, serverId: string) => ["proactive-assistance", ...scope, serverId],
   followUps: (scope: QueryScope, serverId: string) => ["follow-ups", ...scope, serverId],
   followUpServer: (scope: QueryScope, serverId: string) => ["follow-ups-server", ...scope, serverId],

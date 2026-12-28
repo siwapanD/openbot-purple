@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Tekst van de notitie",
   "mobile.notes.linkHint": "Link naar een andere notitie met [[naam van notitie]].",
   "mobile.notes.graph": "Graaf",
-  "mobile.notes.list": "Lijst",
   "mobile.notes.graphLabel": "Graaf van gekoppelde notities",
   "mobile.notes.fit": "Alle notities tonen",
   "mobile.notes.error.save": "Kan de notitie niet opslaan.",
   "mobile.notes.offline": "Maak verbinding met deze server om de notities te zien.",
+  "mobile.notes.links": "Verwijst naar",
 } as const satisfies PartialTranslation<typeof source>;

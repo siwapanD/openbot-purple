@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Texto da nota",
   "mobile.notes.linkHint": "Vincule outra nota com [[nome da nota]].",
   "mobile.notes.graph": "Grafo",
-  "mobile.notes.list": "Lista",
   "mobile.notes.graphLabel": "Grafo das notas vinculadas",
   "mobile.notes.fit": "Mostrar todas as notas",
   "mobile.notes.error.save": "Não foi possível salvar a nota.",
   "mobile.notes.offline": "Conecte-se a este servidor para ver as notas.",
+  "mobile.notes.links": "Links para",
 } as const satisfies PartialTranslation<typeof source>;

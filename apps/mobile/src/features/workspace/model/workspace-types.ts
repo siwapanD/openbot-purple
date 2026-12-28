@@ -65,6 +65,8 @@ import type {
   BrowserProfileSummary,
   BrowserProxyList,
   BrowserProxySummary,
+  ChannelBoardCommand,
+  ChannelBoardSnapshot,
   ChannelFolderChange,
   ChannelFolderInput,
   ChannelFolderList,
@@ -166,7 +168,9 @@ import type {
   RoutineResultRoutineInput,
   SaveAgentInstructionsInput,
   SaveBrowserProxyInput,
+  SavedSharedNote,
   SaveMcpSignInAppInput,
+  SaveSharedNoteInput,
   SaveSkillSuggestionInput,
   SaveSkillSuggestionResult,
   SaveWorkflowGraphInput,
@@ -192,6 +196,8 @@ import type {
   SetWhatsAppStatusReactionsInput,
   SetWhatsAppWorkingMessageInput,
   SetWorkflowPausedInput,
+  SharedNoteContent,
+  SharedNotesSnapshot,
   SharedTable,
   SidebarLayoutAction,
   SidebarLayoutSnapshot,
@@ -939,6 +945,9 @@ export interface MobileWorkspaceContextValue {
   canUseFollowUps: (serverId: string) => boolean;
   canUseAttentionQueue: (serverId: string) => boolean;
   canRunQueuedMessageAsTask: (serverId: string) => boolean;
+  canUseChannelBoard: (serverId: string) => boolean;
+  canReadSharedNotes: (serverId: string) => boolean;
+  canWriteSharedNotes: (serverId: string) => boolean;
   canEditThreads: (serverId: string) => boolean;
   canReadThreads: (serverId: string) => boolean;
   canReadThreadUnread: (serverId: string) => boolean;
@@ -995,6 +1004,11 @@ export interface MobileWorkspaceContextValue {
     serverId: string,
   ) => Promise<AgentTask | null>;
   loadAttentionQueue: (serverId: string) => Promise<AttentionQueueSnapshot>;
+  loadChannelBoard: (serverId: string) => Promise<ChannelBoardSnapshot>;
+  sendChannelBoardCommand: (command: ChannelBoardCommand, serverId: string) => Promise<void>;
+  loadSharedNotes: (serverId: string) => Promise<SharedNotesSnapshot>;
+  loadSharedNote: (path: string, serverId: string) => Promise<SharedNoteContent>;
+  saveSharedNote: (note: SaveSharedNoteInput, serverId: string) => Promise<SavedSharedNote>;
   loadAgentTaskConversation: (
     input: AgentTaskInput,
     serverId: string,
@@ -1118,6 +1132,9 @@ export type MobileWorkspaceCapabilityCheck =
   | "canUseFollowUps"
   | "canUseAttentionQueue"
   | "canRunQueuedMessageAsTask"
+  | "canUseChannelBoard"
+  | "canReadSharedNotes"
+  | "canWriteSharedNotes"
   | "canEditThreads"
   | "canReadThreads"
   | "canReadThreadUnread"

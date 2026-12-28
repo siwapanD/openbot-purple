@@ -65,6 +65,7 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  ClipboardList,
   Folder,
   GalleryVerticalEnd,
   LayoutDashboard,
@@ -77,6 +78,7 @@ import {
   Plus,
   Settings,
   Sparkles,
+  StickyNote,
   Store,
   UsersRound,
   Waypoints,
@@ -761,11 +763,14 @@ function DrawerServerTools({
   const workflowsRow = useMobileWorkspaceSelector((current) =>
     serverRowState(current, serverId, (checks) => checks.canUseWorkflows(serverId)),
   );
+  const canReadNotes = useMobileWorkspaceSelector((current) => current.canReadSharedNotes(serverId));
   const emailRow = useEmailEntry(serverId);
   const emailOverview = useEmailOverview(serverId, { enabled: open && emailRow === "enabled" }).data;
   const emailUnread = emailOverview ? emailInboxUnread(emailOverview) : 0;
   const routes = useMemo(
     (): Record<DrawerToolId, Extract<Href, object>> => ({
+      board: { pathname: DRAWER_PAGES.board, params: { serverId } },
+      notes: { pathname: DRAWER_PAGES.notes, params: { serverId } },
       tasks: { pathname: DRAWER_PAGES.tasks, params: { serverId } },
       email: { pathname: DRAWER_PAGES.email, params: { serverId } },
       routines: { pathname: DRAWER_PAGES.routines, params: { serverId } },
@@ -781,6 +786,8 @@ function DrawerServerTools({
     [serverId],
   );
   const tools: Record<DrawerToolId, DrawerTool | null> = {
+    board: { icon: ClipboardList, label: t("mobile.board.title") },
+    notes: canReadNotes ? { icon: StickyNote, label: t("mobile.notes.title") } : null,
     tasks: {
       icon: ListChecks,
       label: t("mobile.app.route.threads"),

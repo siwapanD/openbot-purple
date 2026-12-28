@@ -19,9 +19,9 @@ export const messages = {
   "mobile.notes.body": "筆記內容",
   "mobile.notes.linkHint": "用 [[筆記名稱]] 連結到另一篇筆記。",
   "mobile.notes.graph": "關係圖",
-  "mobile.notes.list": "清單",
   "mobile.notes.graphLabel": "筆記連結關係圖",
   "mobile.notes.fit": "顯示所有筆記",
   "mobile.notes.error.save": "無法儲存筆記。",
   "mobile.notes.offline": "連線到此伺服器以檢視其筆記。",
+  "mobile.notes.links": "連結到",
 } as const satisfies PartialTranslation<typeof source>;

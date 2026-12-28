@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Isi catatan",
   "mobile.notes.linkHint": "Tautkan ke catatan lain dengan [[nama catatan]].",
   "mobile.notes.graph": "Grafik",
-  "mobile.notes.list": "Daftar",
   "mobile.notes.graphLabel": "Grafik catatan yang tertaut",
   "mobile.notes.fit": "Tampilkan semua catatan",
   "mobile.notes.error.save": "Tidak dapat menyimpan catatan.",
   "mobile.notes.offline": "Hubungkan ke server ini untuk melihat catatannya.",
+  "mobile.notes.links": "Bertaut ke",
 } as const satisfies PartialTranslation<typeof source>;

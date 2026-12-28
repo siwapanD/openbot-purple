@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Text der Notiz",
   "mobile.notes.linkHint": "Verlinke eine andere Notiz mit [[Name der Notiz]].",
   "mobile.notes.graph": "Graph",
-  "mobile.notes.list": "Liste",
   "mobile.notes.graphLabel": "Graph der verlinkten Notizen",
   "mobile.notes.fit": "Alle Notizen zeigen",
   "mobile.notes.error.save": "Die Notiz konnte nicht gespeichert werden.",
   "mobile.notes.offline": "Verbinde dich mit diesem Server, um seine Notizen zu sehen.",
+  "mobile.notes.links": "Verlinkt auf",
 } as const satisfies PartialTranslation<typeof source>;

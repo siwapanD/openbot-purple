@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "ノートの本文",
   "mobile.notes.linkHint": "[[ノート名]] で別のノートにリンクできます。",
   "mobile.notes.graph": "グラフ",
-  "mobile.notes.list": "リスト",
   "mobile.notes.graphLabel": "リンクされたノートのグラフ",
   "mobile.notes.fit": "すべてのノートを表示",
   "mobile.notes.error.save": "ノートを保存できませんでした。",
   "mobile.notes.offline": "ノートを見るには、このサーバーに接続してください。",
+  "mobile.notes.links": "リンク先",
 } as const satisfies PartialTranslation<typeof source>;

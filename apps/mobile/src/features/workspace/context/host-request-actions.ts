@@ -147,6 +147,7 @@ import { BITWARDEN_CONNECTOR_CAPABILITY } from "@openbot/contracts/team-protocol
 import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
 import { BROWSER_PROXIES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-proxies-v1";
 import { BROWSING_MEMORY_CAPABILITY } from "@openbot/contracts/team-protocol/browsing-memory-v1";
+import { CHANNEL_BOARD_CAPABILITY } from "@openbot/contracts/team-protocol/channel-board-v1";
 import { CHANNEL_FOLDERS_CAPABILITY } from "@openbot/contracts/team-protocol/channel-folders-v1";
 import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@openbot/contracts/team-protocol/chat-history-v1";
@@ -287,6 +288,8 @@ import { ROUTINE_RECOVERY_CAPABILITY } from "@openbot/contracts/team-protocol/ro
 import { ROUTINE_RESULTS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-results-v1";
 import { ROUTINES_ONCE_CAPABILITY } from "@openbot/contracts/team-protocol/routines-once-v1";
 import { SERVER_AUDIT_CAPABILITY } from "@openbot/contracts/team-protocol/server-audit-v1";
+import { SHARED_NOTES_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-v1";
+import { SHARED_NOTES_WRITE_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-write-v1";
 import { SHARED_TABLES_CAPABILITY } from "@openbot/contracts/team-protocol/shared-tables-v1";
 import {
   decodeSideQuestionResponse,
@@ -547,7 +550,9 @@ import {
   listAgentThreadUnread,
   listArchivedAgentTasks,
   listAttentionQueue,
+  listChannelBoard,
   listMessagePins,
+  listSharedNotes,
   loadInstanceTransferSummary,
   markAgentThreadRead,
   prepareVoiceAgent,
@@ -556,10 +561,13 @@ import {
   readAgentTask,
   readAgentThreadPage,
   readArchivedAgentMemories,
+  readSharedNote,
   renameAgentThread,
   restoreAgentMemory,
   runQueuedMessageAsAgentTask,
+  saveSharedNote,
   sendAgentTaskMessage,
+  sendChannelBoardCommand,
   setAgentMemoryInclusion,
   setMessagePinned,
   stageAgentImport,
@@ -669,6 +677,11 @@ type HostRequestActions = Pick<
   | "followUps"
   | "loadArchivedRoutineTask"
   | "loadAttentionQueue"
+  | "loadChannelBoard"
+  | "sendChannelBoardCommand"
+  | "loadSharedNotes"
+  | "loadSharedNote"
+  | "saveSharedNote"
   | "loadAgentTaskConversation"
   | "loadOlderAgentTaskMessages"
   | "startAgentTask"
@@ -992,6 +1005,9 @@ export function createHostRequestChecks(capabilities: ServerCapabilities): HostR
     canUseAttentionQueue: (serverId) => has(serverId, ATTENTION_QUEUE_CAPABILITY),
     canRunQueuedMessageAsTask: (serverId) =>
       has(serverId, AGENT_QUEUE_TASK_CAPABILITY) && has(serverId, AGENT_TASKS_CAPABILITY),
+    canUseChannelBoard: (serverId) => has(serverId, CHANNEL_BOARD_CAPABILITY),
+    canReadSharedNotes: (serverId) => has(serverId, SHARED_NOTES_CAPABILITY),
+    canWriteSharedNotes: (serverId) => has(serverId, SHARED_NOTES_WRITE_CAPABILITY),
     canEditThreads: (serverId) => has(serverId, AGENT_THREADS_CAPABILITY),
     canReadThreads: (serverId) => has(serverId, AGENT_THREAD_READS_CAPABILITY),
     canReadThreadUnread: (serverId) =>
@@ -2031,6 +2047,35 @@ export function createHostRequestActions({
     loadAttentionQueue: async (serverId) =>
       runTeamRequest(
         listAttentionQueue(capabilityApi(serverId, ATTENTION_QUEUE_CAPABILITY, "mobile.agent.attention.unsupported")),
+      ),
+    loadChannelBoard: async (serverId) =>
+      runTeamRequest(
+        listChannelBoard(capabilityApi(serverId, CHANNEL_BOARD_CAPABILITY, "error.team.channelsUnsupported")),
+      ),
+    sendChannelBoardCommand: async (command, serverId) =>
+      runTeamRequest(
+        sendChannelBoardCommand(
+          capabilityApi(serverId, CHANNEL_BOARD_CAPABILITY, "error.team.channelsUnsupported"),
+          command,
+        ),
+      ),
+    loadSharedNotes: async (serverId) =>
+      runTeamRequest(
+        listSharedNotes(capabilityApi(serverId, SHARED_NOTES_CAPABILITY, "error.backend.sharedNotesRemoteUnsupported")),
+      ),
+    loadSharedNote: async (path, serverId) =>
+      runTeamRequest(
+        readSharedNote(
+          capabilityApi(serverId, SHARED_NOTES_CAPABILITY, "error.backend.sharedNotesRemoteUnsupported"),
+          path,
+        ),
+      ),
+    saveSharedNote: async (note, serverId) =>
+      runTeamRequest(
+        saveSharedNote(
+          capabilityApi(serverId, SHARED_NOTES_WRITE_CAPABILITY, "error.backend.sharedNotesWriteUnsupported"),
+          note,
+        ),
       ),
     loadAgentTaskConversation: async (input, serverId, openingChat = false) =>
       runTeamRequest(

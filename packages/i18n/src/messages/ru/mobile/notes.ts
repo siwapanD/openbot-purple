@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Текст заметки",
   "mobile.notes.linkHint": "Ссылка на другую заметку: [[название заметки]].",
   "mobile.notes.graph": "Граф",
-  "mobile.notes.list": "Список",
   "mobile.notes.graphLabel": "Граф связанных заметок",
   "mobile.notes.fit": "Показать все заметки",
   "mobile.notes.error.save": "Не удалось сохранить заметку.",
   "mobile.notes.offline": "Подключитесь к этому серверу, чтобы увидеть его заметки.",
+  "mobile.notes.links": "Ссылается на",
 } as const satisfies PartialTranslation<typeof source>;

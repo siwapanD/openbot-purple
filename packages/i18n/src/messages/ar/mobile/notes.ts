@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "نص الملاحظة",
   "mobile.notes.linkHint": "اربط بملاحظة أخرى باستخدام [[اسم الملاحظة]].",
   "mobile.notes.graph": "مخطط",
-  "mobile.notes.list": "قائمة",
   "mobile.notes.graphLabel": "مخطط الملاحظات المترابطة",
   "mobile.notes.fit": "عرض كل الملاحظات",
   "mobile.notes.error.save": "تعذّر حفظ الملاحظة.",
   "mobile.notes.offline": "اتصل بهذا الخادم لرؤية ملاحظاته.",
+  "mobile.notes.links": "يرتبط بـ",
 } as const satisfies PartialTranslation<typeof source>;

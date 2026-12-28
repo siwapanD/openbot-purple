@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "Not metni",
   "mobile.notes.linkHint": "[[not adı]] yazarak başka bir nota bağlantı verin.",
   "mobile.notes.graph": "Grafik",
-  "mobile.notes.list": "Liste",
   "mobile.notes.graphLabel": "Bağlantılı notların grafiği",
   "mobile.notes.fit": "Tüm notları göster",
   "mobile.notes.error.save": "Not kaydedilemedi.",
   "mobile.notes.offline": "Notlarını görmek için bu sunucuya bağlanın.",
+  "mobile.notes.links": "Bağlantı verdikleri",
 } as const satisfies PartialTranslation<typeof source>;

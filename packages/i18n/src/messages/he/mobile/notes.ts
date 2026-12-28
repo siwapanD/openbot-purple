@@ -18,9 +18,9 @@ export const messages = {
   "mobile.notes.body": "תוכן הפתק",
   "mobile.notes.linkHint": "אפשר לקשר לפתק אחר עם [[שם הפתק]].",
   "mobile.notes.graph": "תרשים",
-  "mobile.notes.list": "רשימה",
   "mobile.notes.graphLabel": "תרשים הפתקים המקושרים",
   "mobile.notes.fit": "הצגת כל הפתקים",
   "mobile.notes.error.save": "לא ניתן לשמור את הפתק.",
   "mobile.notes.offline": "יש להתחבר לשרת הזה כדי לראות את הפתקים שלו.",
+  "mobile.notes.links": "מקשר אל",
 } as const satisfies PartialTranslation<typeof source>;

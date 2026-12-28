@@ -3,7 +3,9 @@ import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 
 const DRAWER_TOOL_IDS = [
+  "board",
   "tasks",
+  "notes",
   "email",
   "routines",
   "workflows",
