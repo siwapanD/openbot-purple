@@ -6,6 +6,29 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.95.1] - 2026-12-28
+
+### Added
+
+- See the work that you gave to agents on a board: Queue, In progress, Awaiting review and Done. The
+  page rail shows how many tasks wait for your review.
+- Pass a finished task, or send it back to the same agent with your feedback, on its card.
+- Agents now share linked notes. Each agent looks for related notes before it starts a task, and writes
+  what other agents need. Read the notes, their links and their backlinks in the Notes tab of the Tasks
+  page. The notes are Markdown files in the shared folder, and you can also open them in Obsidian. A
+  joined server must also be on this version.
+- The board on the Tasks page now also shows work that several agents of a channel do together. One
+  request is one card, with the channel, the agents and the number of finished parts.
+- Give work to a channel from the Tasks page. The lead divides it, or you name the agents with @. Pass
+  the finished work, or send your feedback to all of its agents, on the card.
+- Show the work of one channel only with the menu at the top right of the board. A joined server must
+  also be on this version.
+
+### Changed
+
+- The Threads page is now the Tasks page. Tasks with no activity for 14 days still move to the archive,
+  and the board shows them in Done.
+
 ## [0.95.0] - 2026-12-22
 
 ### Added
