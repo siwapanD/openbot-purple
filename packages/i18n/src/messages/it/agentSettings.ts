@@ -43,7 +43,7 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "{folder} è nel workspace, quindi {agent} può già modificarla",
   "agentSettings.folders.inShared": "{folder} è nella cartella condivisa, quindi {agent} può già modificarla",
   "agentSettings.folders.inFolder": "{folder} è in {parent}, che è già aggiunta",
-  "agentSettings.folders.protected": "Non puoi aggiungere {folder}: contiene dati di Friday o i file di altri agenti",
+  "agentSettings.folders.protected": "Non puoi aggiungere {folder}: contiene dati di Maverick o i file di altri agenti",
   "agentSettings.folders.missing": "{folder} non è una cartella di questo computer",
   "agentSettings.folders.limit": {
     one: "Puoi aggiungere al massimo {count} cartella",
@@ -174,7 +174,7 @@ export const messages = {
     "L’agente viene eseguito con accesso completo al computer dal suo workspace e dalla cartella condivisa.",
 
   "agentSettings.runtime.askNote":
-    "Ti chiede prima di usare un tool di Friday o pubblicare un sito, e quando il suo provider chiede un'approvazione.",
+    "Ti chiede prima di usare un tool di Maverick o pubblicare un sito, e quando il suo provider chiede un'approvazione.",
   "agentSettings.runtime.fullNote": "Agisce senza chiedere, tranne per le domande che ti rivolge.",
   "agentSettings.access.workspace": "Limitato al workspace",
 
@@ -210,12 +210,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Elimina",
   "agentSettings.deleteHistory.confirmTitle": "Eliminare la cronologia della chat con {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Tutti i messaggi e i file di questa chat vengono eliminati da Friday e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano.",
+    "Tutti i messaggi e i file di questa chat vengono eliminati da Maverick e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano.",
   "agentSettings.deleteHistory.confirm": "Elimina cronologia",
   "agentSettings.deleteHistory.failed": "Impossibile eliminare la cronologia.",
   "agentSettings.deleteAgent.title": "Elimina agente",
   "agentSettings.deleteAgent.description":
-    "L’agente, la sua chat, le memorie, le routine e il workspace vengono eliminati da Friday.",
+    "L’agente, la sua chat, le memorie, le routine e il workspace vengono eliminati da Maverick.",
   "agentSettings.deleteAgent.button": "Cancella",
   "agentSettings.fullAccess.title": "Dare a questo agente l’accesso completo?",
 
@@ -264,7 +264,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Una modifica a un file all'esterno te la chiede prima. Un comando non può scrivere all'esterno.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Il Controllo del computer e il browser di Friday non sono limitati; puoi disattivare il Controllo del computer qui sotto.",
+    "Il Controllo del computer e il browser di Maverick non sono limitati; puoi disattivare il Controllo del computer qui sotto.",
   "agentSettings.computerUse.title": "Controllo del computer",
   "agentSettings.computerUse.description": "Consenti a questo agente di controllare le app su questo computer",
   "agentSettings.automation.title": "Script locali",
@@ -279,11 +279,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "L'agente invia email dai tuoi account senza una scheda di conferma. Vedi ogni email inviata nella chat.",
   "agentSettings.emailSendWithoutAsking.failed": "Impossibile modificare l'impostazione email. Riprova.",
-  "agentSettings.builtinMemory.title": "Memoria di Friday",
+  "agentSettings.builtinMemory.title": "Memoria di Maverick",
   "agentSettings.builtinMemory.description":
     "L'agente salva e legge le proprie memorie. Disattiva per usare solo un'app di memoria, come Mem0. Le memorie salvate restano.",
   "agentSettings.memorySource.title": "Memoria",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Disattivata",
   "agentSettings.memorySource.account": "Account {name}",
   "agentSettings.memorySource.signedIn": "Autenticato",
@@ -291,7 +291,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Accesso in corso",
   "agentSettings.memorySource.signInTitle": "Accedi a {name} per {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da Friday restano.",
+    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da Maverick restano.",
   "agentSettings.memorySource.readFailed": "Impossibile leggere l'impostazione della memoria.",
   "agentSettings.browserProfile.label": "Profilo del browser",
   "agentSettings.browserProfile.shared": "Condiviso",

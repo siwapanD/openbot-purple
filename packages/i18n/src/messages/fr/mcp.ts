@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Utiliser plutôt une clé API",
   "mcp.connect.useSignIn": "Se connecter plutôt",
   "mcp.connect.keyDescription":
-    "Collez un identifiant de votre compte {name}. Friday se connecte avec et le conserve sur {host}.",
+    "Collez un identifiant de votre compte {name}. Maverick se connecte avec et le conserve sur {host}.",
   "mcp.connect.thisComputer": "cet ordinateur",
   "mcp.connect.noCredentialDescription":
-    "{name} ne demande aucun identifiant. Friday se connecte une fois pour voir les outils proposés.",
+    "{name} ne demande aucun identifiant. Maverick se connecte une fois pour voir les outils proposés.",
   "mcp.connect.connect": "Connecter",
   "mcp.connect.required": "Obligatoire.",
   "mcp.connect.keptOn": "Conservé sur {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Adresse",
   "mcp.local.docs": "Guide d’installation",
   "mcp.signIn.description":
-    "Connectez-vous à votre compte {name}. Friday obtient les outils accessibles à ce compte, sans mot de passe.",
+    "Connectez-vous à votre compte {name}. Maverick obtient les outils accessibles à ce compte, sans mot de passe.",
   "mcp.signIn.waiting": "En attente du navigateur…",
   "mcp.signIn.continue": "Continuer vers {name}",
   "mcp.signIn.pageDescription": "Cette page est ouverte dans le navigateur de {host}. Connectez-vous ici.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "Modifier le serveur MCP",
   "mcp.panel.enable": "Activer {name}",
   "mcp.panel.detailsTitle": "Détails",
-  "mcp.panel.detailsDescription": "Nommez ce serveur et choisissez comment Friday le joint.",
+  "mcp.panel.detailsDescription": "Nommez ce serveur et choisissez comment Maverick le joint.",
   "mcp.panel.transport": "Transport",
   "mcp.panel.name": "Nom",
   "mcp.panel.namePlaceholder": "Nom du serveur MCP",
@@ -110,16 +110,16 @@ export const messages = {
   "mcp.panel.signInTo": "Se connecter à {name}",
   "mcp.panel.noSignInNeeded": "{name} n’a pas besoin de connexion. Il fonctionne déjà.",
   "mcp.panel.signInWaiting": {
-    one: "Terminez la connexion dans votre navigateur. Friday cesse d’attendre après {count} minute.",
-    other: "Terminez la connexion dans votre navigateur. Friday cesse d’attendre après {count} minutes.",
+    one: "Terminez la connexion dans votre navigateur. Maverick cesse d’attendre après {count} minute.",
+    other: "Terminez la connexion dans votre navigateur. Maverick cesse d’attendre après {count} minutes.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Ouverture de la page de connexion sur {host}. Friday cesse d’attendre après {count} minute.",
-    other: "Ouverture de la page de connexion sur {host}. Friday cesse d’attendre après {count} minutes.",
+    one: "Ouverture de la page de connexion sur {host}. Maverick cesse d’attendre après {count} minute.",
+    other: "Ouverture de la page de connexion sur {host}. Maverick cesse d’attendre après {count} minutes.",
   },
   "mcp.panel.appTitle": "App de connexion",
   "mcp.panel.appDescription":
-    "Utilisez une app OAuth que vous avez enregistrée auprès du fournisseur du serveur. Friday l’utilise quand le serveur ne peut pas enregistrer Friday lui-même. Laissez vide pour qu’Friday s’enregistre.",
+    "Utilisez une app OAuth que vous avez enregistrée auprès du fournisseur du serveur. Maverick l’utilise quand le serveur ne peut pas enregistrer Maverick lui-même. Laissez vide pour qu’Maverick s’enregistre.",
   "mcp.panel.appSaveFirst": "Enregistrez d’abord ce serveur. Vous pourrez ensuite ajouter une app de connexion.",
   "mcp.panel.appUrlChanged":
     "Enregistrez d’abord la nouvelle URL du serveur. L’app de connexion appartient à l’URL enregistrée.",
@@ -143,19 +143,19 @@ export const messages = {
   "mcp.panel.appSaved": "App enregistrée. Connectez-vous pour l’utiliser.",
   "mcp.panel.appRemoved": "App supprimée.",
   "mcp.signIn.relayDescription":
-    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, Friday envoie la connexion à {host}.",
+    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, Maverick envoie la connexion à {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, collez ici l’adresse affichée. Friday envoie ensuite la connexion à {host}.",
+    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, collez ici l’adresse affichée. Maverick envoie ensuite la connexion à {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Connectez-vous sur {page} dans votre navigateur et terminez-y la connexion. {host} détecte la connexion lui-même.",
   "mcp.signIn.relayOpen": "Ouvrir la page de connexion",
   "mcp.signIn.relayCopy": "Copier le lien",
   "mcp.signIn.relayPasteHint":
-    "Si le navigateur ne revient pas vers Friday, copiez l’adresse qu’il affiche et collez-la ici.",
+    "Si le navigateur ne revient pas vers Maverick, copiez l’adresse qu’il affiche et collez-la ici.",
   "mcp.signIn.relayPasteRequired":
-    "Friday ne peut pas récupérer seul la connexion depuis le navigateur. Quand vous avez terminé, copiez l’adresse affichée et collez-la ici.",
+    "Maverick ne peut pas récupérer seul la connexion depuis le navigateur. Quand vous avez terminé, copiez l’adresse affichée et collez-la ici.",
   "mcp.signIn.relayAddress": "Adresse du navigateur",
   "mcp.signIn.relaySend": "Envoyer",
   "mcp.panel.callbackUrlRelayed":
-    "La page de connexion s’ouvre dans votre navigateur, et Friday sur votre ordinateur envoie la connexion à {host}. Ajoutez exactement cette URL aux URL de redirection autorisées de l’app.",
+    "La page de connexion s’ouvre dans votre navigateur, et Maverick sur votre ordinateur envoie la connexion à {host}. Ajoutez exactement cette URL aux URL de redirection autorisées de l’app.",
 } as const satisfies PartialTranslation<typeof source>;

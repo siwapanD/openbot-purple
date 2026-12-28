@@ -90,7 +90,7 @@ export const messages = {
     "「{name}」をディスクから削除します。このファイルを表示するメッセージは、ファイルなしでチャットに残ります。",
   "mobile.agent.files.keep": "残す",
   "mobile.agent.files.deleteFailed": "ファイルを削除できませんでした",
-  "mobile.agent.files.deleteFailedBody": "Friday はこのファイルを削除できませんでした。",
+  "mobile.agent.files.deleteFailedBody": "Maverick はこのファイルを削除できませんでした。",
   "mobile.agent.files.downloading": "ダウンロード中…",
   "mobile.agent.files.removeNamed": "{name} を一覧から外す",
   "mobile.agent.files.deleteNamed": "{name} を削除",
@@ -135,13 +135,13 @@ export const messages = {
   "mobile.agent.info.routinePaused": "一時停止中",
   "mobile.agent.info.noRoutines": "ルーティンはまだありません。",
   "mobile.agent.info.addRoutine": "ルーティンを追加",
-  "mobile.agent.info.skillsUnsupported": "このホストはスキルに対応していません。ホストの Friday を更新してください。",
+  "mobile.agent.info.skillsUnsupported": "このホストはスキルに対応していません。ホストの Maverick を更新してください。",
   "mobile.agent.info.noSkills": "スキルはまだありません。",
   "mobile.agent.info.skillsManaged": "このエージェントのスキルはホストで管理されています。",
   "mobile.agent.info.skillsAddOnComputer":
-    "+ を使うと、このエージェントとスキルを作成できます。マーケットプレイスのスキルは、コンピューターの Friday か Web アプリで追加します。",
+    "+ を使うと、このエージェントとスキルを作成できます。マーケットプレイスのスキルは、コンピューターの Maverick か Web アプリで追加します。",
   "mobile.agent.info.filesUnsupported":
-    "このホストはファイル管理に対応していません。ホストの Friday を更新してください。",
+    "このホストはファイル管理に対応していません。ホストの Maverick を更新してください。",
   "mobile.agent.info.memoryGone": "このメモリーは利用できなくなりました。",
   "mobile.agent.info.routineGone": "このルーティンは利用できなくなりました。",
   "mobile.agent.skill.workspaceFolder": "ワークスペースのフォルダー",
@@ -153,7 +153,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "アンインストール",
   "mobile.agent.skill.uninstallNamed": "{name} をアンインストール",
   "mobile.agent.skill.uninstallTitle": "{name} をアンインストールしますか？",
-  "mobile.agent.skill.uninstallBody": "Friday はこのスキルをエージェントから削除します。チャット履歴は残ります。",
+  "mobile.agent.skill.uninstallBody": "Maverick はこのスキルをエージェントから削除します。チャット履歴は残ります。",
   "mobile.agent.skill.uninstallModifiedBody":
     "このスキルにはエージェントのワークスペースでのローカルな変更があります。アンインストールするとそれらのファイルは削除されます。チャット履歴は残ります。",
   "mobile.agent.skill.uninstalling": "アンインストール中…",
@@ -166,11 +166,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "{name} を更新できませんでした。",
   "mobile.agent.skill.replaceTitle": "{name} のローカルな変更を置き換えますか？",
   "mobile.agent.skill.replaceBody":
-    "このスキルにはエージェントのワークスペースでのローカルな変更があります。Friday はそれを v{version} で置き換えます。編集内容は失われます。チャット履歴は残ります。",
+    "このスキルにはエージェントのワークスペースでのローカルな変更があります。Maverick はそれを v{version} で置き換えます。編集内容は失われます。チャット履歴は残ります。",
   "mobile.agent.skill.replace": "置き換える",
   "mobile.agent.skill.enableFailed": "{name} を有効にできませんでした。",
   "mobile.agent.skill.disableFailed": "{name} を無効にできませんでした。",
-  "mobile.agent.skill.manageUnsupported": "このホストではスキルを変更できません。ホストの Friday を更新してください。",
+  "mobile.agent.skill.manageUnsupported":
+    "このホストではスキルを変更できません。ホストの Maverick を更新してください。",
   "mobile.agent.discard.title": "変更を破棄しますか？",
   "mobile.agent.discard.body": "変更は保存されていません。",
   "mobile.agent.discard.keepEditing": "編集を続ける",
@@ -209,7 +210,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "フィルターを追加",
   "mobile.agent.record.removeEventFilter": "フィルターを削除",
   "mobile.agent.record.eventsUnsupported":
-    "このホストはイベントのルーティンに対応していません。ホストの Friday を更新してください。",
+    "このホストはイベントのルーティンに対応していません。ホストの Maverick を更新してください。",
   "mobile.agent.webhook.url": "エンドポイント",
   "mobile.agent.webhook.urlNew": "エンドポイントと署名シークレットを取得するには、ルーティンを保存してください。",
   "mobile.agent.webhook.urlPending":
@@ -222,7 +223,7 @@ export const messages = {
   "mobile.agent.webhook.secretUrl": "シークレット付き URL",
   "mobile.agent.webhook.copySecretUrl": "シークレット付き URL をコピー",
   "mobile.agent.webhook.secretUrlHint":
-    "Friday の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
+    "Maverick の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
   "mobile.agent.webhook.copyFailed": "コピーできませんでした。もう一度お試しください。",
   "mobile.agent.webhook.rotate": "署名シークレットを再生成",
   "mobile.agent.webhook.events": "イベント",
@@ -289,7 +290,7 @@ export const messages = {
   "mobile.agent.record.missedPolicy.runOnce": "サーバーが戻ったときに 1 回実行",
   "mobile.agent.record.checkScript": "チェックスクリプト",
   "mobile.agent.record.checkScript.help":
-    "予定された各実行の前に、Friday はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
+    "予定された各実行の前に、Maverick はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
   "mobile.agent.record.checkScript.remove": "スクリプトを削除",
   "mobile.agent.record.checkScript.removeFailed": "チェックスクリプトを削除できませんでした。もう一度お試しください。",
   "mobile.agent.record.resultDestination": "回答の送信先",
@@ -302,7 +303,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "ルーティンは保存されましたが、メッセージの送信先は保存されていません。ルーティンを開いて送信先をもう一度選んでください。",
   "mobile.agent.record.resultDestinationUnsupported":
-    "このホストはルーティンの回答をメッセージの送信先に送れません。ホストの Friday を更新してください。",
+    "このホストはルーティンの回答をメッセージの送信先に送れません。ホストの Maverick を更新してください。",
   "mobile.agent.record.enabled": "有効",
   "mobile.agent.record.routine": "ルーティン",
   "mobile.agent.record.testStarting": "開始中…",
@@ -318,7 +319,7 @@ export const messages = {
   "mobile.agent.permissions.title": "権限",
   "mobile.agent.advanced.title": "詳細設定",
   "mobile.agent.runtime.unavailable": "利用できません",
-  "mobile.agent.runtime.updateToUse": "{name} を使うには Friday を更新してください",
+  "mobile.agent.runtime.updateToUse": "{name} を使うには Maverick を更新してください",
   "mobile.agent.runtime.hostDefault": "ホストの既定",
   "mobile.agent.runtime.provider": "プロバイダー",
   "mobile.agent.runtime.customProvider": "カスタム",
@@ -359,7 +360,7 @@ export const messages = {
     "このホストでは Turbo モードがオンのため、すべてのエージェントが自動承認します。",
   "mobile.agent.access.workspaceNote": "エージェントは、ホスト上のワークスペースと共有フォルダーで作業します。",
   "mobile.agent.access.askNote":
-    "エージェントは、Friday のツールを使う前、サイトを公開する前、およびプロバイダーが承認を求めたときに確認します。",
+    "エージェントは、Maverick のツールを使う前、サイトを公開する前、およびプロバイダーが承認を求めたときに確認します。",
   "mobile.agent.access.fullNote": "エージェントは、あなたへの質問を除き、確認せずに操作します。",
   "mobile.agent.access.fullTitle": "このエージェントにフルアクセスを許可しますか？",
   "mobile.agent.access.askTitle": "このエージェントにワークスペースの外での作業を許可しますか？",
@@ -426,7 +427,7 @@ export const messages = {
     "各プロファイルは独自のサインインと Cookie を保持します。変更するとエージェントの開いているタブは閉じます。",
   "mobile.agent.browserProfile.movedNote":
     "サイトへのサインインは古いプロファイルに残ります。エージェントはこれらのサイトに再度サインインする必要があります。",
-  "mobile.agent.browserProfile.saveFailed": "Friday はエージェントのブラウザープロファイルを変更できませんでした。",
+  "mobile.agent.browserProfile.saveFailed": "Maverick はエージェントのブラウザープロファイルを変更できませんでした。",
   "mobile.agent.emailSend.label": "確認せずにメールを送信",
   "mobile.agent.emailSend.footer":
     "エージェントは確認カードなしでアカウントからメールを送信します。送信した各メールはチャットに表示されます。",
@@ -434,15 +435,15 @@ export const messages = {
   "mobile.agent.planCard.footer":
     "長いタスクの前に、エージェントが計画を表示します。10 秒後、または開始を押すと始まります。",
   "mobile.agent.memorySource.title": "メモリー",
-  "mobile.agent.memorySource.openbot": "Friday",
+  "mobile.agent.memorySource.openbot": "Maverick",
   "mobile.agent.memorySource.off": "オフ",
   "mobile.agent.memorySource.account": "{name} アカウント",
   "mobile.agent.memorySource.signedIn": "サインイン済み",
   "mobile.agent.memorySource.signIn": "サインイン",
   "mobile.agent.memorySource.signInTitle": "{agent} 用に {name} にサインイン",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。Friday が保存したメモリーは残ります。",
-  "mobile.agent.builtinMemory.label": "Friday のメモリー",
+    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。Maverick が保存したメモリーは残ります。",
+  "mobile.agent.builtinMemory.label": "Maverick のメモリー",
   "mobile.agent.builtinMemory.footer":
     "エージェントが自分のメモリーを保存して読み込みます。Mem0 などのメモリーアプリだけを使うにはオフにします。保存済みのメモリーは残ります。",
   "mobile.agent.workspace.title": "ワークスペースのフォルダー",
@@ -461,14 +462,14 @@ export const messages = {
   "mobile.agent.voice.loadFailed": "声を読み込めませんでした。",
   "mobile.agent.voice.saveFailed": "声を変更できませんでした。もう一度お試しください。",
   "mobile.agent.voice.unsupported":
-    "このホストはエージェントの声に対応していません。ホストの Friday を更新してください。",
+    "このホストはエージェントの声に対応していません。ホストの Maverick を更新してください。",
   "mobile.agent.notificationLevel.title": "通知する内容",
   "mobile.agent.notificationLevel.server": "サーバーの設定",
   "mobile.agent.notificationLevel.serverValue": "サーバーの設定（{level}）",
   "mobile.agent.notificationLevel.footer":
     "「通知する内容」はあなただけの設定で、あなたのすべてのデバイスに適用されます。",
   "mobile.agent.notificationLevel.unsupported":
-    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで Friday をアップデートしてください。",
+    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで Maverick をアップデートしてください。",
   "mobile.agent.newChat.title": "新しいチャット",
   "mobile.agent.newChat.starting": "新しいチャットを始めています…",
   "mobile.agent.newChat.footer":
@@ -490,7 +491,7 @@ export const messages = {
     "まだテーブルはありません。タスクでターン間にレコードが必要になると、エージェントが自分で作成します。どのエージェントも使用できます。",
   "mobile.agent.tables.note":
     "このホストのすべてのエージェントがこれらのテーブルを共有します。削除したテーブルは、すべてのエージェントから消えます。",
-  "mobile.agent.tables.madeOutside": "Friday の外部で作成 · どのエージェントでも削除できます",
+  "mobile.agent.tables.madeOutside": "Maverick の外部で作成 · どのエージェントでも削除できます",
   "mobile.agent.tables.keptBy": "{name} が保持",
   "mobile.agent.tables.keptByDeleted": "存在しないエージェントが保持",
   "mobile.agent.tables.notCounted": "未集計",
@@ -500,7 +501,7 @@ export const messages = {
   "mobile.agent.tables.deleteBody": "このテーブルはすべてのエージェントから削除されます。レコードは復元できません。",
   "mobile.agent.tables.keep": "残す",
   "mobile.agent.tables.deleteFailed": "テーブルを削除できませんでした",
-  "mobile.agent.tables.deleteFailedBody": "Friday はこのテーブルを削除できませんでした。",
+  "mobile.agent.tables.deleteFailedBody": "Maverick はこのテーブルを削除できませんでした。",
   "mobile.agent.tables.unsupported": "このホストでは、リモートデバイスにテーブルを表示できません。",
   "mobile.agent.publish.title": "公開",
   "mobile.agent.publish.loading": "読み込んでいます…",
@@ -618,7 +619,7 @@ export const messages = {
   "mobile.agent.attention.open": "会話を開く",
   "mobile.agent.attention.showInThreads": "スレッドで表示",
   "mobile.agent.attention.pictures": "画像: {total}",
-  "mobile.agent.add.failed": "Friday はこのエージェントを作成できませんでした。",
+  "mobile.agent.add.failed": "Maverick はこのエージェントを作成できませんでした。",
   "mobile.agent.add.create": "エージェントを作成",
   "mobile.agent.add.creating": "作成中…",
   "mobile.agent.form.name": "名前",
@@ -632,7 +633,7 @@ export const messages = {
   "mobile.agent.add.openProviders": "プロバイダーを開く",
   "mobile.agent.edit.loading": "エージェントを読み込んでいます…",
   "mobile.agent.edit.gone": "このエージェントは、このホストで利用できなくなりました。",
-  "mobile.agent.edit.failed": "Friday はこのエージェントを更新できませんでした。",
+  "mobile.agent.edit.failed": "Maverick はこのエージェントを更新できませんでした。",
   "mobile.agent.edit.appearance": "外観を編集",
   "mobile.agent.edit.title": "タイトル",
   "mobile.agent.edit.titlePlaceholder": "エージェントが行うことを説明してください",
@@ -666,7 +667,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "デスクトップアプリが実行中か確認して、もう一度お試しください。",
   "mobile.agent.home.noServers": "利用できるサーバーはありません",
   "mobile.agent.home.noServersBody":
-    "このアカウントでコンピューターの Friday を開き、「サーバーの設定」→「メンバー」で「このサーバーを公開」をオンにしてください。または、リモートサーバーに参加してください。",
+    "このアカウントでコンピューターの Maverick を開き、「サーバーの設定」→「メンバー」で「このサーバーを公開」をオンにしてください。または、リモートサーバーに参加してください。",
   "mobile.agent.home.chooseServer": "サーバーを選択",
   "mobile.agent.home.openServers": "サーバーを開く",
   "mobile.agent.home.noChatOpen": "チャットが開いていません",
@@ -675,7 +676,7 @@ export const messages = {
   "mobile.agent.home.waiting": "接続を待っています",
   "mobile.agent.home.waitingBody": "このサーバーが接続されると、エージェントの一覧が読み込まれます。",
   "mobile.agent.home.waitingOwnerBody":
-    "{name} のコンピューターの電源が入っていて、Friday が開いていることを確認してください。このサーバーが Friday デスクトップアプリで動いている場合は、「サーバーの設定」→「メンバー」で「このサーバーを公開」がオンになっていることも確認してください。",
+    "{name} のコンピューターの電源が入っていて、Maverick が開いていることを確認してください。このサーバーが Maverick デスクトップアプリで動いている場合は、「サーバーの設定」→「メンバー」で「このサーバーを公開」がオンになっていることも確認してください。",
   "mobile.agent.home.noAgents": "このサーバーにエージェントはいません",
   "mobile.agent.home.noAgentsBody": "エージェントを追加すると、スマートフォンから作業を始められます。",
   "mobile.agent.home.chatOptions": "チャットのオプション",
@@ -722,7 +723,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} は共有フォルダー内にあるため、{agent} はすでに変更できます",
   "mobile.agent.folders.inFolder": "{folder} は追加済みの {parent} 内にあります",
   "mobile.agent.folders.protected":
-    "{folder} は追加できません。Friday のデータか他のエージェントのファイルが含まれています",
+    "{folder} は追加できません。Maverick のデータか他のエージェントのファイルが含まれています",
   "mobile.agent.folders.missing": "{folder} はホストのコンピューター上のフォルダではありません",
   "mobile.agent.folders.limit": { other: "追加できるフォルダーは最大 {count} 個です" },
   "mobile.agent.folders.failed": "フォルダーを変更できませんでした",
@@ -775,7 +776,7 @@ export const messages = {
   "mobile.agent.deleteHistory.footer": "このチャットのメッセージを削除し、エージェントも忘れます。設定は残ります。",
   "mobile.agent.deleteHistory.confirmTitle": "{name} とのチャット履歴を削除しますか？",
   "mobile.agent.deleteHistory.confirmBody":
-    "このチャットのすべてのメッセージとファイルをFridayから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。",
+    "このチャットのすべてのメッセージとファイルをMaverickから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。",
   "mobile.agent.deleteHistory.confirm": "履歴を削除",
   "mobile.agent.deleteHistory.failed": "履歴を削除できませんでした",
   "mobile.agent.deleteHistory.failedBody": "ホストは履歴を削除できませんでした。",

@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "ไม่มีเหตุการณ์บนโฮสต์นี้",
-  "error.backend.databaseIntegrity": "ฐานข้อมูล Friday ไม่ผ่านการตรวจสอบความสมบูรณ์",
+  "error.backend.databaseIntegrity": "ฐานข้อมูล Maverick ไม่ผ่านการตรวจสอบความสมบูรณ์",
   "error.backend.creditsHoldAdminOnly": "เฉพาะเจ้าของหรือผู้ดูแลของเซิร์ฟเวอร์นี้เท่านั้นที่อนุญาตให้เอเจนต์ใช้เครดิตได้",
   "error.backend.creditsHoldShort": "เครดิตยังไม่เพียงพอ",
   "error.backend.creditsHoldAgentsOff": "เอเจนต์บนเซิร์ฟเวอร์นี้ใช้เครดิตไม่ได้ ขอให้เจ้าของหรือผู้ดูแลเซิร์ฟเวอร์เปิดใช้",
@@ -18,8 +18,8 @@ export const messages = {
   "error.backend.browserViewLimit": "เปิดมุมมองเบราว์เซอร์บนโฮสต์นี้มากเกินไป",
   "error.backend.browserViewEnded": "มุมมองสดของหน้านี้สิ้นสุดแล้ว",
   "error.backend.browserViewFailed": "มุมมองสดของหน้านี้ล้มเหลว",
-  "error.backend.windowTemporarilyUnavailable": "หน้าต่าง Friday ไม่พร้อมใช้งานชั่วคราว",
-  "error.backend.windowUnavailable": "หน้าต่าง Friday ไม่พร้อมใช้งาน",
+  "error.backend.windowTemporarilyUnavailable": "หน้าต่าง Maverick ไม่พร้อมใช้งานชั่วคราว",
+  "error.backend.windowUnavailable": "หน้าต่าง Maverick ไม่พร้อมใช้งาน",
   "error.backend.sunshineApiHttp": "Sunshine API ล้มเหลวด้วย HTTP {status}",
   "error.backend.sunshinePortsUnavailable": "ไม่สามารถจองกลุ่มพอร์ต Sunshine ที่ว่างสำหรับ Remote Desktop ได้",
   "error.backend.moonlightPortsUnavailable": "ไม่สามารถจองช่วงพอร์ต Moonlight WebRTC ที่ว่างสำหรับ Remote Desktop ได้",
@@ -34,7 +34,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight ปฏิเสธการจับคู่กับ Sunshine",
   "error.backend.moonlightNoPin": "Moonlight ไม่ได้ส่ง PIN สำหรับจับคู่กลับมา",
   "error.backend.moonlightPairingIncomplete": "การจับคู่ Moonlight ไม่เสร็จสมบูรณ์",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web ไม่ใช่บิลด์ที่ฝังใน Friday",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web ไม่ใช่บิลด์ที่ฝังใน Maverick",
   "error.backend.moonlightEmptyResponse": "Moonlight ส่งการตอบกลับที่ว่างเปล่า",
   "error.backend.remoteDesktopTimeout": "คำขอรีโมตเดสก์ท็อปหมดเวลา",
   "error.backend.moonlightApiHttp": "Moonlight API ล้มเหลวด้วย HTTP {status}",
@@ -51,12 +51,12 @@ export const messages = {
   "error.backend.browserTeachUnsupported": "โฮสต์ระยะไกลนี้ไม่รองรับการบันทึกงาน",
   "error.backend.browserUserControlUnsupported": "โฮสต์ระยะไกลนี้ไม่รองรับการเข้าควบคุมแท็บเบราว์เซอร์",
   "error.backend.browserSignInUnsupported": "โฮสต์ระยะไกลนี้รับการลงชื่อเข้าใช้จากคอมพิวเตอร์เครื่องนี้ไม่ได้",
-  "error.backend.browserSignInOpenFailed": "Friday ไม่สามารถเปิดหน้าต่างลงชื่อเข้าใช้ได้",
+  "error.backend.browserSignInOpenFailed": "Maverick ไม่สามารถเปิดหน้าต่างลงชื่อเข้าใช้ได้",
   "error.backend.browserSignInLoadFailed":
-    "Friday ไม่สามารถโหลดหน้าในหน้าต่างลงชื่อเข้าใช้ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วเปิดหน้าต่างลงชื่อเข้าใช้อีกครั้ง",
-  "error.backend.browserSignInReadFailed": "Friday ไม่สามารถอ่านการลงชื่อเข้าใช้จากหน้าต่างได้",
+    "Maverick ไม่สามารถโหลดหน้าในหน้าต่างลงชื่อเข้าใช้ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วเปิดหน้าต่างลงชื่อเข้าใช้อีกครั้ง",
+  "error.backend.browserSignInReadFailed": "Maverick ไม่สามารถอ่านการลงชื่อเข้าใช้จากหน้าต่างได้",
   "error.backend.browserSignInSitePrompt":
-    "เว็บไซต์นี้ขอชื่อผู้ใช้และรหัสผ่านของตัวเอง Friday ส่งการลงชื่อเข้าใช้แบบนี้จากคอมพิวเตอร์เครื่องนี้ไม่ได้",
+    "เว็บไซต์นี้ขอชื่อผู้ใช้และรหัสผ่านของตัวเอง Maverick ส่งการลงชื่อเข้าใช้แบบนี้จากคอมพิวเตอร์เครื่องนี้ไม่ได้",
   "error.backend.browserStopUnsupported": "โฮสต์ระยะไกลนี้หยุดการโหลดหน้าไม่ได้",
   "error.backend.browserLocationFailed": "ไม่สามารถตั้งตำแหน่งสำหรับหน้านี้ได้",
   "error.backend.browserPermissionsUnsupported": "โฮสต์ระยะไกลนี้ตอบคำขอตำแหน่งไม่ได้",
@@ -70,21 +70,21 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine ไม่พร้อมใช้งาน {reason}",
   "error.backend.channelLeadModelUnavailable": "ไม่มีโมเดลหัวหน้าช่อง",
   "error.backend.contextCompactionIneffective":
-    "การบีบอัดไม่ได้ทำให้แชทนี้เล็กลง: หลังบีบอัดสองครั้งยังใช้ {percent}% ของหน้าต่างบริบทของโมเดล Friday จึงหยุดบีบอัดแชทนี้ เครื่องมือและคำสั่งใช้หน้าต่างส่วนใหญ่ ปิดเซิร์ฟเวอร์ MCP หรือการควบคุมคอมพิวเตอร์ที่เอเจนต์นี้ไม่ต้องใช้ หรือเลือกโมเดลที่มีหน้าต่างใหญ่กว่า แล้วเริ่มแชทใหม่",
+    "การบีบอัดไม่ได้ทำให้แชทนี้เล็กลง: หลังบีบอัดสองครั้งยังใช้ {percent}% ของหน้าต่างบริบทของโมเดล Maverick จึงหยุดบีบอัดแชทนี้ เครื่องมือและคำสั่งใช้หน้าต่างส่วนใหญ่ ปิดเซิร์ฟเวอร์ MCP หรือการควบคุมคอมพิวเตอร์ที่เอเจนต์นี้ไม่ต้องใช้ หรือเลือกโมเดลที่มีหน้าต่างใหญ่กว่า แล้วเริ่มแชทใหม่",
   "error.backend.contextCompactionStopped":
-    "การบีบอัดแชทนี้ล้มเหลวสองครั้งติดกัน Friday จึงหยุดบีบอัดอัตโนมัติ การลองแต่ละครั้งจะส่งแชททั้งหมดไปยังโมเดลและใช้ขีดจำกัดของแพ็กเกจ เลือก บีบอัดตอนนี้ เพื่อลองอีกครั้ง หรือเริ่มแชทใหม่",
+    "การบีบอัดแชทนี้ล้มเหลวสองครั้งติดกัน Maverick จึงหยุดบีบอัดอัตโนมัติ การลองแต่ละครั้งจะส่งแชททั้งหมดไปยังโมเดลและใช้ขีดจำกัดของแพ็กเกจ เลือก บีบอัดตอนนี้ เพื่อลองอีกครั้ง หรือเริ่มแชทใหม่",
   "error.backend.contextCompactionRetrying":
-    "ผู้ให้บริการบีบอัดแชทนี้ไม่สำเร็จและกำลังลองอีกครั้ง ข้อความใหม่ในแชทนี้จะรอจนกว่าการบีบอัดจะเสร็จ หากไม่เสร็จในเร็ว ๆ นี้ Friday จะหยุดและส่งข้อความของคุณ",
+    "ผู้ให้บริการบีบอัดแชทนี้ไม่สำเร็จและกำลังลองอีกครั้ง ข้อความใหม่ในแชทนี้จะรอจนกว่าการบีบอัดจะเสร็จ หากไม่เสร็จในเร็ว ๆ นี้ Maverick จะหยุดและส่งข้อความของคุณ",
   "error.backend.contextCompactionFailed": "การบีบอัดแชทนี้ล้มเหลว แชทไม่มีการเปลี่ยนแปลง ข้อความที่รออยู่จะส่งถึงเอเจนต์ทันที",
   "error.backend.contextCompactionTimedOut":
-    "การบีบอัดแชทนี้หมดเวลา Friday จึงหยุดการบีบอัด แชทไม่มีการเปลี่ยนแปลง ข้อความที่รออยู่จะส่งถึงเอเจนต์ทันที",
+    "การบีบอัดแชทนี้หมดเวลา Maverick จึงหยุดการบีบอัด แชทไม่มีการเปลี่ยนแปลง ข้อความที่รออยู่จะส่งถึงเอเจนต์ทันที",
   "error.backend.providerModelAtCapacity":
     "โมเดลใช้งานเต็มความจุ ผู้ให้บริการจะลองอีกครั้งในอีกไม่กี่นาที หากต้องการทำต่อทันที ให้หยุดรอบนี้แล้วเลือกโมเดลอื่น",
   "error.backend.providerRetrying": "ผู้ให้บริการทำคำขอนี้ไม่สำเร็จ {attempts} ครั้งและกำลังลองอีกครั้ง หากเอเจนต์ไม่ทำต่อ ให้หยุดรอบนี้",
   "error.backend.providerRetryingLargeContext":
-    "ผู้ให้บริการทำคำขอนี้ไม่สำเร็จ {attempts} ครั้งและกำลังลองอีกครั้ง แชทนี้ใช้ {percent}% ของหน้าต่างบริบทของโมเดล หากเอเจนต์ไม่ทำต่อ ให้หยุดรอบนี้ แล้ว Friday จะบีบอัดแชทก่อนข้อความถัดไป",
+    "ผู้ให้บริการทำคำขอนี้ไม่สำเร็จ {attempts} ครั้งและกำลังลองอีกครั้ง แชทนี้ใช้ {percent}% ของหน้าต่างบริบทของโมเดล หากเอเจนต์ไม่ทำต่อ ให้หยุดรอบนี้ แล้ว Maverick จะบีบอัดแชทก่อนข้อความถัดไป",
   "error.backend.sharedDataUnavailable": "ข้อมูลที่แชร์ไม่พร้อมใช้งาน",
-  "error.backend.shuttingDown": "Friday กำลังปิดตัว",
+  "error.backend.shuttingDown": "Maverick กำลังปิดตัว",
   "error.backend.channelUnconfirmedStart": "ช่องนี้มีการเริ่มงานที่มอบหมายซึ่งยังไม่ได้ยืนยัน ตรวจสอบผลลัพธ์ก่อนลบ",
   "error.backend.channelNotFound": "ไม่พบช่อง",
   "error.backend.channelMemberUnavailable": "สมาชิกช่องรายหนึ่งไม่พร้อมใช้งาน",
@@ -146,7 +146,7 @@ export const messages = {
   "error.backend.routineRunFailedNoReason": "การรันหยุดพร้อมข้อผิดพลาด แต่ไม่มีเหตุผลแจ้งมา เปิดการรันเพื่อดูว่าเอเจนต์ทำอะไรไปบ้าง",
   "error.backend.turnNotStarted": "ผู้ให้บริการไม่ได้เริ่มรอบนี้",
   "error.backend.turnStartUnconfirmed":
-    "{provider} ไม่ได้ยืนยันภายในเวลาที่กำหนดว่าเริ่มข้อความนี้แล้ว Friday จะไม่ส่งซ้ำ เพื่อไม่ให้งานรันสองครั้ง Friday จะรอให้เอเจนต์เริ่มนานสูงสุด 5 นาที",
+    "{provider} ไม่ได้ยืนยันภายในเวลาที่กำหนดว่าเริ่มข้อความนี้แล้ว Maverick จะไม่ส่งซ้ำ เพื่อไม่ให้งานรันสองครั้ง Maverick จะรอให้เอเจนต์เริ่มนานสูงสุด 5 นาที",
   "error.backend.turnStartAbandoned": "เอเจนต์ไม่ได้เริ่มข้อความนี้ภายใน 5 นาที ส่งข้อความอีกครั้ง",
   "error.backend.routineResultConnectionOff": "การเชื่อมต่อการส่งข้อความนี้ปิดอยู่หรือถูกนำออก เลือกที่ส่งอื่น",
   "error.backend.routineResultNoDelivery": "การรันนี้ไม่มีคำตอบให้ส่งอีกครั้ง",
@@ -182,7 +182,7 @@ export const messages = {
   "error.backend.queueOrderStale": "ลำดับคิวไม่เป็นปัจจุบัน รีเฟรชคิวแล้วลองอีกครั้ง",
   "error.backend.fileGone": "ไฟล์ไม่มีอยู่หรือถูกลบไปแล้ว",
   "error.backend.managedAttachmentChanged": "ไฟล์แนบที่จัดการไว้หายไปหรือมีการเปลี่ยนแปลง: {name}",
-  "error.backend.mailboxStateCorrupt": "สถานะกล่องจดหมายเสียหายหรือมาจาก Friday เวอร์ชันที่ใหม่กว่า จึงไม่เขียนทับ",
+  "error.backend.mailboxStateCorrupt": "สถานะกล่องจดหมายเสียหายหรือมาจาก Maverick เวอร์ชันที่ใหม่กว่า จึงไม่เขียนทับ",
   "error.backend.recipientDeleting": "ผู้รับกำลังถูกลบ ลองอีกครั้งหลังจากลบเสร็จ",
   "error.backend.recipientHidden": "เอเจนต์นี้ถูกซ่อนอยู่ กู้คืนเพื่อส่งข้อความ",
   "error.backend.agentIdUnknown": "ไม่มีเอเจนต์ที่มี id {id} ดู id จาก openbot.list_agents แล้วลองอีกครั้ง",
@@ -200,7 +200,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "การสร้างวิดีโอถูกขัดจังหวะ",
   "error.backend.grokVideoNoQuota": "บัญชี Grok ของคุณสร้างวิดีโอไม่ได้ ให้สร้างวิดีโอด้วยเครดิตแทน",
   "error.backend.attachmentNotRegularFile": "แนบได้เฉพาะไฟล์ทั่วไปเท่านั้น: {name}",
-  "error.backend.attachmentCopyFailed": "Friday ไม่สามารถคัดลอก {name} ได้",
+  "error.backend.attachmentCopyFailed": "Maverick ไม่สามารถคัดลอก {name} ได้",
   "error.backend.routineNameRequired": "ต้องระบุชื่องานประจำ",
   "error.backend.routineNameTooLong": "ชื่องานประจำยาวเกินไป",
   "error.backend.routineInstructionRequired": "ต้องระบุคำสั่งของงานประจำ",
@@ -221,13 +221,13 @@ export const messages = {
   "error.backend.routineDeletionBusy": "มีการลบงานประจำอื่นของเอเจนต์นี้อยู่แล้ว",
   "error.backend.routineWaitForAgent": "รอให้การดำเนินการของเอเจนต์เสร็จก่อนรันงานประจำ",
   "error.backend.routineRunStarting": "การรันงานประจำนี้ยังกำลังเริ่ม ลองอีกครั้งหลังจากรอบเริ่มแล้ว",
-  "error.backend.routineRunNoSession": "Friday ขัดจังหวะการรันงานประจำที่ทำงานอยู่ไม่ได้ เพราะเซสชันของผู้ให้บริการไม่พร้อมใช้งาน",
+  "error.backend.routineRunNoSession": "Maverick ขัดจังหวะการรันงานประจำที่ทำงานอยู่ไม่ได้ เพราะเซสชันของผู้ให้บริการไม่พร้อมใช้งาน",
   "error.backend.interruptSelf": "เอเจนต์ขัดจังหวะตัวเองไม่ได้",
   "error.backend.interruptOtherWork": "เอเจนต์นี้กำลังทำงานที่ข้อความของคุณไม่ได้เริ่ม เฉพาะผู้ใช้หรือผู้ส่งงานนั้นเท่านั้นที่หยุดได้",
   "error.backend.interruptSharedWork":
     "รอบของเอเจนต์นี้ทำงานกับข้อความของคุณและข้อความจากผู้ใช้หรือเอเจนต์อื่นด้วย เฉพาะผู้ใช้เท่านั้นที่หยุดได้ โดยใช้ หยุดเอเจนต์ ในแชทของเอเจนต์นั้น",
   "error.backend.interruptStarting": "เอเจนต์นี้ยังกำลังเริ่มรอบ ลองอีกครั้งหลังจากรอบเริ่มแล้ว",
-  "error.backend.interruptNoSession": "Friday ขัดจังหวะเอเจนต์นี้ไม่ได้ เพราะเซสชันของผู้ให้บริการไม่พร้อมใช้งาน",
+  "error.backend.interruptNoSession": "Maverick ขัดจังหวะเอเจนต์นี้ไม่ได้ เพราะเซสชันของผู้ให้บริการไม่พร้อมใช้งาน",
   "error.backend.memoryTextRequired": "ต้องระบุข้อความความจำ",
   "error.backend.memoryTextTooLong": "ข้อความความจำยาวเกินไป",
   "error.backend.mcpServerGone": "เซิร์ฟเวอร์ MCP นี้ไม่มีอยู่แล้ว",
@@ -254,9 +254,9 @@ export const messages = {
   "error.backend.messagePinNotFound": "ข้อความที่จะปักหมุดไม่อยู่ในแชทนี้",
   "error.backend.messagePinLimit": "แชทนี้มีข้อความที่ปักหมุดไว้ 50 รายการ เลิกปักหมุดหนึ่งรายการก่อนปักหมุดรายการอื่น",
   "error.backend.routineFlowHandoffFailed": "งานประจำส่งต่องานให้เอเจนต์นี้ไม่ได้",
-  "error.backend.mcpServerLimit": "Friday เก็บเซิร์ฟเวอร์ MCP ได้สูงสุด {limit} รายการ",
+  "error.backend.mcpServerLimit": "Maverick เก็บเซิร์ฟเวอร์ MCP ได้สูงสุด {limit} รายการ",
   "error.backend.mcpServerNameTaken": "มีเซิร์ฟเวอร์ MCP ชื่อ {name} อยู่แล้ว",
-  "error.backend.mcpServerInvalid": "Friday ไม่สามารถบันทึกการกำหนดค่าเซิร์ฟเวอร์ MCP นี้ได้",
+  "error.backend.mcpServerInvalid": "Maverick ไม่สามารถบันทึกการกำหนดค่าเซิร์ฟเวอร์ MCP นี้ได้",
   "error.backend.mcpHeaderNameInvalid":
     "ชื่อส่วนหัวต้องไม่มีช่องว่างหรือสัญลักษณ์ เช่น : ( ) / ใช้ชื่ออย่าง Authorization แล้วใส่คีย์หรือโทเค็นใน “ค่า”",
   "error.backend.mcpServerNoAnswer": "เซิร์ฟเวอร์ไม่ตอบภายใน {seconds} วินาที",
@@ -267,16 +267,16 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "เซิร์ฟเวอร์ปฏิเสธบัญชีที่คุณใช้ลงชื่อเข้าใช้ ตรวจสอบว่าบัญชีนี้ใช้บริการได้ หากต้องการใช้บัญชีอื่น ให้ออกจากระบบ แล้วลงชื่อเข้าใช้อีกครั้ง",
   "error.backend.mcpSignInClientRefused":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ไม่ยอมรับ Friday ตอนทำการลงชื่อเข้าใช้ให้เสร็จ ลงชื่อเข้าใช้อีกครั้ง: Friday จะลงทะเบียนกับเซิร์ฟเวอร์ใหม่",
-  "error.backend.googleSignInNeedsAccount": "ลงชื่อเข้าใช้บัญชี Friday ก่อน Friday ต้องใช้บัญชีนี้เพื่อลงชื่อเข้าใช้ Google ให้เสร็จ",
-  "error.backend.googleSignInUnavailable": "Friday ลงชื่อเข้าใช้ Google ไม่สำเร็จ ลองอีกครั้งภายหลัง",
-  "error.backend.googleMcpDailyLimit": "{service} ใช้ถึงขีดจำกัดของ Friday สำหรับบัญชี Google นี้แล้ววันนี้ ใช้ได้อีกครั้งพรุ่งนี้",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ไม่ยอมรับ Maverick ตอนทำการลงชื่อเข้าใช้ให้เสร็จ ลงชื่อเข้าใช้อีกครั้ง: Maverick จะลงทะเบียนกับเซิร์ฟเวอร์ใหม่",
+  "error.backend.googleSignInNeedsAccount": "ลงชื่อเข้าใช้บัญชี Maverick ก่อน Maverick ต้องใช้บัญชีนี้เพื่อลงชื่อเข้าใช้ Google ให้เสร็จ",
+  "error.backend.googleSignInUnavailable": "Maverick ลงชื่อเข้าใช้ Google ไม่สำเร็จ ลองอีกครั้งภายหลัง",
+  "error.backend.googleMcpDailyLimit": "{service} ใช้ถึงขีดจำกัดของ Maverick สำหรับบัญชี Google นี้แล้ววันนี้ ใช้ได้อีกครั้งพรุ่งนี้",
   "error.backend.googleMcpLimited": "Google จำกัดการใช้ {service} ชั่วคราว ลองอีกครั้งภายหลัง",
   "error.backend.googleAppsLimitReached":
     "{service} หยุดแล้ว: เซิร์ฟเวอร์นี้ใช้ขีดจำกัดเครดิตรายเดือนสำหรับแอป Google ครบแล้ว เจ้าของหรือผู้ดูแลระบบเปลี่ยนขีดจำกัดได้ที่ การตั้งค่าเซิร์ฟเวอร์ > แอป Google",
   "error.backend.googleAppsNoCredits":
     "{service} หยุดแล้ว: เซิร์ฟเวอร์นี้มีเครดิตไม่พอสำหรับการเรียกแอป Google เพิ่ม เจ้าของหรือผู้ดูแลระบบซื้อเครดิตได้ที่ การตั้งค่าเซิร์ฟเวอร์ > แอป Google",
-  "error.backend.googleAppsCreditsUnavailable": "ตอนนี้ Friday รับเครดิตสำหรับการเรียก {service} ไม่ได้ โปรดลองอีกครั้งภายหลัง",
+  "error.backend.googleAppsCreditsUnavailable": "ตอนนี้ Maverick รับเครดิตสำหรับการเรียก {service} ไม่ได้ โปรดลองอีกครั้งภายหลัง",
   "error.backend.googleAppsMonthlyLimit": "เซิร์ฟเวอร์นี้ไม่มีการเรียกแอป Google แบบชำระเงินเหลือในเดือนนี้ เพิ่มเครดิต แล้วลองอีกครั้ง",
   "error.backend.mcpSignInAppRefused":
     "เซิร์ฟเวอร์ลงชื่อเข้าใช้ไม่ยอมรับแอปลงชื่อเข้าใช้ของเซิร์ฟเวอร์นี้ ตรวจสอบ client ID และ client secret ของแอปลงชื่อเข้าใช้ แล้วลงชื่อเข้าใช้อีกครั้ง",
@@ -286,39 +286,40 @@ export const messages = {
   "error.backend.mcpProviderLimit":
     "เอเจนต์นี้ใช้เซิร์ฟเวอร์ MCP ได้จำนวนจำกัด หากต้องการใช้เซิร์ฟเวอร์นี้ ให้ปิดเซิร์ฟเวอร์ MCP ที่เอเจนต์ไม่ต้องใช้",
   "error.backend.mcpRegistrationRefused":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ยังไม่ยอมรับ Friday เป็นแอป สาเหตุไม่ได้อยู่ที่บัญชีของคุณ ใช้วิธีเชื่อมต่ออื่น เช่น เซิร์ฟเวอร์ MCP ในเครื่อง",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ยังไม่ยอมรับ Maverick เป็นแอป สาเหตุไม่ได้อยู่ที่บัญชีของคุณ ใช้วิธีเชื่อมต่ออื่น เช่น เซิร์ฟเวอร์ MCP ในเครื่อง",
   "error.backend.mcpRegistrationUnavailable":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ลงทะเบียน Friday เป็นแอปไม่ได้ สาเหตุไม่ได้อยู่ที่บัญชีของคุณ หากต้องการเชื่อมต่อ ให้บันทึกเซิร์ฟเวอร์นี้ใน มาร์เก็ตเพลส, แอป แล้วเพิ่มแอปลงชื่อเข้าใช้ให้เซิร์ฟเวอร์",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ลงทะเบียน Maverick เป็นแอปไม่ได้ สาเหตุไม่ได้อยู่ที่บัญชีของคุณ หากต้องการเชื่อมต่อ ให้บันทึกเซิร์ฟเวอร์นี้ใน มาร์เก็ตเพลส, แอป แล้วเพิ่มแอปลงชื่อเข้าใช้ให้เซิร์ฟเวอร์",
   "error.backend.mcpSignInAppNeeded":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ลงทะเบียน Friday เป็นแอปไม่ได้ สาเหตุไม่ได้อยู่ที่บัญชีของคุณ หากต้องการเชื่อมต่อ ให้เปิดเซิร์ฟเวอร์นี้ใน มาร์เก็ตเพลส, แอป คลิก “ทดสอบการเชื่อมต่อ” แล้วเพิ่มแอปลงชื่อเข้าใช้",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ลงทะเบียน Maverick เป็นแอปไม่ได้ สาเหตุไม่ได้อยู่ที่บัญชีของคุณ หากต้องการเชื่อมต่อ ให้เปิดเซิร์ฟเวอร์นี้ใน มาร์เก็ตเพลส, แอป คลิก “ทดสอบการเชื่อมต่อ” แล้วเพิ่มแอปลงชื่อเข้าใช้",
   "error.backend.mcpSignInAbandonedGeneric": "การลงชื่อเข้าใช้ถูกยกเลิกกลางคัน",
   "error.backend.mcpSignInForgotten": "การลงชื่อเข้าใช้ MCP ถูกล้างขณะกำลังทำงาน",
   "error.backend.mcpSignInAbandoned": "การลงชื่อเข้าใช้ MCP ถูกยกเลิกกลางคัน",
   "error.backend.mcpSignInNoBrowser": "การลงชื่อเข้าใช้ MCP นี้เปิดเบราว์เซอร์ไม่ได้",
   "error.backend.mcpSignInNotWebPage": "ที่อยู่สำหรับลงชื่อเข้าใช้ไม่ใช่หน้าเว็บ",
   "error.backend.mcpSignInRequired": "เซิร์ฟเวอร์นี้ขอให้คุณลงชื่อเข้าใช้ เลือก “ลงชื่อเข้าใช้” เพื่อทำต่อในเบราว์เซอร์",
-  "error.backend.mcpSignInOnHost": "เซิร์ฟเวอร์นี้ขอให้ลงชื่อเข้าใช้ ลงชื่อเข้าใช้เซิร์ฟเวอร์ใน Friday บนคอมพิวเตอร์โฮสต์",
-  "error.backend.mcpSignInNeedsHttps": "เซิร์ฟเวอร์นี้ขอให้ลงชื่อเข้าใช้ และ Friday ลงชื่อเข้าใช้ผ่าน https เท่านั้น เปลี่ยน URL เป็น {url}",
+  "error.backend.mcpSignInOnHost": "เซิร์ฟเวอร์นี้ขอให้ลงชื่อเข้าใช้ ลงชื่อเข้าใช้เซิร์ฟเวอร์ใน Maverick บนคอมพิวเตอร์โฮสต์",
+  "error.backend.mcpSignInNeedsHttps":
+    "เซิร์ฟเวอร์นี้ขอให้ลงชื่อเข้าใช้ และ Maverick ลงชื่อเข้าใช้ผ่าน https เท่านั้น เปลี่ยน URL เป็น {url}",
   "error.backend.mcpSignInOtherAddress": "เซิร์ฟเวอร์นี้ลงชื่อเข้าใช้ได้ที่ {url} เท่านั้น เปลี่ยน URL เป็นที่อยู่นี้ แล้วลงชื่อเข้าใช้อีกครั้ง",
   "error.backend.mcpSignInCancelled": "การลงชื่อเข้าใช้ถูกยกเลิก",
   "error.backend.mcpSignInTimedOut": "การลงชื่อเข้าใช้ในเบราว์เซอร์ยังไม่เสร็จ",
   "error.backend.mcpSignInRefused": "หน้าลงชื่อเข้าใช้ปฏิเสธการเข้าถึง ลงชื่อเข้าใช้อีกครั้ง",
   "error.backend.mcpSignInResponseTimedOut": "การตอบกลับของการลงชื่อเข้าใช้มาไม่ทันเวลา",
   "error.backend.mcpSignInMetadataUnreadable":
-    "Friday ไม่สามารถอ่านข้อมูลการลงชื่อเข้าใช้ของเซิร์ฟเวอร์นี้ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์แล้วลองอีกครั้ง",
+    "Maverick ไม่สามารถอ่านข้อมูลการลงชื่อเข้าใช้ของเซิร์ฟเวอร์นี้ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์แล้วลองอีกครั้ง",
   "error.backend.mcpSignInAnswerUnreadable":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ส่งคำตอบที่ Friday อ่านไม่ได้ หากบริการให้คีย์ API หรือโทเค็นแก่คุณ ให้เพิ่มในการตั้งค่าของเซิร์ฟเวอร์นี้ แล้วทดสอบการเชื่อมต่ออีกครั้ง",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ส่งคำตอบที่ Maverick อ่านไม่ได้ หากบริการให้คีย์ API หรือโทเค็นแก่คุณ ให้เพิ่มในการตั้งค่าของเซิร์ฟเวอร์นี้ แล้วทดสอบการเชื่อมต่ออีกครั้ง",
   "error.backend.mcpServerExited": "เซิร์ฟเวอร์หยุดก่อนตอบ รันคำสั่งในเทอร์มินัลเพื่อดูข้อผิดพลาด",
   "error.backend.mcpServerExitedWithOutput": "เซิร์ฟเวอร์หยุดก่อนตอบ เซิร์ฟเวอร์เขียนว่า: {detail}",
   "error.backend.mcpServerDownloadFailed":
     "เซิร์ฟเวอร์ไม่เริ่มทำงาน เพราะดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
   "error.backend.mcpServerFailedToStart": "เซิร์ฟเวอร์ไม่เริ่มทำงาน: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "Friday ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เพราะไม่ได้ติดตั้งโปรแกรมของเซิร์ฟเวอร์บนคอมพิวเตอร์ที่รัน Friday ติดตั้งแอปที่ให้ {name} บนคอมพิวเตอร์เครื่องนั้น หรือปิด {name} ใน มาร์เก็ตเพลส, แอป",
+    "Maverick ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เพราะไม่ได้ติดตั้งโปรแกรมของเซิร์ฟเวอร์บนคอมพิวเตอร์ที่รัน Maverick ติดตั้งแอปที่ให้ {name} บนคอมพิวเตอร์เครื่องนั้น หรือปิด {name} ใน มาร์เก็ตเพลส, แอป",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} ใช้เซิร์ฟเวอร์ MCP {name} ไม่ได้ เพราะเครื่องมือ {tool} มีรูปแบบอินพุตที่ {provider} ไม่รองรับ เอเจนต์ {provider} ทำงานโดยไม่มี {name} เอเจนต์ที่ใช้ผู้ให้บริการอื่นยังใช้ได้",
   "error.backend.mcpServerToolCheckPending":
-    "เอเจนต์ของ {provider} ไม่ใช้เซิร์ฟเวอร์ MCP {name} ในแชทนี้ เพราะ {name} ไม่ได้ส่งรายการเครื่องมือมาทันเวลา แชทถัดไปใช้ {name} ได้เมื่อ Friday ตรวจเครื่องมือของมันแล้ว",
+    "เอเจนต์ของ {provider} ไม่ใช้เซิร์ฟเวอร์ MCP {name} ในแชทนี้ เพราะ {name} ไม่ได้ส่งรายการเครื่องมือมาทันเวลา แชทถัดไปใช้ {name} ได้เมื่อ Maverick ตรวจเครื่องมือของมันแล้ว",
   "error.backend.mcpServerStartAbandoned":
     "{provider} หยุดรอก่อนที่เซิร์ฟเวอร์จะเริ่ม เอเจนต์ของผู้ให้บริการนี้จึงไม่ได้รับเครื่องมือของเซิร์ฟเวอร์นี้",
   "error.backend.mcpServerStoppedDuringCall": "เซิร์ฟเวอร์ MCP หยุดก่อนตอบการเรียกนี้",
@@ -331,7 +332,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เปิด {name} ใน มาร์เก็ตเพลส, แอป แล้วเลือก “ทดสอบการเชื่อมต่อ” เพื่อดูสาเหตุ",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เครื่องมือของเซิร์ฟเวอร์จึงใช้ไม่ได้ใน {provider} {provider} เริ่มเซิร์ฟเวอร์เอง การทดสอบการเชื่อมต่อใน Friday จึงอาจผ่าน เริ่มแชทใหม่เพื่อลองอีกครั้ง",
+    "{provider} ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เครื่องมือของเซิร์ฟเวอร์จึงใช้ไม่ได้ใน {provider} {provider} เริ่มเซิร์ฟเวอร์เอง การทดสอบการเชื่อมต่อใน Maverick จึงอาจผ่าน เริ่มแชทใหม่เพื่อลองอีกครั้ง",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} ไม่สามารถเริ่มเซิร์ฟเวอร์ MCP {name} ได้ เพราะเซิร์ฟเวอร์ไม่ตอบภายในเวลาที่กำหนด เริ่มแชทใหม่เพื่อลองอีกครั้ง",
   "error.backend.mcpServerUnavailableInProvider":
@@ -341,25 +342,25 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} ไม่ได้รับเครื่องมือ GitHub เพราะ GitHub ไม่ตอบ เปิด GitHub ใน มาร์เก็ตเพลส, แอป แล้วเชื่อมต่ออีกครั้งหากระบบขอ จากนั้นเริ่มแชทใหม่เพื่อลองอีกครั้ง",
   "error.backend.computerUseNotStarted":
-    "{provider} ไม่สามารถเริ่ม ควบคุมคอมพิวเตอร์ ได้ เอเจนต์จึงใช้แอปอื่นไม่ได้ในขณะนี้ เริ่มแชทใหม่เพื่อลองอีกครั้ง หากยังล้มเหลว ให้รีสตาร์ต Friday และตรวจสอบการตั้งค่าใน การตั้งค่า, ควบคุมคอมพิวเตอร์",
+    "{provider} ไม่สามารถเริ่ม ควบคุมคอมพิวเตอร์ ได้ เอเจนต์จึงใช้แอปอื่นไม่ได้ในขณะนี้ เริ่มแชทใหม่เพื่อลองอีกครั้ง หากยังล้มเหลว ให้รีสตาร์ต Maverick และตรวจสอบการตั้งค่าใน การตั้งค่า, ควบคุมคอมพิวเตอร์",
   "error.backend.mcpAppReconnect":
     "{name} บน ChatGPT ขอให้คุณลงชื่อเข้าใช้อีกครั้ง เชื่อมต่อ {name} บน ChatGPT ใหม่ แล้วถามเอเจนต์อีกครั้ง",
   "error.backend.mcpAppAutoReview":
-    "แอป ChatGPT นี้ไม่ทำงานเมื่อเอเจนต์มีสิทธิ์ “ถามก่อน” หรือ “เข้าถึงเต็มรูปแบบ” แอปต้องใช้การตรวจสอบการอนุมัติอัตโนมัติของ Codex ซึ่ง Friday ยังไม่รองรับ ลองตั้ง “การเข้าถึง” เป็น “เฉพาะเวิร์กสเปซ” ในการตั้งค่าเอเจนต์ แล้วถามเอเจนต์อีกครั้ง",
+    "แอป ChatGPT นี้ไม่ทำงานเมื่อเอเจนต์มีสิทธิ์ “ถามก่อน” หรือ “เข้าถึงเต็มรูปแบบ” แอปต้องใช้การตรวจสอบการอนุมัติอัตโนมัติของ Codex ซึ่ง Maverick ยังไม่รองรับ ลองตั้ง “การเข้าถึง” เป็น “เฉพาะเวิร์กสเปซ” ในการตั้งค่าเอเจนต์ แล้วถามเอเจนต์อีกครั้ง",
   "error.backend.mcpServerSignInPage":
-    "เซิร์ฟเวอร์ MCP {name} ขอให้คุณลงชื่อเข้าใช้บนหน้าเว็บ Friday ไม่เปิดหน้านี้ให้เซิร์ฟเวอร์ จึงปฏิเสธคำขอ เปิด {name} ใน มาร์เก็ตเพลส, แอป แล้วลงชื่อเข้าใช้ จากนั้นถามเอเจนต์อีกครั้ง",
-  "error.backend.mcpServerRequestDeclined": "เซิร์ฟเวอร์ MCP {name} ขอสิ่งที่ Friday แสดงไม่ได้ Friday จึงปฏิเสธคำขอ",
-  "error.backend.mcpRequestDeclined": "เซิร์ฟเวอร์ MCP ขอสิ่งที่ Friday แสดงไม่ได้ Friday จึงปฏิเสธคำขอ",
+    "เซิร์ฟเวอร์ MCP {name} ขอให้คุณลงชื่อเข้าใช้บนหน้าเว็บ Maverick ไม่เปิดหน้านี้ให้เซิร์ฟเวอร์ จึงปฏิเสธคำขอ เปิด {name} ใน มาร์เก็ตเพลส, แอป แล้วลงชื่อเข้าใช้ จากนั้นถามเอเจนต์อีกครั้ง",
+  "error.backend.mcpServerRequestDeclined": "เซิร์ฟเวอร์ MCP {name} ขอสิ่งที่ Maverick แสดงไม่ได้ Maverick จึงปฏิเสธคำขอ",
+  "error.backend.mcpRequestDeclined": "เซิร์ฟเวอร์ MCP ขอสิ่งที่ Maverick แสดงไม่ได้ Maverick จึงปฏิเสธคำขอ",
   "error.backend.mcpOAuthProxyUnavailable":
-    "Friday ไม่สามารถเริ่มการเชื่อมต่อลงชื่อเข้าใช้ในเครื่องสำหรับเซิร์ฟเวอร์นี้ได้ รีสตาร์ต Friday แล้วลองอีกครั้ง",
-  "error.backend.mcpOAuthSignInNeeded": "การลงชื่อเข้าใช้เซิร์ฟเวอร์ MCP นี้สิ้นสุดแล้ว ผู้ใช้ต้องลงชื่อเข้าใช้อีกครั้งใน Friday",
+    "Maverick ไม่สามารถเริ่มการเชื่อมต่อลงชื่อเข้าใช้ในเครื่องสำหรับเซิร์ฟเวอร์นี้ได้ รีสตาร์ต Maverick แล้วลองอีกครั้ง",
+  "error.backend.mcpOAuthSignInNeeded": "การลงชื่อเข้าใช้เซิร์ฟเวอร์ MCP นี้สิ้นสุดแล้ว ผู้ใช้ต้องลงชื่อเข้าใช้อีกครั้งใน Maverick",
   "error.backend.mcpOAuthRequestRefused":
-    "เซิร์ฟเวอร์ MCP ปฏิเสธคำขอนี้ แต่การลงชื่อเข้าใช้ยังใช้งานอยู่ บัญชีอาจใช้เครื่องมือนี้ไม่ได้ หรือการลงชื่อเข้าใช้ไม่ได้ให้สิทธิ์เข้าถึงที่จำเป็นทั้งหมด ผู้ใช้ตรวจสอบแพ็กเกจและสิทธิ์เข้าถึงของบัญชีที่บริการได้ หรือลงชื่อเข้าใช้เซิร์ฟเวอร์อีกครั้งใน Friday และอนุญาตสิทธิ์เข้าถึงทั้งหมดที่ขอ",
+    "เซิร์ฟเวอร์ MCP ปฏิเสธคำขอนี้ แต่การลงชื่อเข้าใช้ยังใช้งานอยู่ บัญชีอาจใช้เครื่องมือนี้ไม่ได้ หรือการลงชื่อเข้าใช้ไม่ได้ให้สิทธิ์เข้าถึงที่จำเป็นทั้งหมด ผู้ใช้ตรวจสอบแพ็กเกจและสิทธิ์เข้าถึงของบัญชีที่บริการได้ หรือลงชื่อเข้าใช้เซิร์ฟเวอร์อีกครั้งใน Maverick และอนุญาตสิทธิ์เข้าถึงทั้งหมดที่ขอ",
   "error.backend.mcpOAuthScopeNeeded":
-    "เซิร์ฟเวอร์ MCP ต้องการสิทธิ์เข้าถึงสำหรับคำขอนี้มากกว่าที่การลงชื่อเข้าใช้ให้ไว้ การลงชื่อเข้าใช้ยังคงอยู่สำหรับเครื่องมืออื่น ผู้ใช้ต้องลงชื่อเข้าใช้เซิร์ฟเวอร์อีกครั้งใน Friday และอนุญาตสิทธิ์เข้าถึงที่ขอ",
-  "error.backend.mcpServerUnreachable": "Friday ไม่สามารถเข้าถึงเซิร์ฟเวอร์ได้ ตรวจสอบ URL และเครือข่ายของคุณ",
+    "เซิร์ฟเวอร์ MCP ต้องการสิทธิ์เข้าถึงสำหรับคำขอนี้มากกว่าที่การลงชื่อเข้าใช้ให้ไว้ การลงชื่อเข้าใช้ยังคงอยู่สำหรับเครื่องมืออื่น ผู้ใช้ต้องลงชื่อเข้าใช้เซิร์ฟเวอร์อีกครั้งใน Maverick และอนุญาตสิทธิ์เข้าถึงที่ขอ",
+  "error.backend.mcpServerUnreachable": "Maverick ไม่สามารถเข้าถึงเซิร์ฟเวอร์ได้ ตรวจสอบ URL และเครือข่ายของคุณ",
   "error.backend.mcpServerCertificateUntrusted":
-    "Friday ไม่เชื่อถือใบรับรองความปลอดภัยของเซิร์ฟเวอร์นี้ ตรวจสอบว่าคอมพิวเตอร์ที่รัน Friday เชื่อถือใบรับรองนี้ หากคุณตั้งให้เชื่อถือหลังจาก Friday เริ่มทำงาน ให้ปิด Friday บนคอมพิวเตอร์เครื่องนั้นแล้วเปิดใหม่",
+    "Maverick ไม่เชื่อถือใบรับรองความปลอดภัยของเซิร์ฟเวอร์นี้ ตรวจสอบว่าคอมพิวเตอร์ที่รัน Maverick เชื่อถือใบรับรองนี้ หากคุณตั้งให้เชื่อถือหลังจาก Maverick เริ่มทำงาน ให้ปิด Maverick บนคอมพิวเตอร์เครื่องนั้นแล้วเปิดใหม่",
   "error.backend.mcpLocalServerOff":
     "ไม่มีเซิร์ฟเวอร์ตอบที่ {address} บนคอมพิวเตอร์เครื่องนี้ เริ่มเซิร์ฟเวอร์ หรือเปิดในแอปที่รันเซิร์ฟเวอร์ แล้วลองอีกครั้ง",
   "error.backend.mcpServerBlocked":
@@ -368,7 +369,7 @@ export const messages = {
     "มีบางอย่างตอบที่ที่อยู่นี้ แต่ไม่ได้ตอบเป็นเซิร์ฟเวอร์ MCP ผ่าน Streamable HTTP ตรวจสอบ URL และอัปเดตแอปที่รันเซิร์ฟเวอร์",
   "error.backend.mcpServerKeyNotAccepted": "เซิร์ฟเวอร์ไม่ยอมรับคีย์ API ตรวจสอบคีย์ แล้วลองอีกครั้ง",
   "error.backend.mcpRemoteBridge":
-    "{reason} คำสั่งนี้รันบริดจ์ mcp-remote ให้เลือก Streamable HTTP ด้วย URL {url} แทน แล้ว Friday จะลงชื่อเข้าใช้ให้คุณ",
+    "{reason} คำสั่งนี้รันบริดจ์ mcp-remote ให้เลือก Streamable HTTP ด้วย URL {url} แทน แล้ว Maverick จะลงชื่อเข้าใช้ให้คุณ",
   "error.backend.oauthNotHttps": "OAuth endpoint {origin} ไม่ใช่ https จึงไม่ได้ส่งข้อมูลรับรอง",
   "error.backend.oauthTooManyRedirects": "OAuth endpoint เปลี่ยนเส้นทางมากเกินไป",
   "error.backend.oauthRedirectOrigin": "OAuth endpoint เปลี่ยนเส้นทางไปยัง {origin} จึงไม่ได้ส่งต่อข้อมูลรับรอง",
@@ -400,10 +401,10 @@ export const messages = {
   "error.backend.dashboardRefresh": "การอัปเดตอัตโนมัติต้องมีคำสั่งและช่วงเวลาตั้งแต่ 10 วินาทีถึง 1 วัน",
   "error.backend.dashboardPageLimit": "แดชบอร์ดมีหน้าได้เพียง {limit} หน้า",
   "error.backend.dashboardPageGone": "ไม่มีหน้านี้ หรือถูกนำออกไปแล้ว",
-  "error.backend.dashboardPagePublishUnavailable": "ลงชื่อเข้าใช้ Friday เพื่อเผยแพร่หน้า",
+  "error.backend.dashboardPagePublishUnavailable": "ลงชื่อเข้าใช้ Maverick เพื่อเผยแพร่หน้า",
   "error.backend.dashboardPageContent": "ชื่อหรือข้อความของหน้าว่างเปล่าหรือยาวเกินไป หรือแหล่งที่มาหรือรูทีนไม่ถูกต้อง",
   "error.backend.dashboardPageMasked":
-    "Friday ซ่อนรหัสลับเมื่อแสดงหน้า และจะซ่อนข้อความบางส่วนนี้ เช่น ค่าของฟิลด์ชื่อ key เปลี่ยนชื่อฟิลด์หรือลบรหัสลับ แล้วเขียนหน้าอีกครั้ง",
+    "Maverick ซ่อนรหัสลับเมื่อแสดงหน้า และจะซ่อนข้อความบางส่วนนี้ เช่น ค่าของฟิลด์ชื่อ key เปลี่ยนชื่อฟิลด์หรือลบรหัสลับ แล้วเขียนหน้าอีกครั้ง",
   "error.backend.workflowFolderLimit": "เซิร์ฟเวอร์หนึ่งมีโฟลเดอร์เวิร์กโฟลว์ได้ไม่เกิน {limit} โฟลเดอร์",
   "error.backend.workflowFolderPlacementLimit": "มีเวิร์กโฟลว์ในโฟลเดอร์มากเกินไป",
   "error.backend.sectionNameDuplicate": "ชื่อส่วนต้องไม่ซ้ำกัน",
@@ -437,13 +438,13 @@ export const messages = {
   "error.backend.approvalInactive": "การอนุมัตินี้ไม่ได้ใช้งานอยู่แล้ว",
   "error.backend.approvalOwnerOnly": "เฉพาะเจ้าของเซิร์ฟเวอร์เท่านั้นที่อนุมัติการดำเนินการนี้ได้",
   "error.backend.feedbackNeedsPhone":
-    "เฉพาะแอป Friday บนโทรศัพท์เท่านั้นที่ส่งรายงานนี้ได้ เพราะแอปจะเพิ่มเวอร์ชันและบันทึกการสนับสนุนของโทรศัพท์ เปิดแชทนี้บนโทรศัพท์ หากคุณเห็นข้อความนี้บนโทรศัพท์ ให้อัปเดตแอปบนโทรศัพท์",
+    "เฉพาะแอป Maverick บนโทรศัพท์เท่านั้นที่ส่งรายงานนี้ได้ เพราะแอปจะเพิ่มเวอร์ชันและบันทึกการสนับสนุนของโทรศัพท์ เปิดแชทนี้บนโทรศัพท์ หากคุณเห็นข้อความนี้บนโทรศัพท์ ให้อัปเดตแอปบนโทรศัพท์",
   "error.backend.takeoverInactive": "การเข้าควบคุมเบราว์เซอร์นี้ไม่ได้ใช้งานอยู่แล้ว",
   "error.backend.authSubmitting": "กำลังส่งข้อมูลการยืนยันตัวตนอยู่แล้ว",
-  "error.backend.apiKeyListFailed": "Friday ไม่สามารถอ่านคีย์ API ที่บันทึกไว้ได้",
-  "error.backend.apiKeySaveFailed": "Friday ไม่สามารถบันทึกคีย์ API ได้ ลองอีกครั้ง",
+  "error.backend.apiKeyListFailed": "Maverick ไม่สามารถอ่านคีย์ API ที่บันทึกไว้ได้",
+  "error.backend.apiKeySaveFailed": "Maverick ไม่สามารถบันทึกคีย์ API ได้ ลองอีกครั้ง",
   "error.backend.apiKeySaving": "กำลังบันทึกคีย์ API อยู่แล้ว",
-  "error.backend.apiKeyAnswerUnreadable": "Friday ไม่สามารถอ่านคีย์ API ได้ ป้อนคีย์ที่ยาวไม่เกิน 8,000 อักขระ แล้วเลือกผู้ที่ใช้คีย์ได้",
+  "error.backend.apiKeyAnswerUnreadable": "Maverick ไม่สามารถอ่านคีย์ API ได้ ป้อนคีย์ที่ยาวไม่เกิน 8,000 อักขระ แล้วเลือกผู้ที่ใช้คีย์ได้",
   "error.backend.vaultItemSaving": "กำลังบันทึกรายการในห้องนิรภัยอยู่แล้ว",
   "error.backend.authRequestInactive": "คำขอยืนยันตัวตนแบบปลอดภัยนี้ไม่ได้ใช้งานอยู่แล้ว",
   "error.backend.secureAuthUnavailable": "การยืนยันตัวตนแบบปลอดภัยไม่พร้อมใช้งาน",
@@ -463,16 +464,16 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "พร็อกซี {name} ไม่ตอบ จึงเปิดหน้าไม่ได้",
   "error.backend.browserProxySignInRefused": "พร็อกซี {name} ปฏิเสธการลงชื่อเข้าใช้ จึงเปิดหน้าไม่ได้",
   "error.backend.browserSystemProxyFailed":
-    "พร็อกซีในการตั้งค่าของคอมพิวเตอร์ที่รัน Friday ไม่ตอบหรือปฏิเสธการเชื่อมต่อ จึงเปิดหน้าไม่ได้ ตรวจสอบการตั้งค่าพร็อกซีของคอมพิวเตอร์เครื่องนั้น",
+    "พร็อกซีในการตั้งค่าของคอมพิวเตอร์ที่รัน Maverick ไม่ตอบหรือปฏิเสธการเชื่อมต่อ จึงเปิดหน้าไม่ได้ ตรวจสอบการตั้งค่าพร็อกซีของคอมพิวเตอร์เครื่องนั้น",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "เว็บไซต์หรือพร็อกซีในการตั้งค่าของคอมพิวเตอร์ที่รัน Friday ปิดการเชื่อมต่อโดยไม่ตอบ จึงเปิดหน้าไม่ได้ หากเปิดเว็บไซต์ใดไม่ได้เลย ให้ตรวจสอบการตั้งค่าพร็อกซีของคอมพิวเตอร์เครื่องนั้น",
+    "เว็บไซต์หรือพร็อกซีในการตั้งค่าของคอมพิวเตอร์ที่รัน Maverick ปิดการเชื่อมต่อโดยไม่ตอบ จึงเปิดหน้าไม่ได้ หากเปิดเว็บไซต์ใดไม่ได้เลย ให้ตรวจสอบการตั้งค่าพร็อกซีของคอมพิวเตอร์เครื่องนั้น",
   "error.backend.browserProfileProxyOrSiteClosed":
     "เว็บไซต์หรือพร็อกซีของโปรไฟล์เบราว์เซอร์นี้ปิดการเชื่อมต่อโดยไม่ตอบ จึงเปิดหน้าไม่ได้ หากเปิดเว็บไซต์ใดไม่ได้เลย ให้ตรวจสอบพร็อกซีของโปรไฟล์",
   "error.backend.browserProxyComputerUnreachable": "คอมพิวเตอร์ที่โปรไฟล์นี้ใช้ไม่ตอบ จึงเปิดหน้าไม่ได้",
   "error.backend.browserProxyMemberComputerOffline":
-    "คอมพิวเตอร์ของ {name} ออฟไลน์อยู่ จึงเปิดหน้าไม่ได้ เปิด Friday บนคอมพิวเตอร์เครื่องนั้น เจ้าของหรือผู้ดูแลยังเปลี่ยนพร็อกซีของโปรไฟล์เบราว์เซอร์นี้เป็น “อัตโนมัติ” ได้ด้วย",
+    "คอมพิวเตอร์ของ {name} ออฟไลน์อยู่ จึงเปิดหน้าไม่ได้ เปิด Maverick บนคอมพิวเตอร์เครื่องนั้น เจ้าของหรือผู้ดูแลยังเปลี่ยนพร็อกซีของโปรไฟล์เบราว์เซอร์นี้เป็น “อัตโนมัติ” ได้ด้วย",
   "error.backend.browserProxyComputerOffline":
-    "คอมพิวเตอร์ที่โปรไฟล์นี้ใช้ออฟไลน์อยู่ จึงเปิดหน้าไม่ได้ เปิด Friday บนคอมพิวเตอร์เครื่องนั้น เจ้าของหรือผู้ดูแลยังเปลี่ยนพร็อกซีของโปรไฟล์เบราว์เซอร์นี้เป็น “อัตโนมัติ” ได้ด้วย",
+    "คอมพิวเตอร์ที่โปรไฟล์นี้ใช้ออฟไลน์อยู่ จึงเปิดหน้าไม่ได้ เปิด Maverick บนคอมพิวเตอร์เครื่องนั้น เจ้าของหรือผู้ดูแลยังเปลี่ยนพร็อกซีของโปรไฟล์เบราว์เซอร์นี้เป็น “อัตโนมัติ” ได้ด้วย",
   "error.backend.browserProxyComputerSiteNotFound":
     "คอมพิวเตอร์ที่โปรไฟล์นี้ใช้หาเว็บไซต์นี้ไม่พบ จึงเปิดหน้าไม่ได้ ตรวจสอบที่อยู่ หากไม่มีเว็บไซต์ใดเปิดได้ ให้ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคอมพิวเตอร์เครื่องนั้น",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -510,13 +511,13 @@ export const messages = {
   "error.backend.mcpServerHttpUrl": "เซิร์ฟเวอร์ตอบ {status} ตรวจสอบ URL ลิงก์อาจผิด หมดอายุ หรือถูกลบแล้ว",
   "error.backend.mcpServerTemporaryFailure": "{host} มีปัญหาอยู่ในขณะนี้ ลองอีกครั้งในอีกไม่กี่นาที",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} บล็อกการเชื่อมต่อจากเครือข่ายของคอมพิวเตอร์ที่เรียกใช้ Friday การลงชื่อเข้าใช้อีกครั้งไม่ช่วย ลองอีกครั้งภายหลัง หรือใช้เครือข่ายอื่น",
+    "{host} บล็อกการเชื่อมต่อจากเครือข่ายของคอมพิวเตอร์ที่เรียกใช้ Maverick การลงชื่อเข้าใช้อีกครั้งไม่ช่วย ลองอีกครั้งภายหลัง หรือใช้เครือข่ายอื่น",
   "error.backend.mcpServerBearerKey":
     "เซิร์ฟเวอร์นี้ใช้คีย์ API ไม่ใช่การลงชื่อเข้าใช้ ใน “ส่วนหัว” ให้ตั้งคีย์เป็น Authorization และตั้งค่าเป็น Bearer ตามด้วยช่องว่างและคีย์ API ของคุณ",
   "error.backend.mcpSignInAppUrl": "แอปลงชื่อเข้าใช้ต้องมี URL เซิร์ฟเวอร์ที่ถูกต้อง",
   "error.backend.mcpSignInAppClientId": "ป้อน client ID ของแอปลงชื่อเข้าใช้",
   "error.backend.mcpSignInAppIssuerChanged":
-    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ของเซิร์ฟเวอร์ MCP นี้เปลี่ยนไป Friday จึงไม่ได้ส่งแอปลงชื่อเข้าใช้ไปให้ หากการเปลี่ยนแปลงถูกต้อง ให้นำแอปลงชื่อเข้าใช้ออกแล้วเพิ่มอีกครั้ง",
+    "เซิร์ฟเวอร์ลงชื่อเข้าใช้ของเซิร์ฟเวอร์ MCP นี้เปลี่ยนไป Maverick จึงไม่ได้ส่งแอปลงชื่อเข้าใช้ไปให้ หากการเปลี่ยนแปลงถูกต้อง ให้นำแอปลงชื่อเข้าใช้ออกแล้วเพิ่มอีกครั้ง",
   "error.backend.mcpSignInAppNoServer": "บันทึกเซิร์ฟเวอร์ MCP นี้เป็นเซิร์ฟเวอร์แบบ URL ก่อนเพิ่มแอปลงชื่อเข้าใช้",
   "error.backend.mcpSignInAppUnavailable": "คอมพิวเตอร์เครื่องนี้เก็บแอปลงชื่อเข้าใช้ไม่ได้",
   "error.backend.taskMoveRefused": "เฉพาะข้อความที่คุณส่งถึงเอเจนต์นี้เพียงรายเดียวเท่านั้นที่รันเป็นงานได้",
@@ -541,15 +542,15 @@ export const messages = {
   "error.backend.taskUnfinishedLimit": "เอเจนต์นี้มีงานที่ยังไม่เสร็จ {count} งานแล้ว เริ่มงานอื่นเมื่องานใดงานหนึ่งสิ้นสุด",
   "error.backend.taskOpenLimitReached": "เอเจนต์นี้มีงานที่เปิดอยู่ {count} งาน ปิดงานหนึ่ง แล้วเริ่มหรือเปิดงานอื่น",
   "error.backend.taskRemoteUnsupported": "งานใช้ได้เฉพาะกับเอเจนต์บนคอมพิวเตอร์เครื่องนี้",
-  "error.backend.taskMessageFailed": "Friday ไม่สามารถส่งข้อความถึงงานได้ ลองอีกครั้งภายหลัง",
-  "error.backend.taskStartFailed": "Friday ไม่สามารถเริ่มงานได้ ทำงานในรอบนี้แทน",
-  "error.backend.uiBlockActionRunning": "Friday ยังทำสิ่งนี้อยู่ รอจนกว่าจะเสร็จ",
-  "error.backend.gmailDraftChanged": "ฉบับร่างเปลี่ยนไปหลังจาก Friday แสดงแล้ว จึงไม่ได้ส่ง ขอให้เอเจนต์แสดงอีกครั้ง",
+  "error.backend.taskMessageFailed": "Maverick ไม่สามารถส่งข้อความถึงงานได้ ลองอีกครั้งภายหลัง",
+  "error.backend.taskStartFailed": "Maverick ไม่สามารถเริ่มงานได้ ทำงานในรอบนี้แทน",
+  "error.backend.uiBlockActionRunning": "Maverick ยังทำสิ่งนี้อยู่ รอจนกว่าจะเสร็จ",
+  "error.backend.gmailDraftChanged": "ฉบับร่างเปลี่ยนไปหลังจาก Maverick แสดงแล้ว จึงไม่ได้ส่ง ขอให้เอเจนต์แสดงอีกครั้ง",
   "error.backend.gmailSendFailed": "Gmail ไม่ได้ส่งฉบับร่าง: {reason}",
   "error.backend.memorySourceSignedOut": "{name} ยังไม่ได้ลงชื่อเข้าใช้สำหรับเอเจนต์นี้ ขอให้ผู้ใช้ลงชื่อเข้าใช้อีกครั้งในการตั้งค่าของคุณ",
   "error.backend.webhookDomainInvalid": "ป้อนชื่อโดเมน เช่น hooks.example.com",
   "error.backend.webhookDomainUnreachable":
-    "Friday เข้าถึง https://{domain} ไม่ได้ ตรวจสอบระเบียน DNS และใบรับรอง TLS แล้วลองอีกครั้ง",
+    "Maverick เข้าถึง https://{domain} ไม่ได้ ตรวจสอบระเบียน DNS และใบรับรอง TLS แล้วลองอีกครั้ง",
   "error.backend.webhookDomainNotForwarded":
     "{domain} ไม่ได้ส่งคำขอเว็บฮุกไปยัง hooks.openbot.run โดยไม่เปลี่ยนแปลง ตรวจสอบพร็อกซีแล้วลองอีกครั้ง",
   "error.backend.dashboardPageChanged": "หน้าแดชบอร์ดมีการเปลี่ยนแปลง โปรดตรวจสอบแล้วลองอีกครั้ง",

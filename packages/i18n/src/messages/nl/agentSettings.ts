@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} staat in de gedeelde map, dus {agent} kan de map al wijzigen",
   "agentSettings.folders.inFolder": "{folder} staat in {parent}, en die map is al toegevoegd",
   "agentSettings.folders.protected":
-    "Je kunt {folder} niet toevoegen: de map bevat Friday-gegevens of bestanden van andere agents",
+    "Je kunt {folder} niet toevoegen: de map bevat Maverick-gegevens of bestanden van andere agents",
   "agentSettings.folders.missing": "{folder} is geen map op deze computer",
   "agentSettings.folders.limit": {
     one: "Je kunt maximaal {count} map toevoegen",
@@ -172,7 +172,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "De agent draait met volledige computertoegang vanuit zijn werkruimte en de gedeelde map.",
   "agentSettings.runtime.askNote":
-    "Hij vraagt het je voordat hij een Friday-tool gebruikt of een site publiceert, en als de aanbieder om goedkeuring vraagt.",
+    "Hij vraagt het je voordat hij een Maverick-tool gebruikt of een site publiceert, en als de aanbieder om goedkeuring vraagt.",
   "agentSettings.runtime.fullNote": "Hij handelt zonder te vragen, behalve bij vragen die hij aan jou stelt.",
   "agentSettings.access.workspace": "Alleen werkruimte",
   "agentSettings.access.ask": "Eerst vragen",
@@ -205,12 +205,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Wissen",
   "agentSettings.deleteHistory.confirmTitle": "Chatgeschiedenis met {name} wissen?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Alle berichten en bestanden van deze chat worden uit Friday gewist en de agent vergeet ze. Dit kun je niet ongedaan maken. Zijthreads, instructies, model, tools, herinneringen, werkruimte en browser veranderen niet.",
+    "Alle berichten en bestanden van deze chat worden uit Maverick gewist en de agent vergeet ze. Dit kun je niet ongedaan maken. Zijthreads, instructies, model, tools, herinneringen, werkruimte en browser veranderen niet.",
   "agentSettings.deleteHistory.confirm": "Geschiedenis wissen",
   "agentSettings.deleteHistory.failed": "Kan de geschiedenis niet wissen.",
   "agentSettings.deleteAgent.title": "Agent verwijderen",
   "agentSettings.deleteAgent.description":
-    "De agent, de chat, herinneringen, routines en werkruimte verdwijnen uit Friday.",
+    "De agent, de chat, herinneringen, routines en werkruimte verdwijnen uit Maverick.",
   "agentSettings.deleteAgent.button": "Verwijderen",
   "agentSettings.fullAccess.title": "Deze agent volledige toegang geven?",
   "agentSettings.fullAccess.askTitle": "Deze agent buiten zijn werkruimte laten werken?",
@@ -241,7 +241,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Een bestandswijziging buiten vraagt het je eerst. Een opdracht kan niet buiten schrijven.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computerbesturing en de Friday-browser zijn niet beperkt; je kunt Computerbesturing hieronder uitzetten.",
+    "Computerbesturing en de Maverick-browser zijn niet beperkt; je kunt Computerbesturing hieronder uitzetten.",
   "agentSettings.computerUse.title": "Computerbesturing",
   "agentSettings.computerUse.description": "Laat deze agent apps op deze computer besturen",
   "agentSettings.automation.title": "Lokale scripts",
@@ -256,11 +256,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "De agent verzendt e-mail vanuit je accounts zonder bevestigingskaart. Je ziet elke verzonden e-mail in de chat.",
   "agentSettings.emailSendWithoutAsking.failed": "Kan de e-mailinstelling niet wijzigen. Probeer het opnieuw.",
-  "agentSettings.builtinMemory.title": "Friday-geheugen",
+  "agentSettings.builtinMemory.title": "Maverick-geheugen",
   "agentSettings.builtinMemory.description":
     "De agent bewaart en leest zijn eigen herinneringen. Zet dit uit om alleen een geheugen-app zoals Mem0 te gebruiken. Bewaarde herinneringen blijven.",
   "agentSettings.memorySource.title": "Geheugen",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Uit",
   "agentSettings.memorySource.account": "{name}-account",
   "agentSettings.memorySource.signedIn": "Ingelogd",
@@ -268,7 +268,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Inloggen…",
   "agentSettings.memorySource.signInTitle": "Inloggen bij {name} voor {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} bewaart en vindt zijn herinneringen in je {name}-account. Elke agent gebruikt een eigen login. Herinneringen die Friday bewaarde, blijven.",
+    "{agent} bewaart en vindt zijn herinneringen in je {name}-account. Elke agent gebruikt een eigen login. Herinneringen die Maverick bewaarde, blijven.",
   "agentSettings.memorySource.readFailed": "Kan de geheugeninstelling niet lezen.",
   "agentSettings.browserProfile.label": "Browserprofiel",
   "agentSettings.browserProfile.shared": "Gedeeld",

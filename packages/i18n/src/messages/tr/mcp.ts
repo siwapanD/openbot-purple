@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Bunun yerine API anahtarı kullan",
   "mcp.connect.useSignIn": "Bunun yerine oturum aç",
   "mcp.connect.keyDescription":
-    "{name} hesabınızdan bir kimlik bilgisi yapıştırın. Friday bununla bağlanır ve {host} üzerinde saklar.",
+    "{name} hesabınızdan bir kimlik bilgisi yapıştırın. Maverick bununla bağlanır ve {host} üzerinde saklar.",
   "mcp.connect.thisComputer": "bu bilgisayar",
   "mcp.connect.noCredentialDescription":
-    "{name} kimlik bilgisi istemiyor. Friday hangi araçları sunduğunu görmek için bir kez bağlanır.",
+    "{name} kimlik bilgisi istemiyor. Maverick hangi araçları sunduğunu görmek için bir kez bağlanır.",
   "mcp.connect.connect": "Bağlantı kur",
   "mcp.connect.required": "Gerekli.",
   "mcp.connect.keptOn": "{host} üzerinde saklanır.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Bağlantı adresi",
   "mcp.local.docs": "Kurulum rehberi",
   "mcp.signIn.description":
-    "{name} hesabınızda oturum açın. Friday, o hesabın erişebildiği araçları alır; parola almaz.",
+    "{name} hesabınızda oturum açın. Maverick, o hesabın erişebildiği araçları alır; parola almaz.",
   "mcp.signIn.waiting": "Tarayıcıdan yanıt bekleniyor…",
   "mcp.signIn.continue": "{name} hesabıyla sürdür",
   "mcp.signIn.pageDescription": "Bu sayfa {host} üzerindeki tarayıcıda açık. Burada oturum açın.",
@@ -65,7 +65,7 @@ export const messages = {
   "mcp.panel.editTitle": "MCP sunucusunu değiştir",
   "mcp.panel.enable": "{name} etkinleştir",
   "mcp.panel.detailsTitle": "Ayrıntı",
-  "mcp.panel.detailsDescription": "Bu sunucuya bir ad verin ve Friday'un ona nasıl ulaşacağını seçin.",
+  "mcp.panel.detailsDescription": "Bu sunucuya bir ad verin ve Maverick'in ona nasıl ulaşacağını seçin.",
   "mcp.panel.transport": "Aktarım türü",
   "mcp.panel.name": "İsim",
   "mcp.panel.namePlaceholder": "MCP sunucusu adı",
@@ -113,16 +113,16 @@ export const messages = {
   "mcp.panel.signInTo": "Oturum aç: {name}",
   "mcp.panel.noSignInNeeded": "{name} oturum açma gerektirmiyor. Zaten çalışıyor.",
   "mcp.panel.signInWaiting": {
-    one: "Oturum açmayı tarayıcınızda tamamlayın. Friday {count} dakika sonra beklemeyi bırakır.",
-    other: "Oturum açmayı tarayıcınızda tamamlayın. Friday {count} dakika sonra beklemeyi bırakır.",
+    one: "Oturum açmayı tarayıcınızda tamamlayın. Maverick {count} dakika sonra beklemeyi bırakır.",
+    other: "Oturum açmayı tarayıcınızda tamamlayın. Maverick {count} dakika sonra beklemeyi bırakır.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Oturum açma sayfası {host} üzerinde açılıyor. Friday {count} dakika sonra beklemeyi bırakır.",
-    other: "Oturum açma sayfası {host} üzerinde açılıyor. Friday {count} dakika sonra beklemeyi bırakır.",
+    one: "Oturum açma sayfası {host} üzerinde açılıyor. Maverick {count} dakika sonra beklemeyi bırakır.",
+    other: "Oturum açma sayfası {host} üzerinde açılıyor. Maverick {count} dakika sonra beklemeyi bırakır.",
   },
   "mcp.panel.appTitle": "Oturum açma uygulaması",
   "mcp.panel.appDescription":
-    "Sunucunun sağlayıcısına kaydettiğiniz bir OAuth uygulamasını kullanın. Sunucu Friday'u kendisi kaydedemediğinde Friday bu uygulamayı kullanır. Friday'un kendini kaydetmesi için boş bırakın.",
+    "Sunucunun sağlayıcısına kaydettiğiniz bir OAuth uygulamasını kullanın. Sunucu Maverick'i kendisi kaydedemediğinde Maverick bu uygulamayı kullanır. Maverick'in kendini kaydetmesi için boş bırakın.",
   "mcp.panel.appSaveFirst": "Önce bu sunucuyu kaydedin. Ardından oturum açma uygulaması ekleyebilirsiniz.",
   "mcp.panel.appUrlChanged": "Önce yeni sunucu URL'sini kaydedin. Oturum açma uygulaması kayıtlı URL'ye aittir.",
   "mcp.panel.appLoadFailed": "Oturum açma uygulaması okunamadı.",
@@ -145,18 +145,18 @@ export const messages = {
   "mcp.panel.appSaved": "Uygulama kaydedildi. Kullanmak için oturum açın.",
   "mcp.panel.appRemoved": "Uygulama kaldırıldı.",
   "mcp.signIn.relayDescription":
-    "Tarayıcınızda {page} üzerinde oturum açın. Bitirdiğinizde Friday oturum açmayı {host} sunucusuna gönderir.",
+    "Tarayıcınızda {page} üzerinde oturum açın. Bitirdiğinizde Maverick oturum açmayı {host} sunucusuna gönderir.",
   "mcp.signIn.relayOpenDescription":
-    "Tarayıcınızda {page} üzerinde oturum açın. Bitirdiğinizde tarayıcının gösterdiği adresi buraya yapıştırın. Friday ardından oturum açmayı {host} sunucusuna gönderir.",
+    "Tarayıcınızda {page} üzerinde oturum açın. Bitirdiğinizde tarayıcının gösterdiği adresi buraya yapıştırın. Maverick ardından oturum açmayı {host} sunucusuna gönderir.",
   "mcp.signIn.relayDeviceDescription":
     "Tarayıcınızda {page} üzerinde oturum açın ve işlemi orada bitirin. {host} oturum açmayı kendisi algılar.",
   "mcp.signIn.relayOpen": "Oturum açma sayfasını aç",
   "mcp.signIn.relayCopy": "Bağlantıyı kopyala",
-  "mcp.signIn.relayPasteHint": "Tarayıcı Friday'a geri dönmezse gösterdiği adresi kopyalayıp buraya yapıştırın.",
+  "mcp.signIn.relayPasteHint": "Tarayıcı Maverick'e geri dönmezse gösterdiği adresi kopyalayıp buraya yapıştırın.",
   "mcp.signIn.relayPasteRequired":
-    "Friday oturum açmayı tarayıcıdan kendisi alamaz. Bitirdiğinizde tarayıcının gösterdiği adresi kopyalayıp buraya yapıştırın.",
+    "Maverick oturum açmayı tarayıcıdan kendisi alamaz. Bitirdiğinizde tarayıcının gösterdiği adresi kopyalayıp buraya yapıştırın.",
   "mcp.signIn.relayAddress": "Tarayıcı adresi",
   "mcp.signIn.relaySend": "Gönder",
   "mcp.panel.callbackUrlRelayed":
-    "Oturum açma sayfası tarayıcınızda açılır ve bilgisayarınızdaki Friday oturum açmayı {host} sunucusuna gönderir. Bu URL'yi tam olarak uygulamanın izin verilen yönlendirme URL'lerine ekleyin.",
+    "Oturum açma sayfası tarayıcınızda açılır ve bilgisayarınızdaki Maverick oturum açmayı {host} sunucusuna gönderir. Bu URL'yi tam olarak uygulamanın izin verilen yönlendirme URL'lerine ekleyin.",
 } as const satisfies PartialTranslation<typeof source>;

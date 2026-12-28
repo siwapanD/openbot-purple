@@ -7,9 +7,9 @@ export const messages = {
   "mobile.server.remoteDesktop.unlockPrompt": "Déverrouillez pour contrôler l’ordinateur",
   "mobile.server.remoteDesktop.connecting": "Connexion à l’ordinateur…",
   "mobile.server.remoteDesktop.unsupported":
-    "Ce serveur ne peut pas partager son écran. Mettez à jour Friday sur l’ordinateur.",
+    "Ce serveur ne peut pas partager son écran. Mettez à jour Maverick sur l’ordinateur.",
   "mobile.server.remoteDesktop.notReady":
-    "Le bureau à distance n’est pas configuré sur cet ordinateur. Configurez-le dans Friday sur l’ordinateur, dans Réglages.",
+    "Le bureau à distance n’est pas configuré sur cet ordinateur. Configurez-le dans Maverick sur l’ordinateur, dans Réglages.",
   "mobile.server.remoteDesktop.offline": "Le serveur n’est pas connecté. Réessayez quand il sera en ligne.",
   "mobile.server.remoteDesktop.appUpdate": "Mettez à jour l’app pour contrôler un ordinateur.",
   "mobile.server.remoteDesktop.streamNotReady": "L’ordinateur n’a pas envoyé son écran. Réessayez.",
@@ -122,10 +122,10 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Serveurs masqués",
   "mobile.server.drawer.hideFailed": "Impossible de masquer {name}",
   "mobile.server.drawer.showFailed": "Impossible d’afficher {name}",
-  "mobile.server.drawer.actionFailed": "Friday n’a pas pu terminer cette action. Réessayez.",
+  "mobile.server.drawer.actionFailed": "Maverick n’a pas pu terminer cette action. Réessayez.",
   "mobile.server.drawer.moveUp": "Monter",
   "mobile.server.drawer.moveDown": "Descendre",
-  "mobile.server.drawer.orderHint": "Friday s’ouvre sur le premier serveur. L’ordre est enregistré sur cet appareil.",
+  "mobile.server.drawer.orderHint": "Maverick s’ouvre sur le premier serveur. L’ordre est enregistré sur cet appareil.",
   "mobile.server.drawer.title": "Serveurs",
   "mobile.server.drawer.serverSettings": "Réglages du serveur",
   "mobile.server.drawer.serverListHint": "Affiche ou masque les serveurs",
@@ -152,8 +152,8 @@ export const messages = {
   "mobile.server.drawer.close": "Fermer le panneau des serveurs",
   "mobile.server.invite.noExpiry": "{role} · Sans expiration",
   "mobile.server.invite.expires": "{role} · Expire le {date}",
-  "mobile.server.invite.loadFailed": "Friday n’a pas pu charger cette invitation.",
-  "mobile.server.invite.joinFailed": "Friday n’a pas pu rejoindre ce serveur.",
+  "mobile.server.invite.loadFailed": "Maverick n’a pas pu charger cette invitation.",
+  "mobile.server.invite.joinFailed": "Maverick n’a pas pu rejoindre ce serveur.",
   "mobile.server.invite.checking": "Vérification de l’invitation…",
   "mobile.server.invite.unavailable": "Invitation indisponible",
   "mobile.server.invite.verifying": "Vérification de l’identité du serveur.",
@@ -198,7 +198,7 @@ export const messages = {
     "Sur l’ordinateur qui exécute {name}, avec ses propres agents, discussions et fichiers.",
   "mobile.server.local.title": "Nouveau serveur",
   "mobile.server.local.description":
-    "Le serveur fonctionne sur l’ordinateur qui exécute {name}, avec ses propres agents, discussions et fichiers. Il est disponible tant qu’Friday fonctionne sur cet ordinateur.",
+    "Le serveur fonctionne sur l’ordinateur qui exécute {name}, avec ses propres agents, discussions et fichiers. Il est disponible tant qu’Maverick fonctionne sur cet ordinateur.",
   "mobile.server.local.nameLabel": "Nom du serveur",
   "mobile.server.local.nameTooShort": "Utilisez au moins {limit} caractères.",
   "mobile.server.local.create": "Créer",
@@ -210,15 +210,15 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} fonctionne sur le même ordinateur que {computer}.",
   "mobile.server.local.waiting": "En attente de la connexion de {name}…",
   "mobile.server.local.notPublished":
-    "{name} fonctionne, mais ce téléphone ne peut pas encore l’ouvrir. Vérifiez qu’Friday sur l’ordinateur qui exécute {computer} est connecté à un compte et en ligne.",
+    "{name} fonctionne, mais ce téléphone ne peut pas encore l’ouvrir. Vérifiez qu’Maverick sur l’ordinateur qui exécute {computer} est connecté à un compte et en ligne.",
   "mobile.server.local.open": "Ouvrir le serveur",
   "mobile.server.local.ownerOnly": "Seul le propriétaire peut créer un serveur sur cet ordinateur.",
-  "mobile.server.local.unsupported": "Mettez à jour Friday sur cet ordinateur pour y créer un serveur.",
+  "mobile.server.local.unsupported": "Mettez à jour Maverick sur cet ordinateur pour y créer un serveur.",
   "mobile.server.local.deleteOffline":
-    "Seul l’ordinateur de ce serveur peut le supprimer. Ouvrez Friday sur cet ordinateur, puis réessayez.",
+    "Seul l’ordinateur de ce serveur peut le supprimer. Ouvrez Maverick sur cet ordinateur, puis réessayez.",
   "mobile.server.hosted.intro.title": "Vos agents, toujours actifs",
   "mobile.server.hosted.intro.description":
-    "Un serveur cloud exécute vos agents et vos routines lorsque votre ordinateur est éteint. Friday le configure et le maintient en marche.",
+    "Un serveur cloud exécute vos agents et vos routines lorsque votre ordinateur est éteint. Maverick le configure et le maintient en marche.",
   "mobile.server.hosted.yourServers": "Vos serveurs",
   "mobile.server.hosted.soldOut": "Épuisé",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -236,7 +236,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "En attente du paiement",
   "mobile.server.hosted.paymentDescription": "La configuration commence lorsque le paiement est confirmé.",
   "mobile.server.hosted.progressTitle": "Configuration de {name}",
-  "mobile.server.hosted.progressDescription": "Friday prépare une machine privée pour vous.",
+  "mobile.server.hosted.progressDescription": "Maverick prépare une machine privée pour vous.",
   "mobile.server.hosted.closeHint":
     "Vous pouvez fermer cette fenêtre. La configuration continue, et le serveur apparaît dans votre liste quand il est prêt.",
   "mobile.server.hosted.readyTitle": "{name} est prêt",
@@ -245,21 +245,21 @@ export const messages = {
   "mobile.server.hosted.open": "Ouvrir le serveur",
   "mobile.server.hosted.failedTitle": "Le serveur n’a pas pu démarrer",
   "mobile.server.hosted.failedDescription":
-    "Réessayez. Si cela échoue encore, supprimez le serveur dans les Réglages d’Friday sur votre ordinateur.",
+    "Réessayez. Si cela échoue encore, supprimez le serveur dans les Réglages d’Maverick sur votre ordinateur.",
   "mobile.server.hosted.retrying": "Démarrage…",
   "mobile.server.hosted.expiredTitle": "La page de paiement a expiré",
   "mobile.server.hosted.expiredDescription": "Le serveur n’a pas été payé, il a donc été supprimé.",
   "mobile.server.hosted.step.payment": "Confirmer le paiement",
   "mobile.server.hosted.step.create": "Créer la machine",
-  "mobile.server.hosted.step.start": "Démarrer Friday",
+  "mobile.server.hosted.step.start": "Démarrer Maverick",
   "mobile.server.hosted.step.connect": "Se connecter à votre compte",
   "mobile.server.hosted.detail.payment": "En attente de Stripe",
   "mobile.server.hosted.detail.reserve": "Réservation d’une machine privée",
-  "mobile.server.hosted.detail.copy": "Copie d’Friday sur la machine",
+  "mobile.server.hosted.detail.copy": "Copie d’Maverick sur la machine",
   "mobile.server.hosted.detail.key": "Ajout d’une clé de connexion à usage unique",
   "mobile.server.hosted.detail.boot": "Mise en marche de la machine",
-  "mobile.server.hosted.detail.app": "Démarrage d’Friday",
-  "mobile.server.hosted.detail.wait": "En attente de la réponse d’Friday",
+  "mobile.server.hosted.detail.app": "Démarrage d’Maverick",
+  "mobile.server.hosted.detail.wait": "En attente de la réponse d’Maverick",
   "mobile.server.hosted.detail.signIn": "Connexion avec votre compte",
   "mobile.server.hosted.detail.publish": "Ajout du serveur à votre compte",
   "mobile.server.hosted.detail.check": "Vérification de la connexion",
@@ -267,7 +267,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "en cours",
   "mobile.server.hosted.stepPending": "pas commencé",
   "mobile.server.hosted.stepFailed": "échec",
-  "mobile.server.scan.notInvitation": "Ce code QR n’est pas une invitation Friday.",
+  "mobile.server.scan.notInvitation": "Ce code QR n’est pas une invitation Maverick.",
   "mobile.server.scan.title": "Scanner l’invitation",
   "mobile.server.role.owner": "propriétaire",
   "mobile.server.role.admin": "administrateur",
@@ -308,7 +308,7 @@ export const messages = {
   "mobile.server.routines.status.paused": "En pause",
   "mobile.server.routines.status.failed": "Échouée",
   "mobile.server.routines.status.completed": "Terminée",
-  "mobile.server.threads.unsupported": "Cet hôte ne prend pas en charge les fils. Mettez à jour Friday sur l’hôte.",
+  "mobile.server.threads.unsupported": "Cet hôte ne prend pas en charge les fils. Mettez à jour Maverick sur l’hôte.",
   "mobile.server.threads.agentLabel": "Démarrer le fil avec {name}",
   "mobile.server.threads.section.needsYou": "À traiter",
   "mobile.server.threads.section.closed": "Archivés",
@@ -378,7 +378,7 @@ export const messages = {
   "mobile.server.settings.restartConfirm": "Redémarrer",
   "mobile.server.settings.restarted": "{name} redémarre",
   "mobile.server.settings.restartFailedTitle": "Impossible de redémarrer {name}",
-  "mobile.server.settings.restartUnsupported": "Mettez à jour Friday sur ce serveur pour le redémarrer ici.",
+  "mobile.server.settings.restartUnsupported": "Mettez à jour Maverick sur ce serveur pour le redémarrer ici.",
   "mobile.server.settings.leaveTitle": "Quitter {name} ?",
   "mobile.server.settings.leaveBody": "Il vous faudra une nouvelle invitation pour revenir.",
   "mobile.server.settings.leave": "Quitter le serveur",
@@ -390,7 +390,7 @@ export const messages = {
   "mobile.server.settings.show": "Afficher le serveur",
   "mobile.server.settings.deleteTitle": "Supprimer {name} ?",
   "mobile.server.settings.deleteBody":
-    "Friday arrête le serveur sur son ordinateur et déplace ses agents, discussions et fichiers dans la corbeille de cet ordinateur. Le serveur quitte la liste des serveurs sur tous vos appareils.",
+    "Maverick arrête le serveur sur son ordinateur et déplace ses agents, discussions et fichiers dans la corbeille de cet ordinateur. Le serveur quitte la liste des serveurs sur tous vos appareils.",
   "mobile.server.settings.delete": "Supprimer le serveur",
   "mobile.server.settings.name": "Nom du serveur",
   "mobile.server.settings.nameLength": "Utilisez de {min} à {max} caractères.",
@@ -404,7 +404,7 @@ export const messages = {
   "mobile.server.settings.identityNotAllowed":
     "Seul un propriétaire ou un administrateur peut changer le nom et le logo du serveur.",
   "mobile.server.settings.identityUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer son nom et son logo ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer son nom et son logo ici.",
   "mobile.server.settings.identityOffline": "Connectez-vous à ce serveur pour changer son nom et son logo.",
   "mobile.server.settings.appearance": "Forme et couleur",
   "mobile.server.settings.appearanceShape": "Forme",
@@ -471,7 +471,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "Fichiers du serveur en cache",
   "mobile.server.storage.category.runtimes": "Environnements des fournisseurs",
   "mobile.server.storage.category.logs": "Journaux",
-  "mobile.server.storage.total": "Friday sur {name}",
+  "mobile.server.storage.total": "Maverick sur {name}",
   "mobile.server.storage.used": "Utilisé",
   "mobile.server.storage.byType": "Stockage par type",
   "mobile.server.storage.free": "{size} libres sur ce disque",
@@ -493,10 +493,10 @@ export const messages = {
   "mobile.server.storage.clearTitle.caches": "Effacer les fichiers du serveur en cache ?",
   "mobile.server.storage.clearTitle.logs": "Effacer les journaux ?",
   "mobile.server.storage.clearBody.caches":
-    "Copies des fichiers du serveur. Friday les télécharge à nouveau quand vous les ouvrez.",
+    "Copies des fichiers du serveur. Maverick les télécharge à nouveau quand vous les ouvrez.",
   "mobile.server.storage.clearBody.logs": "Journaux de diagnostic. De nouveaux journaux commencent aussitôt.",
   "mobile.server.storage.clearFailed": "Impossible d’effacer les données",
-  "mobile.server.storage.clearFailedBody": "Friday n’a pas pu effacer ces données sur le serveur.",
+  "mobile.server.storage.clearFailedBody": "Maverick n’a pas pu effacer ces données sur le serveur.",
   "mobile.server.storage.noFiles": "Aucun fichier n’est stocké sur ce serveur.",
   "mobile.server.library.type.all": "Tous",
   "mobile.server.library.type.images": "Images",
@@ -586,14 +586,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoadFailed": "Impossible de charger le fuseau horaire du serveur.",
   "mobile.server.settings.timezoneSaveFailed": "Impossible d’enregistrer le fuseau horaire. Réessayez.",
   "mobile.server.settings.timezoneUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer son fuseau horaire ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer son fuseau horaire ici.",
   "mobile.server.settings.signalHomeAutomatic": "Automatique",
   "mobile.server.settings.signalHomeNearest": "Le serveur Signal le plus proche",
   "mobile.server.settings.signalHomeInUse": "Utilisé : {name}",
   "mobile.server.settings.signalHomeLoading": "Mesure des serveurs Signal…",
   "mobile.server.settings.signalHomeSaveFailed": "Impossible de changer le serveur Signal. Réessayez.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer ici son serveur Signal.",
+    "Mettez à jour Maverick sur ce serveur pour changer ici son serveur Signal.",
   "mobile.server.settings.signalHomeDescription":
     "Les membres se connectent à ce serveur via ce serveur Signal. Un serveur Signal avec une latence plus faible donne des connexions plus rapides.",
   "mobile.server.settings.signalHomeFallback":
@@ -617,7 +617,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoadFailed": "Impossible de charger le modèle de reconnaissance vocale du serveur.",
   "mobile.server.settings.voiceModelSaveFailed": "Impossible de changer le modèle de reconnaissance vocale. Réessayez.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer ici sa reconnaissance vocale.",
+    "Mettez à jour Maverick sur ce serveur pour changer ici sa reconnaissance vocale.",
   "mobile.server.settings.voiceModelReady": "Prêt",
   "mobile.server.settings.voiceModelDownloading": "Téléchargement : {percent}",
   "mobile.server.settings.voiceModelSize": "Téléchargement de {size}",
@@ -638,7 +638,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Impossible de changer la clé du serveur. Réessayez.",
   "mobile.server.settings.keyChangeFailedTitle": "Impossible de changer la clé du serveur",
   "mobile.server.settings.keyOwnerOnly": "Seul le propriétaire peut changer la clé du serveur.",
-  "mobile.server.settings.keyUnsupported": "Mettez à jour Friday sur ce serveur pour changer sa clé ici.",
+  "mobile.server.settings.keyUnsupported": "Mettez à jour Maverick sur ce serveur pour changer sa clé ici.",
   "mobile.server.settings.turnLimit": "Fils en même temps",
   "mobile.server.settings.turnLimitDescription":
     "Le nombre de fils d’agents qui peuvent s’exécuter en même temps sur ce serveur. Plus de fils utilisent plus de mémoire.",
@@ -649,7 +649,7 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Impossible de charger les limites de fils de ce serveur.",
   "mobile.server.settings.turnLimitsSaveFailed": "Impossible d’enregistrer la limite de fils. Réessayez.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer sa limite de fils ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer sa limite de fils ici.",
   "mobile.server.settings.agentTaskLimit": "Fils en parallèle par agent",
   "mobile.server.settings.agentTaskLimitDescription":
     "Le nombre de fils que chaque agent sans limite propre peut exécuter en même temps.",
@@ -661,17 +661,17 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "Par défaut ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Quand ce serveur a plus de {count} agents, les apps Friday qui ne sont pas à jour ne peuvent pas s’y connecter avant leur mise à jour.",
+    "Quand ce serveur a plus de {count} agents, les apps Maverick qui ne sont pas à jour ne peuvent pas s’y connecter avant leur mise à jour.",
   "mobile.server.settings.agentLimitLoadFailed": "Impossible de charger la limite d’agents de ce serveur.",
   "mobile.server.settings.agentLimitSaveFailed": "Impossible d’enregistrer la limite d’agents. Réessayez.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer sa limite d’agents ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer sa limite d’agents ici.",
   "mobile.server.settings.memoryLimit": "Souvenirs par agent",
   "mobile.server.settings.memoryLimitDescription": "Nombre de souvenirs que chaque agent de ce serveur peut conserver.",
   "mobile.server.settings.memoryLimitLoadFailed": "Impossible de charger la limite de souvenirs de ce serveur.",
   "mobile.server.settings.memoryLimitSaveFailed": "Impossible d’enregistrer la limite de souvenirs. Réessayez.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer sa limite de souvenirs ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer sa limite de souvenirs ici.",
   "mobile.server.settings.mediaApprovalCredits": "Demander avant de dépenser plus de",
   "mobile.server.settings.mediaApprovalCreditsUnit": "crédits",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed":
@@ -679,7 +679,7 @@ export const messages = {
   "mobile.server.settings.mediaApprovalCreditsSaveFailed":
     "Impossible d’enregistrer le seuil d’approbation des crédits. Réessayez.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Mettez à jour Friday sur ce serveur pour modifier ici son seuil d’approbation des crédits.",
+    "Mettez à jour Maverick sur ce serveur pour modifier ici son seuil d’approbation des crédits.",
   "mobile.server.settings.mediaApprovalAgents": "Les agents peuvent utiliser des crédits",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed":
     "Impossible de modifier l’utilisation des crédits par les agents. Réessayez.",
@@ -707,7 +707,7 @@ export const messages = {
     "Affiche les images et les icônes d’autres sites web dans les chats. Si ce réglage est désactivé, elles s’affichent comme des liens, et les diagrammes et les pages ne se chargent que si vous touchez. Cela s’applique à tous sur ce serveur.",
   "mobile.server.settings.remoteChatContentLoadFailed": "Impossible de charger le réglage du contenu externe.",
   "mobile.server.settings.learningSaveFailed": "Impossible d’enregistrer ce réglage. Réessayez.",
-  "mobile.server.settings.learningUnsupported": "Mettez à jour Friday sur ce serveur pour changer ce réglage ici.",
+  "mobile.server.settings.learningUnsupported": "Mettez à jour Maverick sur ce serveur pour changer ce réglage ici.",
   "mobile.server.settings.responseStyleDescription":
     "Naturel : les agents envoient de courtes mises à jour pendant leur travail, et le chat les affiche. Classique : les agents répondent une seule fois, à la fin.",
   "mobile.server.settings.responseStyleNatural": "Naturel",
@@ -725,19 +725,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Impossible de charger À propos de moi et les règles.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Impossible d’enregistrer le texte. Réessayez.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer À propos de moi et les règles ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer À propos de moi et les règles ici.",
   "mobile.server.settings.personalityLoadFailed": "Impossible de charger la personnalité du serveur.",
   "mobile.server.settings.personalitySaveFailed": "Impossible d’enregistrer le style de réponse. Réessayez.",
   "mobile.server.settings.personalityUnsupported":
-    "Mettez à jour Friday sur ce serveur pour changer son style de réponse ici.",
+    "Mettez à jour Maverick sur ce serveur pour changer son style de réponse ici.",
   "mobile.server.route.browserProfiles": "Profils de navigateur",
   "mobile.server.browserProfiles.unavailable":
     "Seul le propriétaire ou un administrateur d’un serveur en ligne peut gérer ses profils de navigateur.",
   "mobile.server.browserProfiles.unsupported":
-    "Mettez à jour Friday sur ce serveur pour gérer ses profils de navigateur ici.",
+    "Mettez à jour Maverick sur ce serveur pour gérer ses profils de navigateur ici.",
   "mobile.server.browserProfiles.loading": "Chargement des profils de navigateur…",
-  "mobile.server.browserProfiles.loadFailed": "Friday n’a pas pu charger les profils de navigateur.",
-  "mobile.server.browserProfiles.saveFailed": "Friday n’a pas pu modifier le profil de navigateur.",
+  "mobile.server.browserProfiles.loadFailed": "Maverick n’a pas pu charger les profils de navigateur.",
+  "mobile.server.browserProfiles.saveFailed": "Maverick n’a pas pu modifier le profil de navigateur.",
   "mobile.server.browserProfiles.description":
     "Chaque profil garde ses propres connexions, cookies et données de sites sur l’ordinateur qui exécute le serveur. Les agents qui utilisent le même profil partagent ses connexions.",
   "mobile.server.browserProfiles.shared": "Partagé",
@@ -772,13 +772,13 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "Cela supprime les connexions, cookies et données de sites du profil. Ses onglets ouverts se ferment.",
   "mobile.server.browserProfiles.deleteAgents": "Ces agents passent au profil partagé : {agents}.",
-  "mobile.server.browserProxies.unsupported": "Mettez à jour Friday sur ce serveur pour gérer ses proxys ici.",
+  "mobile.server.browserProxies.unsupported": "Mettez à jour Maverick sur ce serveur pour gérer ses proxys ici.",
   "mobile.server.browserProxies.loading": "Chargement des proxys…",
-  "mobile.server.browserProxies.loadFailed": "Friday n’a pas pu charger les proxys.",
-  "mobile.server.browserProxies.saveFailed": "Friday n’a pas pu modifier le proxy.",
+  "mobile.server.browserProxies.loadFailed": "Maverick n’a pas pu charger les proxys.",
+  "mobile.server.browserProxies.saveFailed": "Maverick n’a pas pu modifier le proxy.",
   "mobile.server.browserProxies.title": "Proxys",
   "mobile.server.browserProxies.sectionHint":
-    "Un profil avec un proxy ouvre ses pages via ce proxy. Un membre partage un ordinateur depuis l’application de bureau Friday.",
+    "Un profil avec un proxy ouvre ses pages via ce proxy. Un membre partage un ordinateur depuis l’application de bureau Maverick.",
   "mobile.server.browserProxies.limit": "Un serveur peut avoir au plus {limit} proxys.",
   "mobile.server.browserProxies.add": "Ajouter un proxy",
   "mobile.server.browserProxies.new": "Nouveau proxy",
@@ -806,7 +806,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "Ce n’est pas une adresse de proxy. Utilisez socks5://host:1080, http://user:password@host:3128 ou host:port:user:password.",
   "mobile.server.browserProxies.computerHint":
-    "Les pages des profils qui utilisent cet ordinateur passent par sa connexion Internet tant que son membre le partage depuis l’application de bureau Friday. L’ordinateur n’ouvre que les adresses Internet publiques.",
+    "Les pages des profils qui utilisent cet ordinateur passent par sa connexion Internet tant que son membre le partage depuis l’application de bureau Maverick. L’ordinateur n’ouvre que les adresses Internet publiques.",
   "mobile.server.browserProxies.profilesTitle": "Profils",
   "mobile.server.browserProxies.delete": "Supprimer le proxy",
   "mobile.server.browserProxies.deleteHint": "La suppression fait passer les profils de ce proxy en « Automatique ».",
@@ -824,12 +824,12 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "« Automatique » utilise les réglages de proxy de l’ordinateur qui exécute le serveur. Un changement ferme les onglets ouverts du profil.",
   "mobile.server.browserProxies.shareHint":
-    "Pour utiliser votre ordinateur, partagez-le dans l’application de bureau Friday.",
+    "Pour utiliser votre ordinateur, partagez-le dans l’application de bureau Maverick.",
   "mobile.server.vault.importFailedTitle": "Impossible d’importer les mots de passe",
   "mobile.server.route.connectors": "Connecteurs",
   "mobile.server.connectors.unavailable":
     "Connectez-vous à ce serveur en tant que propriétaire ou administrateur pour gérer ses connecteurs.",
-  "mobile.server.connectors.unsupported": "Mettez à jour Friday sur ce serveur pour gérer ses connecteurs ici.",
+  "mobile.server.connectors.unsupported": "Mettez à jour Maverick sur ce serveur pour gérer ses connecteurs ici.",
   "mobile.server.connectors.loading": "Chargement des connecteurs…",
   "mobile.server.connectors.localOnly": "App de bureau uniquement",
   "mobile.server.connectors.statusConnected": "Connecté",
@@ -854,7 +854,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "Remplir les identifiants du navigateur sur {host} depuis Bitwarden ou Vaultwarden.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} se connecte avec sa propre CLI Bitwarden. Dans votre coffre, créez un dossier nommé « Shared with Friday » et placez-y uniquement les identifiants que les agents peuvent utiliser. Dans le coffre web, ouvrez Paramètres › Sécurité › Clés et affichez votre clé d’API.",
+    "{host} se connecte avec sa propre CLI Bitwarden. Dans votre coffre, créez un dossier nommé « Shared with Maverick » et placez-y uniquement les identifiants que les agents peuvent utiliser. Dans le coffre web, ouvrez Paramètres › Sécurité › Clés et affichez votre clé d’API.",
   "mobile.server.connectors.bitwarden.serverUrl": "Adresse du serveur",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden, ou l’adresse de votre serveur Vaultwarden. {host} doit la joindre en HTTPS.",
@@ -868,7 +868,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} se connecte à Bitwarden. La première connexion peut prendre quelques minutes.",
   "mobile.server.connectors.bitwarden.folderTitle": "Dossier partagé",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with Friday",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with Maverick",
   "mobile.server.connectors.bitwarden.folderKind": "Dossier dans Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "Déplacez un identifiant dans ce dossier dans Bitwarden pour permettre aux agents de se connecter avec. Retirez-le pour arrêter.",
@@ -879,7 +879,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "Chaque agent de {host} peut utiliser vos dépôts, tickets et pull requests GitHub, ainsi que gh et git.",
-  "mobile.server.connectors.github.unavailable": "Friday sur ce serveur ne peut pas connecter GitHub.",
+  "mobile.server.connectors.github.unavailable": "Maverick sur ce serveur ne peut pas connecter GitHub.",
   "mobile.server.connectors.github.connect": "Connecter GitHub",
   "mobile.server.connectors.github.codeTitle": "Saisissez ce code sur GitHub",
   "mobile.server.connectors.github.codeFooter":
@@ -889,11 +889,11 @@ export const messages = {
   "mobile.server.connectors.github.connectedAs": "Connecté en tant que @{login}",
   "mobile.server.connectors.github.chooseRepositories": "Choisir les dépôts",
   "mobile.server.connectors.github.repositoriesFooter":
-    "Les agents peuvent utiliser uniquement les dépôts où l’app GitHub Friday est installée.",
+    "Les agents peuvent utiliser uniquement les dépôts où l’app GitHub Maverick est installée.",
   "mobile.server.connectors.github.repositoriesTitle": "Dépôts",
   "mobile.server.connectors.github.repositoriesLoading": "Lecture des dépôts depuis GitHub",
-  "mobile.server.connectors.github.repositoriesFailed": "Friday n’a pas pu lire les dépôts depuis GitHub.",
-  "mobile.server.connectors.github.noRepositories": "L’app GitHub Friday n’est encore installée sur aucun dépôt.",
+  "mobile.server.connectors.github.repositoriesFailed": "Maverick n’a pas pu lire les dépôts depuis GitHub.",
+  "mobile.server.connectors.github.noRepositories": "L’app GitHub Maverick n’est encore installée sur aucun dépôt.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "Et {count} autre dépôt",
     other: "Et {count} autres dépôts",
@@ -907,7 +907,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "Déconnecter GitHub",
   "mobile.server.connectors.github.disconnectTitle": "Déconnecter GitHub ?",
   "mobile.server.connectors.github.disconnectBody":
-    "Cela supprime la connexion de @{login} de {host}, et tous les agents perdent les outils GitHub, gh et git. GitHub s’ouvre ensuite, et vous pouvez y révoquer Friday.",
+    "Cela supprime la connexion de @{login} de {host}, et tous les agents perdent les outils GitHub, gh et git. GitHub s’ouvre ensuite, et vous pouvez y révoquer Maverick.",
   "mobile.server.connectors.github.accountsTitle": "Comptes",
   "mobile.server.connectors.github.accountsFooter":
     "Les agents utilisent le compte qui a accès à chaque dépôt. Le premier compte est celui par défaut.",
@@ -918,14 +918,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "Retirer @{login} ?",
   "mobile.server.connectors.github.expiredAccountTitle": "La connexion de @{login} a expiré",
   "mobile.server.connectors.github.removeAccountBody":
-    "Les agents de {host} perdent les dépôts que seul @{login} peut atteindre. Les autres comptes GitHub restent connectés. Ensuite GitHub s’ouvre, où vous pouvez révoquer Friday.",
+    "Les agents de {host} perdent les dépôts que seul @{login} peut atteindre. Les autres comptes GitHub restent connectés. Ensuite GitHub s’ouvre, où vous pouvez révoquer Maverick.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "Cela retire tous les comptes GitHub de {host}, et chaque agent perd les outils GitHub, gh et git. Ensuite GitHub s’ouvre, où vous pouvez révoquer Friday.",
+    "Cela retire tous les comptes GitHub de {host}, et chaque agent perd les outils GitHub, gh et git. Ensuite GitHub s’ouvre, où vous pouvez révoquer Maverick.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Partagez un coffre 1Password dédié avec Friday sur {host} via un compte de service, pour que les agents de {host} puissent se connecter aux sites dans son navigateur.",
+    "Partagez un coffre 1Password dédié avec Maverick sur {host} via un compte de service, pour que les agents de {host} puissent se connecter aux sites dans son navigateur.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "Sur 1Password.com, créez un compte de service qui ne peut lire que le coffre que vous partagez avec Friday, puis collez son jeton ici. {host} vérifie le jeton et le conserve ; ce téléphone ne le conserve pas. Les agents ne voient jamais de mot de passe.",
+    "Sur 1Password.com, créez un compte de service qui ne peut lire que le coffre que vous partagez avec Maverick, puis collez son jeton ici. {host} vérifie le jeton et le conserve ; ce téléphone ne le conserve pas. Les agents ne voient jamais de mot de passe.",
   "mobile.server.connectors.onePassword.token": "Jeton de compte de service",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "Connecter 1Password",
@@ -942,9 +942,9 @@ export const messages = {
     "{host} oublie le jeton. Le coffre et le compte de service restent dans 1Password ; supprimez-les là-bas si vous n’en avez plus besoin.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Partagez un coffre Proton Pass avec Friday sur {host}, pour que les agents de {host} puissent se connecter à des sites dans son navigateur.",
+    "Partagez un coffre Proton Pass avec Maverick sur {host}, pour que les agents de {host} puissent se connecter à des sites dans son navigateur.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "Dans Proton Pass, créez une clé d’accès qui peut lire uniquement le coffre partagé avec Friday, puis collez-la ici. {host} garde la clé ; ce téléphone non.",
+    "Dans Proton Pass, créez une clé d’accès qui peut lire uniquement le coffre partagé avec Maverick, puis collez-la ici. {host} garde la clé ; ce téléphone non.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Votre offre Proton n’inclut pas l’outil en ligne de commande de Proton Pass. Il nécessite une offre Proton qui inclut Pass Plus. Les autres offres payantes, comme Mail Plus, ne l’incluent pas. Changez l’offre de votre compte, puis reconnectez-vous.",
@@ -986,14 +986,14 @@ export const messages = {
     "{host} supprime sa clé d’accès. Le coffre et ses identifiants restent dans votre compte {name}.",
   "mobile.server.connectors.slack.title": "Slack",
   "mobile.server.connectors.slack.description":
-    "Les utilisateurs mentionnent @Friday dans Slack ou lui envoient un message direct. Le Slack Orchestrator sollicite le bon agent et répond.",
+    "Les utilisateurs mentionnent @Maverick dans Slack ou lui envoient un message direct. Le Slack Orchestrator sollicite le bon agent et répond.",
   "mobile.server.connectors.slack.attention": {
     one: "{count} espace de travail demande votre attention",
     other: "{count} espaces de travail demandent votre attention",
   },
   "mobile.server.connectors.slack.connect": "Connecter Slack",
   "mobile.server.connectors.slack.connectFooter":
-    "Slack s’ouvre dans un navigateur. Sélectionnez l’espace de travail en haut à droite, puis Autoriser. Friday installe une app nommée Friday, et elle rejoint chaque canal public.",
+    "Slack s’ouvre dans un navigateur. Sélectionnez l’espace de travail en haut à droite, puis Autoriser. Maverick installe une app nommée Maverick, et elle rejoint chaque canal public.",
   "mobile.server.connectors.slack.add": "Ajouter un espace de travail",
   "mobile.server.connectors.slack.limit": {
     one: "Vous pouvez connecter au maximum {count} espace de travail.",
@@ -1001,16 +1001,16 @@ export const messages = {
   },
   "mobile.server.connectors.slack.workspaceTitle": "Espace de travail",
   "mobile.server.connectors.slack.workspaceDescription":
-    "Les utilisateurs mentionnent @Friday ou lui envoient un message direct.",
+    "Les utilisateurs mentionnent @Maverick ou lui envoient un message direct.",
   "mobile.server.connectors.slack.missingScopes":
-    "Friday n’a pas ces autorisations dans Slack : {scopes}. Déconnectez l’espace de travail, puis connectez-le à nouveau.",
-  "mobile.server.connectors.slack.retryAt": "Slack a demandé à Friday de patienter. Nouvel essai à {time}.",
+    "Maverick n’a pas ces autorisations dans Slack : {scopes}. Déconnectez l’espace de travail, puis connectez-le à nouveau.",
+  "mobile.server.connectors.slack.retryAt": "Slack a demandé à Maverick de patienter. Nouvel essai à {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "Slack n’accepte plus Friday dans cet espace de travail. Il a peut-être été désinstallé. Connectez à nouveau l’espace de travail.",
+    "Slack n’accepte plus Maverick dans cet espace de travail. Il a peut-être été désinstallé. Connectez à nouveau l’espace de travail.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "Friday ne peut pas lire les jetons enregistrés sur {host}. Déconnectez l’espace de travail, puis connectez-le à nouveau.",
+    "Maverick ne peut pas lire les jetons enregistrés sur {host}. Déconnectez l’espace de travail, puis connectez-le à nouveau.",
   "mobile.server.connectors.slack.helpRelay":
-    "Friday sur {host} ne peut pas recevoir les événements Slack. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Friday ouvert.",
+    "Maverick sur {host} ne peut pas recevoir les événements Slack. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Maverick ouvert.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Cet espace de travail n’est pas lié à {host}. Touchez Reconnecter pour le lier.",
   "mobile.server.connectors.slack.orchestratorTitle": "Slack Orchestrator",
@@ -1020,27 +1020,27 @@ export const messages = {
     "Ajoutez le Slack Orchestrator, sinon Slack ne reçoit aucune réponse.",
   "mobile.server.connectors.slack.addAgent": "Ajouter le Slack Orchestrator",
   "mobile.server.connectors.slack.note":
-    "Friday rejoint seul chaque canal public, et chaque nouveau canal. Pour un canal privé, invitez-le : /invite @Friday.",
+    "Maverick rejoint seul chaque canal public, et chaque nouveau canal. Pour un canal privé, invitez-le : /invite @Maverick.",
   "mobile.server.connectors.slack.disconnectTitle": "Déconnecter {workspace} ?",
   "mobile.server.connectors.slack.disconnectBody":
-    "Friday cesse de répondre dans {workspace} et supprime son jeton Slack de {host}.",
-  "mobile.server.connectors.slack.disconnectKept": "Les conversations et le Slack Orchestrator restent dans Friday.",
+    "Maverick cesse de répondre dans {workspace} et supprime son jeton Slack de {host}.",
+  "mobile.server.connectors.slack.disconnectKept": "Les conversations et le Slack Orchestrator restent dans Maverick.",
   "mobile.server.connectors.slack.disconnectDeleted":
-    "Le Slack Orchestrator et ses conversations sont supprimés d’Friday.",
+    "Le Slack Orchestrator et ses conversations sont supprimés d’Maverick.",
   "mobile.server.connectors.slack.agentPromptTitle": "Ajouter le Slack Orchestrator ?",
   "mobile.server.connectors.slack.agentPromptBody":
-    "Ce nouvel agent répond à tout ce que les utilisateurs envoient à @Friday dans {workspace}.",
+    "Ce nouvel agent répond à tout ce que les utilisateurs envoient à @Maverick dans {workspace}.",
   "mobile.server.connectors.slack.installFailed": "Slack n’a pas terminé l’installation. Réessayez.",
   "mobile.server.connectors.discord.title": "Discord",
   "mobile.server.connectors.discord.description":
-    "Les utilisateurs mentionnent @Friday dans un canal d’un serveur Discord. Le Discord Orchestrator sollicite le bon agent et répond.",
+    "Les utilisateurs mentionnent @Maverick dans un canal d’un serveur Discord. Le Discord Orchestrator sollicite le bon agent et répond.",
   "mobile.server.connectors.discord.attention": {
     one: "{count} serveur Discord demande votre attention",
     other: "{count} serveurs Discord demandent votre attention",
   },
   "mobile.server.connectors.discord.connect": "Connecter Discord",
   "mobile.server.connectors.discord.connectFooter":
-    "Discord s’ouvre dans un navigateur. Sélectionnez le serveur Discord, puis Autoriser. Friday ajoute un bot nommé Friday.",
+    "Discord s’ouvre dans un navigateur. Sélectionnez le serveur Discord, puis Autoriser. Maverick ajoute un bot nommé Maverick.",
   "mobile.server.connectors.discord.add": "Ajouter un serveur Discord",
   "mobile.server.connectors.discord.limit": {
     one: "Vous pouvez connecter au maximum {count} serveur Discord.",
@@ -1048,16 +1048,16 @@ export const messages = {
   },
   "mobile.server.connectors.discord.workspaceTitle": "Serveur Discord",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Mentionnez @Friday dans un canal. Répondez à Friday pour continuer.",
+    "Mentionnez @Maverick dans un canal. Répondez à Maverick pour continuer.",
   "mobile.server.connectors.discord.missingScopes":
-    "Friday n’a pas ces autorisations dans Discord : {scopes}. Déconnectez le serveur Discord, puis connectez-le à nouveau.",
-  "mobile.server.connectors.discord.retryAt": "Discord a demandé à Friday de patienter. Nouvel essai à {time}.",
+    "Maverick n’a pas ces autorisations dans Discord : {scopes}. Déconnectez le serveur Discord, puis connectez-le à nouveau.",
+  "mobile.server.connectors.discord.retryAt": "Discord a demandé à Maverick de patienter. Nouvel essai à {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "Discord n’accepte plus Friday sur ce serveur Discord. Il a peut-être été retiré. Connectez à nouveau le serveur Discord.",
+    "Discord n’accepte plus Maverick sur ce serveur Discord. Il a peut-être été retiré. Connectez à nouveau le serveur Discord.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "Friday ne peut pas lire les jetons enregistrés sur {host}. Déconnectez le serveur Discord, puis connectez-le à nouveau.",
+    "Maverick ne peut pas lire les jetons enregistrés sur {host}. Déconnectez le serveur Discord, puis connectez-le à nouveau.",
   "mobile.server.connectors.discord.helpRelay":
-    "Friday sur {host} ne peut pas recevoir les événements Discord. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Friday ouvert.",
+    "Maverick sur {host} ne peut pas recevoir les événements Discord. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Maverick ouvert.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Ce serveur Discord n’est pas lié à {host}. Touchez Reconnecter pour le lier.",
   "mobile.server.connectors.discord.orchestratorTitle": "Discord Orchestrator",
@@ -1066,21 +1066,21 @@ export const messages = {
   "mobile.server.connectors.discord.orchestratorNone":
     "Ajoutez le Discord Orchestrator, sinon Discord ne reçoit aucune réponse.",
   "mobile.server.connectors.discord.addAgent": "Ajouter le Discord Orchestrator",
-  "mobile.server.connectors.discord.note": "Friday voit les canaux que son rôle peut afficher.",
+  "mobile.server.connectors.discord.note": "Maverick voit les canaux que son rôle peut afficher.",
   "mobile.server.connectors.discord.disconnectTitle": "Déconnecter {workspace} ?",
   "mobile.server.connectors.discord.disconnectBody":
-    "Friday cesse de répondre dans {workspace} et supprime la connexion Discord de {host}.",
+    "Maverick cesse de répondre dans {workspace} et supprime la connexion Discord de {host}.",
   "mobile.server.connectors.discord.disconnectKept":
-    "Les conversations et le Discord Orchestrator restent dans Friday.",
+    "Les conversations et le Discord Orchestrator restent dans Maverick.",
   "mobile.server.connectors.discord.disconnectDeleted":
-    "Le Discord Orchestrator et ses conversations sont supprimés d’Friday.",
+    "Le Discord Orchestrator et ses conversations sont supprimés d’Maverick.",
   "mobile.server.connectors.discord.agentPromptTitle": "Ajouter le Discord Orchestrator ?",
   "mobile.server.connectors.discord.agentPromptBody":
-    "Ce nouvel agent répond à tout ce que les utilisateurs envoient à @Friday dans {workspace}.",
+    "Ce nouvel agent répond à tout ce que les utilisateurs envoient à @Maverick dans {workspace}.",
   "mobile.server.connectors.discord.installFailed": "Discord n’a pas terminé l’autorisation. Réessayez.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "Ajoutez le bot Friday à un groupe Telegram ou ouvrez une discussion directe avec lui. Le Telegram Orchestrator sollicite le bon agent et répond.",
+    "Ajoutez le bot Maverick à un groupe Telegram ou ouvrez une discussion directe avec lui. Le Telegram Orchestrator sollicite le bon agent et répond.",
   "mobile.server.connectors.telegram.attention": {
     one: "{count} discussion demande votre attention",
     other: "{count} discussions demandent votre attention",
@@ -1094,12 +1094,12 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "Le bot a été retiré, ou le groupe est devenu un supergroupe. Associez-le à nouveau avec « Associer une autre discussion ».",
   "mobile.server.connectors.telegram.helpRelay":
-    "Friday sur {host} ne peut pas recevoir de messages Telegram. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Friday ouvert.",
+    "Maverick sur {host} ne peut pas recevoir de messages Telegram. Sur {host}, connectez-vous, donnez un nom au serveur dans les Réglages du serveur et gardez Maverick ouvert.",
   "mobile.server.connectors.telegram.helpError":
-    "Friday ne peut pas joindre cette discussion. Reconnectez-la ou déconnectez-la.",
+    "Maverick ne peut pas joindre cette discussion. Reconnectez-la ou déconnectez-la.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Cette discussion n’est pas liée à {host}. Touchez Reconnecter pour la lier.",
-  "mobile.server.connectors.telegram.retryAt": "Telegram a demandé à Friday de patienter. Nouvel essai à {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram a demandé à Maverick de patienter. Nouvel essai à {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Associer une discussion",
   "mobile.server.connectors.telegram.linkAnother": "Associer une autre discussion",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1112,16 +1112,16 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Discuter en privé",
   "mobile.server.connectors.telegram.orchestratorTitle": "Telegram Orchestrator",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Cet agent reçoit les messages destinés à Friday depuis toutes vos discussions Telegram. Il répond lui-même aux messages courts, confie les autres tâches au bon agent et publie la réponse dans la discussion.",
+    "Cet agent reçoit les messages destinés à Maverick depuis toutes vos discussions Telegram. Il répond lui-même aux messages courts, confie les autres tâches au bon agent et publie la réponse dans la discussion.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Ajoutez le Telegram Orchestrator, sinon Telegram ne reçoit aucune réponse.",
   "mobile.server.connectors.telegram.addAgent": "Ajouter le Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Déconnecter {chat} ?",
-  "mobile.server.connectors.telegram.disconnectBody": "Le bot Friday quitte {chat}, et Friday cesse d’y répondre.",
+  "mobile.server.connectors.telegram.disconnectBody": "Le bot Maverick quitte {chat}, et Maverick cesse d’y répondre.",
   "mobile.server.connectors.telegram.disconnectKept":
-    "Les conversations et le Telegram Orchestrator restent dans Friday.",
+    "Les conversations et le Telegram Orchestrator restent dans Maverick.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "C’est la dernière discussion : le Telegram Orchestrator et ses conversations sont supprimés d’Friday.",
+    "C’est la dernière discussion : le Telegram Orchestrator et ses conversations sont supprimés d’Maverick.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
   "mobile.server.connectors.whatsapp.description":
     "Associez un numéro WhatsApp à ce serveur. Le WhatsApp Orchestrator sollicite le bon agent et répond.",
@@ -1132,29 +1132,29 @@ export const messages = {
   "mobile.server.connectors.whatsapp.numbersTitle": "Numéros",
   "mobile.server.connectors.whatsapp.linkNumber": "Associer un numéro",
   "mobile.server.connectors.whatsapp.ownNumberNote":
-    "Votre discussion « Message à vous-même » et les personnes que vous autorisez joignent Friday.",
+    "Votre discussion « Message à vous-même » et les personnes que vous autorisez joignent Maverick.",
   "mobile.server.connectors.whatsapp.dedicatedNote":
-    "Votre discussion « Message à vous-même » et les personnes que vous autorisez joignent Friday. Les autres reçoivent un code à vous transmettre.",
+    "Votre discussion « Message à vous-même » et les personnes que vous autorisez joignent Maverick. Les autres reçoivent un code à vous transmettre.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp a retiré ce serveur des appareils connectés. Associez à nouveau le numéro.",
   "mobile.server.connectors.whatsapp.helpError":
-    "Friday ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
+    "Maverick ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "Friday ne peut pas lire les clés enregistrées de ce numéro. Associez à nouveau le numéro.",
-  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp a demandé à Friday de patienter. Nouvel essai à {time}.",
+    "Maverick ne peut pas lire les clés enregistrées de ce numéro. Associez à nouveau le numéro.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp a demandé à Maverick de patienter. Nouvel essai à {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Réassocier",
   "mobile.server.connectors.whatsapp.ownNumber": "Numéro personnel",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Seules votre discussion « Message à vous-même » et les personnes que vous autorisez peuvent écrire. Les autres ne reçoivent pas de réponse. Désactivé, Friday répond aux inconnus avec un code.",
+    "Seules votre discussion « Message à vous-même » et les personnes que vous autorisez peuvent écrire. Les autres ne reçoivent pas de réponse. Désactivé, Maverick répond aux inconnus avec un code.",
   "mobile.server.connectors.whatsapp.workingMessage": "Message « En cours… »",
   "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "Friday l’envoie pendant que l’agent travaille, puis le remplace par la réponse. Une demande qui attend une demande précédente reçoit aussi un message d’attente. Seule votre discussion « Message à vous-même » reçoit ces messages, pas les autres discussions ni les groupes. Désactivez pour n’envoyer que la réponse.",
+    "Maverick l’envoie pendant que l’agent travaille, puis le remplace par la réponse. Une demande qui attend une demande précédente reçoit aussi un message d’attente. Seule votre discussion « Message à vous-même » reçoit ces messages, pas les autres discussions ni les groupes. Désactivez pour n’envoyer que la réponse.",
   "mobile.server.connectors.whatsapp.statusReactions": "Réactions d’état",
   "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "Friday réagit avec 👀 quand un message arrive et avec ✅ quand la réponse est prête. Désactivez pour n’envoyer aucune réaction.",
+    "Maverick réagit avec 👀 quand un message arrive et avec ✅ quand la réponse est prête. Désactivez pour n’envoyer aucune réaction.",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Cet agent reçoit les messages destinés à Friday depuis tous vos numéros associés. Il répond lui-même aux messages courts, confie les autres tâches au bon agent et répond dans WhatsApp.",
+    "Cet agent reçoit les messages destinés à Maverick depuis tous vos numéros associés. Il répond lui-même aux messages courts, confie les autres tâches au bon agent et répond dans WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "Ajoutez le WhatsApp Orchestrator, sinon WhatsApp ne reçoit aucune réponse.",
   "mobile.server.connectors.whatsapp.addAgent": "Ajouter le WhatsApp Orchestrator",
@@ -1164,14 +1164,14 @@ export const messages = {
   "mobile.server.connectors.whatsapp.linkDescription":
     "Sélectionnez le numéro, puis associez ce serveur depuis WhatsApp sur votre téléphone.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "Sur un téléphone, associez avec un code d’association. Pour scanner un code QR, utilisez Friday sur un ordinateur.",
+    "Sur un téléphone, associez avec un code d’association. Pour scanner un code QR, utilisez Maverick sur un ordinateur.",
   "mobile.server.connectors.whatsapp.kindLabel": "Numéro",
   "mobile.server.connectors.whatsapp.kindPersonal": "Mon numéro personnel",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "Friday répond uniquement à votre discussion « Message à vous-même » et aux personnes que vous autorisez. Les autres personnes ne reçoivent pas de réponse.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Un numéro réservé à Friday",
+    "Maverick répond uniquement à votre discussion « Message à vous-même » et aux personnes que vous autorisez. Les autres personnes ne reçoivent pas de réponse.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Un numéro réservé à Maverick",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "Friday répond depuis ce numéro à chaque inconnu avec un code à vous transmettre. Vous les approuvez ici.",
+    "Maverick répond depuis ce numéro à chaque inconnu avec un code à vous transmettre. Vous les approuvez ici.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Numéro de téléphone",
   "mobile.server.connectors.whatsapp.phoneDescription": "Avec l’indicatif du pays, par exemple +44 7700 900123.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Saisissez le numéro de téléphone avec l’indicatif du pays.",
@@ -1191,20 +1191,20 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedBusy":
     "Une autre association est en cours. Attendez qu’elle se termine, puis réessayez.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "Friday ne peut pas joindre WhatsApp. Vérifiez la connexion Internet.",
+    "Maverick ne peut pas joindre WhatsApp. Vérifiez la connexion Internet.",
   "mobile.server.connectors.whatsapp.tryAgain": "Réessayer",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Ce nouvel agent répond aux messages destinés à Friday sur {number} et sur chaque numéro que vous associerez plus tard.",
-  "mobile.server.connectors.whatsapp.doneTitle": "Friday est associé à {number}",
+    "Ce nouvel agent répond aux messages destinés à Maverick sur {number} et sur chaque numéro que vous associerez plus tard.",
+  "mobile.server.connectors.whatsapp.doneTitle": "Maverick est associé à {number}",
   "mobile.server.connectors.whatsapp.done": "Terminé",
   "mobile.server.connectors.whatsapp.disconnectTitle": "Déconnecter {number} ?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "Friday se déconnecte de WhatsApp sur {number}. Si Friday était éteint, retirez aussi l’appareil dans WhatsApp > Appareils connectés.",
+    "Maverick se déconnecte de WhatsApp sur {number}. Si Maverick était éteint, retirez aussi l’appareil dans WhatsApp > Appareils connectés.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "Personne ne peut plus joindre vos agents via {number}.",
   "mobile.server.connectors.whatsapp.removeEffectKept":
-    "Les conversations et le WhatsApp Orchestrator restent dans Friday.",
+    "Les conversations et le WhatsApp Orchestrator restent dans Maverick.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "C’est le dernier numéro : le WhatsApp Orchestrator et ses conversations sont supprimés d’Friday.",
+    "C’est le dernier numéro : le WhatsApp Orchestrator et ses conversations sont supprimés d’Maverick.",
   "mobile.server.connectors.whatsapp.keep": "Rester associé",
   "mobile.server.connectors.whatsapp.sendersTitle": "Qui peut écrire à {number}",
   "mobile.server.connectors.whatsapp.sendersDescription":
@@ -1217,7 +1217,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.makeReadOnly": "Passer en lecture seule",
   "mobile.server.connectors.whatsapp.allowWork": "Autoriser à confier du travail",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Lecture seule : les agents peuvent lire ce chat, et Friday n'y écrit jamais.",
+    "Lecture seule : les agents peuvent lire ce chat, et Maverick n'y écrit jamais.",
   "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Chaque message",
   "mobile.server.connectors.whatsapp.answerEveryMessage": "Répondre à chaque message",
   "mobile.server.connectors.whatsapp.answerMentionsOnly": "Répondre seulement aux mentions",
@@ -1237,7 +1237,7 @@ export const messages = {
     "Les membres de ce groupe peuvent confier des tâches à vos agents en mentionnant le numéro ou en répondant à ses messages.",
   "mobile.server.connectors.whatsapp.groupSearch": "Rechercher des groupes",
   "mobile.server.connectors.whatsapp.groupsLoading": "Lecture des groupes…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "Friday n’a pas pu lire les groupes",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "Maverick n’a pas pu lire les groupes",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Ce numéro n’est dans aucun groupe.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Aucun groupe ne porte ce nom.",
   "mobile.server.connectors.whatsapp.groupAdded": "Ajouté",
@@ -1264,9 +1264,9 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Impossible de charger les téléchargements de ce serveur.",
   "mobile.server.providers.unavailable":
     "Connectez-vous à ce serveur en tant que propriétaire ou administrateur pour gérer ses fournisseurs.",
-  "mobile.server.providers.unsupported": "Mettez à jour Friday sur ce serveur pour gérer ses fournisseurs ici.",
+  "mobile.server.providers.unsupported": "Mettez à jour Maverick sur ce serveur pour gérer ses fournisseurs ici.",
   "mobile.server.providers.signInUnsupported": "Ce serveur ne peut pas connecter ce fournisseur depuis le téléphone.",
-  "mobile.server.providers.actionFailed": "Friday n’a pas pu terminer cette action. Réessayez.",
+  "mobile.server.providers.actionFailed": "Maverick n’a pas pu terminer cette action. Réessayez.",
   "mobile.server.providers.actionFailedTitle": "Impossible de terminer l’action",
   "mobile.server.providers.openFailed": "Impossible d’ouvrir la page de connexion.",
   "mobile.server.providers.copyFailed": "Impossible de copier le code.",
@@ -1276,11 +1276,11 @@ export const messages = {
   "mobile.server.providers.connect": "Connecter",
   "mobile.server.providers.reconnect": "Reconnecter",
   "mobile.server.providers.connectHint":
-    "Le serveur lance la connexion. Friday affiche ensuite les étapes, et vous les terminez sur ce téléphone.",
+    "Le serveur lance la connexion. Maverick affiche ensuite les étapes, et vous les terminez sur ce téléphone.",
   "mobile.server.providers.relayHint":
-    "Friday ouvre la page de connexion du fournisseur sur ce téléphone. Si vous devez recopier quelque chose, Friday affiche d'abord les étapes.",
-  "mobile.server.providers.connectOnComputer": "Connectez ce fournisseur dans Friday sur un ordinateur.",
-  "mobile.server.providers.turnOnOnComputer": "Activez ce fournisseur dans Friday sur un ordinateur.",
+    "Maverick ouvre la page de connexion du fournisseur sur ce téléphone. Si vous devez recopier quelque chose, Maverick affiche d'abord les étapes.",
+  "mobile.server.providers.connectOnComputer": "Connectez ce fournisseur dans Maverick sur un ordinateur.",
+  "mobile.server.providers.turnOnOnComputer": "Activez ce fournisseur dans Maverick sur un ordinateur.",
   "mobile.server.providers.signInTo": "Se connecter à {name}",
   "mobile.server.providers.starting": "Démarrage de la connexion sur le serveur…",
   "mobile.server.providers.openPage": "Ouvrir la page de connexion",
@@ -1291,15 +1291,15 @@ export const messages = {
     "Dans ChatGPT sur un ordinateur, ouvrez les paramètres de sécurité et activez la connexion par code d’appareil pour Codex. Pour un compte professionnel, l’administrateur de votre espace de travail l’active.",
   "mobile.server.providers.codeStepCopy": "Copiez le code.",
   "mobile.server.providers.codeStepEnter": "Ouvrez la page de connexion et saisissez le code.",
-  "mobile.server.providers.codeStepReturn": "Revenez dans Friday. La connexion se termine toute seule.",
+  "mobile.server.providers.codeStepReturn": "Revenez dans Maverick. La connexion se termine toute seule.",
   "mobile.server.providers.pasteStepSignIn": "Ouvrez la page de connexion et connectez-vous.",
   "mobile.server.providers.pasteStepCopy": "Copiez le code affiché par la page.",
-  "mobile.server.providers.pasteStepReturn": "Revenez dans Friday et collez le code ci-dessous.",
+  "mobile.server.providers.pasteStepReturn": "Revenez dans Maverick et collez le code ci-dessous.",
   "mobile.server.providers.relayStepSignIn": "Ouvrez la page de connexion et connectez-vous.",
   "mobile.server.providers.relayStepBlank": "La dernière page ne se charge pas. C'est normal.",
   "mobile.server.providers.relayStepCopy": "Touchez la barre d'adresse et copiez l'adresse complète.",
-  "mobile.server.providers.relayStepReturn": "Revenez dans Friday et collez l'adresse ci-dessous.",
-  "mobile.server.providers.linkHint": "Connectez-vous sur la page. Friday continue seul.",
+  "mobile.server.providers.relayStepReturn": "Revenez dans Maverick et collez l'adresse ci-dessous.",
+  "mobile.server.providers.linkHint": "Connectez-vous sur la page. Maverick continue seul.",
   "mobile.server.providers.relayWaiting": "En attente de la page de connexion du serveur…",
   "mobile.server.providers.code": "Code de la page",
   "mobile.server.providers.codePlaceholder": "Collez le code ici",
@@ -1380,7 +1380,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Les agents partagent ces comptes. Un nouveau compte se connecte sur sa page, sur ce téléphone.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Les agents partagent ces comptes. Ajoutez un compte dans Friday sur un ordinateur.",
+    "Les agents partagent ces comptes. Ajoutez un compte dans Maverick sur un ordinateur.",
   "mobile.server.providers.inUse": "Utilisé",
   "mobile.server.providers.notInPool": "Hors du groupe",
   "mobile.server.providers.leaveOutOfPool": "Retirer du groupe",
@@ -1428,7 +1428,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "Claude Code résume les anciens tours d’un chat quand le chat atteint cette taille. Plus bas garde des tours rapides et économiques. Plus haut garde plus de détails. Un modèle avec une fenêtre plus petite compacte à sa propre limite.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "Friday résume les anciens tours d’un chat quand le chat atteint cette taille. Plus bas garde des tours rapides et économiques. Plus haut garde plus de détails. Un modèle avec une fenêtre plus petite compacte à sa propre limite.",
+    "Maverick résume les anciens tours d’un chat quand le chat atteint cette taille. Plus bas garde des tours rapides et économiques. Plus haut garde plus de détails. Un modèle avec une fenêtre plus petite compacte à sa propre limite.",
   "mobile.server.providers.compactWindowDefault": "Défaut de Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Limite du modèle",
   "mobile.server.providers.compactWindowTokens": "{size} jetons",
@@ -1452,7 +1452,7 @@ export const messages = {
   "mobile.server.providers.disconnect": "Déconnecter",
   "mobile.server.providers.disconnectTitle": "Déconnecter {name} ?",
   "mobile.server.providers.disconnectBody":
-    "Friday déconnecte {provider} sur le serveur. Ses agents attendent que vous reconnectiez {provider}.",
+    "Maverick déconnecte {provider} sur le serveur. Ses agents attendent que vous reconnectiez {provider}.",
   "mobile.server.providers.resetUsage": "Réinitialiser l'usage",
   "mobile.server.providers.resettingUsage": "Réinitialisation…",
   "mobile.server.providers.resetUsageTitle": "Réinitialiser l'usage de {name} ?",
@@ -1473,7 +1473,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Environnement d’exécution",
   "mobile.server.providers.updateTo": "Mettre à jour vers {version}",
   "mobile.server.providers.versionInstalledByUser": "{version} · installée par vous",
-  "mobile.server.providers.versionDownloaded": "{version} · téléchargée par Friday",
+  "mobile.server.providers.versionDownloaded": "{version} · téléchargée par Maverick",
   "mobile.server.providers.keyFree": "Gratuit",
   "mobile.server.providers.keyOptional": "Facultatif. Une clé ajoute des modèles payants.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1500,9 +1500,9 @@ export const messages = {
   "mobile.server.acpRegistry.removeFailedTitle": "Impossible de supprimer le runtime",
   "mobile.server.acpRegistry.cancelFailedTitle": "Impossible d’annuler l’installation",
   "mobile.server.customProviders.removeFailedTitle": "Impossible de supprimer le point de terminaison",
-  "mobile.server.mcp.unsupported": "Mettez à jour Friday sur ce serveur pour gérer ses serveurs MCP ici.",
+  "mobile.server.mcp.unsupported": "Mettez à jour Maverick sur ce serveur pour gérer ses serveurs MCP ici.",
   "mobile.server.mcp.accessUnsupported":
-    "Mettez à jour Friday sur ce serveur pour choisir qui reçoit ses serveurs MCP.",
+    "Mettez à jour Maverick sur ce serveur pour choisir qui reçoit ses serveurs MCP.",
   "mobile.server.mcp.loading": "Chargement des serveurs MCP…",
   "mobile.server.mcp.loadFailed": "Impossible de charger les serveurs MCP de ce serveur.",
   "mobile.server.mcp.gone": "Ce serveur MCP n’est plus sur ce serveur.",
@@ -1510,7 +1510,7 @@ export const messages = {
   "mobile.server.mcp.addConfirm": "Ajouter",
   "mobile.server.mcp.name": "Nom",
   "mobile.server.mcp.namePlaceholder": "Nom du serveur MCP",
-  "mobile.server.mcp.nameReserved": "Friday utilise déjà le nom {name}.",
+  "mobile.server.mcp.nameReserved": "Maverick utilise déjà le nom {name}.",
   "mobile.server.mcp.transport": "Transport",
   "mobile.server.mcp.stdio": "Commande (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1521,12 +1521,12 @@ export const messages = {
   "mobile.server.mcp.command": "Commande",
   "mobile.server.mcp.commandHint": "Le programme uniquement. Mettez chaque mot qui suit dans Arguments.",
   "mobile.server.mcp.arguments": "Arguments",
-  "mobile.server.mcp.argumentsHint": "Friday donne chaque argument au programme comme un seul mot.",
+  "mobile.server.mcp.argumentsHint": "Maverick donne chaque argument au programme comme un seul mot.",
   "mobile.server.mcp.addArgument": "Ajouter un argument",
   "mobile.server.mcp.argument": "Argument {position}",
   "mobile.server.mcp.removeArgument": "Retirer l’argument {position}",
   "mobile.server.mcp.environment": "Variables d’environnement",
-  "mobile.server.mcp.environmentHint": "Friday donne ces variables au serveur MCP quand il démarre.",
+  "mobile.server.mcp.environmentHint": "Maverick donne ces variables au serveur MCP quand il démarre.",
   "mobile.server.mcp.addVariable": "Ajouter une variable",
   "mobile.server.mcp.variableKey": "Nom de la variable {position}",
   "mobile.server.mcp.variableValue": "Valeur de la variable {position}",
@@ -1542,7 +1542,7 @@ export const messages = {
   "mobile.server.mcp.url": "URL du serveur",
   "mobile.server.mcp.urlInvalid": "Saisissez une adresse http ou https.",
   "mobile.server.mcp.headers": "En-têtes",
-  "mobile.server.mcp.headersHint": "Friday envoie ces en-têtes avec chaque requête.",
+  "mobile.server.mcp.headersHint": "Maverick envoie ces en-têtes avec chaque requête.",
   "mobile.server.mcp.addHeader": "Ajouter un en-tête",
   "mobile.server.mcp.headerName": "Nom de l’en-tête {position}",
   "mobile.server.mcp.headerValue": "Valeur de l’en-tête {position}",
@@ -1561,15 +1561,15 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Connecté, mais le serveur ne propose aucun outil. Vérifiez quels outils sont activés dans les réglages du service, puis testez à nouveau.",
   "mobile.server.mcp.signInOnComputer":
-    "Ce serveur MCP demande une connexion. Connectez-vous depuis Friday sur un ordinateur, puis testez à nouveau.",
+    "Ce serveur MCP demande une connexion. Connectez-vous depuis Maverick sur un ordinateur, puis testez à nouveau.",
   "mobile.server.mcp.signIn": "Se connecter",
   "mobile.server.mcp.signInHere": "Ce serveur MCP demande une connexion. Touchez Se connecter, puis testez à nouveau.",
   "mobile.server.mcp.signInNotOffered":
-    "Ce serveur ne permet pas à Friday de se connecter. Un serveur qui accepte une clé dans son adresse ou dans les en-têtes n’a pas besoin de connexion : touchez Tester la connexion pour voir s’il trouve les outils. S’il n’en trouve aucun, connectez-vous autrement, par exemple avec un serveur MCP local.",
+    "Ce serveur ne permet pas à Maverick de se connecter. Un serveur qui accepte une clé dans son adresse ou dans les en-têtes n’a pas besoin de connexion : touchez Tester la connexion pour voir s’il trouve les outils. S’il n’en trouve aucun, connectez-vous autrement, par exemple avec un serveur MCP local.",
   "mobile.server.mcp.signedInDescription": "{server} est connecté à ce serveur MCP.",
   "mobile.server.mcp.signOut": "Se déconnecter",
   "mobile.server.mcp.saveFailed": "Impossible d’enregistrer la modification. Réessayez.",
-  "mobile.server.mcp.actionFailed": "Friday n’a pas pu terminer cette action. Réessayez.",
+  "mobile.server.mcp.actionFailed": "Maverick n’a pas pu terminer cette action. Réessayez.",
   "mobile.server.mcp.toggleFailedTitle": "Impossible de modifier {name}",
   "mobile.server.mcp.signOutFailedTitle": "Impossible de se déconnecter de {name}",
   "mobile.server.mcp.removeFailedTitle": "Impossible de supprimer {name}",
@@ -1635,8 +1635,8 @@ export const messages = {
   "mobile.server.settings.updates": "Mises à jour",
   "mobile.server.settings.updateAvailable": "Mise à jour disponible",
   "mobile.server.route.updates": "Mises à jour",
-  "mobile.server.update.hostTitle": "Friday sur {name}",
-  "mobile.server.update.version": "Friday {version}",
+  "mobile.server.update.hostTitle": "Maverick sur {name}",
+  "mobile.server.update.version": "Maverick {version}",
   "mobile.server.update.status.idle": "Recherchez des mises à jour pour trouver la dernière version.",
   "mobile.server.update.status.checking": "Recherche de mises à jour…",
   "mobile.server.update.status.available": "{version} est disponible.",
@@ -1644,28 +1644,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "Téléchargement de {version}…",
   "mobile.server.update.status.ready": "{version} est téléchargée.",
   "mobile.server.update.status.installing": "{name} redémarre pour installer la mise à jour.",
-  "mobile.server.update.status.upToDate": "Friday est à jour sur {name}.",
+  "mobile.server.update.status.upToDate": "Maverick est à jour sur {name}.",
   "mobile.server.update.status.checkFailed": "{name} n’a pas pu rechercher de mises à jour. Réessayez.",
   "mobile.server.update.status.downloadFailed": "{name} n’a pas pu télécharger la mise à jour. Réessayez.",
   "mobile.server.update.status.installFailed":
-    "{name} n’a pas pu installer la mise à jour. Vérifiez qu’aucun autre utilisateur de cet ordinateur n’exécute Friday, puis réessayez.",
+    "{name} n’a pas pu installer la mise à jour. Vérifiez qu’aucun autre utilisateur de cet ordinateur n’exécute Maverick, puis réessayez.",
   "mobile.server.update.releaseCheckFailed":
     "{name} n’a pas pu lire le flux des versions. Vérifiez la connexion réseau de l’hôte, puis réessayez.",
   "mobile.server.update.releaseUnavailable":
     "La recherche de versions n’est pas disponible pour ce build. Demandez à l’administrateur de l’hôte de rechercher une version compatible.",
   "mobile.server.update.externalTitle": "L’hôte contrôle l’installation",
   "mobile.server.update.path.hostManager":
-    "Friday Host Manager installe les mises à jour quand tous les utilisateurs sont inactifs. Si une mise à jour ne démarre pas, demandez à l’administrateur de l’hôte de vérifier l’état de Host Manager.",
+    "Maverick Host Manager installe les mises à jour quand tous les utilisateurs sont inactifs. Si une mise à jour ne démarre pas, demandez à l’administrateur de l’hôte de vérifier l’état de Host Manager.",
   "mobile.server.update.path.hosted":
     "Le service hébergé télécharge les mises à jour en arrière-plan. Une mise à jour téléchargée s’applique au prochain démarrage du serveur. Attendez la fin du travail en cours avant d’arrêter puis de reprendre le serveur. S’il reste sur une ancienne version, contactez l’administrateur de l’hôte.",
   "mobile.server.update.path.system":
-    "Sur l’hôte, exécutez sudo openbot update pour installer la dernière version. Cette commande arrête Friday. Attendez d’abord la fin du travail en cours. Les téléchargements automatiques s’installent au prochain démarrage.",
+    "Sur l’hôte, exécutez sudo openbot update pour installer la dernière version. Cette commande arrête Maverick. Attendez d’abord la fin du travail en cours. Les téléchargements automatiques s’installent au prochain démarrage.",
   "mobile.server.update.path.container":
-    "Sur l’hôte Docker, récupérez la nouvelle image Friday et recréez le conteneur avec les mêmes volumes de données. Attendez d’abord la fin du travail en cours. Conservez les volumes existants pour préserver vos données.",
+    "Sur l’hôte Docker, récupérez la nouvelle image Maverick et recréez le conteneur avec les mêmes volumes de données. Attendez d’abord la fin du travail en cours. Conservez les volumes existants pour préserver vos données.",
   "mobile.server.update.path.manual":
-    "Cette installation ne peut pas se remplacer elle-même. Demandez à l’administrateur de l’hôte d’installer la version compatible depuis github.com/openbot-hub/openbot/releases. Conservez les données Friday existantes.",
+    "Cette installation ne peut pas se remplacer elle-même. Demandez à l’administrateur de l’hôte d’installer la version compatible depuis github.com/openbot-hub/openbot/releases. Conservez les données Maverick existantes.",
   "mobile.server.update.path.unavailable":
-    "Ceci est un build de développement. Utilisez une version installée d’Friday pour rechercher des mises à jour.",
+    "Ceci est un build de développement. Utilisez une version installée d’Maverick pour rechercher des mises à jour.",
   "mobile.server.update.check": "Rechercher des mises à jour",
   "mobile.server.update.start": "Mettre à jour si inactif",
   "mobile.server.update.restartNow": "Redémarrer maintenant",
@@ -1675,7 +1675,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} a demandé cette mise à jour.",
   "mobile.server.update.automatic": "{name} installe les mises à jour automatiquement.",
   "mobile.server.update.autoDownloadTitle": "Télécharger les mises à jour automatiquement",
-  "mobile.server.update.autoDownloadDescription": "{name} télécharge chaque nouvelle version d’Friday dès sa sortie.",
+  "mobile.server.update.autoDownloadDescription": "{name} télécharge chaque nouvelle version d’Maverick dès sa sortie.",
   "mobile.server.update.autoInstallTitle": "Installer les mises à jour automatiquement",
   "mobile.server.update.autoInstallDescription":
     "{name} redémarre sur une mise à jour téléchargée quand ses agents sont inactifs. Les membres sont déconnectés brièvement, puis se reconnectent automatiquement.",
@@ -1685,20 +1685,20 @@ export const messages = {
   "mobile.server.update.waitingFor": "En attente : {reasons}.",
   "mobile.server.update.disabledTitle": "Les mises à jour à distance sont désactivées",
   "mobile.server.update.disabledDescription":
-    "L’utilisateur de {name} a désactivé les mises à jour par les membres du serveur. Demandez-lui de mettre à jour Friday, ou d’ouvrir Réglages > Mises à jour sur son ordinateur et d’activer « Autoriser les mises à jour par les membres du serveur ».",
+    "L’utilisateur de {name} a désactivé les mises à jour par les membres du serveur. Demandez-lui de mettre à jour Maverick, ou d’ouvrir Réglages > Mises à jour sur son ordinateur et d’activer « Autoriser les mises à jour par les membres du serveur ».",
   "mobile.server.update.managedTitle": "Un Host Manager contrôle les mises à jour",
   "mobile.server.update.managedDescription":
-    "Friday Host Manager met à jour {name}. Contactez l’administrateur de l’hôte.",
+    "Maverick Host Manager met à jour {name}. Contactez l’administrateur de l’hôte.",
   "mobile.server.update.unsupportedTitle": "{name} ne peut pas se mettre à jour",
   "mobile.server.update.unsupportedDescription":
-    "Ce build d’Friday n’a pas de programme de mise à jour. Installez une nouvelle version sur {name}.",
+    "Ce build d’Maverick n’a pas de programme de mise à jour. Installez une nouvelle version sur {name}.",
   "mobile.server.update.restarting": "Redémarrage…",
   "mobile.server.update.loadFailed": "L’état de mise à jour de {name} n’a pas pu se charger.",
-  "mobile.server.update.dialog.offerTitle": "Mettre à jour {name} vers Friday {version}",
+  "mobile.server.update.dialog.offerTitle": "Mettre à jour {name} vers Maverick {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} utilise Friday {current}. Il télécharge d’abord la mise à jour, puis redémarre.",
+    "{name} utilise Maverick {current}. Il télécharge d’abord la mise à jour, puis redémarre.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} utilise Friday {current}. La mise à jour est téléchargée. {name} redémarre pour l’installer.",
+    "{name} utilise Maverick {current}. La mise à jour est téléchargée. {name} redémarre pour l’installer.",
   "mobile.server.update.dialog.waitIdleDescription":
     "Le redémarrage attend la fin des tours d’agent et des exécutions de routine.",
   "mobile.server.update.dialog.updateNow": "Mettre à jour maintenant",
@@ -1714,11 +1714,11 @@ export const messages = {
   "mobile.server.update.reason.fileTransfer": "un transfert de fichier",
   "mobile.server.update.reason.browserControl": "le contrôle du navigateur par un agent",
   "mobile.server.update.reason.updateOperation": "une autre étape de mise à jour",
-  "mobile.server.update.reason.initialization": "le démarrage d’Friday",
+  "mobile.server.update.reason.initialization": "le démarrage d’Maverick",
   "mobile.server.update.reason.other": "d’autres travaux",
   "mobile.server.update.actionFailed": "L’action sur le serveur a échoué.",
   "mobile.server.update.actionFailedTitle": "Impossible de terminer l’action de mise à jour",
-  "mobile.server.update.unavailable": "Connectez-vous à ce serveur pour voir ses mises à jour d’Friday.",
+  "mobile.server.update.unavailable": "Connectez-vous à ce serveur pour voir ses mises à jour d’Maverick.",
   "mobile.server.update.loading": "Chargement des mises à jour…",
   "mobile.server.route.sites": "Sites",
   "mobile.server.settings.sites": "Sites",
@@ -1736,13 +1736,13 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Cette adresse renverra immédiatement 410 Gone.",
   "mobile.server.sites.deleteFailed": "Impossible de supprimer le site.",
   "mobile.server.sites.openFailed": "Impossible d’ouvrir le site.",
-  "mobile.server.sites.unsupported": "Mettez à jour Friday sur ce serveur pour voir ses sites ici.",
+  "mobile.server.sites.unsupported": "Mettez à jour Maverick sur ce serveur pour voir ses sites ici.",
   "mobile.server.sites.offline": "Connectez-vous à ce serveur pour voir ses sites.",
   "mobile.server.route.roles": "Autorisations",
   "mobile.server.route.role": "Rôle",
   "mobile.server.roles.description":
     "Choisissez les agents que les membres peuvent utiliser. Les propriétaires et les admins peuvent utiliser tous les agents.",
-  "mobile.server.roles.unsupported": "Mettez à jour Friday sur ce serveur pour gérer les rôles.",
+  "mobile.server.roles.unsupported": "Mettez à jour Maverick sur ce serveur pour gérer les rôles.",
   "mobile.server.roles.loading": "Chargement des rôles…",
   "mobile.server.roles.loadFailed": "Impossible de charger les rôles de ce serveur.",
   "mobile.server.roles.saveFailed": "Impossible d’enregistrer les rôles. Réessayez.",
@@ -1800,7 +1800,7 @@ export const messages = {
   "mobile.server.route.audit": "Journal d’audit",
   "mobile.server.audit.description":
     "Modifications des membres, des rôles et de l’accès aux agents de ce serveur, les plus récentes en premier. L’hôte garde les 500 dernières modifications.",
-  "mobile.server.audit.unsupported": "Mettez à jour Friday sur ce serveur pour voir son journal d’audit.",
+  "mobile.server.audit.unsupported": "Mettez à jour Maverick sur ce serveur pour voir son journal d’audit.",
   "mobile.server.audit.loading": "Chargement des modifications…",
   "mobile.server.audit.loadFailed": "Impossible de charger le journal d’audit de ce serveur.",
   "mobile.server.audit.filter": "Type de modification",
@@ -1826,7 +1826,7 @@ export const messages = {
   "mobile.server.audit.agentLevel": "{agent} pour {role} : {change}",
   "mobile.server.settings.importAgents": "Importer des agents",
   "mobile.server.route.import": "Importer des agents",
-  "mobile.server.import.unsupported": "Mettez à jour Friday sur ce serveur pour y importer des agents.",
+  "mobile.server.import.unsupported": "Mettez à jour Maverick sur ce serveur pour y importer des agents.",
   "mobile.server.import.unavailable": "Connectez-vous à ce serveur pour importer des agents.",
   "mobile.server.import.count.agent": { one: "{count} agent", other: "{count} agents" },
   "mobile.server.import.count.channel": { one: "{count} canal", other: "{count} canaux" },
@@ -1836,10 +1836,10 @@ export const messages = {
   "mobile.server.import.count.file": { one: "{count} fichier", other: "{count} fichiers" },
   "mobile.server.import.sourceTitle": "Où se trouvent vos agents actuellement ?",
   "mobile.server.import.sourceLede":
-    "Friday les copie sur ce serveur. Vous voyez chaque élément avant toute modification.",
+    "Maverick les copie sur ce serveur. Vous voyez chaque élément avant toute modification.",
   "mobile.server.import.hermesNote": "Exportez un fichier .zip depuis Hermes.",
   "mobile.server.import.grokNote": "Dans le cloud. Un agent d’export y crée un fichier .zip.",
-  "mobile.server.import.transfer": "Un autre serveur Friday",
+  "mobile.server.import.transfer": "Un autre serveur Maverick",
   "mobile.server.import.transferNote": "Utilisez Transfert pour déplacer les agents et les réglages ensemble.",
   "mobile.server.import.grokLede":
     "Un agent d’export dans Grok Bot regroupe les noms, instructions, avatars, compétences, routines, souvenirs et les fichiers que vous incluez dans un seul fichier .zip.",
@@ -1902,7 +1902,7 @@ export const messages = {
   "mobile.server.route.transferExport": "Exporter",
   "mobile.server.route.transferImport": "Importer",
   "mobile.server.route.transferCopy": "Copier vers un autre serveur",
-  "mobile.server.transfer.unsupported": "Mettez à jour Friday sur ce serveur pour le transférer ici.",
+  "mobile.server.transfer.unsupported": "Mettez à jour Maverick sur ce serveur pour le transférer ici.",
   "mobile.server.transfer.unavailable":
     "Connectez-vous à ce serveur en tant que propriétaire ou administrateur pour le transférer.",
   "mobile.server.transfer.title": "Déplacer ce serveur vers un autre ordinateur",
@@ -1946,8 +1946,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Lecture du fichier…",
   "mobile.server.transfer.sending": "Envoi du fichier… {percent} %",
   "mobile.server.transfer.openFailed": "Impossible d’ouvrir le fichier.",
-  "mobile.server.transfer.source": "Friday {version} · exporté le {date}",
-  "mobile.server.transfer.sourceNoDate": "Friday {version}",
+  "mobile.server.transfer.source": "Maverick {version} · exporté le {date}",
+  "mobile.server.transfer.sourceNoDate": "Maverick {version}",
   "mobile.server.transfer.importWarnings": "Avant l’import",
   "mobile.server.transfer.importAgents": "Agents du fichier",
   "mobile.server.transfer.nameExists": "Nom déjà utilisé",
@@ -1992,7 +1992,7 @@ export const messages = {
   "mobile.server.route.ownerTransfer": "Transférer la propriété",
   "mobile.server.ownerTransfer.unavailable":
     "Connectez-vous à ce serveur en tant que propriétaire pour transférer la propriété.",
-  "mobile.server.ownerTransfer.hosted": "Friday héberge ce serveur, son propriétaire ne peut donc pas changer.",
+  "mobile.server.ownerTransfer.hosted": "Maverick héberge ce serveur, son propriétaire ne peut donc pas changer.",
   "mobile.server.ownerTransfer.lede":
     "Le nouveau propriétaire reçoit un e-mail et doit accepter en étant connecté avec cet e-mail. Vous êtes ensuite retiré de ce serveur.",
   "mobile.server.ownerTransfer.email": "E-mail du nouveau propriétaire",
@@ -2018,7 +2018,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "Le transfert n’a pas été annulé.",
   "mobile.server.ownerTransfer.incomingTitle": "Devenir propriétaire de {server} ?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} veut faire de vous le propriétaire de {server}. Vous obtenez le contrôle total du serveur, et ses agents, discussions, routines et connexions enregistrées y restent. {name} perd l’accès. Toute personne qui peut encore se connecter à l’ordinateur qui exécute le serveur peut utiliser votre compte Friday. Changez ses mots de passe et ses clés SSH.",
+    "{name} veut faire de vous le propriétaire de {server}. Vous obtenez le contrôle total du serveur, et ses agents, discussions, routines et connexions enregistrées y restent. {name} perd l’accès. Toute personne qui peut encore se connecter à l’ordinateur qui exécute le serveur peut utiliser votre compte Maverick. Changez ses mots de passe et ses clés SSH.",
   "mobile.server.ownerTransfer.accept": "Accepter",
   "mobile.server.ownerTransfer.decline": "Refuser",
   "mobile.server.ownerTransfer.accepted": "Vous êtes maintenant propriétaire de {server}.",
@@ -2054,7 +2054,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Certaines mises à jour n’ont pas démarré",
   "mobile.server.route.googleApps": "Applications Google",
   "mobile.server.googleApps.unsupported":
-    "Ce serveur ne peut pas afficher l’utilisation des applications Google. Mettez à jour Friday sur le serveur.",
+    "Ce serveur ne peut pas afficher l’utilisation des applications Google. Mettez à jour Maverick sur le serveur.",
   "mobile.server.googleApps.loadFailed": "Impossible de charger l’utilisation des applications Google.",
   "mobile.server.googleApps.loading": "Chargement de l’utilisation des applications Google…",
   "mobile.server.googleApps.limitSaveFailed": "Impossible d’enregistrer la limite mensuelle de crédits. Réessayez.",

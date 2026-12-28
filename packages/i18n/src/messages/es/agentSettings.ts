@@ -43,7 +43,8 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "{folder} está en el espacio de trabajo, así que {agent} ya puede modificarla",
   "agentSettings.folders.inShared": "{folder} está en la carpeta compartida, así que {agent} ya puede modificarla",
   "agentSettings.folders.inFolder": "{folder} está en {parent}, que ya está añadida",
-  "agentSettings.folders.protected": "No puedes añadir {folder}: contiene datos de Friday o archivos de otros agentes",
+  "agentSettings.folders.protected":
+    "No puedes añadir {folder}: contiene datos de Maverick o archivos de otros agentes",
   "agentSettings.folders.missing": "{folder} no es una carpeta de este equipo",
   "agentSettings.folders.limit": {
     one: "Puedes añadir {count} carpeta como máximo",
@@ -171,7 +172,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "El agente se ejecuta con acceso completo al equipo desde su espacio de trabajo y la carpeta compartida.",
   "agentSettings.runtime.askNote":
-    "Te pregunta antes de usar una herramienta de Friday o publicar un sitio, y cuando su proveedor pide aprobación.",
+    "Te pregunta antes de usar una herramienta de Maverick o publicar un sitio, y cuando su proveedor pide aprobación.",
   "agentSettings.runtime.fullNote": "Actúa sin preguntar, salvo las preguntas que te haga.",
   "agentSettings.access.workspace": "Solo espacio de trabajo",
   "agentSettings.access.ask": "Preguntar antes",
@@ -205,12 +206,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Eliminar",
   "agentSettings.deleteHistory.confirmTitle": "¿Eliminar el historial del chat con {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Todos los mensajes y archivos de este chat se eliminan de Friday y el agente los olvida. No se puede deshacer. Los hilos secundarios, las instrucciones, el modelo, las herramientas, las memorias, el espacio de trabajo y el navegador no cambian.",
+    "Todos los mensajes y archivos de este chat se eliminan de Maverick y el agente los olvida. No se puede deshacer. Los hilos secundarios, las instrucciones, el modelo, las herramientas, las memorias, el espacio de trabajo y el navegador no cambian.",
   "agentSettings.deleteHistory.confirm": "Eliminar historial",
   "agentSettings.deleteHistory.failed": "No se pudo eliminar el historial.",
   "agentSettings.deleteAgent.title": "Eliminar agente",
   "agentSettings.deleteAgent.description":
-    "El agente, su chat, sus recuerdos, sus rutinas y su espacio de trabajo se eliminan de Friday.",
+    "El agente, su chat, sus recuerdos, sus rutinas y su espacio de trabajo se eliminan de Maverick.",
   "agentSettings.deleteAgent.button": "Eliminar",
   "agentSettings.fullAccess.title": "¿Dar acceso completo a este agente?",
   "agentSettings.fullAccess.askTitle": "¿Dejar que este agente trabaje fuera de su espacio de trabajo?",
@@ -253,7 +254,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Una edición de archivo fuera te pedirá permiso primero. Un comando no puede escribir fuera.",
   "agentSettings.runtime.workspaceUnlimited":
-    "El uso del equipo y el navegador de Friday no están limitados; puedes desactivar el uso del equipo a continuación.",
+    "El uso del equipo y el navegador de Maverick no están limitados; puedes desactivar el uso del equipo a continuación.",
   "agentSettings.computerUse.title": "Uso del equipo",
   "agentSettings.computerUse.description": "Permitir que este agente controle apps en este equipo",
   "agentSettings.automation.title": "Scripts locales",
@@ -268,11 +269,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "El agente envía correos desde tus cuentas sin una tarjeta de confirmación. Ves cada correo enviado en el chat.",
   "agentSettings.emailSendWithoutAsking.failed": "No se pudo cambiar el ajuste de correo. Inténtalo de nuevo.",
-  "agentSettings.builtinMemory.title": "Memoria de Friday",
+  "agentSettings.builtinMemory.title": "Memoria de Maverick",
   "agentSettings.builtinMemory.description":
     "El agente guarda y lee sus propios recuerdos. Desactívala para usar solo una app de memoria, como Mem0. Los recuerdos guardados se mantienen.",
   "agentSettings.memorySource.title": "Memoria",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Desactivada",
   "agentSettings.memorySource.account": "Cuenta de {name}",
   "agentSettings.memorySource.signedIn": "Sesión iniciada",
@@ -280,7 +281,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Iniciando sesión",
   "agentSettings.memorySource.signInTitle": "Iniciar sesión en {name} para {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} guarda y busca sus recuerdos en tu cuenta de {name}. Cada agente usa su propio inicio de sesión. Los recuerdos que guardó Friday se mantienen.",
+    "{agent} guarda y busca sus recuerdos en tu cuenta de {name}. Cada agente usa su propio inicio de sesión. Los recuerdos que guardó Maverick se mantienen.",
   "agentSettings.memorySource.readFailed": "No se pudo leer el ajuste de memoria.",
   "agentSettings.browserProfile.label": "Perfil del navegador",
   "agentSettings.browserProfile.shared": "Compartido",

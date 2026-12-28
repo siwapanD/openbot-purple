@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Los eventos no están disponibles en este host.",
-  "error.backend.databaseIntegrity": "La base de datos de Friday no superó la comprobación de integridad.",
+  "error.backend.databaseIntegrity": "La base de datos de Maverick no superó la comprobación de integridad.",
   "error.backend.creditsHoldAdminOnly":
     "Solo un propietario o administrador de este servidor puede permitir que los agentes usen créditos.",
   "error.backend.creditsHoldShort": "Aún no hay suficientes créditos.",
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Hay demasiadas vistas del navegador abiertas en este host.",
   "error.backend.browserViewEnded": "La vista en directo de esta página terminó.",
   "error.backend.browserViewFailed": "La vista en directo de esta página falló.",
-  "error.backend.windowTemporarilyUnavailable": "La ventana de Friday no está disponible temporalmente.",
-  "error.backend.windowUnavailable": "La ventana de Friday no está disponible.",
+  "error.backend.windowTemporarilyUnavailable": "La ventana de Maverick no está disponible temporalmente.",
+  "error.backend.windowUnavailable": "La ventana de Maverick no está disponible.",
   "error.backend.sunshineApiHttp": "La API de Sunshine falló con HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "No se pudo reservar una familia de puertos libre de Sunshine para el escritorio remoto.",
@@ -39,7 +39,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight rechazó la vinculación con Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight no devolvió un PIN de vinculación.",
   "error.backend.moonlightPairingIncomplete": "La vinculación de Moonlight no se completó.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web no es una compilación integrada de Friday.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web no es una compilación integrada de Maverick.",
   "error.backend.moonlightEmptyResponse": "Moonlight devolvió una respuesta vacía.",
   "error.backend.remoteDesktopTimeout": "Se agotó el tiempo de la solicitud de escritorio remoto.",
   "error.backend.moonlightApiHttp": "La API de Moonlight falló con HTTP {status}.",
@@ -61,12 +61,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Este host remoto no admite tomar el control de una pestaña del navegador.",
   "error.backend.browserSignInUnsupported": "Este host remoto no puede recibir un inicio de sesión de este equipo.",
-  "error.backend.browserSignInOpenFailed": "Friday no pudo abrir la ventana de inicio de sesión.",
+  "error.backend.browserSignInOpenFailed": "Maverick no pudo abrir la ventana de inicio de sesión.",
   "error.backend.browserSignInLoadFailed":
-    "Friday no pudo cargar la página en la ventana de inicio de sesión. Comprueba la conexión a internet y vuelve a abrir la ventana de inicio de sesión.",
-  "error.backend.browserSignInReadFailed": "Friday no pudo leer el inicio de sesión de la ventana.",
+    "Maverick no pudo cargar la página en la ventana de inicio de sesión. Comprueba la conexión a internet y vuelve a abrir la ventana de inicio de sesión.",
+  "error.backend.browserSignInReadFailed": "Maverick no pudo leer el inicio de sesión de la ventana.",
   "error.backend.browserSignInSitePrompt":
-    "Este sitio pide su propio nombre de usuario y contraseña. Friday no puede enviar este tipo de inicio de sesión desde este ordenador.",
+    "Este sitio pide su propio nombre de usuario y contraseña. Maverick no puede enviar este tipo de inicio de sesión desde este ordenador.",
   "error.backend.browserStopUnsupported": "Este host remoto no puede detener la carga de una página.",
   "error.backend.browserLocationFailed": "No se pudo establecer la ubicación de la página.",
   "error.backend.browserPermissionsUnsupported": "Este host remoto no puede responder a solicitudes de ubicación.",
@@ -82,23 +82,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine no llegó a estar listo. {reason}",
   "error.backend.channelLeadModelUnavailable": "El modelo del coordinador del canal no está disponible.",
   "error.backend.contextCompactionIneffective":
-    "La compactación no reduce este chat: tras dos compactaciones aún usa el {percent}% de la ventana de contexto del modelo, así que Friday deja de compactarlo. Las herramientas y las instrucciones usan la mayor parte de la ventana. Desactiva los servidores MCP o el uso del ordenador que este agente no necesita, o elige un modelo con una ventana mayor. Después, inicia un chat nuevo.",
+    "La compactación no reduce este chat: tras dos compactaciones aún usa el {percent}% de la ventana de contexto del modelo, así que Maverick deja de compactarlo. Las herramientas y las instrucciones usan la mayor parte de la ventana. Desactiva los servidores MCP o el uso del ordenador que este agente no necesita, o elige un modelo con una ventana mayor. Después, inicia un chat nuevo.",
   "error.backend.contextCompactionStopped":
-    "Dos compactaciones seguidas de este chat fallaron, así que Friday deja de compactarlo automáticamente. Cada intento envía todo el chat al modelo y consume el límite de tu plan. Selecciona «Compactar ahora» para intentarlo de nuevo o inicia un chat nuevo.",
+    "Dos compactaciones seguidas de este chat fallaron, así que Maverick deja de compactarlo automáticamente. Cada intento envía todo el chat al modelo y consume el límite de tu plan. Selecciona «Compactar ahora» para intentarlo de nuevo o inicia un chat nuevo.",
   "error.backend.contextCompactionRetrying":
-    "El proveedor no pudo compactar este chat y lo intenta de nuevo. Los mensajes nuevos de este chat esperan hasta que termine la compactación. Si no termina pronto, Friday la detiene y envía tus mensajes.",
+    "El proveedor no pudo compactar este chat y lo intenta de nuevo. Los mensajes nuevos de este chat esperan hasta que termine la compactación. Si no termina pronto, Maverick la detiene y envía tus mensajes.",
   "error.backend.contextCompactionFailed":
     "La compactación de este chat falló. El chat no cambió. Los mensajes en espera se envían ahora al agente.",
   "error.backend.contextCompactionTimedOut":
-    "La compactación de este chat tardó demasiado, así que Friday la detuvo. El chat no cambió. Los mensajes en espera se envían ahora al agente.",
+    "La compactación de este chat tardó demasiado, así que Maverick la detuvo. El chat no cambió. Los mensajes en espera se envían ahora al agente.",
   "error.backend.providerModelAtCapacity":
     "El modelo está al límite de su capacidad. El proveedor lo intentará de nuevo en unos minutos. Para continuar ahora, detén el turno y elige otro modelo.",
   "error.backend.providerRetrying":
     "El proveedor falló esta solicitud {attempts} veces y lo vuelve a intentar. Si el agente no continúa, detén el turno.",
   "error.backend.providerRetryingLargeContext":
-    "El proveedor falló esta solicitud {attempts} veces y lo vuelve a intentar. Este chat usa el {percent}% de la ventana de contexto del modelo. Si el agente no continúa, detén el turno: Friday compactará el chat antes del siguiente mensaje.",
+    "El proveedor falló esta solicitud {attempts} veces y lo vuelve a intentar. Este chat usa el {percent}% de la ventana de contexto del modelo. Si el agente no continúa, detén el turno: Maverick compactará el chat antes del siguiente mensaje.",
   "error.backend.sharedDataUnavailable": "Los datos compartidos no están disponibles.",
-  "error.backend.shuttingDown": "Friday se está cerrando.",
+  "error.backend.shuttingDown": "Maverick se está cerrando.",
   "error.backend.channelUnconfirmedStart":
     "El canal tiene un inicio de tarea sin confirmar. Comprueba el resultado antes de eliminarlo.",
   "error.backend.channelNotFound": "No se encontró el canal.",
@@ -186,7 +186,7 @@ export const messages = {
     "La ejecución se detuvo con un error, pero no llegó ningún motivo. Abre la ejecución para ver qué hizo el agente.",
   "error.backend.turnNotStarted": "El proveedor no inició este turno.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} no confirmó a tiempo que inició este mensaje. Friday no lo envía de nuevo, para que el trabajo no se ejecute dos veces. Friday espera hasta 5 minutos a que el agente empiece.",
+    "{provider} no confirmó a tiempo que inició este mensaje. Maverick no lo envía de nuevo, para que el trabajo no se ejecute dos veces. Maverick espera hasta 5 minutos a que el agente empiece.",
   "error.backend.turnStartAbandoned": "El agente no inició este mensaje en 5 minutos. Envía el mensaje de nuevo.",
   "error.backend.routineResultConnectionOff":
     "Esta conexión de mensajería está desactivada o eliminada. Elige otro lugar.",
@@ -225,7 +225,7 @@ export const messages = {
   "error.backend.fileGone": "El archivo no existe o ya se ha eliminado.",
   "error.backend.managedAttachmentChanged": "El archivo adjunto gestionado falta o ha cambiado: {name}",
   "error.backend.mailboxStateCorrupt":
-    "El estado del buzón está dañado o pertenece a una versión más reciente de Friday; no se sobrescribirá.",
+    "El estado del buzón está dañado o pertenece a una versión más reciente de Maverick; no se sobrescribirá.",
   "error.backend.recipientDeleting":
     "El destinatario se está eliminando. Inténtalo de nuevo cuando termine la eliminación.",
   "error.backend.recipientHidden": "Este agente está oculto. Restáuralo para enviarle mensajes.",
@@ -242,7 +242,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "La generación del video se interrumpió.",
   "error.backend.grokVideoNoQuota": "Tu cuenta de Grok no puede crear videos. Genera el video con créditos.",
   "error.backend.attachmentNotRegularFile": "Solo se pueden adjuntar archivos normales: {name}",
-  "error.backend.attachmentCopyFailed": "Friday no pudo copiar {name}.",
+  "error.backend.attachmentCopyFailed": "Maverick no pudo copiar {name}.",
   "error.backend.routineNameRequired": "Se requiere un nombre para la rutina.",
   "error.backend.routineNameTooLong": "El nombre de la rutina es demasiado largo.",
   "error.backend.routineInstructionRequired": "Se requiere una instrucción para la rutina.",
@@ -266,7 +266,7 @@ export const messages = {
   "error.backend.routineRunStarting":
     "Esta ejecución de la rutina aún se está iniciando. Inténtalo de nuevo cuando empiece su turno.",
   "error.backend.routineRunNoSession":
-    "Friday no puede interrumpir la ejecución activa de la rutina porque su sesión del proveedor no está disponible.",
+    "Maverick no puede interrumpir la ejecución activa de la rutina porque su sesión del proveedor no está disponible.",
   "error.backend.interruptSelf": "Un agente no puede interrumpirse a sí mismo.",
   "error.backend.interruptOtherWork":
     "Este agente trabaja en una tarea que no inició tu mensaje. Solo el usuario o quien envió esa tarea puede detenerlo.",
@@ -275,7 +275,7 @@ export const messages = {
   "error.backend.interruptStarting":
     "Este agente aún está iniciando un turno. Inténtalo de nuevo cuando empiece el turno.",
   "error.backend.interruptNoSession":
-    "Friday no puede interrumpir este agente porque su sesión del proveedor no está disponible.",
+    "Maverick no puede interrumpir este agente porque su sesión del proveedor no está disponible.",
   "error.backend.memoryTextRequired": "Se requiere el texto del recuerdo.",
   "error.backend.memoryTextTooLong": "El texto del recuerdo es demasiado largo.",
   "error.backend.mcpServerGone": "Este servidor MCP ya no existe.",
@@ -308,9 +308,9 @@ export const messages = {
   "error.backend.messagePinNotFound": "Este mensaje no está en el chat.",
   "error.backend.messagePinLimit": "Este chat tiene 50 mensajes fijados. Desfija uno antes de fijar otro.",
   "error.backend.routineFlowHandoffFailed": "La rutina no pudo pasar el trabajo a este agente.",
-  "error.backend.mcpServerLimit": "Friday mantiene hasta {limit} servidores MCP.",
+  "error.backend.mcpServerLimit": "Maverick mantiene hasta {limit} servidores MCP.",
   "error.backend.mcpServerNameTaken": "Ya existe un servidor MCP llamado {name}.",
-  "error.backend.mcpServerInvalid": "Friday no puede guardar esta configuración del servidor MCP.",
+  "error.backend.mcpServerInvalid": "Maverick no puede guardar esta configuración del servidor MCP.",
   "error.backend.mcpHeaderNameInvalid":
     "Los nombres de encabezado no pueden tener espacios ni símbolos como : ( ) /. Usa un nombre como Authorization y pon la clave o el token en Valor.",
   "error.backend.mcpServerNoAnswer": "El servidor no respondió en {seconds} segundos.",
@@ -321,20 +321,20 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "El servidor rechazó la cuenta con la que iniciaste sesión. Comprueba que esa cuenta puede usar el servicio. Para usar otra cuenta, cierra sesión y vuelve a iniciar sesión.",
   "error.backend.mcpSignInClientRefused":
-    "El servidor de inicio de sesión no aceptó a Friday al completar el inicio de sesión. Inicia sesión de nuevo: Friday se registra otra vez en el servidor.",
+    "El servidor de inicio de sesión no aceptó a Maverick al completar el inicio de sesión. Inicia sesión de nuevo: Maverick se registra otra vez en el servidor.",
   "error.backend.googleSignInNeedsAccount":
-    "Primero inicia sesión en tu cuenta de Friday. Friday la necesita para completar un inicio de sesión con Google.",
+    "Primero inicia sesión en tu cuenta de Maverick. Maverick la necesita para completar un inicio de sesión con Google.",
   "error.backend.googleSignInUnavailable":
-    "Friday no pudo completar el inicio de sesión con Google. Inténtalo de nuevo más tarde.",
+    "Maverick no pudo completar el inicio de sesión con Google. Inténtalo de nuevo más tarde.",
   "error.backend.googleMcpDailyLimit":
-    "{service} alcanzó el límite de hoy de Friday para esta cuenta de Google. Volverá a funcionar mañana.",
+    "{service} alcanzó el límite de hoy de Maverick para esta cuenta de Google. Volverá a funcionar mañana.",
   "error.backend.googleMcpLimited": "Google limitó el uso de {service} por ahora. Inténtalo de nuevo más tarde.",
   "error.backend.googleAppsLimitReached":
     "{service} se detuvo: este servidor usó su límite mensual de créditos para las apps de Google. Un propietario o administrador puede cambiar el límite en Ajustes del servidor > Apps de Google.",
   "error.backend.googleAppsNoCredits":
     "{service} se detuvo: este servidor no tiene créditos suficientes para más llamadas a las apps de Google. Un propietario o administrador puede comprar créditos en Ajustes del servidor > Apps de Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "Friday no puede obtener créditos para las llamadas a {service} ahora. Inténtalo de nuevo más tarde.",
+    "Maverick no puede obtener créditos para las llamadas a {service} ahora. Inténtalo de nuevo más tarde.",
   "error.backend.googleAppsMonthlyLimit":
     "A este servidor no le quedan llamadas pagadas a las apps de Google este mes. Añade créditos e inténtalo de nuevo.",
   "error.backend.mcpSignInAppRefused":
@@ -345,11 +345,11 @@ export const messages = {
   "error.backend.mcpProviderLimit":
     "Este agente solo puede usar un número limitado de servidores MCP. Para usar este servidor, desactiva un servidor MCP que el agente no necesite.",
   "error.backend.mcpRegistrationRefused":
-    "El servidor de inicio de sesión aún no acepta Friday como aplicación. Tu cuenta no es la causa. Usa otra forma de conexión, como un servidor MCP local.",
+    "El servidor de inicio de sesión aún no acepta Maverick como aplicación. Tu cuenta no es la causa. Usa otra forma de conexión, como un servidor MCP local.",
   "error.backend.mcpRegistrationUnavailable":
-    "El servidor de inicio de sesión no puede registrar Friday como aplicación. Tu cuenta no es la causa. Para conectar, guarda este servidor en Marketplace, Apps, y después añádele una app de inicio de sesión.",
+    "El servidor de inicio de sesión no puede registrar Maverick como aplicación. Tu cuenta no es la causa. Para conectar, guarda este servidor en Marketplace, Apps, y después añádele una app de inicio de sesión.",
   "error.backend.mcpSignInAppNeeded":
-    "El servidor de inicio de sesión no puede registrar Friday como aplicación. Tu cuenta no es la causa. Para conectar, abre este servidor en Marketplace, Apps, haz clic en Probar conexión y después añade una app de inicio de sesión.",
+    "El servidor de inicio de sesión no puede registrar Maverick como aplicación. Tu cuenta no es la causa. Para conectar, abre este servidor en Marketplace, Apps, haz clic en Probar conexión y después añade una app de inicio de sesión.",
   "error.backend.mcpSignInAbandonedGeneric": "Se abandonó el inicio de sesión.",
   "error.backend.mcpSignInForgotten": "Se olvidó el inicio de sesión de MCP mientras estaba en curso.",
   "error.backend.mcpSignInAbandoned": "Se abandonó el inicio de sesión de MCP.",
@@ -358,9 +358,9 @@ export const messages = {
   "error.backend.mcpSignInRequired":
     "Este servidor pide que inicies sesión. Elige Iniciar sesión para continuar en tu navegador.",
   "error.backend.mcpSignInOnHost":
-    "Este servidor pide un inicio de sesión. Inicia sesión en él desde Friday en el equipo host.",
+    "Este servidor pide un inicio de sesión. Inicia sesión en él desde Maverick en el equipo host.",
   "error.backend.mcpSignInNeedsHttps":
-    "Este servidor pide un inicio de sesión, y Friday solo inicia sesión por https. Cambia la URL a {url}.",
+    "Este servidor pide un inicio de sesión, y Maverick solo inicia sesión por https. Cambia la URL a {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Este servidor solo inicia sesión en {url}. Cambia la URL a esta dirección y vuelve a iniciar sesión.",
   "error.backend.mcpSignInCancelled": "Se canceló el inicio de sesión.",
@@ -368,9 +368,9 @@ export const messages = {
   "error.backend.mcpSignInRefused": "La página de inicio de sesión rechazó el acceso. Inicia sesión de nuevo.",
   "error.backend.mcpSignInResponseTimedOut": "La respuesta del inicio de sesión no llegó a tiempo.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "Friday no pudo leer la información de inicio de sesión de este servidor. Comprueba la dirección del servidor e inténtalo de nuevo.",
+    "Maverick no pudo leer la información de inicio de sesión de este servidor. Comprueba la dirección del servidor e inténtalo de nuevo.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "El servidor de inicio de sesión envió una respuesta que Friday no puede leer. Si el servicio te da una clave de API o un token, añádelo en la configuración de este servidor y vuelve a probar la conexión.",
+    "El servidor de inicio de sesión envió una respuesta que Maverick no puede leer. Si el servicio te da una clave de API o un token, añádelo en la configuración de este servidor y vuelve a probar la conexión.",
   "error.backend.mcpServerExited":
     "El servidor se detuvo antes de responder. Ejecuta el comando en una terminal para ver su error.",
   "error.backend.mcpServerExitedWithOutput": "El servidor se detuvo antes de responder. Escribió: {detail}",
@@ -378,11 +378,11 @@ export const messages = {
     "El servidor no se inició porque su descarga falló. Comprueba la conexión a internet y vuelve a intentarlo.",
   "error.backend.mcpServerFailedToStart": "El servidor no se inició: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "Friday no pudo iniciar el servidor MCP {name}, porque su programa no está instalado en el equipo que ejecuta Friday. Instala la aplicación que ofrece {name} en ese equipo, o desactiva {name} en Marketplace, Apps.",
+    "Maverick no pudo iniciar el servidor MCP {name}, porque su programa no está instalado en el equipo que ejecuta Maverick. Instala la aplicación que ofrece {name} en ese equipo, o desactiva {name} en Marketplace, Apps.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} no puede usar el servidor MCP {name}, porque su herramienta {tool} tiene un formato de entrada que {provider} no admite. Los agentes de {provider} funcionan sin {name}. Los agentes con otros proveedores aún pueden usarlo.",
   "error.backend.mcpServerToolCheckPending":
-    "Los agentes de {provider} no usan el servidor MCP {name} en este chat, porque {name} no envió su lista de herramientas a tiempo. Un chat posterior puede usar {name} cuando Friday haya revisado sus herramientas.",
+    "Los agentes de {provider} no usan el servidor MCP {name} en este chat, porque {name} no envió su lista de herramientas a tiempo. Un chat posterior puede usar {name} cuando Maverick haya revisado sus herramientas.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} dejó de esperar antes de que el servidor se iniciara, así que sus agentes no reciben las herramientas de este servidor.",
   "error.backend.mcpServerStoppedDuringCall": "El servidor MCP se detuvo antes de responder a esta llamada.",
@@ -395,7 +395,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} no pudo iniciar el servidor MCP {name}. Abre {name} en Marketplace, Apps, y elige Probar conexión para ver la causa.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} no pudo iniciar el servidor MCP {name}. Sus herramientas no están disponibles para {provider}. {provider} inicia el servidor por su cuenta, así que la prueba de conexión en Friday puede funcionar. Inicia un chat nuevo para intentarlo de nuevo.",
+    "{provider} no pudo iniciar el servidor MCP {name}. Sus herramientas no están disponibles para {provider}. {provider} inicia el servidor por su cuenta, así que la prueba de conexión en Maverick puede funcionar. Inicia un chat nuevo para intentarlo de nuevo.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} no pudo iniciar el servidor MCP {name}, porque el servidor no respondió a tiempo. Inicia un chat nuevo para intentarlo de nuevo.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -405,14 +405,14 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} no pudo obtener las herramientas de GitHub, porque GitHub no respondió. Abre GitHub en Marketplace, Apps, y vuelve a conectarlo si te lo pide. Luego inicia un chat nuevo para intentarlo de nuevo.",
   "error.backend.computerUseNotStarted":
-    "{provider} no pudo iniciar el uso del equipo, así que los agentes no pueden usar otras apps ahora. Inicia un chat nuevo para intentarlo de nuevo. Si vuelve a fallar, reinicia Friday y revisa la configuración en Ajustes, Uso del equipo.",
+    "{provider} no pudo iniciar el uso del equipo, así que los agentes no pueden usar otras apps ahora. Inicia un chat nuevo para intentarlo de nuevo. Si vuelve a fallar, reinicia Maverick y revisa la configuración en Ajustes, Uso del equipo.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "Friday no pudo iniciar su conexión local de inicio de sesión para este servidor. Reinicia Friday y vuelve a intentarlo.",
+    "Maverick no pudo iniciar su conexión local de inicio de sesión para este servidor. Reinicia Maverick y vuelve a intentarlo.",
   "error.backend.mcpOAuthSignInNeeded":
-    "El inicio de sesión en este servidor MCP ha terminado. El usuario debe volver a iniciar sesión en Friday.",
-  "error.backend.mcpServerUnreachable": "Friday no pudo conectar con el servidor. Revisa la URL y tu red.",
+    "El inicio de sesión en este servidor MCP ha terminado. El usuario debe volver a iniciar sesión en Maverick.",
+  "error.backend.mcpServerUnreachable": "Maverick no pudo conectar con el servidor. Revisa la URL y tu red.",
   "error.backend.mcpServerCertificateUntrusted":
-    "Friday no confía en el certificado de seguridad de este servidor. Asegúrate de que el ordenador que ejecuta Friday confíe en él. Si lo marcaste como de confianza después de abrir Friday, cierra Friday en ese ordenador y vuelve a abrirlo.",
+    "Maverick no confía en el certificado de seguridad de este servidor. Asegúrate de que el ordenador que ejecuta Maverick confíe en él. Si lo marcaste como de confianza después de abrir Maverick, cierra Maverick en ese ordenador y vuelve a abrirlo.",
   "error.backend.mcpLocalServerOff":
     "Ningún servidor responde en {address} en este equipo. Inicia el servidor o actívalo en la app que lo ejecuta y vuelve a intentarlo.",
   "error.backend.mcpServerBlocked":
@@ -422,7 +422,7 @@ export const messages = {
   "error.backend.mcpServerKeyNotAccepted":
     "El servidor no aceptó la clave de API. Revisa la clave y vuelve a intentarlo.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Este comando ejecuta el puente mcp-remote. Elige Streamable HTTP con la URL {url} y Friday iniciará tu sesión.",
+    "{reason} Este comando ejecuta el puente mcp-remote. Elige Streamable HTTP con la URL {url} y Maverick iniciará tu sesión.",
   "error.backend.oauthNotHttps": "El endpoint OAuth {origin} no usa https, por lo que no se enviaron las credenciales.",
   "error.backend.oauthTooManyRedirects": "El endpoint OAuth redirigió demasiadas veces.",
   "error.backend.oauthRedirectOrigin":
@@ -456,11 +456,11 @@ export const messages = {
     "La actualización automática necesita un comando y un intervalo de 10 segundos a 1 día.",
   "error.backend.dashboardPageLimit": "El Panel solo puede tener {limit} páginas.",
   "error.backend.dashboardPageGone": "La página no existe o ya se quitó.",
-  "error.backend.dashboardPagePublishUnavailable": "Inicia sesión en Friday para publicar una página.",
+  "error.backend.dashboardPagePublishUnavailable": "Inicia sesión en Maverick para publicar una página.",
   "error.backend.dashboardPageContent":
     "El título o el texto de la página está vacío o es demasiado largo, o sus fuentes o su rutina no son válidas.",
   "error.backend.dashboardPageMasked":
-    "Friday oculta los secretos cuando muestra una página y ocultaría parte de este texto, por ejemplo el valor de un campo llamado key. Cambia el nombre del campo o quita el secreto y vuelve a escribir la página.",
+    "Maverick oculta los secretos cuando muestra una página y ocultaría parte de este texto, por ejemplo el valor de un campo llamado key. Cambia el nombre del campo o quita el secreto y vuelve a escribir la página.",
   "error.backend.workflowFolderLimit": "Un servidor puede tener hasta {limit} carpetas de flujos de trabajo.",
   "error.backend.workflowFolderPlacementLimit": "Hay demasiados flujos de trabajo en las carpetas.",
   "error.backend.sectionNameDuplicate": "Los nombres de las secciones deben ser únicos.",
@@ -494,14 +494,14 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Una respuesta no coincide con ninguna pregunta activa.",
   "error.backend.approvalInactive": "Esta aprobación ya no está activa.",
   "error.backend.feedbackNeedsPhone":
-    "Solo la app de Friday del teléfono puede enviar este informe, porque añade la versión y el registro de soporte del teléfono. Abre este chat en el teléfono. Si ves este mensaje allí, actualiza la app del teléfono.",
+    "Solo la app de Maverick del teléfono puede enviar este informe, porque añade la versión y el registro de soporte del teléfono. Abre este chat en el teléfono. Si ves este mensaje allí, actualiza la app del teléfono.",
   "error.backend.takeoverInactive": "Esta toma de control del navegador ya no está activa.",
   "error.backend.authSubmitting": "Ya se están enviando los datos de autenticación.",
-  "error.backend.apiKeyListFailed": "Friday no pudo leer las claves de API guardadas.",
-  "error.backend.apiKeySaveFailed": "Friday no pudo guardar la clave de API. Inténtalo de nuevo.",
+  "error.backend.apiKeyListFailed": "Maverick no pudo leer las claves de API guardadas.",
+  "error.backend.apiKeySaveFailed": "Maverick no pudo guardar la clave de API. Inténtalo de nuevo.",
   "error.backend.apiKeySaving": "La clave de API ya se está guardando.",
   "error.backend.apiKeyAnswerUnreadable":
-    "Friday no pudo leer la clave de API. Introduce una clave de 8000 caracteres o menos y elige quién puede usarla.",
+    "Maverick no pudo leer la clave de API. Introduce una clave de 8000 caracteres o menos y elige quién puede usarla.",
   "error.backend.authRequestInactive": "Esta solicitud de autenticación segura ya no está activa.",
   "error.backend.secureAuthUnavailable": "La autenticación segura no está disponible.",
   "error.backend.browserUrlRequired": "Se requiere una URL para el navegador.",
@@ -524,17 +524,17 @@ export const messages = {
   "error.backend.browserProxySignInRefused":
     "El proxy {name} rechazó el inicio de sesión, así que la página no se abrió.",
   "error.backend.browserSystemProxyFailed":
-    "El proxy de la configuración del ordenador que ejecuta Friday no responde o rechazó la conexión, así que la página no se abrió. Revisa la configuración de proxy de ese ordenador.",
+    "El proxy de la configuración del ordenador que ejecuta Maverick no responde o rechazó la conexión, así que la página no se abrió. Revisa la configuración de proxy de ese ordenador.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "El sitio o el proxy de la configuración del ordenador que ejecuta Friday cerró la conexión sin responder, así que la página no se abrió. Si no se abre ningún sitio, revisa la configuración de proxy de ese ordenador.",
+    "El sitio o el proxy de la configuración del ordenador que ejecuta Maverick cerró la conexión sin responder, así que la página no se abrió. Si no se abre ningún sitio, revisa la configuración de proxy de ese ordenador.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "El sitio o el proxy de este perfil del navegador cerró la conexión sin responder, así que la página no se abrió. Si no se abre ningún sitio, revisa el proxy del perfil.",
   "error.backend.browserProxyComputerUnreachable":
     "El ordenador que usa este perfil no responde, así que la página no se abrió.",
   "error.backend.browserProxyMemberComputerOffline":
-    "El ordenador de {name} no está conectado, así que la página no se abrió. Abre Friday en ese ordenador. Un propietario o administrador también puede cambiar el proxy de este perfil del navegador a «Automático».",
+    "El ordenador de {name} no está conectado, así que la página no se abrió. Abre Maverick en ese ordenador. Un propietario o administrador también puede cambiar el proxy de este perfil del navegador a «Automático».",
   "error.backend.browserProxyComputerOffline":
-    "El ordenador que usa este perfil no está conectado, así que la página no se abrió. Abre Friday en ese ordenador. Un propietario o administrador también puede cambiar el proxy de este perfil del navegador a «Automático».",
+    "El ordenador que usa este perfil no está conectado, así que la página no se abrió. Abre Maverick en ese ordenador. Un propietario o administrador también puede cambiar el proxy de este perfil del navegador a «Automático».",
   "error.backend.browserProxyComputerSiteNotFound":
     "El ordenador que usa este perfil no encuentra este sitio, así que la página no se abrió. Comprueba la dirección. Si no se abre ningún sitio, comprueba la conexión a internet de ese ordenador.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -574,13 +574,13 @@ export const messages = {
     "El servidor respondió {status}. Comprueba la URL. El enlace puede ser incorrecto, haber caducado o haberse eliminado.",
   "error.backend.mcpServerTemporaryFailure": "{host} tiene un problema ahora. Vuelve a intentarlo en unos minutos.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} bloquea las conexiones desde la red del equipo que ejecuta Friday. Iniciar sesión de nuevo no sirve. Vuelve a intentarlo más tarde o usa otra red.",
+    "{host} bloquea las conexiones desde la red del equipo que ejecuta Maverick. Iniciar sesión de nuevo no sirve. Vuelve a intentarlo más tarde o usa otra red.",
   "error.backend.mcpServerBearerKey":
     "Este servidor usa una clave de API, no un inicio de sesión. En los encabezados, pon Authorization como clave y, como valor, Bearer, un espacio y tu clave de API.",
   "error.backend.mcpSignInAppUrl": "La app de inicio de sesión necesita una URL de servidor válida.",
   "error.backend.mcpSignInAppClientId": "Introduce el ID de cliente de la app de inicio de sesión.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "El servidor de inicio de sesión de este servidor MCP cambió, así que Friday no le envió la app de inicio de sesión. Si el cambio es correcto, quita la app de inicio de sesión y añádela de nuevo.",
+    "El servidor de inicio de sesión de este servidor MCP cambió, así que Maverick no le envió la app de inicio de sesión. Si el cambio es correcto, quita la app de inicio de sesión y añádela de nuevo.",
   "error.backend.mcpSignInAppNoServer":
     "Guarda este servidor MCP como servidor de URL antes de añadir una app de inicio de sesión.",
   "error.backend.mcpSignInAppUnavailable": "Este equipo no puede guardar una app de inicio de sesión.",
@@ -612,17 +612,17 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Este agente tiene {count} tareas abiertas. Cierra una tarea y después inicia o abre otra.",
   "error.backend.taskRemoteUnsupported": "Las tareas solo están disponibles para los agentes de este equipo.",
-  "error.backend.taskMessageFailed": "Friday no pudo enviar el mensaje a la tarea. Inténtalo de nuevo más tarde.",
-  "error.backend.taskStartFailed": "Friday no pudo iniciar la tarea. Haz el trabajo en este turno.",
-  "error.backend.uiBlockActionRunning": "Friday todavía está haciendo esto. Espera a que termine.",
+  "error.backend.taskMessageFailed": "Maverick no pudo enviar el mensaje a la tarea. Inténtalo de nuevo más tarde.",
+  "error.backend.taskStartFailed": "Maverick no pudo iniciar la tarea. Haz el trabajo en este turno.",
+  "error.backend.uiBlockActionRunning": "Maverick todavía está haciendo esto. Espera a que termine.",
   "error.backend.gmailDraftChanged":
-    "El borrador cambió después de que Friday lo mostrara, así que no se envió. Pide al agente que lo muestre de nuevo.",
+    "El borrador cambió después de que Maverick lo mostrara, así que no se envió. Pide al agente que lo muestre de nuevo.",
   "error.backend.gmailSendFailed": "Gmail no envió el borrador: {reason}",
   "error.backend.memorySourceSignedOut":
     "{name} no tiene la sesión iniciada para este agente. Pide al usuario que vuelva a iniciar sesión en tu configuración.",
   "error.backend.webhookDomainInvalid": "Introduce un nombre de dominio, por ejemplo hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "Friday no pudo conectar con https://{domain}. Comprueba el registro DNS y el certificado TLS, y vuelve a intentarlo.",
+    "Maverick no pudo conectar con https://{domain}. Comprueba el registro DNS y el certificado TLS, y vuelve a intentarlo.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} no envía las solicitudes de webhook sin cambios a hooks.openbot.run. Comprueba el proxy y vuelve a intentarlo.",
   "error.backend.dashboardPageChanged": "La página del panel ha cambiado. Revísala e inténtalo de nuevo.",

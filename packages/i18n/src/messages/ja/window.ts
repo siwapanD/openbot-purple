@@ -2,10 +2,10 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/window";
 
 export const messages = {
-  "window.localHostTitle": "Friday ローカルホスト",
-  "window.localClientTitle": "Friday ローカルクライアント",
+  "window.localHostTitle": "Maverick ローカルホスト",
+  "window.localClientTitle": "Maverick ローカルクライアント",
   "window.computerUsePermissionTitle": "Computer Use をオンにする",
-  "window.rendererStoppedTitle": "Friday が停止しました",
+  "window.rendererStoppedTitle": "Maverick が停止しました",
   "window.rendererStoppedBody":
     "ウィンドウが何度か停止しました。チャットは保存されており、エージェントは動作を続けています。",
   "window.rendererStoppedReload": "再読み込み",

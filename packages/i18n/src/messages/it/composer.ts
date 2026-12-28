@@ -84,12 +84,12 @@ export const messages = {
   "composer.voice.transcribing": "Trascrizione del prompt vocale in corso",
   "composer.voice.start": "Crea un prompt a voce",
   "composer.voice.blocked":
-    "L’accesso al microfono è bloccato. Consenti a Friday di usare il microfono nelle impostazioni di sistema.",
+    "L’accesso al microfono è bloccato. Consenti a Maverick di usare il microfono nelle impostazioni di sistema.",
   "composer.voice.noMicrophone": "Non c’è nessun microfono disponibile.",
-  "composer.voice.startFailed": "Friday non ha potuto avviare la registrazione vocale.",
+  "composer.voice.startFailed": "Maverick non ha potuto avviare la registrazione vocale.",
   "composer.voice.microphoneUnavailable":
-    "Friday non è riuscito ad aprire il microfono. Chiudi le altre app che lo usano, verifica che sia collegato e consentito nelle impostazioni di sistema, poi riprova.",
-  "composer.voice.transcribeFailed": "Friday non ha potuto trascrivere questa registrazione.",
+    "Maverick non è riuscito ad aprire il microfono. Chiudi le altre app che lo usano, verifica che sia collegato e consentito nelle impostazioni di sistema, poi riprova.",
+  "composer.voice.transcribeFailed": "Maverick non ha potuto trascrivere questa registrazione.",
   "composer.reply.toYou": "In risposta al tuo messaggio",
   "composer.reply.toAgent": "Risposta all’agente",
   "composer.reply.attachment": "Allegato",

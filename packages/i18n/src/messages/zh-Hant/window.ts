@@ -3,10 +3,10 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/window";
 
 export const messages = {
-  "window.localHostTitle": "Friday 本機主機",
-  "window.localClientTitle": "Friday 本機用戶端",
+  "window.localHostTitle": "Maverick 本機主機",
+  "window.localClientTitle": "Maverick 本機用戶端",
   "window.computerUsePermissionTitle": "開啟 Computer Use",
-  "window.rendererStoppedTitle": "Friday 已停止工作",
+  "window.rendererStoppedTitle": "Maverick 已停止工作",
   "window.rendererStoppedBody": "視窗多次停止執行。你的聊天已儲存，智慧體仍在繼續工作。",
   "window.rendererStoppedReload": "重新載入",
 } as const satisfies PartialTranslation<typeof source>;

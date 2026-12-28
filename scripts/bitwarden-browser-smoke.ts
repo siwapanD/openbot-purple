@@ -45,7 +45,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
       if (args[1] === "folders")
         return JSON.stringify([
           { id: null, name: "No Folder" },
-          { id: "shared", name: "Shared with Friday" },
+          { id: "shared", name: "Shared with Maverick" },
         ]);
       if (args[1] === "totp") {
         codeReads++;

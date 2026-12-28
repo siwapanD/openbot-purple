@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/webClient";
 
 export const messages = {
-  "webClient.loading": "Wczytywanie Friday…",
+  "webClient.loading": "Wczytywanie Maverick…",
   "webClient.loadingLine.wake": "Budzimy agentów…",
   "webClient.loadingLine.coffee": "Nalewamy agentom kawę…",
   "webClient.loadingLine.tokens": "Liczymy tokeny na palcach…",
   "webClient.loadingLine.prompts": "Rozplątujemy prompty…",
   "webClient.loadingLine.sleepy": "Grzecznie prosimy śpiocha…",
   "webClient.loadingLine.almost": "Prawie gotowe. Chyba.",
-  "webClient.slowLoad.title": "Friday ładuje się dłużej niż zwykle",
+  "webClient.slowLoad.title": "Maverick ładuje się dłużej niż zwykle",
   "webClient.slowLoad.body": "Sprawdź połączenie z internetem, a potem odśwież stronę.",
   "webClient.slowLoad.reload": "Odśwież",
   "webClient.login.failed": "Logowanie nie powiodło się.",
@@ -18,9 +18,9 @@ export const messages = {
   "webClient.login.wait": "Poczekaj, zanim poprosisz o kolejny kod.",
   "webClient.login.accountInvalid": "Odpowiedź konta jest nieprawidłowa.",
   "webClient.login.responseInvalid": "Odpowiedź logowania jest nieprawidłowa.",
-  "webClient.phoneApp.title": "Użyj aplikacji Friday",
+  "webClient.phoneApp.title": "Użyj aplikacji Maverick",
   "webClient.phoneApp.description":
-    "Na telefonie Friday działa najlepiej w aplikacji. Zaloguj się tym samym adresem e-mail.",
+    "Na telefonie Maverick działa najlepiej w aplikacji. Zaloguj się tym samym adresem e-mail.",
   "webClient.phoneApp.ios": "Pobierz na iPhone’a",
   "webClient.phoneApp.android": "Pobierz na Androida",
   "webClient.phoneApp.continue": "Kontynuuj w przeglądarce",
@@ -29,18 +29,18 @@ export const messages = {
   "webClient.notice.hostsFailed": "Nie udało się wczytać twoich serwerów",
   "webClient.notice.connectComputer": "Połącz serwer",
   "webClient.connect.description":
-    "Uruchom Friday na komputerze, aby rozmawiać z agentami w tej przeglądarce. Możesz też dołączyć do serwera przez zaproszenie.",
+    "Uruchom Maverick na komputerze, aby rozmawiać z agentami w tej przeglądarce. Możesz też dołączyć do serwera przez zaproszenie.",
   "webClient.connect.descriptionHosted":
-    "Utwórz hostowany serwer, aby rozmawiać z agentami w tej przeglądarce. Możesz też uruchomić Friday na komputerze albo dołączyć do serwera przez zaproszenie.",
-  "webClient.connect.stepInstall": "Zainstaluj i otwórz Friday na komputerze.",
+    "Utwórz hostowany serwer, aby rozmawiać z agentami w tej przeglądarce. Możesz też uruchomić Maverick na komputerze albo dołączyć do serwera przez zaproszenie.",
+  "webClient.connect.stepInstall": "Zainstaluj i otwórz Maverick na komputerze.",
   "webClient.connect.stepSignIn": "Zaloguj się adresem e-mail.",
-  "webClient.connect.stepRemote": "W Friday otwórz Ustawienia serwera > Członkowie i włącz Opublikuj ten serwer.",
-  "webClient.notice.download": "Pobierz Friday",
+  "webClient.connect.stepRemote": "W Maverick otwórz Ustawienia serwera > Członkowie i włącz Opublikuj ten serwer.",
+  "webClient.notice.download": "Pobierz Maverick",
   "webClient.notice.createServer": "Utwórz hostowany serwer",
   "webClient.notice.join": "Dołącz przez zaproszenie",
   "webClient.notice.refreshHosts": "Odśwież serwery",
   "webClient.otherTab.title": "{name} jest otwarty w innej karcie",
-  "webClient.otherTab.description": "Friday może używać serwera tylko w jednej karcie naraz.",
+  "webClient.otherTab.description": "Maverick może używać serwera tylko w jednej karcie naraz.",
   "webClient.otherTab.useHere": "Użyj tutaj",
   "webClient.agent.modelsFailed": "Nie udało się wczytać modeli serwera.",
   "webClient.agent.refreshFailed":
@@ -54,7 +54,7 @@ export const messages = {
   "webClient.voice.notUnderstood":
     "Nie udało się zrozumieć tego nagrania. Powiedz to jeszcze raz. Jeśli to się powtarza, właściciel lub administrator tego serwera może wybrać inny model w Ustawienia serwera → Agenci → Rozpoznawanie mowy.",
   "webClient.settings.preferences.title": "Preferencje",
-  "webClient.settings.preferences.description": "Wybierz język i dźwięki Friday w tej przeglądarce.",
+  "webClient.settings.preferences.description": "Wybierz język i dźwięki Maverick w tej przeglądarce.",
   "webClient.error.checkConversation": "Sprawdź rozmowę, zanim wyślesz ponownie.",
   "webClient.error.hostReported": "Serwer zgłosił błąd. Sprawdź rozmowę i stan serwera.",
   "webClient.error.requestFailed": "Żądanie nie powiodło się.",
@@ -84,7 +84,7 @@ export const messages = {
   "webClient.error.identityChanged": "Tożsamość serwera się zmieniła. Połączenie odrzucone.",
   "webClient.error.connectionUnavailable": "Połączenie z serwerem jest niedostępne.",
   "webClient.error.incompatible":
-    "Ten serwer nie jest zgodny z Friday w przeglądarce. Zaktualizuj serwer i przeładuj tę stronę.",
+    "Ten serwer nie jest zgodny z Maverick w przeglądarce. Zaktualizuj serwer i przeładuj tę stronę.",
   "webClient.error.sendUnconfirmed":
     "Dostarczenie wiadomości nie jest potwierdzone. Odśwież, zanim wyślesz ją ponownie.",
   "webClient.error.fileType": "Zaktualizuj serwer, aby załączać pliki tego typu.",
@@ -92,7 +92,7 @@ export const messages = {
   "webClient.error.duplication": "Ten serwer nie obsługuje duplikowania agentów.",
   "webClient.error.connectServerFirst": "Najpierw połącz się z tym serwerem.",
   "webClient.error.agentInstallNotAllowed":
-    "Tylko właściciel lub administrator może tu dodać agenta, a serwer musi mieć aktualną wersję Friday.",
+    "Tylko właściciel lub administrator może tu dodać agenta, a serwer musi mieć aktualną wersję Maverick.",
   "webClient.error.linkDesktopOnly": "Ten link otwiera się tylko w aplikacji na komputer.",
   "webClient.error.saveEndpointOffline": "Połącz się z serwerem, aby zapisać endpoint.",
   "webClient.error.removeEndpointOffline": "Połącz się z serwerem, aby usunąć endpoint.",

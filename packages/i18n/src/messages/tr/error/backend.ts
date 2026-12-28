@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Bu ana makinede etkinlikler kullanılamıyor.",
-  "error.backend.databaseIntegrity": "Friday veritabanı bütünlük denetiminden geçemedi.",
+  "error.backend.databaseIntegrity": "Maverick veritabanı bütünlük denetiminden geçemedi.",
   "error.backend.creditsHoldAdminOnly":
     "Ajanların kredi kullanmasına yalnızca bu sunucunun sahibi veya yöneticisi izin verebilir.",
   "error.backend.creditsHoldShort": "Henüz yeterli kredi yok.",
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Bu ana makinede açık tarayıcı görünümü sayısı sınıra ulaştı.",
   "error.backend.browserViewEnded": "Bu sayfanın canlı görünümü bitti.",
   "error.backend.browserViewFailed": "Bu sayfanın canlı görünümü çalışmadı.",
-  "error.backend.windowTemporarilyUnavailable": "Friday penceresine şu an geçici olarak ulaşılamıyor.",
-  "error.backend.windowUnavailable": "Friday penceresi mevcut değil.",
+  "error.backend.windowTemporarilyUnavailable": "Maverick penceresine şu an geçici olarak ulaşılamıyor.",
+  "error.backend.windowUnavailable": "Maverick penceresi mevcut değil.",
   "error.backend.sunshineApiHttp": "Sunshine API'si HTTP {status} ile başarısız oldu.",
   "error.backend.sunshinePortsUnavailable": "Uzak Masaüstü için boşta bir Sunshine bağlantı noktası grubu ayrılamadı.",
   "error.backend.moonlightPortsUnavailable":
@@ -37,7 +37,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight, Sunshine eşleştirmesini reddetti.",
   "error.backend.moonlightNoPin": "Moonlight eşleştirme PIN'i vermedi.",
   "error.backend.moonlightPairingIncomplete": "Moonlight eşleştirmesi bitmedi.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web, Friday'un gömülü bir derlemesi değil.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web, Maverick'in gömülü bir derlemesi değil.",
   "error.backend.moonlightEmptyResponse": "Moonlight'tan boş yanıt geldi.",
   "error.backend.remoteDesktopTimeout": "Uzak masaüstü isteğinin süresi doldu.",
   "error.backend.moonlightApiHttp": "Moonlight API'si HTTP {status} ile başarısız oldu.",
@@ -58,12 +58,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Bu uzak ana makine bir tarayıcı sekmesinin denetimini almayı desteklemiyor.",
   "error.backend.browserSignInUnsupported": "Bu uzak ana makine bu bilgisayardan oturum açma alamaz.",
-  "error.backend.browserSignInOpenFailed": "Friday oturum açma penceresini açamadı.",
+  "error.backend.browserSignInOpenFailed": "Maverick oturum açma penceresini açamadı.",
   "error.backend.browserSignInLoadFailed":
-    "Friday oturum açma penceresinde sayfayı yükleyemedi. İnternet bağlantısını kontrol edin, ardından oturum açma penceresini yeniden açın.",
-  "error.backend.browserSignInReadFailed": "Friday pencereden oturumu okuyamadı.",
+    "Maverick oturum açma penceresinde sayfayı yükleyemedi. İnternet bağlantısını kontrol edin, ardından oturum açma penceresini yeniden açın.",
+  "error.backend.browserSignInReadFailed": "Maverick pencereden oturumu okuyamadı.",
   "error.backend.browserSignInSitePrompt":
-    "Bu site kendi kullanıcı adını ve parolasını istiyor. Friday bu tür bir oturum açmayı bu bilgisayardan gönderemez.",
+    "Bu site kendi kullanıcı adını ve parolasını istiyor. Maverick bu tür bir oturum açmayı bu bilgisayardan gönderemez.",
   "error.backend.browserStopUnsupported": "Bu uzak ana makine sayfa yüklemesini durduramaz.",
   "error.backend.browserLocationFailed": "Sayfanın konumu ayarlanamadı.",
   "error.backend.browserPermissionsUnsupported": "Bu uzak ana bilgisayar konum isteklerini yanıtlayamaz.",
@@ -79,23 +79,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine hazır olmadı. {reason}",
   "error.backend.channelLeadModelUnavailable": "Kanal liderinin modeli mevcut değil.",
   "error.backend.contextCompactionIneffective":
-    "Sıkıştırma bu sohbeti küçültmüyor: iki sıkıştırmadan sonra hâlâ modelin bağlam penceresinin %{percent} kadarını kullanıyor, bu yüzden Friday sıkıştırmayı durduruyor. Pencerenin çoğunu araçlar ve talimatlar kullanıyor. Bu ajanın ihtiyaç duymadığı MCP sunucularını veya bilgisayar kullanımını kapatın ya da daha büyük pencereli bir model seçin. Ardından yeni bir sohbet başlatın.",
+    "Sıkıştırma bu sohbeti küçültmüyor: iki sıkıştırmadan sonra hâlâ modelin bağlam penceresinin %{percent} kadarını kullanıyor, bu yüzden Maverick sıkıştırmayı durduruyor. Pencerenin çoğunu araçlar ve talimatlar kullanıyor. Bu ajanın ihtiyaç duymadığı MCP sunucularını veya bilgisayar kullanımını kapatın ya da daha büyük pencereli bir model seçin. Ardından yeni bir sohbet başlatın.",
   "error.backend.contextCompactionStopped":
-    'Bu sohbetin art arda iki sıkıştırması başarısız oldu, bu yüzden Friday onu otomatik olarak sıkıştırmayı bırakıyor. Her deneme tüm sohbeti modele gönderir ve plan sınırınızı kullanır. Yeniden denemek için "Şimdi sıkıştır"ı seçin veya yeni bir sohbet başlatın.',
+    'Bu sohbetin art arda iki sıkıştırması başarısız oldu, bu yüzden Maverick onu otomatik olarak sıkıştırmayı bırakıyor. Her deneme tüm sohbeti modele gönderir ve plan sınırınızı kullanır. Yeniden denemek için "Şimdi sıkıştır"ı seçin veya yeni bir sohbet başlatın.',
   "error.backend.contextCompactionRetrying":
-    "Sağlayıcı bu sohbeti sıkıştıramadı ve yeniden deniyor. Bu sohbetteki yeni mesajlar sıkıştırma bitene kadar bekler. Yakında bitmezse Friday onu durdurur ve mesajlarını gönderir.",
+    "Sağlayıcı bu sohbeti sıkıştıramadı ve yeniden deniyor. Bu sohbetteki yeni mesajlar sıkıştırma bitene kadar bekler. Yakında bitmezse Maverick onu durdurur ve mesajlarını gönderir.",
   "error.backend.contextCompactionFailed":
     "Bu sohbetin sıkıştırılması başarısız oldu. Sohbet değişmedi. Bekleyen mesajlar şimdi ajana gidiyor.",
   "error.backend.contextCompactionTimedOut":
-    "Bu sohbetin sıkıştırılması çok uzun sürdü, bu yüzden Friday onu durdurdu. Sohbet değişmedi. Bekleyen mesajlar şimdi ajana gidiyor.",
+    "Bu sohbetin sıkıştırılması çok uzun sürdü, bu yüzden Maverick onu durdurdu. Sohbet değişmedi. Bekleyen mesajlar şimdi ajana gidiyor.",
   "error.backend.providerModelAtCapacity":
     "Model kapasitesinin sınırında. Sağlayıcı birkaç dakika içinde yeniden deneyecek. Hemen devam etmek için turu durdurun ve başka bir model seçin.",
   "error.backend.providerRetrying":
     "Sağlayıcı bu isteği {attempts} kez tamamlayamadı ve yeniden deniyor. Ajan devam etmezse turu durdurun.",
   "error.backend.providerRetryingLargeContext":
-    "Sağlayıcı bu isteği {attempts} kez tamamlayamadı ve yeniden deniyor. Bu sohbet modelin bağlam penceresinin %{percent} kadarını kullanıyor. Ajan devam etmezse turu durdurun: Friday sohbeti sonraki mesajdan önce sıkıştırır.",
+    "Sağlayıcı bu isteği {attempts} kez tamamlayamadı ve yeniden deniyor. Bu sohbet modelin bağlam penceresinin %{percent} kadarını kullanıyor. Ajan devam etmezse turu durdurun: Maverick sohbeti sonraki mesajdan önce sıkıştırır.",
   "error.backend.sharedDataUnavailable": "Paylaşılan verilere ulaşılamıyor.",
-  "error.backend.shuttingDown": "Friday kapatılıyor.",
+  "error.backend.shuttingDown": "Maverick kapatılıyor.",
   "error.backend.channelUnconfirmedStart":
     "Kanalda onaylanmamış bir atama başlangıcı var. Silmeden önce sonucunu kontrol edin.",
   "error.backend.channelNotFound": "Böyle bir kanal yok.",
@@ -175,7 +175,7 @@ export const messages = {
     "Çalıştırma bir hatayla durdu, ancak bir neden gelmedi. Ajanın ne yaptığını görmek için çalıştırmayı açın.",
   "error.backend.turnNotStarted": "Sağlayıcı bu turu başlatmadı.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} bu mesajı başlattığını zamanında onaylamadı. İş iki kez çalışmasın diye Friday mesajı yeniden göndermez. Friday, ajanın başlaması için en fazla 5 dakika bekler.",
+    "{provider} bu mesajı başlattığını zamanında onaylamadı. İş iki kez çalışmasın diye Maverick mesajı yeniden göndermez. Maverick, ajanın başlaması için en fazla 5 dakika bekler.",
   "error.backend.turnStartAbandoned": "Ajan bu mesajı 5 dakika içinde başlatmadı. Mesajı yeniden gönderin.",
   "error.backend.routineResultConnectionOff": "Bu mesajlaşma bağlantısı kapalı veya kaldırılmış. Başka bir yer seçin.",
   "error.backend.routineResultNoDelivery": "Bu çalıştırmanın yeniden gönderilecek bir yanıtı yok.",
@@ -213,7 +213,7 @@ export const messages = {
   "error.backend.fileGone": "Dosya yok veya zaten silinmiş.",
   "error.backend.managedAttachmentChanged": "Yönetilen ek eksik veya değişmiş: {name}",
   "error.backend.mailboxStateCorrupt":
-    "Posta kutusu durumu bozuk veya daha yeni bir Friday sürümünden; üzerine yazılmayacak.",
+    "Posta kutusu durumu bozuk veya daha yeni bir Maverick sürümünden; üzerine yazılmayacak.",
   "error.backend.recipientDeleting": "Alıcı siliniyor. Silme bitince tekrar deneyin.",
   "error.backend.recipientHidden": "Bu ajan gizli. Mesaj göndermek için onu geri yükleyin.",
   "error.backend.agentIdUnknown":
@@ -229,7 +229,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "Video oluşturma kesintiye uğradı.",
   "error.backend.grokVideoNoQuota": "Grok hesabınız video oluşturamıyor. Bunun yerine videoyu kredilerle oluşturun.",
   "error.backend.attachmentNotRegularFile": "Sadece sıradan dosyalar eklenebilir: {name}",
-  "error.backend.attachmentCopyFailed": "Friday {name} öğesini kopyalayamadı.",
+  "error.backend.attachmentCopyFailed": "Maverick {name} öğesini kopyalayamadı.",
   "error.backend.routineNameRequired": "Bir rutin adı gerekli.",
   "error.backend.routineNameTooLong": "Rutin adı fazla uzun.",
   "error.backend.routineInstructionRequired": "Bir rutin talimatı gerekli.",
@@ -251,14 +251,14 @@ export const messages = {
   "error.backend.routineWaitForAgent": "Rutin çalıştırmadan önce ajan işleminin bitmesini bekleyin.",
   "error.backend.routineRunStarting": "Bu rutin çalıştırması hâlâ başlıyor. Turu başladıktan sonra tekrar deneyin.",
   "error.backend.routineRunNoSession":
-    "Friday, sağlayıcı oturumu kullanılamadığı için etkin rutin çalıştırmasını kesemiyor.",
+    "Maverick, sağlayıcı oturumu kullanılamadığı için etkin rutin çalıştırmasını kesemiyor.",
   "error.backend.interruptSelf": "Bir ajan kendini kesemez.",
   "error.backend.interruptOtherWork":
     "Bu ajan, mesajınızın başlatmadığı bir görev üzerinde çalışıyor. Onu yalnızca kullanıcı veya o görevi gönderen durdurabilir.",
   "error.backend.interruptSharedWork":
     "Bu ajanın turu mesajınız ve ayrıca kullanıcıdan ya da başka bir ajandan gelen bir mesaj üzerinde çalışıyor. Onu yalnızca kullanıcı, o ajanın sohbetindeki Ajanı durdur ile durdurabilir.",
   "error.backend.interruptStarting": "Bu ajan bir tura başlamak üzere. Tur başladıktan sonra yeniden deneyin.",
-  "error.backend.interruptNoSession": "Friday, sağlayıcı oturumu kullanılamadığı için bu ajanı kesemiyor.",
+  "error.backend.interruptNoSession": "Maverick, sağlayıcı oturumu kullanılamadığı için bu ajanı kesemiyor.",
   "error.backend.memoryTextRequired": "Anı metni gerekli.",
   "error.backend.memoryTextTooLong": "Anı metni çok uzun.",
   "error.backend.mcpServerGone": "Bu MCP sunucusu artık yok.",
@@ -289,9 +289,9 @@ export const messages = {
   "error.backend.messagePinLimit":
     "Bu sohbette 50 sabitlenmiş mesaj var. Başka bir mesaj sabitlemeden önce birini kaldırın.",
   "error.backend.routineFlowHandoffFailed": "Rutin işi bu ajana aktaramadı.",
-  "error.backend.mcpServerLimit": "Friday'ta en fazla {limit} MCP sunucusu kayıtlı olabilir.",
+  "error.backend.mcpServerLimit": "Maverick'te en fazla {limit} MCP sunucusu kayıtlı olabilir.",
   "error.backend.mcpServerNameTaken": "{name} adlı bir MCP sunucusu zaten var.",
-  "error.backend.mcpServerInvalid": "Friday bu MCP sunucusu yapılandırmasını kaydedemiyor.",
+  "error.backend.mcpServerInvalid": "Maverick bu MCP sunucusu yapılandırmasını kaydedemiyor.",
   "error.backend.mcpHeaderNameInvalid":
     "Başlık adları boşluk veya : ( ) / gibi simgeler içeremez. Authorization gibi bir ad kullanın ve anahtarı ya da belirteci Değer alanına girin.",
   "error.backend.mcpServerNoAnswer": "Sunucudan {seconds} saniye içinde yanıt gelmedi.",
@@ -302,19 +302,19 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "Sunucu, oturum açtığınız hesabı reddetti. Bu hesabın hizmeti kullanabildiğini kontrol edin. Başka bir hesap kullanmak için oturumu kapatıp yeniden açın.",
   "error.backend.mcpSignInClientRefused":
-    "Oturum açma sunucusu, oturum açma tamamlanırken Friday'u kabul etmedi. Yeniden oturum açın: Friday sunucuya yeniden kaydolur.",
+    "Oturum açma sunucusu, oturum açma tamamlanırken Maverick'i kabul etmedi. Yeniden oturum açın: Maverick sunucuya yeniden kaydolur.",
   "error.backend.googleSignInNeedsAccount":
-    "Önce Friday hesabınıza oturum açın. Friday, Google oturum açmayı tamamlamak için buna ihtiyaç duyar.",
-  "error.backend.googleSignInUnavailable": "Friday, Google oturum açmayı tamamlayamadı. Daha sonra yeniden deneyin.",
+    "Önce Maverick hesabınıza oturum açın. Maverick, Google oturum açmayı tamamlamak için buna ihtiyaç duyar.",
+  "error.backend.googleSignInUnavailable": "Maverick, Google oturum açmayı tamamlayamadı. Daha sonra yeniden deneyin.",
   "error.backend.googleMcpDailyLimit":
-    "{service}, bu Google hesabı için bugünkü Friday sınırına ulaştı. Yarın yeniden çalışır.",
+    "{service}, bu Google hesabı için bugünkü Maverick sınırına ulaştı. Yarın yeniden çalışır.",
   "error.backend.googleMcpLimited": "Google, {service} kullanımını şimdilik sınırladı. Daha sonra yeniden deneyin.",
   "error.backend.googleAppsLimitReached":
     "{service} durdu: bu sunucu Google uygulamaları için aylık kredi sınırını kullandı. Bir sahip veya yönetici sınırı Sunucu Ayarları > Google uygulamaları bölümünden değiştirebilir.",
   "error.backend.googleAppsNoCredits":
     "{service} durdu: bu sunucunun daha fazla Google uygulaması çağrısı için yeterli kredisi yok. Bir sahip veya yönetici Sunucu Ayarları > Google uygulamaları bölümünden kredi satın alabilir.",
   "error.backend.googleAppsCreditsUnavailable":
-    "Friday şu anda {service} çağrıları için kredi alamıyor. Daha sonra tekrar deneyin.",
+    "Maverick şu anda {service} çağrıları için kredi alamıyor. Daha sonra tekrar deneyin.",
   "error.backend.googleAppsMonthlyLimit":
     "Bu sunucunun bu ay ücretli Google uygulama çağrısı kalmadı. Kredi ekleyin, sonra tekrar deneyin.",
   "error.backend.mcpSignInAppRefused":
@@ -325,11 +325,11 @@ export const messages = {
   "error.backend.mcpProviderLimit":
     "Bu ajan yalnızca sınırlı sayıda MCP sunucusu kullanabilir. Bu sunucuyu kullanmak için ajanın ihtiyaç duymadığı bir MCP sunucusunu kapatın.",
   "error.backend.mcpRegistrationRefused":
-    "Oturum açma sunucusu Friday'u henüz bir uygulama olarak kabul etmiyor. Sebep hesabınız değil. Yerel bir MCP sunucusu gibi başka bir bağlanma yolu kullanın.",
+    "Oturum açma sunucusu Maverick'i henüz bir uygulama olarak kabul etmiyor. Sebep hesabınız değil. Yerel bir MCP sunucusu gibi başka bir bağlanma yolu kullanın.",
   "error.backend.mcpRegistrationUnavailable":
-    "Oturum açma sunucusu Friday'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bağlanmak için bu sunucuyu Pazaryeri, Uygulamalar bölümünde kaydedin, ardından ona bir oturum açma uygulaması ekleyin.",
+    "Oturum açma sunucusu Maverick'i uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bağlanmak için bu sunucuyu Pazaryeri, Uygulamalar bölümünde kaydedin, ardından ona bir oturum açma uygulaması ekleyin.",
   "error.backend.mcpSignInAppNeeded":
-    "Oturum açma sunucusu Friday'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bağlanmak için bu sunucuyu Pazaryeri, Uygulamalar bölümünde açın, Bağlantıyı test et'e tıklayın, ardından bir oturum açma uygulaması ekleyin.",
+    "Oturum açma sunucusu Maverick'i uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bağlanmak için bu sunucuyu Pazaryeri, Uygulamalar bölümünde açın, Bağlantıyı test et'e tıklayın, ardından bir oturum açma uygulaması ekleyin.",
   "error.backend.mcpSignInAbandonedGeneric": "Oturum açma yarıda bırakıldı.",
   "error.backend.mcpSignInForgotten": "MCP girişi, işlem sürerken unutuldu.",
   "error.backend.mcpSignInAbandoned": "MCP oturum açma işlemi yarıda bırakıldı.",
@@ -337,9 +337,9 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "Giriş adresi bir web sayfası değil.",
   "error.backend.mcpSignInRequired":
     "Bu sunucu oturum açmanızı istiyor. Tarayıcınızda devam etmek için Oturum aç'ı seçin.",
-  "error.backend.mcpSignInOnHost": "Bu sunucu oturum açılmasını istiyor. Ana makinedeki Friday'ta oturum açın.",
+  "error.backend.mcpSignInOnHost": "Bu sunucu oturum açılmasını istiyor. Ana makinedeki Maverick'te oturum açın.",
   "error.backend.mcpSignInNeedsHttps":
-    "Bu sunucu oturum açılmasını istiyor ve Friday yalnızca https üzerinden oturum açar. URL'yi {url} olarak değiştirin.",
+    "Bu sunucu oturum açılmasını istiyor ve Maverick yalnızca https üzerinden oturum açar. URL'yi {url} olarak değiştirin.",
   "error.backend.mcpSignInOtherAddress":
     "Bu sunucu yalnızca {url} adresinde oturum açar. URL'yi bu adresle değiştirin, sonra yeniden oturum açın.",
   "error.backend.mcpSignInCancelled": "Oturum açma iptal edildi.",
@@ -347,9 +347,9 @@ export const messages = {
   "error.backend.mcpSignInRefused": "Oturum açma sayfası erişimi reddetti. Yeniden oturum açın.",
   "error.backend.mcpSignInResponseTimedOut": "Oturum açma yanıtı zamanında gelmedi.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "Friday, bu sunucunun oturum açma bilgilerini okuyamadı. Sunucu adresini kontrol edip tekrar deneyin.",
+    "Maverick, bu sunucunun oturum açma bilgilerini okuyamadı. Sunucu adresini kontrol edip tekrar deneyin.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "Oturum açma sunucusu Friday'un okuyamadığı bir yanıt gönderdi. Hizmet size bir API anahtarı veya belirteç veriyorsa bunu bu sunucunun ayarlarına ekleyin, ardından bağlantıyı yeniden test edin.",
+    "Oturum açma sunucusu Maverick'in okuyamadığı bir yanıt gönderdi. Hizmet size bir API anahtarı veya belirteç veriyorsa bunu bu sunucunun ayarlarına ekleyin, ardından bağlantıyı yeniden test edin.",
   "error.backend.mcpServerExited":
     "Sunucu yanıt vermeden durdu. Hatasını görmek için komutu bir terminalde çalıştırın.",
   "error.backend.mcpServerExitedWithOutput": "Sunucu yanıt vermeden durdu. Yazdığı: {detail}",
@@ -357,11 +357,11 @@ export const messages = {
     "Sunucu başlamadı, çünkü indirilmesi başarısız oldu. İnternet bağlantısını kontrol edin, sonra yeniden deneyin.",
   "error.backend.mcpServerFailedToStart": "Sunucu başlamadı: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "Friday, {name} MCP sunucusunu başlatamadı, çünkü programı Friday'un çalıştığı bilgisayarda yüklü değil. {name} sağlayan uygulamayı o bilgisayara yükleyin veya Pazaryeri, Uygulamalar bölümünde {name} öğesini kapatın.",
+    "Maverick, {name} MCP sunucusunu başlatamadı, çünkü programı Maverick'in çalıştığı bilgisayarda yüklü değil. {name} sağlayan uygulamayı o bilgisayara yükleyin veya Pazaryeri, Uygulamalar bölümünde {name} öğesini kapatın.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider}, {name} MCP sunucusunu kullanamıyor, çünkü {tool} aracının giriş biçimini {provider} desteklemiyor. {provider} ajanları {name} olmadan çalışır. Diğer sağlayıcılara sahip ajanlar onu kullanmaya devam edebilir.",
   "error.backend.mcpServerToolCheckPending":
-    "{name} araç listesini zamanında göndermediği için {provider} ajanları bu sohbette {name} MCP sunucusunu kullanmıyor. Friday araçlarını kontrol ettikten sonra sonraki bir sohbet {name} sunucusunu kullanabilir.",
+    "{name} araç listesini zamanında göndermediği için {provider} ajanları bu sohbette {name} MCP sunucusunu kullanmıyor. Maverick araçlarını kontrol ettikten sonra sonraki bir sohbet {name} sunucusunu kullanabilir.",
   "error.backend.mcpServerStartAbandoned":
     "{provider}, sunucu başlamadan beklemeyi bıraktı. Bu yüzden ajanları bu sunucunun araçlarını almıyor.",
   "error.backend.mcpServerStoppedDuringCall": "MCP sunucusu bu çağrıya yanıt vermeden durdu.",
@@ -374,7 +374,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider}, {name} MCP sunucusunu başlatamadı. Nedeni görmek için Pazaryeri, Uygulamalar bölümünde {name} öğesini açın ve Bağlantıyı test et'i seçin.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider}, {name} MCP sunucusunu başlatamadı. Araçları {provider} için kullanılamıyor. {provider} sunucuyu kendisi başlatır, bu yüzden Friday'taki bağlantı testi başarılı olabilir. Yeniden denemek için yeni bir sohbet başlatın.",
+    "{provider}, {name} MCP sunucusunu başlatamadı. Araçları {provider} için kullanılamıyor. {provider} sunucuyu kendisi başlatır, bu yüzden Maverick'teki bağlantı testi başarılı olabilir. Yeniden denemek için yeni bir sohbet başlatın.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider}, {name} MCP sunucusunu başlatamadı, çünkü sunucu zamanında yanıt vermedi. Yeniden denemek için yeni bir sohbet başlatın.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -384,14 +384,14 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider}, GitHub yanıt vermediği için GitHub araçlarını alamadı. Pazaryeri, Uygulamalar bölümünde GitHub öğesini açın ve isterse yeniden bağlayın. Ardından yeniden denemek için yeni bir sohbet başlatın.",
   "error.backend.computerUseNotStarted":
-    "{provider}, Bilgisayar Kullanımı'nı başlatamadı, bu yüzden ajanlar şu anda başka uygulamaları kullanamıyor. Yeniden denemek için yeni bir sohbet başlatın. Yine başarısız olursa Friday'u yeniden başlatın ve Ayarlar, Bilgisayar Kullanımı bölümünde kurulumu kontrol edin.",
+    "{provider}, Bilgisayar Kullanımı'nı başlatamadı, bu yüzden ajanlar şu anda başka uygulamaları kullanamıyor. Yeniden denemek için yeni bir sohbet başlatın. Yine başarısız olursa Maverick'i yeniden başlatın ve Ayarlar, Bilgisayar Kullanımı bölümünde kurulumu kontrol edin.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "Friday bu sunucu için yerel oturum açma bağlantısını başlatamadı. Friday'u yeniden başlatın ve tekrar deneyin.",
+    "Maverick bu sunucu için yerel oturum açma bağlantısını başlatamadı. Maverick'i yeniden başlatın ve tekrar deneyin.",
   "error.backend.mcpOAuthSignInNeeded":
-    "Bu MCP sunucusundaki oturum sona erdi. Kullanıcının Friday'ta yeniden oturum açması gerekiyor.",
-  "error.backend.mcpServerUnreachable": "Friday sunucuya ulaşamadı. URL'yi ve ağınızı kontrol edin.",
+    "Bu MCP sunucusundaki oturum sona erdi. Kullanıcının Maverick'te yeniden oturum açması gerekiyor.",
+  "error.backend.mcpServerUnreachable": "Maverick sunucuya ulaşamadı. URL'yi ve ağınızı kontrol edin.",
   "error.backend.mcpServerCertificateUntrusted":
-    "Friday bu sunucunun güvenlik sertifikasına güvenmiyor. Friday'u çalıştıran bilgisayarın bu sertifikaya güvendiğinden emin olun. Sertifikaya Friday başladıktan sonra güvendiyseniz, o bilgisayarda Friday'tan çıkın ve yeniden açın.",
+    "Maverick bu sunucunun güvenlik sertifikasına güvenmiyor. Maverick'i çalıştıran bilgisayarın bu sertifikaya güvendiğinden emin olun. Sertifikaya Maverick başladıktan sonra güvendiyseniz, o bilgisayarda Maverick'ten çıkın ve yeniden açın.",
   "error.backend.mcpLocalServerOff":
     "Bu bilgisayarda {address} adresinde yanıt veren bir sunucu yok. Sunucuyu başlatın veya onu çalıştıran uygulamada açın, ardından tekrar deneyin.",
   "error.backend.mcpServerBlocked":
@@ -400,7 +400,7 @@ export const messages = {
     "Bu adreste bir şey yanıt verdi, ancak Streamable HTTP üzerinden bir MCP sunucusu olarak değil. URL'yi kontrol edin ve sunucuyu çalıştıran uygulamayı güncelleyin.",
   "error.backend.mcpServerKeyNotAccepted": "Sunucu API anahtarını kabul etmedi. Anahtarı kontrol edip yeniden deneyin.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Bu komut mcp-remote köprüsünü çalıştırır. Bunun yerine {url} URL'siyle Streamable HTTP'yi seçin; Friday oturumunuzu açar.",
+    "{reason} Bu komut mcp-remote köprüsünü çalıştırır. Bunun yerine {url} URL'siyle Streamable HTTP'yi seçin; Maverick oturumunuzu açar.",
   "error.backend.oauthNotHttps": "{origin} OAuth uç noktası https değil, bu yüzden kimlik bilgileri gönderilmedi.",
   "error.backend.oauthTooManyRedirects": "OAuth uç noktası çok fazla yönlendirme yaptı.",
   "error.backend.oauthRedirectOrigin":
@@ -434,11 +434,11 @@ export const messages = {
     "Otomatik güncelleme için bir komut ve 10 saniye ile 1 gün arasında bir aralık gerekir.",
   "error.backend.dashboardPageLimit": "Pano yalnızca {limit} sayfa tutabilir.",
   "error.backend.dashboardPageGone": "Sayfa yok veya zaten kaldırılmış.",
-  "error.backend.dashboardPagePublishUnavailable": "Sayfa yayımlamak için Friday'ta oturum açın.",
+  "error.backend.dashboardPagePublishUnavailable": "Sayfa yayımlamak için Maverick'te oturum açın.",
   "error.backend.dashboardPageContent":
     "Sayfanın başlığı veya metni boş ya da çok uzun ya da kaynakları veya rutini geçersiz.",
   "error.backend.dashboardPageMasked":
-    "Friday bir sayfayı gösterirken gizli bilgileri gizler ve bu metnin bir kısmını gizlerdi, örneğin key adlı bir alanın değerini. Alanı yeniden adlandırın veya gizli bilgiyi kaldırın, sonra sayfayı yeniden yazın.",
+    "Maverick bir sayfayı gösterirken gizli bilgileri gizler ve bu metnin bir kısmını gizlerdi, örneğin key adlı bir alanın değerini. Alanı yeniden adlandırın veya gizli bilgiyi kaldırın, sonra sayfayı yeniden yazın.",
   "error.backend.workflowFolderLimit": "Bir sunucuda en fazla {limit} iş akışı klasörü olabilir.",
   "error.backend.workflowFolderPlacementLimit": "Klasörlerde çok fazla iş akışı var.",
   "error.backend.sectionNameDuplicate": "Bölüm adları benzersiz olmalı.",
@@ -471,14 +471,14 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "İstem yanıtlarından biri etkin hiçbir soruyla örtüşmüyor.",
   "error.backend.approvalInactive": "Bu onay artık geçerli değil.",
   "error.backend.feedbackNeedsPhone":
-    "Bu raporu yalnızca Friday telefon uygulaması gönderebilir, çünkü telefonun sürümünü ve destek günlüğünü ekler. Bu sohbeti telefonda açın. Bu mesajı orada görürseniz telefon uygulamasını güncelleyin.",
+    "Bu raporu yalnızca Maverick telefon uygulaması gönderebilir, çünkü telefonun sürümünü ve destek günlüğünü ekler. Bu sohbeti telefonda açın. Bu mesajı orada görürseniz telefon uygulamasını güncelleyin.",
   "error.backend.takeoverInactive": "Bu tarayıcı devralma işlemi artık etkin değil.",
   "error.backend.authSubmitting": "Kimlik doğrulama gönderimi zaten sürüyor.",
-  "error.backend.apiKeyListFailed": "Friday kayıtlı API anahtarlarını okuyamadı.",
-  "error.backend.apiKeySaveFailed": "Friday API anahtarını kaydedemedi. Yeniden deneyin.",
+  "error.backend.apiKeyListFailed": "Maverick kayıtlı API anahtarlarını okuyamadı.",
+  "error.backend.apiKeySaveFailed": "Maverick API anahtarını kaydedemedi. Yeniden deneyin.",
   "error.backend.apiKeySaving": "API anahtarı zaten kaydediliyor.",
   "error.backend.apiKeyAnswerUnreadable":
-    "Friday API anahtarını okuyamadı. En fazla 8.000 karakterlik bir anahtar girin ve onu kimin kullanabileceğini seçin.",
+    "Maverick API anahtarını okuyamadı. En fazla 8.000 karakterlik bir anahtar girin ve onu kimin kullanabileceğini seçin.",
   "error.backend.authRequestInactive": "Bu güvenli kimlik doğrulama isteği artık geçerli değil.",
   "error.backend.secureAuthUnavailable": "Güvenli kimlik doğrulama kullanılamıyor.",
   "error.backend.browserUrlRequired": "Bir tarayıcı URL'si gerekli.",
@@ -499,17 +499,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "{name} proxy'si yanıt vermiyor, bu yüzden sayfa açılmadı.",
   "error.backend.browserProxySignInRefused": "{name} proxy'si oturum açmayı reddetti, bu yüzden sayfa açılmadı.",
   "error.backend.browserSystemProxyFailed":
-    "Friday'u çalıştıran bilgisayarın ayarlarındaki proxy yanıt vermiyor veya bağlantıyı reddetti, bu yüzden sayfa açılmadı. O bilgisayarın proxy ayarlarını kontrol edin.",
+    "Maverick'i çalıştıran bilgisayarın ayarlarındaki proxy yanıt vermiyor veya bağlantıyı reddetti, bu yüzden sayfa açılmadı. O bilgisayarın proxy ayarlarını kontrol edin.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "Site veya Friday'u çalıştıran bilgisayarın ayarlarındaki proxy bağlantıyı yanıt vermeden kapattı, bu yüzden sayfa açılmadı. Hiçbir site açılmıyorsa o bilgisayarın proxy ayarlarını kontrol edin.",
+    "Site veya Maverick'i çalıştıran bilgisayarın ayarlarındaki proxy bağlantıyı yanıt vermeden kapattı, bu yüzden sayfa açılmadı. Hiçbir site açılmıyorsa o bilgisayarın proxy ayarlarını kontrol edin.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "Site veya bu tarayıcı profilinin proxy'si bağlantıyı yanıt vermeden kapattı, bu yüzden sayfa açılmadı. Hiçbir site açılmıyorsa profilin proxy'sini kontrol edin.",
   "error.backend.browserProxyComputerUnreachable":
     "Bu profilin kullandığı bilgisayar yanıt vermiyor, bu yüzden sayfa açılmadı.",
   "error.backend.browserProxyMemberComputerOffline":
-    "{name} adlı kişinin bilgisayarı çevrimdışı, bu yüzden sayfa açılmadı. O bilgisayarda Friday’u açın. Bir sahip veya yönetici bu tarayıcı profilinin proxy’sini “Otomatik” olarak da değiştirebilir.",
+    "{name} adlı kişinin bilgisayarı çevrimdışı, bu yüzden sayfa açılmadı. O bilgisayarda Maverick’i açın. Bir sahip veya yönetici bu tarayıcı profilinin proxy’sini “Otomatik” olarak da değiştirebilir.",
   "error.backend.browserProxyComputerOffline":
-    "Bu profilin kullandığı bilgisayar çevrimdışı, bu yüzden sayfa açılmadı. O bilgisayarda Friday’u açın. Bir sahip veya yönetici bu tarayıcı profilinin proxy’sini “Otomatik” olarak da değiştirebilir.",
+    "Bu profilin kullandığı bilgisayar çevrimdışı, bu yüzden sayfa açılmadı. O bilgisayarda Maverick’i açın. Bir sahip veya yönetici bu tarayıcı profilinin proxy’sini “Otomatik” olarak da değiştirebilir.",
   "error.backend.browserProxyComputerSiteNotFound":
     "Bu profilin kullandığı bilgisayar bu siteyi bulamıyor, bu yüzden sayfa açılmadı. Adresi kontrol edin. Hiçbir site açılmazsa o bilgisayarın internet bağlantısını kontrol edin.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -547,13 +547,13 @@ export const messages = {
     "Sunucu {status} yanıtı verdi. URL'yi kontrol edin. Bağlantı yanlış, süresi dolmuş veya silinmiş olabilir.",
   "error.backend.mcpServerTemporaryFailure": "{host} şu anda bir sorun yaşıyor. Birkaç dakika sonra yeniden deneyin.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host}, Friday'u çalıştıran bilgisayarın ağından gelen bağlantıları engelliyor. Yeniden oturum açmak işe yaramaz. Daha sonra yeniden deneyin veya başka bir ağ kullanın.",
+    "{host}, Maverick'i çalıştıran bilgisayarın ağından gelen bağlantıları engelliyor. Yeniden oturum açmak işe yaramaz. Daha sonra yeniden deneyin veya başka bir ağ kullanın.",
   "error.backend.mcpServerBearerKey":
     "Bu sunucu oturum açma değil, API anahtarı kullanır. Başlıklar altında anahtarı Authorization, değeri ise Bearer, bir boşluk ve API anahtarınız olarak ayarlayın.",
   "error.backend.mcpSignInAppUrl": "Oturum açma uygulaması için geçerli bir sunucu URL'si gerekir.",
   "error.backend.mcpSignInAppClientId": "Oturum açma uygulamasının istemci kimliğini girin.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "Bu MCP sunucusunun oturum açma sunucusu değişti, bu yüzden Friday oturum açma uygulamasını ona göndermedi. Değişiklik doğruysa oturum açma uygulamasını kaldırıp yeniden ekleyin.",
+    "Bu MCP sunucusunun oturum açma sunucusu değişti, bu yüzden Maverick oturum açma uygulamasını ona göndermedi. Değişiklik doğruysa oturum açma uygulamasını kaldırıp yeniden ekleyin.",
   "error.backend.mcpSignInAppNoServer":
     "Oturum açma uygulaması eklemeden önce bu MCP sunucusunu URL sunucusu olarak kaydedin.",
   "error.backend.mcpSignInAppUnavailable": "Bu bilgisayar oturum açma uygulaması saklayamaz.",
@@ -586,17 +586,17 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Bu ajanın {count} açık görevi var. Bir görevi kapatın, ardından başka bir görev başlatın veya açın.",
   "error.backend.taskRemoteUnsupported": "Görevler yalnızca bu bilgisayardaki ajanlar için kullanılabilir.",
-  "error.backend.taskMessageFailed": "Friday mesajı göreve gönderemedi. Daha sonra yeniden deneyin.",
-  "error.backend.taskStartFailed": "Friday görevi başlatamadı. Bunun yerine işi bu turda yapın.",
-  "error.backend.uiBlockActionRunning": "Friday bunu hâlâ yapıyor. Bitmesini bekle.",
+  "error.backend.taskMessageFailed": "Maverick mesajı göreve gönderemedi. Daha sonra yeniden deneyin.",
+  "error.backend.taskStartFailed": "Maverick görevi başlatamadı. Bunun yerine işi bu turda yapın.",
+  "error.backend.uiBlockActionRunning": "Maverick bunu hâlâ yapıyor. Bitmesini bekle.",
   "error.backend.gmailDraftChanged":
-    "Taslak, Friday gösterdikten sonra değişti, bu yüzden gönderilmedi. Ajandan yeniden göstermesini iste.",
+    "Taslak, Maverick gösterdikten sonra değişti, bu yüzden gönderilmedi. Ajandan yeniden göstermesini iste.",
   "error.backend.gmailSendFailed": "Gmail taslağı göndermedi: {reason}",
   "error.backend.memorySourceSignedOut":
     "Bu ajan için {name} oturumu açık değil. Kullanıcıdan ayarlarınızda yeniden oturum açmasını isteyin.",
   "error.backend.webhookDomainInvalid": "Bir alan adı girin, örneğin hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "Friday https://{domain} adresine ulaşamadı. DNS kaydını ve TLS sertifikasını denetleyip yeniden deneyin.",
+    "Maverick https://{domain} adresine ulaşamadı. DNS kaydını ve TLS sertifikasını denetleyip yeniden deneyin.",
   "error.backend.webhookDomainNotForwarded":
     "{domain}, webhook isteklerini değiştirmeden hooks.openbot.run adresine göndermiyor. Proxy'yi denetleyip yeniden deneyin.",
   "error.backend.dashboardPageChanged": "Pano sayfası değişti. Kontrol edip tekrar deneyin.",

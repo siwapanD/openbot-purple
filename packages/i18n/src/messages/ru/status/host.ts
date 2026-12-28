@@ -2,13 +2,13 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/status/host";
 
 export const messages = {
-  "status.host.registered": "Этот Friday зарегистрирован, теперь к нему есть доступ через WebRTC.",
+  "status.host.registered": "Этот Maverick зарегистрирован, теперь к нему есть доступ через WebRTC.",
   "status.host.keyRotated": "Ключ сервера изменён. Связанные устройства остаются связанными.",
   "status.host.identityUpdated": "Идентификатор сервера изменён.",
   "status.host.starting": "Хост WebRTC запускается…",
-  "status.host.ready": "Этот Friday готов к подключениям через WebRTC.",
-  "status.host.signalLost": "Другие устройства сейчас не могут подключиться к этому Friday. Он подключается снова.",
-  "status.host.stopping": "Перевод этого Friday в приватный режим…",
-  "status.host.private": "Этот Friday закрыт для подключений.",
-  "status.host.removed": "Этот Friday удалён из вашего аккаунта. Опубликуйте его снова, чтобы открыть доступ.",
+  "status.host.ready": "Этот Maverick готов к подключениям через WebRTC.",
+  "status.host.signalLost": "Другие устройства сейчас не могут подключиться к этому Maverick. Он подключается снова.",
+  "status.host.stopping": "Перевод этого Maverick в приватный режим…",
+  "status.host.private": "Этот Maverick закрыт для подключений.",
+  "status.host.removed": "Этот Maverick удалён из вашего аккаунта. Опубликуйте его снова, чтобы открыть доступ.",
 } as const satisfies PartialTranslation<typeof source>;

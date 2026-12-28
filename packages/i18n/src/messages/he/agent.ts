@@ -64,11 +64,11 @@ export const messages = {
   "agent.screenAsk.cover": "הסתרת פרטים",
   "agent.screenAsk.shortcut": "לחצו על המקשים כדי להגדיר קיצור מקשים שיפעל בכל יישום.",
   "agent.screenAsk.taken": "קיצור המקשים {shortcut} אינו זמין. נסו קיצור אחר.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} לא פותח את Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} לא פותח את Maverick",
   "agent.screenAsk.takenNotice.description": "אפליקציה אחרת משתמשת ב-{shortcut}. בחרו קיצור אחר כדי לשאול על המסך.",
   "agent.screenAsk.takenNotice.action": "בחירת קיצור",
   "agent.screenAsk.permission":
-    "בהגדרות המערכת, אפשרו ל־Friday להקליט את המסך. לאחר מכן סגרו את Friday ופתחו אותו שוב.",
+    "בהגדרות המערכת, אפשרו ל־Maverick להקליט את המסך. לאחר מכן סגרו את Maverick ופתחו אותו שוב.",
   "agent.dock.label": "מעגן הסוכנים",
   "agent.dock.chatWith": "צ'אט עם {name}",
   "agent.dock.add": "הוספה למעגן",

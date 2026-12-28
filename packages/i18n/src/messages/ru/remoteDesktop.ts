@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Дистанционное управление",
   "remoteDesktop.displayLabel": "Удалённый дисплей",
   "remoteDesktop.selectDisplay": "Выбор экрана",
-  "remoteDesktop.backToOpenBot": "Назад в Friday",
+  "remoteDesktop.backToOpenBot": "Назад в Maverick",
   "remoteDesktop.disconnect": "Отключиться",
   "remoteDesktop.viewerTitle": "Sunshine: удалённый рабочий стол",
   "remoteDesktop.viewerLoadFailed": "Не удалось загрузить просмотрщик Moonlight.",
@@ -20,7 +20,7 @@ export const messages = {
   "remoteDesktop.openFailed": "Рабочий стол открыть не удалось",
   "remoteDesktop.notSharingTitle": "{name} не транслирует экран",
   "remoteDesktop.notSharingDescription":
-    "Сервер не даёт Friday записывать свой экран. На этом сервере откройте «Системные настройки» → «Конфиденциальность и безопасность» → «Запись экрана», включите Friday и повторите попытку здесь.",
+    "Сервер не даёт Maverick записывать свой экран. На этом сервере откройте «Системные настройки» → «Конфиденциальность и безопасность» → «Запись экрана», включите Maverick и повторите попытку здесь.",
   "remoteDesktop.setup.check.screenRecording": "Запись экрана",
   "remoteDesktop.setup.check.accessibility": "Универсальный доступ",
   "remoteDesktop.setup.check.service": "Сервис Sunshine",
@@ -41,7 +41,7 @@ export const messages = {
   "remoteDesktop.setup.startFailed": "Не удалось запустить тест удалённого рабочего стола.",
   "remoteDesktop.setup.connectionLost": "Тестовое соединение разорвано.",
   "remoteDesktop.setup.hostUpdateRequired":
-    "Обновите Friday на сервере, чтобы проверять разрешения и тестировать удалённый рабочий стол.",
+    "Обновите Maverick на сервере, чтобы проверять разрешения и тестировать удалённый рабочий стол.",
   "remoteDesktop.setup.permissions": "Разрешения",
   "remoteDesktop.setup.checked": "Проверка выполнена",
   "remoteDesktop.setup.checkAgain": "Проверить ещё раз",
@@ -76,12 +76,12 @@ export const messages = {
   "remoteDesktop.setup.finishTest": "Завершить тест",
   "remoteDesktop.host.questionTitle": "{name} хочет управлять этим компьютером",
   "remoteDesktop.host.questionDetail":
-    "{name} увидит ваш экран и сможет пользоваться мышью и клавиатурой. Если вы не ответите в течение 30 секунд, Friday отклонит запрос.",
+    "{name} увидит ваш экран и сможет пользоваться мышью и клавиатурой. Если вы не ответите в течение 30 секунд, Maverick отклонит запрос.",
   "remoteDesktop.host.allow": "Разрешить",
   "remoteDesktop.host.deny": "Отклонить",
   "remoteDesktop.host.startedTitle": "Удалённое управление началось",
   "remoteDesktop.host.startedBody": "{name} сейчас управляет этим компьютером.",
-  "remoteDesktop.host.trayTooltip": "Friday: удалённое управление включено",
+  "remoteDesktop.host.trayTooltip": "Maverick: удалённое управление включено",
   "remoteDesktop.host.trayControlledBy": "{name} управляет этим компьютером",
   "remoteDesktop.host.stopAll": "Остановить всё удалённое управление",
 } as const satisfies PartialTranslation<typeof source>;

@@ -3,18 +3,18 @@ import type { messages as source } from "../en/messaging";
 
 export const messages = {
   "messaging.help.invalid_token":
-    "Slack artık bu çalışma alanında Friday'u kabul etmiyor. Kaldırılmış olabilir. Çalışma alanını yeniden bağlayın.",
+    "Slack artık bu çalışma alanında Maverick'i kabul etmiyor. Kaldırılmış olabilir. Çalışma alanını yeniden bağlayın.",
   "messaging.help.secret_storage_unavailable":
-    "Friday bu bilgisayardaki kayıtlı token'ları okuyamıyor. Çalışma alanının bağlantısını kesin, sonra yeniden bağlayın.",
+    "Maverick bu bilgisayardaki kayıtlı token'ları okuyamıyor. Çalışma alanının bağlantısını kesin, sonra yeniden bağlayın.",
   "messaging.help.relay_unavailable":
-    "Friday bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, Sunucu ayarlarında bu bilgisayara bir ad verin ve Friday'u açık tutun.",
+    "Maverick bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, Sunucu ayarlarında bu bilgisayara bir ad verin ve Maverick'i açık tutun.",
   "messaging.help.not_linked": "Bu çalışma alanı bu sunucuya bağlı değil. Bağlamak için Yeniden bağlan'ı seçin.",
   "messaging.discordHelp.invalid_token":
-    "Discord artık bu Discord sunucusunda Friday'u kabul etmiyor. Kaldırılmış olabilir. Discord sunucusunu tekrar bağlayın.",
+    "Discord artık bu Discord sunucusunda Maverick'i kabul etmiyor. Kaldırılmış olabilir. Discord sunucusunu tekrar bağlayın.",
   "messaging.discordHelp.secret_storage_unavailable":
-    "Friday bu bilgisayardaki kayıtlı belirteçleri okuyamıyor. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
+    "Maverick bu bilgisayardaki kayıtlı belirteçleri okuyamıyor. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
   "messaging.discordHelp.relay_unavailable":
-    "Friday bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, Sunucu ayarlarından bu bilgisayara bir ad verin ve Friday'u açık tutun.",
+    "Maverick bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, Sunucu ayarlarından bu bilgisayara bir ad verin ve Maverick'i açık tutun.",
   "messaging.discordHelp.not_linked":
-    "Bu Discord sunucusu bu Friday sunucusuna bağlı değil. Bağlamak için Yeniden bağlan'ı seçin.",
+    "Bu Discord sunucusu bu Maverick sunucusuna bağlı değil. Bağlamak için Yeniden bağlan'ı seçin.",
 } as const satisfies PartialTranslation<typeof source>;

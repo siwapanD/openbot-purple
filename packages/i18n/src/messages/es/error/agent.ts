@@ -26,7 +26,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "La herramienta no se ejecutó. {name} necesita un objeto o una lista en {paths}, pero cada uno de estos elementos de la lista llegó como null. Vuelve a enviar la llamada y da cada uno de estos elementos como una cadena que contenga su JSON.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe no encontró ninguna herramienta de Friday llamada {names}. Solo describe las herramientas de Friday y del navegador que lista openbot.tool_search, no las herramientas MCP.",
+    "tool_describe no encontró ninguna herramienta de Maverick llamada {names}. Solo describe las herramientas de Maverick y del navegador que lista openbot.tool_search, no las herramientas MCP.",
   "error.agent.toolDescribeDiscoveryNames":
     "Llama a {names} directamente. tool_describe no describe las herramientas de búsqueda.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -49,7 +49,7 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "El archivo de instrucciones es demasiado grande para abrirlo aquí. Acórtalo en un editor de texto.",
   "error.agent.instructionsOutside":
-    "El archivo de instrucciones enlaza a un lugar fuera del espacio de trabajo del agente, así que Friday no lo abre.",
+    "El archivo de instrucciones enlaza a un lugar fuera del espacio de trabajo del agente, así que Maverick no lo abre.",
   "error.agent.instructionsReadFailed": "No se pudo leer el archivo de instrucciones.",
   "error.agent.instructionsSaveFailed": "No se pudo guardar el archivo de instrucciones.",
   "error.agent.profileGenerationBusy": "La generación de perfiles está ocupada. Inténtalo de nuevo en breve.",
@@ -116,22 +116,22 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "El agente cambió mientras se duplicaba. Inténtalo de nuevo.",
   "error.agent.duplicatedAgentGone": "El agente duplicado ya no existe.",
   "error.agent.stateCorrupt":
-    "El estado del agente está dañado o pertenece a una versión más reciente de Friday; no se sobrescribirá.",
+    "El estado del agente está dañado o pertenece a una versión más reciente de Maverick; no se sobrescribirá.",
   "error.agent.oldRoleField":
-    "Los perfiles de agente guardados usan el antiguo campo role; actualiza los datos antes de iniciar Friday.",
+    "Los perfiles de agente guardados usan el antiguo campo role; actualiza los datos antes de iniciar Maverick.",
   "error.agent.duplicateIds":
     "El estado del agente contiene identificadores de agente duplicados; no se sobrescribirá.",
-  "error.agent.copyNameFailed": "Friday no pudo crear un nombre único para la copia del agente.",
+  "error.agent.copyNameFailed": "Maverick no pudo crear un nombre único para la copia del agente.",
   "error.agent.endpointRemoved": "Se eliminó el endpoint que usaba este agente. Elige otro modelo para él.",
   "error.agent.turnStalled":
-    "{provider} dejó de responder, así que Friday terminó este turno. Envía el mensaje de nuevo o elige otro modelo.",
+    "{provider} dejó de responder, así que Maverick terminó este turno. Envía el mensaje de nuevo o elige otro modelo.",
   "error.agent.stepStalled":
-    "El paso «{detail}» no avanzó durante mucho tiempo, así que Friday terminó este turno. Envía el mensaje de nuevo.",
+    "El paso «{detail}» no avanzó durante mucho tiempo, así que Maverick terminó este turno. Envía el mensaje de nuevo.",
   "error.agent.promptCancelled": "{provider} canceló este mensaje antes de que empezara. Envía el mensaje de nuevo.",
   "error.agent.toolLoopStopped":
-    "{provider} repitió muchas veces un paso fallido, así que Friday detuvo este turno. Envía el mensaje de nuevo o elige otro modelo.",
+    "{provider} repitió muchas veces un paso fallido, así que Maverick detuvo este turno. Envía el mensaje de nuevo o elige otro modelo.",
   "error.agent.repeatedStepStopped":
-    "{provider} repitió muchas veces el mismo paso, así que Friday detuvo este turno. Envía el mensaje de nuevo o elige otro modelo.",
+    "{provider} repitió muchas veces el mismo paso, así que Maverick detuvo este turno. Envía el mensaje de nuevo o elige otro modelo.",
   "error.agent.answerCutOff":
     "El agente se detuvo antes de terminar su respuesta, así que la respuesta no está completa. Envía el mensaje de nuevo.",
   "error.agent.compactionConnectionLost":
@@ -139,11 +139,11 @@ export const messages = {
   "error.agent.compactionConnectionLostAddress":
     "La conexión se detuvo mientras el agente compactaba su contexto, así que la tarea se detuvo. Comprueba tu conexión a internet y que {variable}, en Variables de los ajustes de {provider}, sea la dirección API de tu servicio de modelos (suele terminar en /v1). Luego envía un mensaje.",
   "error.agent.compactionLoopStopped":
-    "{provider} compactó el contexto una y otra vez, y cada vez quedó demasiado lleno para continuar, así que Friday detuvo este turno. Elige un modelo con una ventana de contexto más grande. Si tú o el agente cambiasteis cuándo compacta {provider}, deshaz ese cambio.",
+    "{provider} compactó el contexto una y otra vez, y cada vez quedó demasiado lleno para continuar, así que Maverick detuvo este turno. Elige un modelo con una ventana de contexto más grande. Si tú o el agente cambiasteis cuándo compacta {provider}, deshaz ese cambio.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} compactó el contexto una y otra vez, y cada vez quedó demasiado lleno para continuar, así que Friday detuvo este turno. Tu próximo mensaje inicia una nueva sesión de {provider} en este chat. El agente puede olvidar algunos detalles de su trabajo anterior, así que repite lo importante.",
+    "{provider} compactó el contexto una y otra vez, y cada vez quedó demasiado lleno para continuar, así que Maverick detuvo este turno. Tu próximo mensaje inicia una nueva sesión de {provider} en este chat. El agente puede olvidar algunos detalles de su trabajo anterior, así que repite lo importante.",
   "error.agent.compactionRepeatStopped":
-    "{provider} tuvo que acortar este chat una y otra vez en un mismo turno, porque un archivo o el resultado de una herramienta no cabe en la ventana de contexto del modelo. Friday detuvo este turno. Pide al agente que lea una parte más pequeña del archivo o elige un modelo con una ventana de contexto más grande.",
+    "{provider} tuvo que acortar este chat una y otra vez en un mismo turno, porque un archivo o el resultado de una herramienta no cabe en la ventana de contexto del modelo. Maverick detuvo este turno. Pide al agente que lea una parte más pequeña del archivo o elige un modelo con una ventana de contexto más grande.",
   "error.agent.selectedGone": "El agente seleccionado ya no existe.",
   "error.agent.profileEndpointsChanged":
     "Los endpoints personalizados cambiaron durante la generación. Inténtalo de nuevo.",
@@ -160,21 +160,21 @@ export const messages = {
   "error.agent.stopBeforeDelete": "Detén el agente y cancela sus mensajes en cola antes de eliminarlo.",
   "error.agent.deleteIncomplete": "No se pudieron eliminar todos los datos del agente. Intenta eliminarlo de nuevo.",
   "error.agent.deleteFolderInUse":
-    "El trabajo de otro agente todavía usa la carpeta de este agente. Vuelve a eliminarlo cuando ese trabajo termine o después de reiniciar Friday.",
+    "El trabajo de otro agente todavía usa la carpeta de este agente. Vuelve a eliminarlo cuando ese trabajo termine o después de reiniciar Maverick.",
   "error.agent.deleteFolderLocked":
     "Otro programa todavía usa la carpeta de este agente, por ejemplo un programa que inició el agente. Cierra ese programa o reinicia el ordenador en el que funciona este agente y vuelve a eliminar el agente.",
   "error.agent.deleteFolderNoPermission":
-    "Friday no tiene permiso para quitar algunos archivos de la carpeta de este agente. Pide al administrador del ordenador en el que funciona este agente que los quite y vuelve a eliminar el agente.",
+    "Maverick no tiene permiso para quitar algunos archivos de la carpeta de este agente. Pide al administrador del ordenador en el que funciona este agente que los quite y vuelve a eliminar el agente.",
   "error.agent.deleteWhenFolderFree":
-    "El trabajo de otro agente todavía usa la carpeta de este agente. Friday elimina este agente cuando ese trabajo termine.",
+    "El trabajo de otro agente todavía usa la carpeta de este agente. Maverick elimina este agente cuando ese trabajo termine.",
   "error.agent.duplicationBusy": "Este agente ya se está duplicando.",
   "error.agent.waitBeforeDuplicate": "Espera a que el agente termine y vacía su cola antes de duplicarlo.",
   "error.agent.saveOtherAgent": "Este guardado pertenece a otro agente.",
   "error.agent.savedGone": "El agente guardado ya no existe.",
   "error.agent.storedProfileUnreadable":
-    "Un perfil de agente guardado tiene un valor «{field}» ilegible; actualiza los datos antes de iniciar Friday.",
+    "Un perfil de agente guardado tiene un valor «{field}» ilegible; actualiza los datos antes de iniciar Maverick.",
   "error.agent.storedProfileUnreadableId":
-    "El perfil de agente guardado {id} tiene un valor «{field}» ilegible; actualiza los datos antes de iniciar Friday.",
+    "El perfil de agente guardado {id} tiene un valor «{field}» ilegible; actualiza los datos antes de iniciar Maverick.",
   "error.agent.queueEditRejected": "Edición de la cola rechazada: {reason}",
   "error.agent.computerUseLocalOnly": "El uso del equipo solo se puede cambiar en el equipo que ejecuta el agente.",
   "error.agent.automationLocalOnly": "Los scripts locales solo se pueden permitir en el equipo que ejecuta el agente.",
@@ -209,7 +209,7 @@ export const messages = {
   "error.agent.lowMemoryServer":
     "Este servidor tiene poca memoria disponible. Tu mensaje espera en la cola y se iniciará cuando se libere memoria.",
   "error.agent.workspaceOnlyToolMissing":
-    "Solo espacio de trabajo requiere {tool}, que Friday no encontró. Instálalo o elige Acceso completo en los ajustes del agente.",
+    "Solo espacio de trabajo requiere {tool}, que Maverick no encontró. Instálalo o elige Acceso completo en los ajustes del agente.",
   "error.agent.codexSandboxUnavailable":
     "«Solo espacio de trabajo» necesita el sandbox de Codex, que Codex no puede iniciar en este ordenador, así que los comandos del agente fallan. Elige Preguntar antes o Acceso completo en los ajustes del agente.",
   "error.agent.codexSandboxLinkRefused":
@@ -227,7 +227,7 @@ export const messages = {
     "La captura de pantalla no funciona en una conversación de Slack, Discord o Telegram, porque otras personas reciben sus archivos.",
   "error.agent.screenCaptureDeclined": "El usuario no permitió esta captura de pantalla. No se capturó nada.",
   "error.agent.creditMediaDeclined": "El usuario no permitió esta generación. No se gastaron créditos.",
-  "error.agent.creditMediaNotSaved": "El archivo se creó, pero Friday no pudo guardarlo en el chat.",
+  "error.agent.creditMediaNotSaved": "El archivo se creó, pero Maverick no pudo guardarlo en el chat.",
   "error.agent.mcpToolDeclined":
     "El usuario no permitió esta llamada a la herramienta MCP. La herramienta no se ejecutó.",
   "error.agent.screenCaptureWindowMissing":
@@ -237,14 +237,14 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "La región no está dentro de una sola pantalla. Usa puntos del escritorio dentro de los límites de una pantalla de list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "Friday no tiene el permiso de grabación de pantalla. Pide al usuario que abra Ajustes del Sistema > Privacidad y seguridad > Grabación de pantalla y audio del sistema, active Friday y después cierre Friday y vuelva a abrirlo.",
+    "Maverick no tiene el permiso de grabación de pantalla. Pide al usuario que abra Ajustes del Sistema > Privacidad y seguridad > Grabación de pantalla y audio del sistema, active Maverick y después cierre Maverick y vuelva a abrirlo.",
   "error.agent.screenCaptureListPermission":
-    "Friday todavía no tiene el permiso de grabación de pantalla, así que no puede listar las ventanas. Para capturar una pantalla, llama a capture_screen con target screen. El usuario aprueba primero la captura y después macOS puede pedirle el permiso.",
+    "Maverick todavía no tiene el permiso de grabación de pantalla, así que no puede listar las ventanas. Para capturar una pantalla, llama a capture_screen con target screen. El usuario aprueba primero la captura y después macOS puede pedirle el permiso.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows devolvió una imagen vacía. Pide al usuario que desbloquee el equipo y cierre el contenido protegido. Una directiva de la organización también puede impedir la captura de pantalla.",
   "error.agent.screenCaptureFailed": "La captura de pantalla falló. Inténtalo de nuevo.",
   "error.agent.screenCaptureDenied":
-    "Tu escritorio no permitió que Friday hiciera una captura de pantalla. Permite las capturas de pantalla para Friday en los ajustes de privacidad de tu escritorio y vuelve a intentarlo.",
+    "Tu escritorio no permitió que Maverick hiciera una captura de pantalla. Permite las capturas de pantalla para Maverick en los ajustes de privacidad de tu escritorio y vuelve a intentarlo.",
   "error.agent.terminalNoAgent": "La carpeta de este agente no está en este equipo.",
   "error.agent.terminalFailed": "No se pudo iniciar la terminal.",
   "error.agent.retryUnavailable": "Este turno no se puede reintentar ahora.",

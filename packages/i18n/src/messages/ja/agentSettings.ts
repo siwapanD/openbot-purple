@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} は共有フォルダー内にあるため、{agent} はすでに変更できます",
   "agentSettings.folders.inFolder": "{folder} は追加済みの {parent} 内にあります",
   "agentSettings.folders.protected":
-    "{folder} は追加できません。Friday のデータか他のエージェントのファイルが含まれています",
+    "{folder} は追加できません。Maverick のデータか他のエージェントのファイルが含まれています",
   "agentSettings.folders.missing": "{folder} はこのコンピューター上のフォルダーではありません",
   "agentSettings.folders.limit": { other: "追加できるフォルダーは最大 {count} 個です" },
   "agentSettings.folders.browse.places": "移動",
@@ -169,7 +169,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "エージェントは、ワークスペースと共有フォルダーからコンピューターへのフルアクセスで実行されます。",
   "agentSettings.runtime.askNote":
-    "Friday のツールを使う前、サイトを公開する前、およびプロバイダーが承認を求めたときに確認します。",
+    "Maverick のツールを使う前、サイトを公開する前、およびプロバイダーが承認を求めたときに確認します。",
   "agentSettings.runtime.fullNote": "あなたへの質問を除き、確認せずに操作します。",
 
   "agentSettings.access.workspace": "ワークスペースのみ",
@@ -206,12 +206,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "削除",
   "agentSettings.deleteHistory.confirmTitle": "{name} とのチャット履歴を削除しますか？",
   "agentSettings.deleteHistory.confirmDescription":
-    "このチャットのすべてのメッセージとファイルをFridayから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。",
+    "このチャットのすべてのメッセージとファイルをMaverickから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。",
   "agentSettings.deleteHistory.confirm": "履歴を削除",
   "agentSettings.deleteHistory.failed": "履歴を削除できませんでした。",
   "agentSettings.deleteAgent.title": "エージェントを削除",
   "agentSettings.deleteAgent.description":
-    "エージェントとそのチャット、メモリー、ルーティン、ワークスペースが Friday から削除されます。",
+    "エージェントとそのチャット、メモリー、ルーティン、ワークスペースが Maverick から削除されます。",
   "agentSettings.deleteAgent.button": "削除",
 
   "agentSettings.fullAccess.title": "このエージェントにフルアクセスを許可しますか？",
@@ -244,7 +244,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "外部のファイル編集は、先に確認します。コマンドは外部に書き込めません。",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computer Use と Friday ブラウザーは制限されません。Computer Use は下でオフにできます。",
+    "Computer Use と Maverick ブラウザーは制限されません。Computer Use は下でオフにできます。",
   "agentSettings.computerUse.title": "Computer Use",
   "agentSettings.computerUse.description": "このエージェントにこのコンピューターのアプリの操作を許可します",
   "agentSettings.automation.title": "ローカルスクリプト",
@@ -259,11 +259,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "エージェントは確認カードなしでアカウントからメールを送信します。送信した各メールはチャットに表示されます。",
   "agentSettings.emailSendWithoutAsking.failed": "メール設定を変更できませんでした。もう一度お試しください。",
-  "agentSettings.builtinMemory.title": "Friday のメモリー",
+  "agentSettings.builtinMemory.title": "Maverick のメモリー",
   "agentSettings.builtinMemory.description":
     "エージェントが自分のメモリーを保存して読み込みます。Mem0 などのメモリーアプリだけを使うにはオフにします。保存済みのメモリーは残ります。",
   "agentSettings.memorySource.title": "メモリー",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "オフ",
   "agentSettings.memorySource.account": "{name} アカウント",
   "agentSettings.memorySource.signedIn": "サインイン済み",
@@ -271,7 +271,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "サインイン中",
   "agentSettings.memorySource.signInTitle": "{agent} 用に {name} にサインイン",
   "agentSettings.memorySource.signInDescription":
-    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。Friday が保存したメモリーは残ります。",
+    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。Maverick が保存したメモリーは残ります。",
   "agentSettings.memorySource.readFailed": "メモリー設定を読み込めませんでした。",
   "agentSettings.browserProfile.label": "ブラウザープロファイル",
   "agentSettings.browserProfile.shared": "共有",

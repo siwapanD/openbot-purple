@@ -132,7 +132,7 @@ export function createDevelopmentServiceSpec(
   const isTestClient = name === "test-client";
   const outputDirectory = isTestClient ? "out-dev-test-client" : "out-dev-app";
   const electronVite = resolvePackageBin(projectRoot, "electron-vite");
-  const fridayExecutable = join(projectRoot, ".openbot-build", "Friday.app", "Contents", "MacOS", "Electron");
+  const maverickExecutable = join(projectRoot, ".openbot-build", "Maverick.app", "Contents", "MacOS", "Electron");
   return {
     name,
     executable: electronVite,
@@ -143,8 +143,8 @@ export function createDevelopmentServiceSpec(
       ...(!isTestClient &&
       process.platform === "darwin" &&
       !childEnvironment.ELECTRON_EXEC_PATH &&
-      existsSync(fridayExecutable)
-        ? { ELECTRON_EXEC_PATH: fridayExecutable }
+      existsSync(maverickExecutable)
+        ? { ELECTRON_EXEC_PATH: maverickExecutable }
         : {}),
       OPENBOT_APP_VARIANT: "dev",
       OPENBOT_DEV_PROFILE: isTestClient ? "test-client" : "app",

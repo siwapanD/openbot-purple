@@ -25,7 +25,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.description.agents": "Ready-made agents with their own instructions and skills.",
   "marketplace.description.skills": "Instructions that teach an agent a task or a tool.",
 
-  "marketplace.plugins.missing": "This plugin is not in the Friday catalog.",
+  "marketplace.plugins.missing": "This plugin is not in the Maverick catalog.",
 
   "marketplace.agents.loadingDetail": "Loading agent details…",
   "marketplace.agents.skills": "Skills",
@@ -36,16 +36,16 @@ export const messages = defineMessages("marketplace", {
   "marketplace.agents.yours": "Your agents",
   "marketplace.agents.all": "All agents",
   "marketplace.agents.missing": "This agent is not in the Marketplace.",
-  "marketplace.agents.trust.reviewed": "Made by another Friday user. Friday reviewed it before it went live.",
+  "marketplace.agents.trust.reviewed": "Made by another Maverick user. Maverick reviewed it before it went live.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Made by another Friday user. Friday reviewed it before it went live. It can act on your behalf once added.",
-  "marketplace.agents.trust.pending": "Shared by its creator before Friday reviewed it.",
+    "Made by another Maverick user. Maverick reviewed it before it went live. It can act on your behalf once added.",
+  "marketplace.agents.trust.pending": "Shared by its creator before Maverick reviewed it.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Shared by its creator before Friday reviewed it. It can act on your behalf once added.",
+    "Shared by its creator before Maverick reviewed it. It can act on your behalf once added.",
   "marketplace.agents.source.pending": "Not reviewed yet",
 
   "marketplace.skill.loading": "Loading skill",
-  "marketplace.try.readFailed": "Friday could not read this agent's skills. Try again.",
+  "marketplace.try.readFailed": "Maverick could not read this agent's skills. Try again.",
   "marketplace.try.enable": "Enable this skill in agent settings to try it.",
   "marketplace.try.repair": "Repair this skill in agent settings to try it.",
   "marketplace.try.update": "Update this skill to try this version.",
@@ -121,8 +121,8 @@ export const messages = defineMessages("marketplace", {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "Reply to a post on X with @openbot_, and an agent does the work",
   "marketplace.xApp.description":
-    "X adds one agent, also called X, to this server. On X, reply to any post and mention @openbot_ with what you want: summarize it, translate it, draft a reply, save a note or set a reminder. The Friday extension for Chrome reads the post and sends it to the X agent, and X posts your reply as usual. The answer waits in the X chat in Friday. The X agent never posts, likes, follows or sends messages on X.",
-  "marketplace.xApp.developer": "Friday",
+    "X adds one agent, also called X, to this server. On X, reply to any post and mention @openbot_ with what you want: summarize it, translate it, draft a reply, save a note or set a reminder. The Maverick extension for Chrome reads the post and sends it to the X agent, and X posts your reply as usual. The answer waits in the X chat in Maverick. The X agent never posts, likes, follows or sends messages on X.",
+  "marketplace.xApp.developer": "Maverick",
   "marketplace.xApp.notSetUp": "Not set up",
   "marketplace.xApp.setUp": "Set up",
   "marketplace.xApp.howTitle": "How it works",
@@ -131,28 +131,28 @@ export const messages = defineMessages("marketplace", {
     "Reply to any post and mention @openbot_ with what you want, for example “@openbot_ summarize this”.",
   "marketplace.xApp.howSendTitle": "The extension sends it.",
   "marketplace.xApp.howSend":
-    "Friday for Chrome reads the post and the posts above it and sends them to the X agent. X posts your reply as usual.",
+    "Maverick for Chrome reads the post and the posts above it and sends them to the X agent. X posts your reply as usual.",
   "marketplace.xApp.howWorkTitle": "X does the work.",
-  "marketplace.xApp.howWork": "The answer waits in the X chat in Friday. Nothing from Friday shows on X.",
+  "marketplace.xApp.howWork": "The answer waits in the X chat in Maverick. Nothing from Maverick shows on X.",
   "marketplace.xApp.agentTitle": "Agent",
   "marketplace.xApp.agentDescription": "X answers each post that you send from X in its own chat.",
   "marketplace.xApp.extensionTitle": "In Chrome",
-  "marketplace.xApp.extensionDescription": "X works only through the Friday extension for Chrome.",
-  "marketplace.xApp.extensionName": "Friday for Chrome",
+  "marketplace.xApp.extensionDescription": "X works only through the Maverick extension for Chrome.",
+  "marketplace.xApp.extensionName": "Maverick for Chrome",
   "marketplace.xApp.extensionNote":
     "Open its side panel and sign in to this server. It reads a post only when you reply with @openbot_.",
   "marketplace.xApp.getExtension": "Get the extension",
   "marketplace.xApp.stepExtension": "Extension",
   "marketplace.xApp.stepAgent": "Agent",
   "marketplace.xApp.next": "Next",
-  "marketplace.xApp.extensionStepTitle": "Add Friday to Chrome",
+  "marketplace.xApp.extensionStepTitle": "Add Maverick to Chrome",
   "marketplace.xApp.extensionStepDescription":
     "The extension reads a post on X when you reply with @openbot_ and sends it to this server.",
-  "marketplace.xApp.extensionStepStore": "Open the Friday page in the Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "Open the Maverick page in the Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "Click Add to Chrome",
-  "marketplace.xApp.extensionStepSignIn": "Open the Friday side panel and sign in to this server",
+  "marketplace.xApp.extensionStepSignIn": "Open the Maverick side panel and sign in to this server",
   "marketplace.xApp.agentStepTitle": "Add the X agent",
-  "marketplace.xApp.agentStepDescription": "X gets the posts that you send from X. Friday adds it to this server.",
+  "marketplace.xApp.agentStepDescription": "X gets the posts that you send from X. Maverick adds it to this server.",
   "marketplace.xApp.agentDoesReceive": "Gets each post that you answer on X with @openbot_",
   "marketplace.xApp.agentDoesWork": "Summarizes, translates, drafts replies, saves notes and sets reminders",
   "marketplace.xApp.agentDoesNoPost": "Never posts on X: the answer waits in its chat",
@@ -188,25 +188,25 @@ export const messages = defineMessages("marketplace", {
   "marketplace.app.setup.account": "Sign in with your {name} account in the browser.",
   "marketplace.app.setup.key": "Needs an API key from your {name} account.",
   "marketplace.app.setup.keySaved": "{field} saved on {host}.",
-  "marketplace.app.account.removeDescription": "Friday deletes the sign-in of this account on {host}.",
+  "marketplace.app.account.removeDescription": "Maverick deletes the sign-in of this account on {host}.",
   "marketplace.app.setup.desktop": "Runs in the {name} desktop app at {address}.",
   "marketplace.app.setup.desktopConnected": "Connected to {address}.",
   "marketplace.app.setup.open": "No sign-in or key needed.",
   "marketplace.app.blocked.update":
-    "{host} runs an older Friday version that cannot connect apps. Update Friday on {host}, or ask its owner to update it.",
+    "{host} runs an older Maverick version that cannot connect apps. Update Maverick on {host}, or ask its owner to update it.",
   "marketplace.app.blocked.member":
-    "Only an owner or admin of {host} can connect apps there. Ask one of them to connect {name}, or to update Friday on {host} so that members can connect apps.",
-  "marketplace.app.blocked.mac": "{name} works only on a Mac that runs Friday.",
+    "Only an owner or admin of {host} can connect apps there. Ask one of them to connect {name}, or to update Maverick on {host} so that members can connect apps.",
+  "marketplace.app.blocked.mac": "{name} works only on a Mac that runs Maverick.",
   "marketplace.app.connectAgain": "Connect again",
   "marketplace.app.automation.askOnInstall": "Ask macOS for access at install",
   "marketplace.app.automation.title": "Access to Apple apps",
   "marketplace.app.automation.description":
     "macOS shows one prompt for each app. A closed app opens for a moment, then quits.",
   "marketplace.app.automation.request": "Ask for access",
-  "marketplace.app.automation.allowed": "Friday can now control all of the Apple apps.",
+  "marketplace.app.automation.allowed": "Maverick can now control all of the Apple apps.",
   "marketplace.app.automation.refused":
-    "macOS did not give access to {apps}. Allow Friday in System Settings › Privacy & Security › Automation.",
-  "marketplace.app.automation.failed": "Friday could not ask macOS about {apps}. Try again.",
+    "macOS did not give access to {apps}. Allow Maverick in System Settings › Privacy & Security › Automation.",
+  "marketplace.app.automation.failed": "Maverick could not ask macOS about {apps}. Try again.",
   "marketplace.app.automation.app.calendar": "Calendar",
   "marketplace.app.automation.app.contacts": "Contacts",
   "marketplace.app.automation.app.mail": "Mail",
@@ -229,7 +229,7 @@ export const messages = defineMessages("marketplace", {
     "What's the health factor of 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c, and how far from liquidation?",
   "marketplace.plugin.t3Code.tagline": "Start and follow T3 Code threads",
   "marketplace.plugin.t3Code.description":
-    "Let agents start T3 Code threads in your projects, wait for them and read their results. T3 Code decides what Friday may do: Read only, Supervised or Full access.",
+    "Let agents start T3 Code threads in your projects, wait for them and read their results. T3 Code decides what Maverick may do: Read only, Supervised or Full access.",
   "marketplace.plugin.t3Code.app": "Threads, projects and models of a T3 Code environment.",
   "marketplace.plugin.t3Code.prompt.launch": "Start a T3 Code thread in my project that fixes the failing test.",
   "marketplace.plugin.t3Code.prompt.wait": "Wait for my T3 Code threads to finish and tell me which ones need a reply.",
@@ -239,7 +239,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.t3Code.step.signIn": "Sign in",
   "marketplace.t3Code.step.agents": "Agents",
   "marketplace.t3Code.where.title": "Where does T3 Code run?",
-  "marketplace.t3Code.where.description": "Friday connects to the MCP server of that T3 Code.",
+  "marketplace.t3Code.where.description": "Maverick connects to the MCP server of that T3 Code.",
   "marketplace.t3Code.where.choice": "Where T3 Code runs",
   "marketplace.t3Code.where.here": "This computer",
   "marketplace.t3Code.where.server": "Server {name}",
@@ -293,7 +293,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.cobrain.prompt.saveNote": "Save a note in Cobrain with what we did today and what is left.",
   "marketplace.plugin.honcho.tagline": "Your memory across AI tools",
   "marketplace.plugin.honcho.description":
-    "Honcho by Plastic Labs gives agents a long-term memory of you that other AI tools you connect can share. Agents save what they learn, and Honcho reasons over it to build a model of your preferences, goals and ways of working. Agents ask it questions before they start. Friday agents keep their own memory too; Honcho is the memory that follows you to other tools. Messages that agents save go to your Honcho account.",
+    "Honcho by Plastic Labs gives agents a long-term memory of you that other AI tools you connect can share. Agents save what they learn, and Honcho reasons over it to build a model of your preferences, goals and ways of working. Agents ask it questions before they start. Maverick agents keep their own memory too; Honcho is the memory that follows you to other tools. Messages that agents save go to your Honcho account.",
   "marketplace.plugin.honcho.app": "Save and query long-term memory in your Honcho workspaces over one MCP server.",
   "marketplace.plugin.honcho.prompt.recall": "Ask Honcho what it knows about how I like to work before we start.",
   "marketplace.plugin.honcho.prompt.save": "Save the decisions from this thread to Honcho.",
@@ -301,7 +301,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.honcho.hint.apiKey": "Create a key at app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Memory that learns over time",
   "marketplace.plugin.hindsight.description":
-    "Hindsight by Vectorize gives agents a long-term memory in Hindsight Cloud. Agents retain facts and events, recall them by meaning, time and entity, and reflect on them to form mental models. Memories are kept in banks, and agents can make a bank for each project or person. Friday agents keep their own memory too; Hindsight is the memory that other AI tools you connect can share. What agents retain goes to your Hindsight Cloud account.",
+    "Hindsight by Vectorize gives agents a long-term memory in Hindsight Cloud. Agents retain facts and events, recall them by meaning, time and entity, and reflect on them to form mental models. Memories are kept in banks, and agents can make a bank for each project or person. Maverick agents keep their own memory too; Hindsight is the memory that other AI tools you connect can share. What agents retain goes to your Hindsight Cloud account.",
   "marketplace.plugin.hindsight.app":
     "Retain, recall and reflect on memories in your Hindsight Cloud banks over one MCP server.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -321,7 +321,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.figma.prompt.assets": "Extract the marketing icons at 2x for the app bundle.",
   "marketplace.plugin.paper.tagline": "Design canvas built on HTML and CSS",
   "marketplace.plugin.paper.description":
-    "Paper lets agents read and write the design file that is open in Paper Desktop: inspect artboards, selections, computed styles, JSX and tokens, and create or change frames, text and styles. Install Paper Desktop, open it once, and open a file before you start. Friday starts the Paper CLI that Paper Desktop installs. Paper needs no key. Write tools change the open file, so review each write before you approve it.",
+    "Paper lets agents read and write the design file that is open in Paper Desktop: inspect artboards, selections, computed styles, JSX and tokens, and create or change frames, text and styles. Install Paper Desktop, open it once, and open a file before you start. Maverick starts the Paper CLI that Paper Desktop installs. Paper needs no key. Write tools change the open file, so review each write before you approve it.",
   "marketplace.plugin.paper.app":
     "Reads and writes the open Paper Desktop file, over the local MCP server that the Paper CLI relays. Needs Paper Desktop with a file open.",
   "marketplace.plugin.paper.prompt.implement":
@@ -360,7 +360,7 @@ export const messages = defineMessages("marketplace", {
     "Summarize the last ten conversations of my support voice agent.",
   "marketplace.plugin.appleApps.tagline": "Mail, Calendar and more on your Mac",
   "marketplace.plugin.appleApps.description":
-    "Apple apps lets agents use Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari on this Mac. It works on macOS only. Friday starts mcp-icloud, a community server that is not made by Apple or Friday. The server controls the apps through AppleScript, on this computer, and needs no account and no key. When you install it, Friday can ask macOS for access to all of these apps at once, with one prompt for each app. If you do not, macOS asks the first time an agent uses an app. To change this later, open System Settings › Privacy & Security › Automation. Agents can send email and iMessages, and change or delete events, contacts and reminders, so review each write before you approve it. What the tools read, such as email text, goes to the model provider of the agent.",
+    "Apple apps lets agents use Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari on this Mac. It works on macOS only. Maverick starts mcp-icloud, a community server that is not made by Apple or Maverick. The server controls the apps through AppleScript, on this computer, and needs no account and no key. When you install it, Maverick can ask macOS for access to all of these apps at once, with one prompt for each app. If you do not, macOS asks the first time an agent uses an app. To change this later, open System Settings › Privacy & Security › Automation. Agents can send email and iMessages, and change or delete events, contacts and reminders, so review each write before you approve it. What the tools read, such as email text, goes to the model provider of the agent.",
   "marketplace.plugin.appleApps.app":
     "Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari, over the local mcp-icloud server. Needs macOS and Automation access.",
   "marketplace.plugin.appleApps.prompt.unread": "Summarize my unread email in Apple Mail from today.",
@@ -593,7 +593,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.trello.prompt.newCards": "Add these action items as cards to my Trello board.",
   "marketplace.plugin.gmail.tagline": "Email search, drafts and labels",
   "marketplace.plugin.gmail.description":
-    "Gmail lets agents search and read email threads and messages, write drafts, add and remove labels, create labels, move email to the trash and back, and mark email as spam. An agent sends email only with approval: it writes a draft, Friday shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete email permanently. This is Google's official Gmail MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
+    "Gmail lets agents search and read email threads and messages, write drafts, add and remove labels, create labels, move email to the trash and back, and mark email as spam. An agent sends email only with approval: it writes a draft, Maverick shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete email permanently. This is Google's official Gmail MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
   "marketplace.plugin.gmail.app":
     "Email search, drafts, labels, and trash, over Google's Gmail MCP server with browser sign-in.",
   "marketplace.plugin.gmail.prompt.unread": "Summarize my unread email from today.",
@@ -602,7 +602,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.gmail.prompt.draft": "Write a draft reply to the latest email from my manager.",
   "marketplace.plugin.googleDrive.tagline": "Search, read and add files",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive lets agents search files, list recent files, read file content and details, see who has access to a file, and create and copy files. Agents can read all the files that the user can open. They can create files and copy any file that they can read. Google's Drive server has no tool that changes, moves or deletes a file. This is Google's official Drive MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. A file from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted file.",
+    "Google Drive lets agents search files, list recent files, read file content and details, see who has access to a file, and create and copy files. Agents can read all the files that the user can open. They can create files and copy any file that they can read. Google's Drive server has no tool that changes, moves or deletes a file. This is Google's official Drive MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. A file from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted file.",
   "marketplace.plugin.googleDrive.app":
     "File search, reading, and file creation, over Google's Drive MCP server with browser sign-in.",
   "marketplace.plugin.googleDrive.prompt.find": "Find the marketing plan in my Google Drive and summarize it.",
@@ -610,7 +610,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.googleDrive.prompt.access": "Make a copy of the budget file in my Google Drive for next year.",
   "marketplace.plugin.googleDocs.tagline": "Read and edit documents",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs lets agents read documents and change their content. Agents can read all the documents that the user can open, and edit the documents that the user can edit. This is Google's official Docs MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. A document from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted document.",
+    "Google Docs lets agents read documents and change their content. Agents can read all the documents that the user can open, and edit the documents that the user can edit. This is Google's official Docs MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. A document from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted document.",
   "marketplace.plugin.googleDocs.app":
     "Document reading and editing, over Google's Docs MCP server with browser sign-in.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Summarize the open questions in my launch plan document.",
@@ -618,7 +618,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.googleDocs.prompt.review": "Find unclear sentences in my project proposal document.",
   "marketplace.plugin.googleSheets.tagline": "Read and update spreadsheets",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets lets agents read spreadsheets and cell values, write values and formulas, add rows and columns, and change spreadsheets. Agents can read all the spreadsheets that the user can open, and change the spreadsheets that the user can edit. This is Google's official Sheets MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. A spreadsheet from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted spreadsheet.",
+    "Google Sheets lets agents read spreadsheets and cell values, write values and formulas, add rows and columns, and change spreadsheets. Agents can read all the spreadsheets that the user can open, and change the spreadsheets that the user can edit. This is Google's official Sheets MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. A spreadsheet from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted spreadsheet.",
   "marketplace.plugin.googleSheets.app":
     "Spreadsheet values, formulas, and updates, over Google's Sheets MCP server with browser sign-in.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Summarize the totals in my budget spreadsheet.",
@@ -626,7 +626,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.googleSheets.prompt.formula": "Add a column with the total of each row to my sales spreadsheet.",
   "marketplace.plugin.googleSlides.tagline": "Read and edit presentations",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides lets agents read presentations, slides and slide thumbnails, and change the content of a presentation: add, change and delete slides, text, shapes and images. Agents can read all the presentations that the user can open, and edit the presentations that the user can edit. Google's Slides server has no tool that creates or deletes a presentation. This is Google's official Slides MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. A presentation from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted presentation.",
+    "Google Slides lets agents read presentations, slides and slide thumbnails, and change the content of a presentation: add, change and delete slides, text, shapes and images. Agents can read all the presentations that the user can open, and edit the presentations that the user can edit. Google's Slides server has no tool that creates or deletes a presentation. This is Google's official Slides MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. A presentation from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted presentation.",
   "marketplace.plugin.googleSlides.app":
     "Presentation reading and editing, over Google's Slides MCP server with browser sign-in.",
   "marketplace.plugin.googleSlides.prompt.summary": "Summarize my quarterly review presentation slide by slide.",
@@ -636,7 +636,7 @@ export const messages = defineMessages("marketplace", {
     "Find and fix the spelling mistakes in my product launch presentation.",
   "marketplace.plugin.googleCalendar.tagline": "Events, calendars and free time",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar lets agents list calendars, read and search events, find times when people are free, create, change and delete events, and answer invitations. This is Google's official Calendar MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Friday has its own Google sign-in app, so the user does not set up Google Cloud. An event from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted event.",
+    "Google Calendar lets agents list calendars, read and search events, find times when people are free, create, change and delete events, and answer invitations. This is Google's official Calendar MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Maverick has its own Google sign-in app, so the user does not set up Google Cloud. An event from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted event.",
   "marketplace.plugin.googleCalendar.app":
     "Calendars, events, and free time, over Google's Calendar MCP server with browser sign-in.",
   "marketplace.plugin.googleCalendar.prompt.today": "What is on my Google Calendar today?",
@@ -693,8 +693,8 @@ export const messages = defineMessages("marketplace", {
   "marketplace.skills.source.all": "All",
   "marketplace.skills.source.verified": "Verified",
   "marketplace.skills.source.public": "Public",
-  "marketplace.skills.source.verifiedLong": "Verified by Friday",
-  "marketplace.skills.source.publicLong": "Reviewed by Friday",
+  "marketplace.skills.source.verifiedLong": "Verified by Maverick",
+  "marketplace.skills.source.publicLong": "Reviewed by Maverick",
   "marketplace.skills.sortLabel": "Sort",
   "marketplace.skills.sortName": "Sort: {name}",
   "marketplace.skills.sort.installs": "Most used",
@@ -717,7 +717,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.skills.origin.github": "From GitHub · {repository}",
   "marketplace.skills.github.search": "Search, or paste a GitHub link",
   "marketplace.skills.github.reading": "Looking for skills in the repository",
-  "marketplace.skills.github.trust": "Friday did not review skills from GitHub. Read a skill before you add it.",
+  "marketplace.skills.github.trust": "Maverick did not review skills from GitHub. Read a skill before you add it.",
   "marketplace.skills.github.source": "GitHub · {repository} at {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Open {repository} on GitHub",

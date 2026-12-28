@@ -85,12 +85,12 @@ export const messages = {
   "composer.voice.transcribing": "Расшифровываем голосовой запрос",
   "composer.voice.start": "Надиктовать запрос",
   "composer.voice.blocked":
-    "Доступ к микрофону заблокирован. Разрешите Friday пользоваться микрофоном в системных настройках.",
+    "Доступ к микрофону заблокирован. Разрешите Maverick пользоваться микрофоном в системных настройках.",
   "composer.voice.noMicrophone": "Микрофона нет.",
-  "composer.voice.startFailed": "Friday не смог начать запись голоса.",
+  "composer.voice.startFailed": "Maverick не смог начать запись голоса.",
   "composer.voice.microphoneUnavailable":
-    "Friday не удалось открыть микрофон. Закройте другие приложения, которые его используют, проверьте, что он подключён и разрешён в системных настройках, и повторите попытку.",
-  "composer.voice.transcribeFailed": "Friday не смог расшифровать эту запись.",
+    "Maverick не удалось открыть микрофон. Закройте другие приложения, которые его используют, проверьте, что он подключён и разрешён в системных настройках, и повторите попытку.",
+  "composer.voice.transcribeFailed": "Maverick не смог расшифровать эту запись.",
   "composer.reply.toYou": "Вы отвечаете на своё сообщение",
   "composer.reply.toAgent": "Вы отвечаете агенту",
   "composer.reply.attachment": "Вложение",

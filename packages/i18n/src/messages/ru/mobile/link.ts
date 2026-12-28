@@ -2,10 +2,10 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "Friday не смог подключиться. Попробуйте ещё раз.",
+  "mobile.link.connectFailed": "Maverick не смог подключиться. Попробуйте ещё раз.",
   "mobile.link.invite.signInTitle": "Войдите, чтобы присоединиться к этому серверу",
   "mobile.link.invite.signInDescription":
-    "Отсканируйте QR-код в Friday на компьютере. После этого можно посмотреть приглашение.",
+    "Отсканируйте QR-код в Maverick на компьютере. После этого можно посмотреть приглашение.",
   "mobile.link.invite.cancel": "Отклонить приглашение",
   "mobile.link.pairing.title": "Подключение этого телефона",
   "mobile.link.pairing.alreadySignedIn":
@@ -13,14 +13,15 @@ export const messages = {
   "mobile.link.pairing.description":
     "Продолжайте, только если вы сами запросили ссылку Mobile Connect на своём компьютере.",
   "mobile.link.pairing.accountService":
-    "Эта ссылка подключает к сервису аккаунтов {origin}, а не к сервису аккаунтов Friday.",
+    "Эта ссылка подключает к сервису аккаунтов {origin}, а не к сервису аккаунтов Maverick.",
   "mobile.link.pairing.connect": "Подключиться",
   "mobile.link.plugin.title": "Страница плагина",
-  "mobile.link.plugin.description": "Посмотрите этот плагин на сайте Friday.",
+  "mobile.link.plugin.description": "Посмотрите этот плагин на сайте Maverick.",
   "mobile.link.plugin.openFailed": "Страница плагина не открылась.",
   "mobile.link.plugin.view": "Посмотреть плагин",
   "mobile.link.email.title": "Откройте это письмо на компьютере",
-  "mobile.link.email.description": "Страница почты есть в Friday на компьютере. Письмо также можно открыть в браузере.",
+  "mobile.link.email.description":
+    "Страница почты есть в Maverick на компьютере. Письмо также можно открыть в браузере.",
   "mobile.link.email.browser": "Открыть в браузере",
   "mobile.link.email.openFailed": "Не удалось открыть письмо в браузере.",
   "mobile.link.unavailable.title": "Ссылка не работает",
@@ -29,7 +30,7 @@ export const messages = {
   "mobile.link.unavailable.home": "На главную",
   "mobile.link.template.signInTitle": "Чтобы добавить этого агента, войдите в аккаунт",
   "mobile.link.template.signInDescription":
-    "Отсканируйте QR-код в Friday на компьютере. После этого можно посмотреть агента, прежде чем добавлять его.",
+    "Отсканируйте QR-код в Maverick на компьютере. После этого можно посмотреть агента, прежде чем добавлять его.",
   "mobile.link.template.loading": "Агент загружается…",
   "mobile.link.template.creator": "Автор — {name}",
   "mobile.link.template.section.instructions": "Указания",
@@ -41,7 +42,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "Навык из Маркетплейса, версия {version}",
   "mobile.link.template.server.title": "Добавление на сервер",
   "mobile.link.template.server.footer": "В списке только серверы, где вы владелец или администратор.",
-  "mobile.link.template.server.updateRequired": "Обновите Friday на этом сервере, чтобы добавлять общие агенты.",
+  "mobile.link.template.server.updateRequired": "Обновите Maverick на этом сервере, чтобы добавлять общие агенты.",
   "mobile.link.template.server.none": "Добавлять общих агентов могут только владельцы и администраторы сервера.",
   "mobile.link.template.install.action": "Добавить",
   "mobile.link.template.install.pending": "Добавляем…",
@@ -51,5 +52,5 @@ export const messages = {
   "mobile.link.template.error.title": "Агент не загрузился",
   "mobile.link.template.error.loadFailed": "Общего агента прочитать не удалось. Попробуйте ещё раз.",
   "mobile.link.template.error.unsupported":
-    "Этот сервер не умеет добавлять общих агентов. Обновите Friday на компьютере, на котором работает сервер.",
+    "Этот сервер не умеет добавлять общих агентов. Обновите Maverick на компьютере, на котором работает сервер.",
 } as const satisfies PartialTranslation<typeof source>;

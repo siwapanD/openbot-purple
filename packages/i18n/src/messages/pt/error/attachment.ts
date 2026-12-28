@@ -6,21 +6,21 @@ export const messages = {
   "error.attachment.fileTooLarge": "Um dos arquivos passa do limite de 100 MB.",
   "error.attachment.namedFileTooLarge": "{name} excede o limite de 100 MB.",
   "error.attachment.emptyFile":
-    "{name} está vazio ou o Friday não consegue lê-lo. Salve o arquivo de novo e anexe-o novamente.",
+    "{name} está vazio ou o Maverick não consegue lê-lo. Salve o arquivo de novo e anexe-o novamente.",
   "error.attachment.totalTooLarge": "Os anexos passam do limite total de 250 MB.",
   "error.attachment.unavailable": "Este arquivo deixou de estar disponível.",
   "error.attachment.noApp":
     "Nenhum app deste computador abriu este arquivo. Baixe o arquivo e abra-o pelo gerenciador de arquivos.",
   "error.attachment.tooMany": "Selecione no máximo {limit} arquivos.",
   "error.attachment.mediaUnsupported":
-    "Este servidor não oferece suporte a anexos MP3 ou MOV. Atualize o Friday no computador anfitrião e tente de novo.",
+    "Este servidor não oferece suporte a anexos MP3 ou MOV. Atualize o Maverick no computador anfitrião e tente de novo.",
   "error.attachment.emlUnsupported":
-    "Este servidor não oferece suporte a anexos EML. Atualize o Friday no computador anfitrião e tente de novo.",
+    "Este servidor não oferece suporte a anexos EML. Atualize o Maverick no computador anfitrião e tente de novo.",
   "error.attachment.zipUnsupported":
-    "Este servidor não oferece suporte a anexos ZIP. Atualize o Friday no computador anfitrião e tente novamente.",
+    "Este servidor não oferece suporte a anexos ZIP. Atualize o Maverick no computador anfitrião e tente novamente.",
   "error.attachment.mp4Unsupported":
-    "Este servidor não oferece suporte a anexos MP4. Atualize o Friday no computador anfitrião e tente novamente.",
+    "Este servidor não oferece suporte a anexos MP4. Atualize o Maverick no computador anfitrião e tente novamente.",
   "error.attachment.svgUnsupported":
-    "Este servidor não oferece suporte a anexos SVG. Atualize o Friday no computador anfitrião e tente novamente.",
+    "Este servidor não oferece suporte a anexos SVG. Atualize o Maverick no computador anfitrião e tente novamente.",
   "error.attachment.previewTooLarge": "O arquivo passa do limite de 100 MB.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Grabación de pantalla",
-  "computerUse.permission.screenRecording.description": "Permite que Friday vea las ventanas de las aplicaciones.",
+  "computerUse.permission.screenRecording.description": "Permite que Maverick vea las ventanas de las aplicaciones.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Si el interruptor ya está activado, quita Friday de Grabación de pantalla y audio del sistema con − y añádelo de nuevo. Después, reinicia Friday.",
+    "Si el interruptor ya está activado, quita Maverick de Grabación de pantalla y audio del sistema con − y añádelo de nuevo. Después, reinicia Maverick.",
   "computerUse.permission.screenRecording.pane": "Grabación de pantalla y audio del sistema",
   "computerUse.permission.accessibility.title": "Accesibilidad",
-  "computerUse.permission.accessibility.description": "Permite que Friday haga clic y escriba.",
+  "computerUse.permission.accessibility.description": "Permite que Maverick haga clic y escriba.",
   "computerUse.permission.accessibility.stillMissing":
-    "Si el interruptor ya está activado, quita Friday de Accesibilidad con − y añádelo de nuevo.",
+    "Si el interruptor ya está activado, quita Maverick de Accesibilidad con − y añádelo de nuevo.",
   "computerUse.permission.accessibility.pane": "Accesibilidad",
-  "computerUse.error.check": "Friday no pudo comprobar el uso del equipo.",
-  "computerUse.error.openSettings": "Friday no pudo abrir los Ajustes del Sistema.",
-  "computerUse.error.startDriver": "Friday no pudo iniciar el controlador de uso del equipo.",
+  "computerUse.error.check": "Maverick no pudo comprobar el uso del equipo.",
+  "computerUse.error.openSettings": "Maverick no pudo abrir los Ajustes del Sistema.",
+  "computerUse.error.startDriver": "Maverick no pudo iniciar el controlador de uso del equipo.",
   "computerUse.checkAgain": "Comprobar",
   "computerUse.checking": "Comprobando el uso del equipo",
   "computerUse.unavailable.title": "El uso del equipo aún no está disponible",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "macOS gestiona los permisos.",
   "computerUse.ready.title": "El uso del equipo está listo",
   "computerUse.ready.description":
-    "Friday puede ver las aplicaciones de este equipo e interactuar con ellas. Este sistema no solicita permisos adicionales.",
+    "Maverick puede ver las aplicaciones de este equipo e interactuar con ellas. Este sistema no solicita permisos adicionales.",
   "computerUse.limited.title": "El uso del equipo está limitado en este escritorio",
   "computerUse.openSettingsFailed.title": "No se pudieron abrir los Ajustes del Sistema",
   "computerUse.restartRequired.title": "Hay que reiniciar",
   "computerUse.restartRequired.description":
-    "macOS sigue bloqueando los clics y la escritura. Si vuelve a pasar tras reiniciar, quita Friday de Accesibilidad y añádelo de nuevo.",
-  "computerUse.restartRequired.action": "Reiniciar Friday",
+    "macOS sigue bloqueando los clics y la escritura. Si vuelve a pasar tras reiniciar, quita Maverick de Accesibilidad y añádelo de nuevo.",
+  "computerUse.restartRequired.action": "Reiniciar Maverick",
   "computerUse.compact.title": "Activar el uso del equipo",
-  "computerUse.compact.description": "Permite que Friday vea las aplicaciones de este equipo e interactúe con ellas.",
+  "computerUse.compact.description": "Permite que Maverick vea las aplicaciones de este equipo e interactúe con ellas.",
   "computerUse.granted": "Concedido",
   "computerUse.opening": "Abriendo…",
   "computerUse.manage": "Gestionar",
@@ -47,5 +47,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Mostrar en Finder",
   "computerUse.help.revealFailed": "No se pudo mostrar la aplicación en Finder.",
   "computerUse.help.dragFailed": "No se pudo arrastrar la aplicación.",
-  "computerUse.highlight.working": "Friday está trabajando en {title}",
+  "computerUse.highlight.working": "Maverick está trabajando en {title}",
 } as const satisfies PartialTranslation<typeof source>;

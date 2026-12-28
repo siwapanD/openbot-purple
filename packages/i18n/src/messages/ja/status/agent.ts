@@ -42,7 +42,8 @@ export const messages = {
     "結果はチャンネル {channel} に表示され、このサーバーでチャンネルを読むすべてのメンバーが見られます。",
   "status.agent.creditsHoldBalance": "{credits} クレジットを使い、残高は {balance} クレジットです。",
   "status.agent.creditsHoldAgentsOff": "このサーバーのエージェントはクレジットを使えません。",
-  "status.agent.screenCapturePermissionNext": "その後、macOS が Friday に画面収録を許可するよう求めることがあります。",
+  "status.agent.screenCapturePermissionNext":
+    "その後、macOS が Maverick に画面収録を許可するよう求めることがあります。",
   "status.agent.screenCaptureDisplay":
     "ディスプレイ {name} をキャプチャし、その画像をエージェントのモデルに送信します。",
   "status.agent.screenCaptureWindow": "ウィンドウ {name} をキャプチャし、その画像をエージェントのモデルに送信します。",
@@ -55,19 +56,20 @@ export const messages = {
   "status.agent.sendIdea": "公開の GitHub issue になります。あなたの名前は表示されません。",
   "status.agent.feedbackRecentErrors": "チャットの最近のエラー:",
   "status.agent.feedbackSameAs": "issue #{issue} に追加します",
-  "status.agent.feedbackSent": "Friday チームに送信しました: {title}",
+  "status.agent.feedbackSent": "Maverick チームに送信しました: {title}",
   "status.agent.feedbackWithdrawn": "GitHub から削除しました: {title}",
   "status.agent.feedbackWithdrawCommand": "レポート #{issue} を GitHub から削除",
   "status.agent.feedbackWithdrawReason":
     "このレポートは GitHub で誰も見られなくなります。元に戻せません。修正するには、エージェントが修正したレポートを送信できます。",
   "status.agent.feedbackWithdrawing": "レポートを GitHub から削除しています…",
   "status.agent.serverInstallCommand":
-    "別のコンピューターに Friday をサーバー {name} としてインストールし、あなたのアカウントにサインインさせる 1 回限りのコマンドを作成します。エージェントがそこで実行します。",
+    "別のコンピューターに Maverick をサーバー {name} としてインストールし、あなたのアカウントにサインインさせる 1 回限りのコマンドを作成します。エージェントがそこで実行します。",
   "status.agent.serverInstallCard": "サーバー {name} のインストールコマンド",
   "status.agent.browserProfileNamed":
     "{agents} をブラウザープロファイル {profile} に移動します。そのログイン情報と Cookie を使えるようになります。開いているタブは閉じます。",
-  "status.agent.commitCoAuthorOff": "すべてのエージェントのコミットに Friday を共同作成者として追加するのをやめます。",
-  "status.agent.commitCoAuthorOn": "すべてのエージェントのコミットに Friday を共同作成者として再び追加します。",
+  "status.agent.commitCoAuthorOff":
+    "すべてのエージェントのコミットに Maverick を共同作成者として追加するのをやめます。",
+  "status.agent.commitCoAuthorOn": "すべてのエージェントのコミットに Maverick を共同作成者として再び追加します。",
   "status.agent.browserProfileNew":
     "新しいブラウザープロファイル {profile} を作成し、{agents} を移動します。ログイン情報はありません。開いているタブは閉じます。",
   "status.agent.browserProfileShared":
@@ -76,12 +78,12 @@ export const messages = {
     "{agents} にそれぞれ専用のブラウザープロファイルを与えます。開いているタブは閉じます。",
   "status.agent.addFolders": "{agent} が {folders} 内のファイルを変更できるようにします。",
   "status.agent.newAgentFolders": "エージェント {agent} を作成し、{folders} 内のファイルを変更できるようにします。",
-  "status.agent.feedbackSending": "フィードバックを Friday チームに送信しています…",
+  "status.agent.feedbackSending": "フィードバックを Maverick チームに送信しています…",
   "status.agent.workflowDelete":
     "ワークフロー {title} を実行履歴とバージョンごと削除します。実行中のステップは停止します。",
   "status.agent.deleteAgents": "{agents} をチャットとファイルごと削除します。元に戻せません。",
-  "status.agent.nearSignatureReceived": "Friday が署名を受け取りました。このタブは閉じてかまいません。",
-  "status.agent.nearSignatureUnknown": "Friday はこの署名を待っていません。Friday でもう一度始めてください。",
+  "status.agent.nearSignatureReceived": "Maverick が署名を受け取りました。このタブは閉じてかまいません。",
+  "status.agent.nearSignatureUnknown": "Maverick はこの署名を待っていません。Maverick でもう一度始めてください。",
   "status.agent.nearPayment":
     "{domain} のため、暗号資産ウォレットから {recipient} に {amount} {symbol} を支払います: {reason}",
   "status.agent.nearPaymentSending": "{domain} に {amount} を支払い中: {reason}",
@@ -89,14 +91,14 @@ export const messages = {
   "status.agent.nearPaymentNotPaid": "未払い: {domain} への {amount}: {reason}",
   "status.agent.nearPaymentUncertain": "未確認: {domain} への {amount}: {reason}",
   "status.agent.nearSummaryCreate":
-    "すべてのエージェントが 1 日あたり最大 {amount} USD まで支払えます。あとで Friday で変更できます。",
+    "すべてのエージェントが 1 日あたり最大 {amount} USD まで支払えます。あとで Maverick で変更できます。",
   "status.agent.nearSummaryGrant":
-    "この Friday アプリが、あなたのルールの範囲内で {days} 日間ウォレットから支払えるようにします。",
+    "この Maverick アプリが、あなたのルールの範囲内で {days} 日間ウォレットから支払えるようにします。",
   "status.agent.nearSummaryBudget": "ウォレットの 1 日の予算を {amount} USD に変更します。",
   "status.agent.nearSummaryAutoPay":
-    "支払いルールで許可されている場合は、Friday があなたの署名なしで支払えるようにします。その他の支払いは引き続きチャットで確認します。",
+    "支払いルールで許可されている場合は、Maverick があなたの署名なしで支払えるようにします。その他の支払いは引き続きチャットで確認します。",
   "status.agent.nearSummaryManualPay":
-    "支払いルールがなくなりました。Friday は支払いごとに再びあなたの署名を求めます。",
+    "支払いルールがなくなりました。Maverick は支払いごとに再びあなたの署名を求めます。",
   "status.agent.nearSummaryPayment": "{recipient} への {amount} の支払いを承認します。",
   "status.agent.nearSummaryFreeze": "支払いを再開するまで、エージェントはこのウォレットから支払えません。",
   "status.agent.nearSummaryUnfreeze":
@@ -170,8 +172,8 @@ export const messages = {
     "プランに未完了のステップを残してエージェントが停止しました。続けるにはメッセージを送信してください。",
   "status.agent.turnStopped": "エージェントが停止しました。",
   "status.agent.restartStopped":
-    "エージェントが終わる前に Friday が再起動しました。続けるにはメッセージを送信してください。",
-  "status.agent.restartContinues": "エージェントが終わる前に Friday が再起動しました。エージェントは続行します。",
+    "エージェントが終わる前に Maverick が再起動しました。続けるにはメッセージを送信してください。",
+  "status.agent.restartContinues": "エージェントが終わる前に Maverick が再起動しました。エージェントは続行します。",
   "status.agent.continuationLimitReached":
     "リクエストが完了する前にエージェントが停止しました。エージェントはこれ以上自動で続けられません。続けるにはメッセージを送信してください。",
   "status.agent.compactionContinues":

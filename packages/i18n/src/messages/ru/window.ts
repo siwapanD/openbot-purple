@@ -2,10 +2,10 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/window";
 
 export const messages = {
-  "window.localHostTitle": "Локальный хост Friday",
-  "window.localClientTitle": "Локальный клиент Friday",
+  "window.localHostTitle": "Локальный хост Maverick",
+  "window.localClientTitle": "Локальный клиент Maverick",
   "window.computerUsePermissionTitle": "Включение управления компьютером",
-  "window.rendererStoppedTitle": "Friday перестал работать",
+  "window.rendererStoppedTitle": "Maverick перестал работать",
   "window.rendererStoppedBody":
     "Окно несколько раз останавливалось. Ваши чаты сохранены, а агенты продолжают работать.",
   "window.rendererStoppedReload": "Перезагрузить",

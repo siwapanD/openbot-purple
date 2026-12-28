@@ -5,22 +5,22 @@ export const messages = {
   "error.messaging.notConnected": "Bu Slack çalışma alanıyla bağlantı yok.",
   "error.messaging.unsupported": "Bu bilgisayarın Slack ile bağlantı kurması mümkün değil.",
   "error.messaging.relayUnavailable":
-    "Friday bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "Maverick bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.discordNotConnected": "Bu Discord sunucusu bağlı değil.",
   "error.messaging.discordUnsupported": "Bu bilgisayar Discord'a bağlanamıyor.",
   "error.messaging.discordRelayUnavailable":
-    "Friday bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "Maverick bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.discordRolesUnsupported":
-    "Friday henüz Discord rollerini listeleyemiyor. Daha sonra yeniden deneyin.",
+    "Maverick henüz Discord rollerini listeleyemiyor. Daha sonra yeniden deneyin.",
   "error.messaging.telegramNotConnected": "Bu Telegram sohbeti bağlı değil.",
   "error.messaging.telegramUnsupported": "Bu bilgisayar Telegram'a bağlanamıyor.",
   "error.messaging.telegramRelayUnavailable":
-    "Friday bu bilgisayarda Telegram'a ulaşamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "Maverick bu bilgisayarda Telegram'a ulaşamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.telegramRelayUnreachable":
-    "Friday bu bilgisayardan hizmetine bağlanamıyor. İnternet bağlantısını, VPN'i, proxy'yi veya güvenlik duvarını kontrol edin ve tekrar deneyin.",
+    "Maverick bu bilgisayardan hizmetine bağlanamıyor. İnternet bağlantısını, VPN'i, proxy'yi veya güvenlik duvarını kontrol edin ve tekrar deneyin.",
   "error.messaging.telegramRelayCertificate":
-    "Friday bu bilgisayardan hizmetine güvenli bir bağlantı kuramıyor. HTTPS trafiğini tarayan bir güvenlik yazılımı veya bu bilgisayardaki yanlış tarih ve saat buna neden olabilir. Bunları kontrol edin ve yeniden deneyin.",
-  "error.messaging.telegramServiceUnavailable": "Friday şu anda Telegram'ı bağlayamıyor. Daha sonra tekrar deneyin.",
+    "Maverick bu bilgisayardan hizmetine güvenli bir bağlantı kuramıyor. HTTPS trafiğini tarayan bir güvenlik yazılımı veya bu bilgisayardaki yanlış tarih ve saat buna neden olabilir. Bunları kontrol edin ve yeniden deneyin.",
+  "error.messaging.telegramServiceUnavailable": "Maverick şu anda Telegram'ı bağlayamıyor. Daha sonra tekrar deneyin.",
   "error.messaging.whatsappNotConnected": "Bu WhatsApp numarası bağlı değil.",
   "error.messaging.whatsappUnsupported": "Bu bilgisayar WhatsApp'a bağlanamıyor.",
   "error.messaging.whatsappTooManySenders": "Bir WhatsApp numarası en fazla 200 kişiye ve gruba izin verebilir.",

@@ -1,8 +1,8 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("wrapped", {
-  "wrapped.title": "Your Year with Friday",
-  "wrapped.shareTitle": "My {year} with Friday",
+  "wrapped.title": "Your Year with Maverick",
+  "wrapped.shareTitle": "My {year} with Maverick",
   "wrapped.loading": "Loading your year",
   "wrapped.loadFailed": "Your year could not load.",
   "wrapped.retry": "Try again",
@@ -184,11 +184,11 @@ export const messages = defineMessages("wrapped", {
   "wrapped.share.replay": "Watch again",
   "wrapped.empty.title": "Your story starts here",
   "wrapped.empty.lede":
-    "You have no recorded activity on this server in {year} yet. Send a message to an agent, and your Year with Friday fills in from there.",
+    "You have no recorded activity on this server in {year} yet. Send a message to an agent, and your Year with Maverick fills in from there.",
   "wrapped.empty.start": "Start a chat",
   "wrapped.entry.play": "Play your recap",
-  "wrapped.entry.dismiss": "Dismiss Your Year with Friday",
+  "wrapped.entry.dismiss": "Dismiss Your Year with Maverick",
   "wrapped.entry.menu": "Your Year",
   "wrapped.entry.menuPlay": "Play",
-  "wrapped.entry.menuLabel": "Play Your Year with Friday",
+  "wrapped.entry.menuLabel": "Play Your Year with Maverick",
 });

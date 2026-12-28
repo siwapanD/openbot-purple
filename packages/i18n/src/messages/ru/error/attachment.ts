@@ -6,21 +6,21 @@ export const messages = {
   "error.attachment.fileTooLarge": "Файл превышает лимит в 100 МБ.",
   "error.attachment.namedFileTooLarge": "{name} превышает лимит 100 МБ.",
   "error.attachment.emptyFile":
-    "Файл {name} пуст, или Friday не может его прочитать. Сохраните файл заново, затем прикрепите его снова.",
+    "Файл {name} пуст, или Maverick не может его прочитать. Сохраните файл заново, затем прикрепите его снова.",
   "error.attachment.totalTooLarge": "Вложения превышают общий лимит в 250 МБ.",
   "error.attachment.unavailable": "Этого файла больше нет.",
   "error.attachment.noApp":
     "Ни одно приложение на этом компьютере не открыло этот файл. Скачайте его, а затем откройте в файловом менеджере.",
   "error.attachment.tooMany": "Выберите не больше файлов: {limit}.",
   "error.attachment.mediaUnsupported":
-    "Вложения MP3 и MOV на этом сервере не поддерживаются. Обновите Friday на хосте и повторите.",
+    "Вложения MP3 и MOV на этом сервере не поддерживаются. Обновите Maverick на хосте и повторите.",
   "error.attachment.emlUnsupported":
-    "Вложения EML на этом сервере не поддерживаются. Обновите Friday на хосте и повторите.",
+    "Вложения EML на этом сервере не поддерживаются. Обновите Maverick на хосте и повторите.",
   "error.attachment.zipUnsupported":
-    "Этот сервер не поддерживает вложения ZIP. Обновите Friday на хосте и повторите попытку.",
+    "Этот сервер не поддерживает вложения ZIP. Обновите Maverick на хосте и повторите попытку.",
   "error.attachment.mp4Unsupported":
-    "Этот сервер не поддерживает вложения MP4. Обновите Friday на хосте и повторите попытку.",
+    "Этот сервер не поддерживает вложения MP4. Обновите Maverick на хосте и повторите попытку.",
   "error.attachment.svgUnsupported":
-    "Этот сервер не поддерживает вложения SVG. Обновите Friday на хосте и повторите попытку.",
+    "Этот сервер не поддерживает вложения SVG. Обновите Maverick на хосте и повторите попытку.",
   "error.attachment.previewTooLarge": "Файл превышает лимит в 100 МБ.",
 } as const satisfies PartialTranslation<typeof source>;

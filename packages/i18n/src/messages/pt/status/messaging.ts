@@ -7,11 +7,12 @@ export const messages = {
   "status.messaging.busy": "Há muitas solicitações em espera. Tente de novo mais tarde.",
   "status.messaging.requestRefused":
     "Uma mensagem de {name} não chegou ao agente porque havia muitas solicitações na fila. Envie de novo quando o agente estiver livre.",
-  "status.messaging.failed": "O Friday não conseguiu concluir esta solicitação. O anfitrião do Friday tem os detalhes.",
+  "status.messaging.failed":
+    "O Maverick não conseguiu concluir esta solicitação. O anfitrião do Maverick tem os detalhes.",
   "status.messaging.stalled":
-    "O agente não mostrou progresso por muito tempo, então o Friday encerrou esta solicitação. Envie a mensagem de novo.",
-  "status.messaging.noAnswer": "O Friday terminou sem uma resposta escrita.",
-  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Slack Orchestrator no Friday.",
+    "O agente não mostrou progresso por muito tempo, então o Maverick encerrou esta solicitação. Envie a mensagem de novo.",
+  "status.messaging.noAnswer": "O Maverick terminou sem uma resposta escrita.",
+  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Slack Orchestrator no Maverick.",
   "status.messaging.delegated": "Um colega de equipe está cuidando disso. A resposta chega aqui.",
   "status.messaging.delegatedBehindOtherWork":
     "Um colega vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
@@ -20,7 +21,7 @@ export const messages = {
     "O colega {agent} vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
   "status.messaging.stopped": "Parou.",
   "status.messaging.stop": "Parar",
-  "status.messaging.approvalTitle": "O Friday precisa de aprovação para continuar.",
+  "status.messaging.approvalTitle": "O Maverick precisa de aprovação para continuar.",
   "status.messaging.approvalTitleTeammate": "O colega {agent} pede aprovação para continuar.",
   "status.messaging.approvalCommand": "Rodar um comando",
   "status.messaging.approvalFileChange": "Modificar arquivos",
@@ -29,40 +30,40 @@ export const messages = {
   "status.messaging.deny": "Recusar",
   "status.messaging.approvedBy": "{user} aprovou.",
   "status.messaging.deniedBy": "{user} recusou.",
-  "status.messaging.answeredOnHost": "Respondido no anfitrião do Friday.",
+  "status.messaging.answeredOnHost": "Respondido no anfitrião do Maverick.",
   "status.messaging.requestInactive": "Esta solicitação já não está ativa.",
-  "status.messaging.onlyRequester": "Só {user} pode fazer isso. O anfitrião do Friday também pode responder.",
-  "status.messaging.hostOnly": "Só o anfitrião do Friday pode responder a esta solicitação.",
+  "status.messaging.onlyRequester": "Só {user} pode fazer isso. O anfitrião do Maverick também pode responder.",
+  "status.messaging.hostOnly": "Só o anfitrião do Maverick pode responder a esta solicitação.",
   "status.messaging.filesSkipped": "Alguns arquivos ficaram de fora: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Responde pelo Slack e consulta a equipe",
   "status.messaging.discordNoAgent":
-    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Discord no Friday.",
+    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Discord no Maverick.",
   "status.messaging.discordOrchestratorName": "Orquestrador do Discord",
   "status.messaging.discordOrchestratorTitle": "Responde no Discord e consulta a equipe",
   "status.messaging.integrationsSection": "Integrações",
-  "status.messaging.signInReceived": "O Friday recebeu a instalação do Slack. Pode fechar esta aba.",
-  "status.messaging.signInUnknown": "O Friday não iniciou esta instalação do Slack. Inicie-a de novo no Friday.",
+  "status.messaging.signInReceived": "O Maverick recebeu a instalação do Slack. Pode fechar esta aba.",
+  "status.messaging.signInUnknown": "O Maverick não iniciou esta instalação do Slack. Inicie-a de novo no Maverick.",
   "status.messaging.telegramNoAgent":
-    "Nenhum agente pode responder aqui ainda. No Friday, abra Loja > Apps > Telegram e clique em Adicionar agente.",
+    "Nenhum agente pode responder aqui ainda. No Maverick, abra Loja > Apps > Telegram e clique em Adicionar agente.",
   "status.messaging.telegramLinked":
-    "O Friday está conectado a este chat. Mencione {bot} ou responda a uma mensagem do Friday para falar com os agentes.",
+    "O Maverick está conectado a este chat. Mencione {bot} ou responda a uma mensagem do Maverick para falar com os agentes.",
   "status.messaging.telegramNotLinked":
-    "O Friday não está conectado a este chat. Para conectá-lo, abra o app Friday, vá em Loja → Apps → Telegram e selecione “Adicionar a um grupo” ou “Abrir um chat direto”.",
+    "O Maverick não está conectado a este chat. Para conectá-lo, abra o app Maverick, vá em Loja → Apps → Telegram e selecione “Adicionar a um grupo” ou “Abrir um chat direto”.",
   "status.messaging.telegramLinkTaken":
-    "Outra conta do Friday está conectada a este chat. Para conectá-lo ao seu Friday, primeiro desconecte-o na outra conta: Loja → Apps → Telegram → “Desconectar”.",
+    "Outra conta do Maverick está conectada a este chat. Para conectá-lo ao seu Maverick, primeiro desconecte-o na outra conta: Loja → Apps → Telegram → “Desconectar”.",
   "status.messaging.telegramLinkLimit":
-    "Este servidor do Friday tem o número máximo de chats do Telegram. Para conectar este chat, desconecte outro chat no Friday: Loja → Apps → Telegram.",
+    "Este servidor do Maverick tem o número máximo de chats do Telegram. Para conectar este chat, desconecte outro chat no Maverick: Loja → Apps → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Este link expirou ou já foi usado. No Friday, vá em Loja → Apps → Telegram e selecione de novo “Abrir um chat direto” ou “Adicionar a um grupo”.",
+    "Este link expirou ou já foi usado. No Maverick, vá em Loja → Apps → Telegram e selecione de novo “Abrir um chat direto” ou “Adicionar a um grupo”.",
   "status.messaging.telegramLinkFailed":
-    "O Friday não conseguiu conectar este chat. Aguarde alguns minutos. Depois, no Friday, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo” ou “Abrir um chat direto”.",
+    "O Maverick não conseguiu conectar este chat. Aguarde alguns minutos. Depois, no Maverick, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo” ou “Abrir um chat direto”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "O Friday não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do Friday tem o número máximo de chats ou outra conta do Friday está conectada a este grupo. No Friday, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
+    "O Maverick não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do Maverick tem o número máximo de chats ou outra conta do Maverick está conectada a este grupo. No Maverick, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
   "status.messaging.telegramOrchestratorName": "Orquestrador do Telegram",
   "status.messaging.telegramOrchestratorTitle": "Responde no Telegram e consulta a equipe",
   "status.messaging.whatsappNoAgent":
-    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no Friday.",
+    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no Maverick.",
   "status.messaging.whatsappApprovalMenu": "Responda 1 para aprovar ou 2 para recusar.",
   "status.messaging.whatsappStopMenu": "Responda “stop” para parar.",
   "status.messaging.whatsappPairingCode":
@@ -70,13 +71,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Agora você pode enviar solicitações para este número.",
   "status.messaging.whatsappOwnChat": "Mensagem para você mesmo",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *O Friday está conectado*\n\nEscreva aqui para pedir aos seus agentes. O WhatsApp Orchestrator responde ou passa o trabalho para o agente certo.\n\nEnvie *stop* para parar um pedido.",
+    "👋 *O Maverick está conectado*\n\nEscreva aqui para pedir aos seus agentes. O WhatsApp Orchestrator responde ou passa o trabalho para o agente certo.\n\nEnvie *stop* para parar um pedido.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *O Friday está conectado*\n\nAs pessoas que você permitir no Friday já podem escrever para este número. Uma pessoa nova recebe um código: aprove-o no Friday, em Pedidos.\n\nEnvie *stop* para parar um pedido.",
+    "👋 *O Maverick está conectado*\n\nAs pessoas que você permitir no Maverick já podem escrever para este número. Uma pessoa nova recebe um código: aprove-o no Maverick, em Pedidos.\n\nEnvie *stop* para parar um pedido.",
   "status.messaging.whatsappOtherOpenBot":
-    "Outro Friday está conectado a este número do WhatsApp, então você pode receber duas respostas. Para corrigir, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o Friday que você não usa.",
+    "Outro Maverick está conectado a este número do WhatsApp, então você pode receber duas respostas. Para corrigir, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o Maverick que você não usa.",
   "status.messaging.whatsappPaused":
-    "O Friday parou de responder aqui por 10 minutos: chegaram mensagens demais em pouco tempo. Se outro Friday estiver conectado a este número, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o Friday que você não usa.",
+    "O Maverick parou de responder aqui por 10 minutos: chegaram mensagens demais em pouco tempo. Se outro Maverick estiver conectado a este número, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o Maverick que você não usa.",
   "status.messaging.whatsappNotDelivered": "O WhatsApp não aceitou esta resposta, então a pessoa não a recebeu.",
   "status.messaging.whatsappPartlyDelivered":
     "O WhatsApp não aceitou toda esta resposta, então a pessoa recebeu só uma parte.",

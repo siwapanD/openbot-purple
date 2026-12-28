@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Friday logosunu canlandır",
+  "mobile.auth.logo.animate": "Maverick logosunu canlandır",
   "mobile.auth.logo.animateHint": "Logoya göz kırptırır",
   "mobile.auth.scanQrCode": "QR kodu tara",
   "mobile.auth.closeScanner": "Tarayıcıyı gizle",
@@ -16,20 +16,20 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Tek kullanımlık kod doğrulanıyor.",
   "mobile.auth.scanner.checkingServer": "Sunucu kimliği denetleniyor.",
   "mobile.auth.scanner.keepCentered": "QR kodu çerçevenin ortasında tutun.",
-  "mobile.auth.scanner.connectFallback": "Friday bu telefonla bağlantı kuramadı.",
+  "mobile.auth.scanner.connectFallback": "Maverick bu telefonla bağlantı kuramadı.",
   "mobile.auth.scanner.cameraFailed": "Kamera açılamadı. Yeniden deneyin.",
   "mobile.auth.camera.pairingReason":
-    "Friday kamerayı yalnızca masaüstü uygulamasında gösterilen tek kullanımlık QR kodu taramak için kullanır.",
-  "mobile.auth.camera.invitationReason": "Friday kamerayı yalnızca davetin QR kodunu taramak için kullanır.",
+    "Maverick kamerayı yalnızca masaüstü uygulamasında gösterilen tek kullanımlık QR kodu taramak için kullanır.",
+  "mobile.auth.camera.invitationReason": "Maverick kamerayı yalnızca davetin QR kodunu taramak için kullanır.",
   "mobile.auth.signIn.title": "Ajanlarınız her an yanınızda.",
-  "mobile.auth.signIn.subtitle": "Bilgisayarınızdaki Friday ile bağlantı kurun.",
+  "mobile.auth.signIn.subtitle": "Bilgisayarınızdaki Maverick ile bağlantı kurun.",
   "mobile.auth.signIn.helpTitle": "QR kod nerede?",
-  "mobile.auth.signIn.helpStep1": "1. Bilgisayarınızdaki Friday'u açın.",
+  "mobile.auth.signIn.helpStep1": "1. Bilgisayarınızdaki Maverick'i açın.",
   "mobile.auth.signIn.helpStep2": "2. Ayarlar → Mobil Bağlantı bölümüne gidin.",
   "mobile.auth.signIn.helpStep3":
     "3. “Telefon ekle” → “Evet, oturum aç” seçeneğini seçin, ardından kodu buradan tarayın.",
   "mobile.auth.signIn.helpEmail":
-    "Friday'u bir tarayıcıda veya sunucuda kullanıyorsanız E-posta ile devam et'e dokunun. Friday hesabınızın e-postasını kullanın.",
+    "Maverick'i bir tarayıcıda veya sunucuda kullanıyorsanız E-posta ile devam et'e dokunun. Maverick hesabınızın e-postasını kullanın.",
   "mobile.auth.signIn.emailButton": "E-posta ile devam et",
   "mobile.auth.done.title": "Bağlandı",
   "mobile.auth.done.body": "Oturum açtınız.",
@@ -76,25 +76,25 @@ export const messages = {
     "Bu adrese gönderilen e-posta geri döndü. Adresi kontrol edin veya başka bir e-posta kullanın.",
   "mobile.auth.email.error.wait": "Başka bir kod istemeden önce bekleyin.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "Friday kodun gönderildiğini doğrulayamadı. Başka bir kod göndermeden önce teslimatı kontrol edin.",
-  "mobile.auth.email.error.sendFailed": "Friday kodu gönderemedi. Tekrar deneyin.",
+    "Maverick kodun gönderildiğini doğrulayamadı. Başka bir kod göndermeden önce teslimatı kontrol edin.",
+  "mobile.auth.email.error.sendFailed": "Maverick kodu gönderemedi. Tekrar deneyin.",
   "mobile.auth.email.error.codeIncorrect": "Bu kod yanlış. Tekrar deneyin.",
   "mobile.auth.email.error.codeExpired": "Bu kodun süresi doldu. Yeni bir kod gönderin.",
   "mobile.auth.email.error.tooManyAttempts": "Çok fazla yanlış kod. Yeni bir kod gönderin.",
-  "mobile.auth.email.error.verifyFailed": "Friday kodu doğrulayamadı. Tekrar deneyin.",
+  "mobile.auth.email.error.verifyFailed": "Maverick kodu doğrulayamadı. Tekrar deneyin.",
   "mobile.auth.error.sessionEnded": "Oturumunuz sona erdi. Tekrar oturum açın.",
   "mobile.auth.error.connectionInProgress": "Başka bir bağlantı sürüyor. Bitmesini bekleyin.",
-  "mobile.auth.error.invalidCode": "Bu, geçerli bir Friday Mobile Connect kodu değil.",
+  "mobile.auth.error.invalidCode": "Bu, geçerli bir Maverick Mobile Connect kodu değil.",
   "mobile.auth.error.codeOutdated": "Güncel bir masaüstü uygulamasında yeni bir Mobile Connect kodu oluşturun.",
   "mobile.auth.error.alreadySignedIn": "Zaten oturum açtınız. Başka bir hesap bağlamadan önce oturumu kapatın.",
   "mobile.auth.error.desktopUnreachable":
-    "Friday masaüstünüze ulaşamadı. İki cihazı aynı Wi-Fi ağında tutun ve Yerel Ağ erişimine izin verin.",
+    "Maverick masaüstünüze ulaşamadı. İki cihazı aynı Wi-Fi ağında tutun ve Yerel Ağ erişimine izin verin.",
   "mobile.auth.error.accountServiceUnreachable":
-    "Friday hesap hizmetine erişemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
+    "Maverick hesap hizmetine erişemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
   "mobile.auth.error.codeExpired": "Bu Mobile Connect kodu geçerli değil ya da süresi geçmiş.",
   "mobile.auth.error.revokePreviousFailed":
     "Önceki mobil oturum iptal edilemedi. Bağlantınızı kontrol edip yeniden tarayın.",
-  "mobile.auth.error.verifyFailed": "Friday bu mobil oturumu doğrulayamıyor.",
+  "mobile.auth.error.verifyFailed": "Maverick bu mobil oturumu doğrulayamıyor.",
   "mobile.auth.error.sessionsLoadFailed": "Hesap oturumları getirilemedi. Yeniden deneyin.",
   "mobile.auth.error.useSignOut": "Bu cihazın bağlantısını kesmek için “Oturumu kapat” seçeneğini kullanın.",
   "mobile.auth.error.desktopSession": "Masaüstü oturumları mobil cihazdan kapatılamaz.",
@@ -123,9 +123,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Tekrar açana kadar",
   "mobile.auth.extensionSignIn.snoozedTitle": "Oturum açma istekleri ertelendi",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "Friday bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
+    "Maverick bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "Friday bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
+    "Maverick bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
   "mobile.auth.extensionSignIn.undo": "Geri al",
   "mobile.auth.extensionSignIn.approvedTitle": "Uzantıda oturum açıldı",
   "mobile.auth.extensionSignIn.approvedBody": "Uzantı artık {email} hesabını kullanıyor.",
@@ -133,7 +133,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Sayı eşleşmedi, bu yüzden kimse oturum açmadı. Bunu siz istemediyseniz yok sayabilirsiniz.",
   "mobile.auth.extensionSignIn.failedTitle": "Yanıtlanamadı",
-  "mobile.auth.extensionSignIn.failedBody": "Friday hesap hizmetine ulaşamadı. Uzantı hâlâ bekliyor.",
+  "mobile.auth.extensionSignIn.failedBody": "Maverick hesap hizmetine ulaşamadı. Uzantı hâlâ bekliyor.",
   "mobile.auth.extensionSignIn.expiredTitle": "İsteğin süresi doldu",
   "mobile.auth.extensionSignIn.expiredBody": "Uzantı beklemeyi bıraktı. Uzantıda yeniden başlayın.",
 } as const satisfies PartialTranslation<typeof source>;

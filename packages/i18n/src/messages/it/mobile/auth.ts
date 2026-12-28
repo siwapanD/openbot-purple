@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Anima il logo Friday",
+  "mobile.auth.logo.animate": "Anima il logo Maverick",
   "mobile.auth.logo.animateHint": "Fa fare l’occhiolino al logo",
   "mobile.auth.scanQrCode": "Scansiona codice QR",
   "mobile.auth.closeScanner": "Chiudi la scansione",
@@ -16,19 +16,19 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Controllo del codice monouso.",
   "mobile.auth.scanner.checkingServer": "Controllo dell’identità del server.",
   "mobile.auth.scanner.keepCentered": "Tieni il codice QR al centro dell’inquadratura.",
-  "mobile.auth.scanner.connectFallback": "Friday non è riuscito a collegare questo telefono.",
+  "mobile.auth.scanner.connectFallback": "Maverick non è riuscito a collegare questo telefono.",
   "mobile.auth.scanner.cameraFailed": "Non è stato possibile avviare la fotocamera. Riprova.",
   "mobile.auth.camera.pairingReason":
-    "Friday usa la fotocamera solo per scansionare il codice QR monouso mostrato nell’app desktop.",
-  "mobile.auth.camera.invitationReason": "Friday usa la fotocamera solo per scansionare il codice QR dell’invito.",
+    "Maverick usa la fotocamera solo per scansionare il codice QR monouso mostrato nell’app desktop.",
+  "mobile.auth.camera.invitationReason": "Maverick usa la fotocamera solo per scansionare il codice QR dell’invito.",
   "mobile.auth.signIn.title": "I tuoi agenti, dovunque.",
-  "mobile.auth.signIn.subtitle": "Connettiti a Friday sul tuo computer.",
+  "mobile.auth.signIn.subtitle": "Connettiti a Maverick sul tuo computer.",
   "mobile.auth.signIn.helpTitle": "Dov’è il codice QR?",
-  "mobile.auth.signIn.helpStep1": "1. Apri Friday sul computer.",
+  "mobile.auth.signIn.helpStep1": "1. Apri Maverick sul computer.",
   "mobile.auth.signIn.helpStep2": "2. Vai su Impostazioni → Mobile Connect.",
   "mobile.auth.signIn.helpStep3": "3. Scegli «Aggiungi telefono» → «Sì, accedi», poi scansiona il codice qui.",
   "mobile.auth.signIn.helpEmail":
-    "Se usi Friday in un browser o su un server, tocca Continua con l'email. Usa l'email del tuo account Friday.",
+    "Se usi Maverick in un browser o su un server, tocca Continua con l'email. Usa l'email del tuo account Maverick.",
   "mobile.auth.signIn.emailButton": "Continua con l'email",
   "mobile.auth.done.title": "Connesso",
   "mobile.auth.done.body": "Hai effettuato l'accesso.",
@@ -69,25 +69,25 @@ export const messages = {
     "Le email a questo indirizzo vengono respinte. Controlla l’indirizzo o usa un’altra email.",
   "mobile.auth.email.error.wait": "Aspetta prima di richiedere un altro codice.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "Friday non è riuscito a confermare l'invio del codice. Controlla la consegna prima di inviare un altro codice.",
-  "mobile.auth.email.error.sendFailed": "Friday non è riuscito a inviare il codice. Riprova.",
+    "Maverick non è riuscito a confermare l'invio del codice. Controlla la consegna prima di inviare un altro codice.",
+  "mobile.auth.email.error.sendFailed": "Maverick non è riuscito a inviare il codice. Riprova.",
   "mobile.auth.email.error.codeIncorrect": "Il codice non è corretto. Riprova.",
   "mobile.auth.email.error.codeExpired": "Questo codice è scaduto. Invia un nuovo codice.",
   "mobile.auth.email.error.tooManyAttempts": "Troppi codici errati. Invia un nuovo codice.",
-  "mobile.auth.email.error.verifyFailed": "Friday non è riuscito a verificare il codice. Riprova.",
+  "mobile.auth.email.error.verifyFailed": "Maverick non è riuscito a verificare il codice. Riprova.",
   "mobile.auth.error.sessionEnded": "La sessione è terminata. Accedi di nuovo.",
   "mobile.auth.error.connectionInProgress": "Un’altra connessione è in corso. Attendi che finisca.",
-  "mobile.auth.error.invalidCode": "Questo non è un codice Mobile Connect di Friday valido.",
+  "mobile.auth.error.invalidCode": "Questo non è un codice Mobile Connect di Maverick valido.",
   "mobile.auth.error.codeOutdated": "Genera un nuovo codice Mobile Connect in un’app desktop aggiornata.",
   "mobile.auth.error.alreadySignedIn": "Hai già effettuato l’accesso. Esci prima di connettere un altro account.",
   "mobile.auth.error.desktopUnreachable":
-    "Friday non è riuscito a raggiungere il tuo desktop. Tieni entrambi i dispositivi sulla stessa rete Wi-Fi e consenti l’accesso alla rete locale.",
+    "Maverick non è riuscito a raggiungere il tuo desktop. Tieni entrambi i dispositivi sulla stessa rete Wi-Fi e consenti l’accesso alla rete locale.",
   "mobile.auth.error.accountServiceUnreachable":
-    "Friday non è riuscito a contattare il servizio account. Verifica la connessione e riprova.",
+    "Maverick non è riuscito a contattare il servizio account. Verifica la connessione e riprova.",
   "mobile.auth.error.codeExpired": "Questo codice Mobile Connect non è valido oppure è scaduto.",
   "mobile.auth.error.revokePreviousFailed":
     "Non è stato possibile revocare la sessione mobile precedente. Controlla la connessione e scansiona di nuovo.",
-  "mobile.auth.error.verifyFailed": "Friday non ha potuto verificare questa sessione mobile.",
+  "mobile.auth.error.verifyFailed": "Maverick non ha potuto verificare questa sessione mobile.",
   "mobile.auth.error.sessionsLoadFailed": "Impossibile caricare le sessioni dell’account. Riprova.",
   "mobile.auth.error.useSignOut": "Usa «Esci» per scollegare questo dispositivo.",
   "mobile.auth.error.desktopSession": "Le sessioni desktop non possono essere disconnesse dal telefono.",
@@ -116,9 +116,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Finché non le riattivo",
   "mobile.auth.extensionSignIn.snoozedTitle": "Richieste di accesso sospese",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "Friday ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste fino a {time}.",
+    "Maverick ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste fino a {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "Friday ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste finché non le riattivi in Impostazioni > Profilo.",
+    "Maverick ha negato questa richiesta. Le nuove richieste di accesso dell’estensione restano nascoste finché non le riattivi in Impostazioni > Profilo.",
   "mobile.auth.extensionSignIn.undo": "Annulla",
   "mobile.auth.extensionSignIn.approvedTitle": "Accesso all’estensione eseguito",
   "mobile.auth.extensionSignIn.approvedBody": "Ora l’estensione usa {email}.",
@@ -127,7 +127,7 @@ export const messages = {
     "Il numero non corrispondeva, quindi nessuno ha eseguito l’accesso. Se non l’hai richiesto, puoi ignorarlo.",
   "mobile.auth.extensionSignIn.failedTitle": "Impossibile rispondere",
   "mobile.auth.extensionSignIn.failedBody":
-    "Friday non ha raggiunto il servizio account. L’estensione è ancora in attesa.",
+    "Maverick non ha raggiunto il servizio account. L’estensione è ancora in attesa.",
   "mobile.auth.extensionSignIn.expiredTitle": "Richiesta scaduta",
   "mobile.auth.extensionSignIn.expiredBody": "L’estensione ha smesso di attendere. Ricomincia dall’estensione.",
 } as const satisfies PartialTranslation<typeof source>;

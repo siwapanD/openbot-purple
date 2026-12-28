@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "Impossible de télécharger le modèle vocal. Réessayez.",
   "error.voice.downloadUnreachable":
-    "Friday n’a pas pu se connecter à huggingface.co pour télécharger le modèle vocal. Vérifiez la connexion Internet et les réglages du proxy, puis réessayez.",
+    "Maverick n’a pas pu se connecter à huggingface.co pour télécharger le modèle vocal. Vérifiez la connexion Internet et les réglages du proxy, puis réessayez.",
   "error.voice.downloadDiskSpace":
     "L’espace disque libre est insuffisant pour le modèle vocal. Libérez de l’espace, puis réessayez.",
   "error.voice.downloadDamaged": "Le téléchargement du modèle vocal est endommagé. Réessayez.",
@@ -17,12 +17,12 @@ export const messages = {
   "error.voice.modelUnavailable": "Le modèle vocal est indisponible.",
   "error.voice.transcriptionTimedOut": "La transcription vocale a expiré.",
   "error.voice.prepareRequired":
-    "La transcription vocale locale est indisponible. Exécutez `bun run voice:prepare` et redémarrez Friday.",
+    "La transcription vocale locale est indisponible. Exécutez `bun run voice:prepare` et redémarrez Maverick.",
   "error.voice.runtimeLoadFailed":
-    "La transcription vocale locale n’a pas pu démarrer. Mettez à jour Friday, ou choisissez un modèle de dictée dans le cloud ou un serveur vocal dans Réglages → Voix.",
-  "error.voice.transcriptionFailed": "Friday n’a pas pu transcrire cet enregistrement.",
+    "La transcription vocale locale n’a pas pu démarrer. Mettez à jour Maverick, ou choisissez un modèle de dictée dans le cloud ou un serveur vocal dans Réglages → Voix.",
+  "error.voice.transcriptionFailed": "Maverick n’a pas pu transcrire cet enregistrement.",
   "error.voice.notUnderstood":
-    "Friday n’a pas compris cet enregistrement. Parlez à nouveau ou vérifiez la langue et le modèle de reconnaissance vocale dans Réglages → Voix.",
+    "Maverick n’a pas compris cet enregistrement. Parlez à nouveau ou vérifiez la langue et le modèle de reconnaissance vocale dans Réglages → Voix.",
   "error.voice.videoModelMissing":
     "Aucun modèle de reconnaissance vocale pour les enregistrements n’est configuré dans Réglages → Voix.",
   "error.voice.videoModelMissingServer":
@@ -39,9 +39,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "La synthèse vocale locale n’est pas disponible sur cette plateforme.",
   "error.voice.speech.modelRequired": "Téléchargez le modèle de synthèse vocale dans Réglages → Voix.",
   "error.voice.speech.timedOut": "La lecture à voix haute de la réponse a expiré.",
-  "error.voice.speech.failed": "Friday n’a pas pu lire la réponse à voix haute.",
+  "error.voice.speech.failed": "Maverick n’a pas pu lire la réponse à voix haute.",
   "error.voice.speech.providerRefused": "{provider} a refusé de créer l’audio : {reason}",
-  "error.voice.recordingNotKept": "Friday n’a pas pu conserver l’enregistrement vocal.",
+  "error.voice.recordingNotKept": "Maverick n’a pas pu conserver l’enregistrement vocal.",
   "error.voice.live.timedOut": "La voix en direct Codex n’a pas démarré à temps. Réessayez.",
   "error.voice.live.failed": "La voix en direct s’est arrêtée : {reason}",
   "error.voice.live.disconnected": "La voix en direct est déconnectée.",
@@ -49,7 +49,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "La voix en direct n’a pas pu démarrer. Réessayez plus tard, ou désactivez la voix en direct dans Réglages pour parler à la voix. Raison : {reason}",
   "error.voice.live.hostFailed":
-    "Le serveur n’a pas pu démarrer la voix en direct. S’il utilise une ancienne version d’Friday, demandez à son propriétaire de mettre à jour Friday sur cet ordinateur, puis réessayez. Ou désactivez la voix en direct dans Réglages pour parler à la voix.",
+    "Le serveur n’a pas pu démarrer la voix en direct. S’il utilise une ancienne version d’Maverick, demandez à son propriétaire de mettre à jour Maverick sur cet ordinateur, puis réessayez. Ou désactivez la voix en direct dans Réglages pour parler à la voix.",
   "error.voice.live.signIn": "Connectez-vous à Codex avec votre compte ChatGPT pour utiliser la voix en direct.",
   "error.voice.live.chooseAccount":
     "Ce compte ChatGPT ne peut pas utiliser la voix en direct. Dans Réglages → Voix, choisissez un compte dont l'abonnement inclut la voix.",
@@ -65,7 +65,7 @@ export const messages = {
     "Google n’a pas accepté la clé d’API Gemini de ce serveur. Son propriétaire ou un administrateur la modifie dans Réglages du serveur → Valeurs par défaut des agents.",
   "error.voice.geminiLive.unavailable": "Cette clé d’API Gemini ne peut pas utiliser Gemini 4 Live.",
   "error.voice.geminiLive.failed": "La voix en direct Gemini n’a pas pu démarrer : {reason}",
-  "error.voice.geminiLive.badAnswer": "Google a envoyé une réponse qu’Friday ne peut pas lire. Réessayez.",
+  "error.voice.geminiLive.badAnswer": "Google a envoyé une réponse qu’Maverick ne peut pas lire. Réessayez.",
   "error.voice.geminiLive.connectionLost":
     "La voix en direct Gemini a perdu la connexion. Réactivez le micro pour la relancer.",
   "error.voice.server.modelUnsupported":

@@ -41,7 +41,8 @@ export const messages = {
     "Sonuç {channel} kanalında görünür ve bu sunucuda kanalı okuyan her üye onu görebilir.",
   "status.agent.creditsHoldBalance": "Bu işlem {credits} kredi kullanır, bakiye {balance} kredidir.",
   "status.agent.creditsHoldAgentsOff": "Bu sunucudaki ajanlar kredi kullanamaz.",
-  "status.agent.screenCapturePermissionNext": "Ardından macOS, Friday için Ekran Kaydı'na izin vermenizi isteyebilir.",
+  "status.agent.screenCapturePermissionNext":
+    "Ardından macOS, Maverick için Ekran Kaydı'na izin vermenizi isteyebilir.",
   "status.agent.screenCaptureDisplay": "{name} ekranını yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.screenCaptureWindow": "{name} penceresini yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.screenCaptureRegion":
@@ -53,19 +54,19 @@ export const messages = {
   "status.agent.sendIdea": "Bu, herkese açık bir GitHub issue'su olur. Adın gösterilmez.",
   "status.agent.feedbackRecentErrors": "Sohbetteki son hatalar:",
   "status.agent.feedbackSameAs": "#{issue} numaralı issue'ya eklenir",
-  "status.agent.feedbackSent": "Friday ekibine gönderildi: {title}",
+  "status.agent.feedbackSent": "Maverick ekibine gönderildi: {title}",
   "status.agent.feedbackWithdrawn": "GitHub'dan kaldırıldı: {title}",
   "status.agent.feedbackWithdrawCommand": "#{issue} numaralı raporu GitHub'dan kaldır",
   "status.agent.feedbackWithdrawReason":
     "Bu raporu artık kimse GitHub'da göremez. Bu işlem geri alınamaz. Düzeltmek için ajan düzeltilmiş bir rapor gönderebilir.",
   "status.agent.feedbackWithdrawing": "Raporunuz GitHub'dan kaldırılıyor…",
   "status.agent.serverInstallCommand":
-    "Friday'u başka bir bilgisayara {name} sunucusu olarak kuran ve hesabınızda oturum açan tek kullanımlık bir komut oluştur. Ajan onu orada çalıştırır.",
+    "Maverick'i başka bir bilgisayara {name} sunucusu olarak kuran ve hesabınızda oturum açan tek kullanımlık bir komut oluştur. Ajan onu orada çalıştırır.",
   "status.agent.serverInstallCard": "{name} sunucusu için kurulum komutu",
   "status.agent.browserProfileNamed":
     "{agents} ajanlarını {profile} tarayıcı profiline taşı. Onun oturum açma bilgilerini ve çerezlerini alırlar. Açık sekmeleri kapanır.",
-  "status.agent.commitCoAuthorOff": "Tüm ajanların commit'lerine Friday'u ortak yazar olarak eklemeyi durdur.",
-  "status.agent.commitCoAuthorOn": "Tüm ajanların commit'lerine Friday'u yeniden ortak yazar olarak ekle.",
+  "status.agent.commitCoAuthorOff": "Tüm ajanların commit'lerine Maverick'i ortak yazar olarak eklemeyi durdur.",
+  "status.agent.commitCoAuthorOn": "Tüm ajanların commit'lerine Maverick'i yeniden ortak yazar olarak ekle.",
   "status.agent.browserProfileNew":
     "Yeni {profile} tarayıcı profilini oluştur ve {agents} ajanlarını oraya taşı. Hiç oturum açma bilgisi yoktur. Açık sekmeleri kapanır.",
   "status.agent.browserProfileShared":
@@ -74,25 +75,25 @@ export const messages = {
     "{agents} ajanlarının her birine kendi tarayıcı profilini ver. Açık sekmeleri kapanır.",
   "status.agent.addFolders": "{agent} için {folders} içindeki dosyaları değiştirme izni ver.",
   "status.agent.newAgentFolders": "{agent} ajanını oluştur ve {folders} içindeki dosyaları değiştirmesine izin ver.",
-  "status.agent.feedbackSending": "Geri bildiriminiz Friday ekibine gönderiliyor…",
+  "status.agent.feedbackSending": "Geri bildiriminiz Maverick ekibine gönderiliyor…",
   "status.agent.workflowDelete":
     "{title} iş akışını çalıştırmaları ve sürümleriyle birlikte silin. Açık adımları durur.",
   "status.agent.deleteAgents": "{agents} ajanlarını sohbetleri ve dosyalarıyla birlikte silin. Bu işlem geri alınamaz.",
-  "status.agent.nearSignatureReceived": "Friday imzayı aldı. Bu sekmeyi kapatabilirsiniz.",
-  "status.agent.nearSignatureUnknown": "Friday bu imzayı beklemiyor. Friday'ta yeniden başlatın.",
+  "status.agent.nearSignatureReceived": "Maverick imzayı aldı. Bu sekmeyi kapatabilirsiniz.",
+  "status.agent.nearSignatureUnknown": "Maverick bu imzayı beklemiyor. Maverick'te yeniden başlatın.",
   "status.agent.nearPayment": "{domain} için kripto cüzdandan {recipient} alıcısına {amount} {symbol} öde: {reason}",
   "status.agent.nearPaymentSending": "{domain} için {amount} ödeniyor: {reason}",
   "status.agent.nearPaymentPaid": "{domain} için {amount} ödendi: {reason}",
   "status.agent.nearPaymentNotPaid": "Ödenmedi: {domain} için {amount}: {reason}",
   "status.agent.nearPaymentUncertain": "Onaylanmadı: {domain} için {amount}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Tüm ajanlar günde en fazla {amount} USD ödeyebilir. Bunu daha sonra Friday'ta değiştirebilirsiniz.",
+    "Tüm ajanlar günde en fazla {amount} USD ödeyebilir. Bunu daha sonra Maverick'te değiştirebilirsiniz.",
   "status.agent.nearSummaryGrant":
-    "Bu Friday uygulamasının {days} gün boyunca, kurallarınız dahilinde cüzdandan ödeme yapmasına izin ver.",
+    "Bu Maverick uygulamasının {days} gün boyunca, kurallarınız dahilinde cüzdandan ödeme yapmasına izin ver.",
   "status.agent.nearSummaryBudget": "Cüzdanın günlük bütçesini {amount} USD olarak değiştir.",
   "status.agent.nearSummaryAutoPay":
-    "Bir ödeme kuralı izin verdiğinde Friday'un imzanız olmadan ödeme yapmasına izin ver. Diğer ödemeler için yine sohbette size sorulur.",
-  "status.agent.nearSummaryManualPay": "Hiç ödeme kuralı kalmadı. Friday her ödeme için yeniden imzanızı ister.",
+    "Bir ödeme kuralı izin verdiğinde Maverick'in imzanız olmadan ödeme yapmasına izin ver. Diğer ödemeler için yine sohbette size sorulur.",
+  "status.agent.nearSummaryManualPay": "Hiç ödeme kuralı kalmadı. Maverick her ödeme için yeniden imzanızı ister.",
   "status.agent.nearSummaryPayment": "{recipient} alıcısına {amount} ödemesini onayla.",
   "status.agent.nearSummaryFreeze": "Siz ödemeleri sürdürene kadar ajanlar bu cüzdandan ödeme yapamaz.",
   "status.agent.nearSummaryUnfreeze": "Ajanlar kurallarınız dahilinde bu cüzdandan yeniden ödeme yapabilir.",
@@ -167,8 +168,9 @@ export const messages = {
   "status.agent.planContinues": "Planda açık adımlar var. Ajan devam ediyor ({current}/{limit}).",
   "status.agent.planStopped": "Ajan, planında açık adımlar varken durdu. Devam etmesi için bir mesaj gönderin.",
   "status.agent.turnStopped": "Ajan durdu.",
-  "status.agent.restartStopped": "Friday, ajan işini bitirmeden yeniden başladı. Devam etmesi için bir mesaj gönderin.",
-  "status.agent.restartContinues": "Friday, ajan işini bitirmeden yeniden başladı. Ajan devam ediyor.",
+  "status.agent.restartStopped":
+    "Maverick, ajan işini bitirmeden yeniden başladı. Devam etmesi için bir mesaj gönderin.",
+  "status.agent.restartContinues": "Maverick, ajan işini bitirmeden yeniden başladı. Ajan devam ediyor.",
   "status.agent.continuationLimitReached":
     "Ajan, istek bitmeden durdu. Kendi başına tekrar devam edemez. Devam etmesi için bir mesaj gönderin.",
   "status.agent.compactionContinues": "Ajan bağlamını sıkıştırırken bağlantı kesildi. Ajan devam ediyor.",

@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "De e-mail blijft op de mailserver.",
   "email.scope.removeTitle": "{address} verwijderen?",
   "email.scope.removeBody":
-    "Friday leest deze mailbox niet meer. Agents en leden op deze server verliezen de toegang. De e-mail blijft op de mailserver.",
+    "Maverick leest deze mailbox niet meer. Agents en leden op deze server verliezen de toegang. De e-mail blijft op de mailserver.",
   "email.scope.removeConfirm": "Mailbox verwijderen",
   "email.aliases.menu": "Aliassen",
   "email.aliases.title": "Aliassen van {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "E-mail van {address} laden",
   "email.toast.syncProgress": "{loaded} van {total}",
   "email.toast.limitedTitle": "De mailserver beperkt {address}",
-  "email.toast.limitedRetry": "Friday probeert het om {time} opnieuw",
+  "email.toast.limitedRetry": "Maverick probeert het om {time} opnieuw",
 
   "email.compose.new": "Nieuwe e-mail",
   "email.compose.from": "Van",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "App-wachtwoord",
   "email.connect.found": "Instellingen voor {provider} gevonden.",
   "email.connect.foundServer": "Serverinstellingen gevonden.",
-  "email.connect.notFound": "Friday heeft de serverinstellingen niet gevonden. Vul ze hieronder in.",
+  "email.connect.notFound": "Maverick heeft de serverinstellingen niet gevonden. Vul ze hieronder in.",
   "email.connect.appPasswordNeeded": "Dit account heeft een app-wachtwoord nodig.",
   "email.connect.appPasswordLink": "App-wachtwoord maken",
   "email.connect.servers": "Serverinstellingen",
@@ -318,7 +318,7 @@ export const messages = {
   "email.link.copyFailed": "De link kan niet worden gekopieerd.",
   "email.link.unavailable": "Deze e-mail heeft geen bericht-ID en kan dus geen link hebben.",
   "email.link.notFound":
-    "Friday kan deze e-mail niet vinden. Hij is verwijderd of staat in een mailbox die je niet kunt zien.",
+    "Maverick kan deze e-mail niet vinden. Hij is verwijderd of staat in een mailbox die je niet kunt zien.",
   "email.link.openFailed": "De e-mail kan niet worden geopend.",
-  "email.link.noServer": "Je bent geen lid van de Friday-server van deze e-mail.",
+  "email.link.noServer": "Je bent geen lid van de Maverick-server van deze e-mail.",
 } as const satisfies PartialTranslation<typeof source>;

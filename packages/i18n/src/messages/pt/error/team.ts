@@ -2,13 +2,13 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Este anfitrião não está vinculado a uma conta de proprietário do Friday.",
-  "error.team.ownerEmailRequired": "Entre com o e-mail do Friday que criou este anfitrião.",
+  "error.team.ownerNotLinked": "Este anfitrião não está vinculado a uma conta de proprietário do Maverick.",
+  "error.team.ownerEmailRequired": "Entre com o e-mail do Maverick que criou este anfitrião.",
   "error.team.hostNotConfigured": "O anfitrião da equipe não está configurado.",
   "error.team.alreadyConfigured": "O servidor da equipe já foi configurado.",
   "error.team.identityCreateFailed": "Falha ao criar a identidade da equipe.",
   "error.team.accountChangedDuringCreate": "A conta conectada mudou enquanto este servidor estava sendo criado.",
-  "error.team.notConfigured": "Este Friday ainda não foi configurado.",
+  "error.team.notConfigured": "Este Maverick ainda não foi configurado.",
   "error.team.keyRotationMissing": "Nenhuma alteração de chave do servidor está pendente.",
   "error.team.serverNotActive": "Este servidor não é mais o ativo da conta conectada.",
   "error.team.logoInvalid": "Escolha uma imagem PNG, JPEG ou WebP de até 512 KB.",
@@ -23,9 +23,9 @@ export const messages = {
   "error.team.inviteEmailMismatch": "Este convite foi emitido para outro e-mail.",
   "error.team.memberDisabled": "Este membro da equipe está inativo.",
   "error.team.memberLimit": "Um anfitrião pode ter até {limit} membros.",
-  "error.team.accountNotMember": "Esta conta do Friday não faz parte da equipe.",
+  "error.team.accountNotMember": "Esta conta do Maverick não faz parte da equipe.",
   "error.team.usernameTaken": "Já existe alguém com este nome de usuário.",
-  "error.team.inviteRequiresAccount": "Este convite exige uma conta do Friday verificada.",
+  "error.team.inviteRequiresAccount": "Este convite exige uma conta do Maverick verificada.",
   "error.team.loginIncorrect": "O nome de usuário ou a senha estão incorretos.",
   "error.team.currentPasswordIncorrect": "A senha atual não está correta.",
   "error.team.memberNotFound": "Não encontramos o membro da equipe.",
@@ -46,24 +46,24 @@ export const messages = {
   "error.team.usernameInvalid": "O nome de usuário deve ter de 3 a 32 letras, números, pontos, hifens ou sublinhados.",
   "error.team.passwordLength": "A senha deve ter de 12 a 256 caracteres.",
   "error.team.bindFailed": "Falha ao associar a API da equipe.",
-  "error.team.signInRequired": "Você precisa entrar no Friday.",
+  "error.team.signInRequired": "Você precisa entrar no Maverick.",
   "error.team.authenticationRequired": "É preciso autenticar-se.",
   "error.team.agentNotFound": "Não encontramos o agente.",
   "error.team.routeNotFound": "Não encontramos a rota.",
   "error.team.requestFailed": "A requisição falhou.",
   "error.team.tooManySignInAttempts": "Muitas tentativas de login. Tente novamente mais tarde.",
   "error.team.newAddressSignInLimit":
-    "Este endereço de e-mail ainda não tem uma conta Friday, por isso recebe só alguns códigos de entrada. Tente novamente mais tarde.",
-  "error.team.clientUpdateRequired": "Atualize este cliente do Friday antes de se conectar a este anfitrião.",
-  "error.team.hostUpdateRequired": "Atualize o Friday no anfitrião antes de se conectar.",
-  "error.team.serverSafeMode": "Este servidor está no modo de segurança porque o Friday não inicia nele.",
+    "Este endereço de e-mail ainda não tem uma conta Maverick, por isso recebe só alguns códigos de entrada. Tente novamente mais tarde.",
+  "error.team.clientUpdateRequired": "Atualize este cliente do Maverick antes de se conectar a este anfitrião.",
+  "error.team.hostUpdateRequired": "Atualize o Maverick no anfitrião antes de se conectar.",
+  "error.team.serverSafeMode": "Este servidor está no modo de segurança porque o Maverick não inicia nele.",
   "error.team.serverSafeModeNewerDatabase":
-    "O Friday {version} neste servidor não consegue abrir os dados porque uma versão mais recente do Friday os salvou. Uma versão mais recente do Friday no servidor resolve isso.",
+    "O Maverick {version} neste servidor não consegue abrir os dados porque uma versão mais recente do Maverick os salvou. Uma versão mais recente do Maverick no servidor resolve isso.",
   "error.team.serverSafeModeStartFailed":
-    "O Friday {version} neste servidor parou depois de falhar ao iniciar muitas vezes. Uma versão mais recente do Friday no servidor resolve isso.",
+    "O Maverick {version} neste servidor parou depois de falhar ao iniciar muitas vezes. Uma versão mais recente do Maverick no servidor resolve isso.",
   "error.team.sidebarLayoutUnavailable": "O layout da barra lateral não está disponível.",
   "error.team.providersUnsupported": "As configurações do provedor não são compatíveis com esta conexão.",
-  "error.team.providerNotManaged": "A CLI deste provedor não é gerenciada pelo Friday.",
+  "error.team.providerNotManaged": "A CLI deste provedor não é gerenciada pelo Maverick.",
   "error.team.channelsUnsupported": "Esta conexão não oferece suporte a chats de canais.",
   "error.team.channelContextUnsupported": "Esta conexão não suporta uma nova conversa nem compactação em um canal.",
   "error.team.channelPictureUnsupported": "Esta conexão não oferece suporte a imagens de canal.",
@@ -109,11 +109,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Esta conexão não oferece suporte às páginas do Painel.",
   "error.team.workflowFoldersUnsupported": "Esta conexão não oferece suporte a pastas de fluxos de trabalho.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Este servidor não pode guardar seu próprio nível de notificações para cada agente. Atualize o Friday no computador que o executa.",
+    "Este servidor não pode guardar seu próprio nível de notificações para cada agente. Atualize o Maverick no computador que o executa.",
   "error.team.notificationRulesUnsupported":
-    "Este servidor não pode guardar suas regras de notificações. Atualize o Friday no computador que o executa.",
+    "Este servidor não pode guardar suas regras de notificações. Atualize o Maverick no computador que o executa.",
   "error.team.sidebarPinsUnsupported":
-    "Este servidor não consegue guardar as suas conversas fixadas para todos os seus dispositivos. Atualize o Friday no computador que o executa.",
+    "Este servidor não consegue guardar as suas conversas fixadas para todos os seus dispositivos. Atualize o Maverick no computador que o executa.",
   "error.team.agentInstructionsUnsupported": "Esta conexão não oferece suporte à edição das instruções dos agentes.",
   "error.team.agentPublishUnsupported": "A publicação de agentes não é compatível com esta conexão.",
   "error.team.agentUpdateUnsupported": "A atualização de agentes não é compatível com esta conexão.",
@@ -125,14 +125,14 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Esta conexão não oferece suporte à pesquisa em threads paralelas.",
   "error.team.sideQuestionUnsupported": "Esta conexão não oferece suporte a perguntas à parte.",
   "error.team.liveVoiceUnsupported":
-    "Este servidor não oferece suporte à voz ao vivo do Codex. Atualize o Friday no computador que o executa.",
+    "Este servidor não oferece suporte à voz ao vivo do Codex. Atualize o Maverick no computador que o executa.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Este servidor não oferece suporte à voz ao vivo do Gemini. Atualize o Friday no computador que o executa.",
+    "Este servidor não oferece suporte à voz ao vivo do Gemini. Atualize o Maverick no computador que o executa.",
   "error.team.clientComputerUnsupported":
-    "Este servidor não oferece suporte a computadores compartilhados. Atualize o Friday no computador que o executa.",
+    "Este servidor não oferece suporte a computadores compartilhados. Atualize o Maverick no computador que o executa.",
   "error.team.clientComputerCommandUnknown": "O agente não espera mais esta ação no seu computador.",
   "error.team.routineFlowsUnsupported":
-    "Este servidor não oferece suporte a fluxos de rotinas. Atualize o Friday no computador que o executa.",
+    "Este servidor não oferece suporte a fluxos de rotinas. Atualize o Maverick no computador que o executa.",
   "error.team.routineCanvasTooLarge":
     "Este quadro de rotinas é grande demais para ser enviado a este dispositivo. Encurte as instruções das rotinas no computador que executa o servidor.",
   "error.team.conversationPageTooLarge":
@@ -186,15 +186,15 @@ export const messages = {
   "error.team.browserSessionNotFound": "Não encontramos a sessão de visualização do navegador.",
   "error.team.mcpUnsupported": "Os servidores MCP não são compatíveis com esta conexão.",
   "error.team.mcpServerListNeedsUpdate":
-    "Atualize o Friday neste dispositivo para usar mais de {limit} servidores MCP neste servidor.",
+    "Atualize o Maverick neste dispositivo para usar mais de {limit} servidores MCP neste servidor.",
   "error.team.providerAccountListNeedsUpdate":
-    "Atualize o Friday neste dispositivo para usar mais de {limit} contas de um provedor neste servidor.",
+    "Atualize o Maverick neste dispositivo para usar mais de {limit} contas de um provedor neste servidor.",
   "error.team.storageUnsupported": "O armazenamento não é compatível com esta conexão.",
   "error.team.machineResourcesUnsupported": "Esta conexão não oferece suporte ao uso da máquina.",
   "error.team.machineAlertMemberInvalid":
     "Só um proprietário ou administrador deste servidor pode receber alertas da máquina.",
   "error.team.hostedSitesUnsupported": "Os sites não são compatíveis com esta conexão.",
-  "error.team.hostedSitesUnregistered": "Este servidor não está registrado no Friday, então não tem sites.",
+  "error.team.hostedSitesUnregistered": "Este servidor não está registrado no Maverick, então não tem sites.",
   "error.team.hostedSiteNotFound": "Não encontramos o site.",
   "error.team.markUnreadUnsupported": "Este cliente não é compatível com marcar conversas como não lidas.",
   "error.team.inviteServiceUnavailable": "O serviço de convites não está disponível.",
@@ -219,12 +219,12 @@ export const messages = {
   "error.team.ownerRequired": "Só o proprietário deste servidor pode fazer isso.",
   "error.team.requestTooLarge": "O corpo da requisição é grande demais.",
   "error.team.signInRelayUnsupported":
-    "Este servidor não pode retransmitir logins. Atualize o Friday no computador anfitrião.",
+    "Este servidor não pode retransmitir logins. Atualize o Maverick no computador anfitrião.",
   "error.team.connectorsUnsupported":
-    "As conexões deste servidor não podem ser gerenciadas daqui. Atualize o Friday no computador anfitrião.",
+    "As conexões deste servidor não podem ser gerenciadas daqui. Atualize o Maverick no computador anfitrião.",
   "error.team.discordAccessUnsupported":
-    "Este servidor não consegue definir funções do Discord. Atualize o Friday nele.",
-  "error.team.connectorPageRefused": "O servidor enviou uma página que o Friday não abre.",
+    "Este servidor não consegue definir funções do Discord. Atualize o Maverick nele.",
+  "error.team.connectorPageRefused": "O servidor enviou uma página que o Maverick não abre.",
   "error.team.signInRelayUnknown": "Este login terminou ou não existe.",
   "error.team.signInRelayUsed": "Este login já foi enviado.",
   "error.team.signInRelayMismatch": "Este endereço não é deste login.",
@@ -243,11 +243,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "Esta conexão não suporta ativar e desativar provedores.",
   "error.team.providerUseInvalid": "Este provedor não tem um interruptor de ativação.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Este servidor não permite escolher o modelo nas aprovações de mídia. Atualize o Friday no servidor.",
+    "Este servidor não permite escolher o modelo nas aprovações de mídia. Atualize o Maverick no servidor.",
   "error.team.mediaApprovalChoiceInvalid": "A escolha da aprovação de mídia não é válida.",
   "error.team.remoteChatContentUnsupported":
-    "Esta conexão não oferece suporte à configuração de conteúdo remoto. Atualize o Friday no servidor.",
+    "Esta conexão não oferece suporte à configuração de conteúdo remoto. Atualize o Maverick no servidor.",
   "error.team.remoteChatContentRequired": "A configuração de conteúdo remoto deve estar ativada ou desativada.",
-  "error.team.turnRetryUnsupported": "Este servidor não consegue repetir um turno. Atualize o Friday no servidor.",
+  "error.team.turnRetryUnsupported": "Este servidor não consegue repetir um turno. Atualize o Maverick no servidor.",
   "error.team.retryModelInvalid": "O modelo da nova tentativa não é válido.",
 } as const satisfies PartialTranslation<typeof source>;

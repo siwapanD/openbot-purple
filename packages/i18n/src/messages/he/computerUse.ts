@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "הקלטת מסך",
-  "computerUse.permission.screenRecording.description": "מאפשרת ל-Friday לראות חלונות של אפליקציות.",
+  "computerUse.permission.screenRecording.description": "מאפשרת ל-Maverick לראות חלונות של אפליקציות.",
   "computerUse.permission.screenRecording.stillMissing":
-    "אם המתג כבר פועל, יש להסיר את Friday מ״Screen & System Audio Recording״ עם − ולהוסיף אותו שוב. אחר כך יש להפעיל מחדש את Friday.",
+    "אם המתג כבר פועל, יש להסיר את Maverick מ״Screen & System Audio Recording״ עם − ולהוסיף אותו שוב. אחר כך יש להפעיל מחדש את Maverick.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "נגישות",
-  "computerUse.permission.accessibility.description": "מאפשרת ל-Friday ללחוץ ולהקליד.",
+  "computerUse.permission.accessibility.description": "מאפשרת ל-Maverick ללחוץ ולהקליד.",
   "computerUse.permission.accessibility.stillMissing":
-    "אם המתג כבר פועל, יש להסיר את Friday מ״נגישות״ עם − ולהוסיף אותו שוב.",
+    "אם המתג כבר פועל, יש להסיר את Maverick מ״נגישות״ עם − ולהוסיף אותו שוב.",
   "computerUse.permission.accessibility.pane": "Accessibility",
-  "computerUse.error.check": "Friday לא הצליח לבדוק את שליטה במחשב.",
-  "computerUse.error.openSettings": "Friday לא הצליח לפתוח את System Settings.",
-  "computerUse.error.startDriver": "Friday לא הצליח להפעיל את מנהל ההתקן של שליטה במחשב.",
+  "computerUse.error.check": "Maverick לא הצליח לבדוק את שליטה במחשב.",
+  "computerUse.error.openSettings": "Maverick לא הצליח לפתוח את System Settings.",
+  "computerUse.error.startDriver": "Maverick לא הצליח להפעיל את מנהל ההתקן של שליטה במחשב.",
   "computerUse.checkAgain": "בדיקה חוזרת",
   "computerUse.checking": "בודק את שליטה במחשב",
   "computerUse.unavailable.title": "שליטה במחשב עדיין אינה זמינה",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "ההרשאות מנוהלות על ידי macOS.",
   "computerUse.ready.title": "שליטה במחשב מוכנה",
   "computerUse.ready.description":
-    "Friday יכול לראות אפליקציות במחשב הזה ולפעול בהן. המערכת הזו אינה דורשת הרשאה נוספת.",
+    "Maverick יכול לראות אפליקציות במחשב הזה ולפעול בהן. המערכת הזו אינה דורשת הרשאה נוספת.",
   "computerUse.limited.title": "שליטה במחשב מוגבלת בשולחן העבודה הזה",
   "computerUse.openSettingsFailed.title": "לא ניתן היה לפתוח את System Settings",
   "computerUse.restartRequired.title": "נדרשת הפעלה מחדש",
   "computerUse.restartRequired.description":
-    "macOS עדיין חוסם לחיצות והקלדה. אם זה חוזר אחרי הפעלה מחדש, יש להסיר את Friday מ״נגישות״ ולהוסיף אותו שוב.",
-  "computerUse.restartRequired.action": "הפעלה מחדש של Friday",
+    "macOS עדיין חוסם לחיצות והקלדה. אם זה חוזר אחרי הפעלה מחדש, יש להסיר את Maverick מ״נגישות״ ולהוסיף אותו שוב.",
+  "computerUse.restartRequired.action": "הפעלה מחדש של Maverick",
   "computerUse.compact.title": "הפעלת שליטה במחשב",
-  "computerUse.compact.description": "מאפשר ל-Friday לראות אפליקציות במחשב הזה ולפעול בהן.",
+  "computerUse.compact.description": "מאפשר ל-Maverick לראות אפליקציות במחשב הזה ולפעול בהן.",
   "computerUse.granted": "ניתנה",
   "computerUse.opening": "פותח…",
   "computerUse.manage": "ניהול",
@@ -47,5 +47,5 @@ export const messages = {
   "computerUse.help.showInFinder": "הצגה ב-Finder",
   "computerUse.help.revealFailed": "לא ניתן היה להציג את האפליקציה ב-Finder.",
   "computerUse.help.dragFailed": "לא ניתן היה לגרור את האפליקציה.",
-  "computerUse.highlight.working": "Friday עובד ב-{title}",
+  "computerUse.highlight.working": "Maverick עובד ב-{title}",
 } as const satisfies PartialTranslation<typeof source>;

@@ -94,7 +94,7 @@ export const messages = {
   "mobile.agent.files.deleteBody": "“{name}” diskten silinir. Dosyayı gösteren mesajlar, dosya olmadan sohbette kalır.",
   "mobile.agent.files.keep": "Vazgeç",
   "mobile.agent.files.deleteFailed": "Dosya silinirken bir sorun çıktı",
-  "mobile.agent.files.deleteFailedBody": "Bu dosya Friday tarafından silinemedi.",
+  "mobile.agent.files.deleteFailedBody": "Bu dosya Maverick tarafından silinemedi.",
   "mobile.agent.files.downloading": "İndirme sürüyor…",
   "mobile.agent.files.removeNamed": "{name} kaldır",
   "mobile.agent.files.deleteNamed": "{name} sil",
@@ -142,13 +142,13 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Ara verildi",
   "mobile.agent.info.noRoutines": "Şimdilik rutin yok.",
   "mobile.agent.info.addRoutine": "Yeni rutin ekle",
-  "mobile.agent.info.skillsUnsupported": "Bu ana makine becerileri desteklemiyor. Ana makinede Friday'u güncelleyin.",
+  "mobile.agent.info.skillsUnsupported": "Bu ana makine becerileri desteklemiyor. Ana makinede Maverick'i güncelleyin.",
   "mobile.agent.info.noSkills": "Şimdilik beceri yok.",
   "mobile.agent.info.skillsManaged": "Bu ajanın becerilerini ana makine yönetir.",
   "mobile.agent.info.skillsAddOnComputer":
-    "Bu ajanla bir beceri oluşturmak için + düğmesini kullanın. Pazar yeri becerilerini bir bilgisayardaki Friday'tan veya web uygulamasından ekleyin.",
+    "Bu ajanla bir beceri oluşturmak için + düğmesini kullanın. Pazar yeri becerilerini bir bilgisayardaki Maverick'ten veya web uygulamasından ekleyin.",
   "mobile.agent.info.filesUnsupported":
-    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede Friday'u güncelleyin.",
+    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede Maverick'i güncelleyin.",
   "mobile.agent.info.memoryGone": "Bu bellek artık mevcut değil.",
   "mobile.agent.info.routineGone": "Bu rutin artık kullanılamıyor.",
   "mobile.agent.skill.workspaceFolder": "Çalışma klasörü",
@@ -160,7 +160,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Kaldır",
   "mobile.agent.skill.uninstallNamed": "{name} kaldır",
   "mobile.agent.skill.uninstallTitle": "{name} becerisini kaldırmak istiyor musunuz?",
-  "mobile.agent.skill.uninstallBody": "Friday bu beceriyi ajandan kaldırır. Sohbet geçmişi korunur.",
+  "mobile.agent.skill.uninstallBody": "Maverick bu beceriyi ajandan kaldırır. Sohbet geçmişi korunur.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Bu becerinin ajan çalışma alanında yerel değişiklikleri var. Kaldırma bu dosyaları siler. Sohbet geçmişi kalır.",
   "mobile.agent.skill.uninstalling": "Kaldırma sürüyor…",
@@ -173,12 +173,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "{name} güncellenemedi.",
   "mobile.agent.skill.replaceTitle": "{name} içindeki yerel değişiklikler değiştirilsin mi?",
   "mobile.agent.skill.replaceBody":
-    "Bu beceri ajan çalışma alanında yerel değişikliklere sahip. Friday bunları v{version} ile değiştirecek. Düzenlemelerin kaybolacak. Sohbet geçmişi kalır.",
+    "Bu beceri ajan çalışma alanında yerel değişikliklere sahip. Maverick bunları v{version} ile değiştirecek. Düzenlemelerin kaybolacak. Sohbet geçmişi kalır.",
   "mobile.agent.skill.replace": "Değiştir",
   "mobile.agent.skill.enableFailed": "{name} etkinleştirilemedi.",
   "mobile.agent.skill.disableFailed": "{name} devre dışı bırakılamadı.",
   "mobile.agent.skill.manageUnsupported":
-    "Bu ana makine becerileri değiştiremiyor. Ana makinedeki Friday'u güncelleyin.",
+    "Bu ana makine becerileri değiştiremiyor. Ana makinedeki Maverick'i güncelleyin.",
   "mobile.agent.discard.title": "Değişiklikler silinsin mi?",
   "mobile.agent.discard.body": "Yaptığınız değişiklikler kaydedilmedi.",
   "mobile.agent.discard.keepEditing": "Düzenlemeyi sürdür",
@@ -217,7 +217,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "Filtre ekle",
   "mobile.agent.record.removeEventFilter": "Filtreyi kaldır",
   "mobile.agent.record.eventsUnsupported":
-    "Bu ana makine olay rutinlerini desteklemiyor. Ana makinedeki Friday'u güncelleyin.",
+    "Bu ana makine olay rutinlerini desteklemiyor. Ana makinedeki Maverick'i güncelleyin.",
   "mobile.agent.webhook.url": "Uç nokta",
   "mobile.agent.webhook.urlNew": "Uç noktasını ve imzalama gizli anahtarını almak için rutini kaydedin.",
   "mobile.agent.webhook.urlPending": "Ana makine uç noktayı henüz oluşturmadı. Bu rutini daha sonra tekrar açın.",
@@ -229,7 +229,7 @@ export const messages = {
   "mobile.agent.webhook.secretUrl": "Gizli anahtarlı URL",
   "mobile.agent.webhook.copySecretUrl": "Gizli anahtarlı URL’yi kopyala",
   "mobile.agent.webhook.secretUrlHint":
-    "Bu URL'yi Friday imzasını oluşturamayan bir göndericiye verin, örneğin Tally veya Gumroad. Her JSON gövdesini veya bir form gövdesini kabul eder.",
+    "Bu URL'yi Maverick imzasını oluşturamayan bir göndericiye verin, örneğin Tally veya Gumroad. Her JSON gövdesini veya bir form gövdesini kabul eder.",
   "mobile.agent.webhook.copyFailed": "Kopyalanamadı. Tekrar deneyin.",
   "mobile.agent.webhook.rotate": "İmzalama gizli anahtarını yeniden oluştur",
   "mobile.agent.webhook.events": "Olaylar",
@@ -299,7 +299,7 @@ export const messages = {
   "mobile.agent.record.missedPolicy.runOnce": "Sunucu geri geldiğinde bir kez çalıştır",
   "mobile.agent.record.checkScript": "Kontrol betiği",
   "mobile.agent.record.checkScript.help":
-    "Friday, planlanan her çalıştırmadan önce bu betiği ajanın betik klasöründen çalıştırır. Betik yeni bir şey bulmazsa çalıştırma model olmadan biter.",
+    "Maverick, planlanan her çalıştırmadan önce bu betiği ajanın betik klasöründen çalıştırır. Betik yeni bir şey bulmazsa çalıştırma model olmadan biter.",
   "mobile.agent.record.checkScript.remove": "Betiği kaldır",
   "mobile.agent.record.checkScript.removeFailed": "Kontrol betiği kaldırılmadı. Tekrar deneyin.",
   "mobile.agent.record.resultDestination": "Yanıtları şuraya gönder",
@@ -311,7 +311,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "Rutin kaydedildi ama mesajlaşma yeri kaydedilmedi. Yeri yeniden seçmek için rutini açın.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Bu sunucu rutin yanıtlarını bir mesajlaşma yerine gönderemiyor. Sunucudaki Friday'u güncelleyin.",
+    "Bu sunucu rutin yanıtlarını bir mesajlaşma yerine gönderemiyor. Sunucudaki Maverick'i güncelleyin.",
   "mobile.agent.record.enabled": "Açık",
   "mobile.agent.record.routine": "Rutin",
   "mobile.agent.record.testStarting": "Başlıyor…",
@@ -327,7 +327,7 @@ export const messages = {
   "mobile.agent.permissions.title": "İzinler",
   "mobile.agent.advanced.title": "Gelişmiş",
   "mobile.agent.runtime.unavailable": "Mevcut değil",
-  "mobile.agent.runtime.updateToUse": "{name} kullanmak için Friday'u güncelleyin",
+  "mobile.agent.runtime.updateToUse": "{name} kullanmak için Maverick'i güncelleyin",
   "mobile.agent.runtime.hostDefault": "Ana makine varsayılanı",
   "mobile.agent.runtime.provider": "Sağlayıcı",
   "mobile.agent.runtime.customProvider": "Kendi ayarım",
@@ -366,7 +366,7 @@ export const messages = {
   "mobile.agent.access.autoApproveLocked": "Bu ana makinede Turbo modu açık, bu yüzden her ajan otomatik onaylar.",
   "mobile.agent.access.workspaceNote": "Ajan, ana makinedeki çalışma alanında ve paylaşılan klasörde çalışır.",
   "mobile.agent.access.askNote":
-    "Ajan bir Friday aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
+    "Ajan bir Maverick aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
   "mobile.agent.access.fullNote": "Ajan, size sorduğu sorular hariç, sormadan hareket eder.",
   "mobile.agent.access.fullTitle": "Bu ajana sınırsız erişim vermek istiyor musunuz?",
   "mobile.agent.access.askTitle": "Bu ajan çalışma alanının dışında çalışabilsin mi?",
@@ -433,7 +433,7 @@ export const messages = {
     "Her profil kendi oturumlarını ve çerezlerini tutar. Bir değişiklik ajanın açık sekmelerini kapatır.",
   "mobile.agent.browserProfile.movedNote":
     "Sitelerdeki oturumlar eski profilde kalır. Ajanın bu sitelerde yeniden oturum açması gerekir.",
-  "mobile.agent.browserProfile.saveFailed": "Friday ajanın tarayıcı profilini değiştiremedi.",
+  "mobile.agent.browserProfile.saveFailed": "Maverick ajanın tarayıcı profilini değiştiremedi.",
   "mobile.agent.emailSend.label": "E-postaları sormadan gönder",
   "mobile.agent.emailSend.footer":
     "Ajan, onay kartı olmadan hesaplarınızdan e-posta gönderir. Gönderilen her e-postayı sohbette görürsünüz.",
@@ -441,15 +441,15 @@ export const messages = {
   "mobile.agent.planCard.footer":
     "Uzun bir görevden önce ajan planını gösterir. 10 sn sonra veya Başlat'a bastığınızda başlar.",
   "mobile.agent.memorySource.title": "Bellek",
-  "mobile.agent.memorySource.openbot": "Friday",
+  "mobile.agent.memorySource.openbot": "Maverick",
   "mobile.agent.memorySource.off": "Kapalı",
   "mobile.agent.memorySource.account": "{name} hesabı",
   "mobile.agent.memorySource.signedIn": "Oturum açık",
   "mobile.agent.memorySource.signIn": "Oturum aç",
   "mobile.agent.memorySource.signInTitle": "{agent} için {name} oturumu aç",
   "mobile.agent.memorySource.signInDescription":
-    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. Friday'un kaydettiği bellekler kalır.",
-  "mobile.agent.builtinMemory.label": "Friday belleği",
+    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. Maverick'in kaydettiği bellekler kalır.",
+  "mobile.agent.builtinMemory.label": "Maverick belleği",
   "mobile.agent.builtinMemory.footer":
     "Ajan kendi belleklerini kaydeder ve okur. Yalnızca Mem0 gibi bir bellek uygulaması kullanmak için kapatın. Kayıtlı bellekler kalır.",
   "mobile.agent.workspace.title": "Çalışma alanı klasörü",
@@ -468,14 +468,14 @@ export const messages = {
   "mobile.agent.voice.loadFailed": "Ses yüklenemedi.",
   "mobile.agent.voice.saveFailed": "Ses değiştirilemedi. Yeniden deneyin.",
   "mobile.agent.voice.unsupported":
-    "Bu ana bilgisayar ajan seslerini desteklemiyor. Ana bilgisayardaki Friday’u güncelleyin.",
+    "Bu ana bilgisayar ajan seslerini desteklemiyor. Ana bilgisayardaki Maverick’i güncelleyin.",
   "mobile.agent.notificationLevel.title": "Şunun hakkında bildir",
   "mobile.agent.notificationLevel.server": "Sunucu ayarı",
   "mobile.agent.notificationLevel.serverValue": "Sunucu ayarı ({level})",
   "mobile.agent.notificationLevel.footer":
     "“Şunun hakkında bildir” yalnızca senin içindir ve tüm cihazlarında geçerlidir.",
   "mobile.agent.notificationLevel.unsupported":
-    "Bu sunucu bir ajan için kendi bildirim düzeyini saklayamıyor. Friday’u onu çalıştıran bilgisayarda güncelle.",
+    "Bu sunucu bir ajan için kendi bildirim düzeyini saklayamıyor. Maverick’i onu çalıştıran bilgisayarda güncelle.",
   "mobile.agent.newChat.title": "Yeni sohbet",
   "mobile.agent.newChat.starting": "Yeni sohbet başlatılıyor…",
   "mobile.agent.newChat.footer":
@@ -497,7 +497,7 @@ export const messages = {
     "Henüz tablo yok. Bir görev turlar arasında kayıtlara ihtiyaç duyduğunda ajan bunu kendisi oluşturur ve her ajan kullanabilir.",
   "mobile.agent.tables.note":
     "Bu ana makinedeki tüm ajanlar bu tabloları paylaşır. Silinen bir tablo her ajan için kaybolur.",
-  "mobile.agent.tables.madeOutside": "Friday dışında oluşturuldu · herhangi bir ajan silebilir",
+  "mobile.agent.tables.madeOutside": "Maverick dışında oluşturuldu · herhangi bir ajan silebilir",
   "mobile.agent.tables.keptBy": "{name} tarafından tutuluyor",
   "mobile.agent.tables.keptByDeleted": "Artık var olmayan bir ajan tarafından tutuluyor",
   "mobile.agent.tables.notCounted": "Sayılmadı",
@@ -507,7 +507,7 @@ export const messages = {
   "mobile.agent.tables.deleteBody": "Tablo her ajan için silinir. Kayıtlar kurtarılamaz.",
   "mobile.agent.tables.keep": "Koru",
   "mobile.agent.tables.deleteFailed": "Tablo silinemedi",
-  "mobile.agent.tables.deleteFailedBody": "Friday bu tabloyu silemedi.",
+  "mobile.agent.tables.deleteFailedBody": "Maverick bu tabloyu silemedi.",
   "mobile.agent.tables.unsupported": "Bu ana makine tablolarını uzak bir cihazda gösteremez.",
   "mobile.agent.publish.title": "Yayımla",
   "mobile.agent.publish.loading": "Yükleniyor…",
@@ -634,7 +634,7 @@ export const messages = {
   "mobile.agent.attention.open": "Konuşmayı aç",
   "mobile.agent.attention.showInThreads": "Mesaj dizilerinde göster",
   "mobile.agent.attention.pictures": "Görseller: {total}",
-  "mobile.agent.add.failed": "Friday bu ajanı oluşturamıyor.",
+  "mobile.agent.add.failed": "Maverick bu ajanı oluşturamıyor.",
   "mobile.agent.add.create": "Ajanı oluştur",
   "mobile.agent.add.creating": "Oluşturma sürüyor…",
   "mobile.agent.form.name": "İsim",
@@ -649,7 +649,7 @@ export const messages = {
   "mobile.agent.add.openProviders": "Sağlayıcılar’ı aç",
   "mobile.agent.edit.loading": "Ajan getiriliyor…",
   "mobile.agent.edit.gone": "Bu ajan artık bu ana makinede kullanılamıyor.",
-  "mobile.agent.edit.failed": "Friday bu ajanı güncelleyemiyor.",
+  "mobile.agent.edit.failed": "Maverick bu ajanı güncelleyemiyor.",
   "mobile.agent.edit.appearance": "Görünümü değiştir",
   "mobile.agent.edit.title": "Unvan",
   "mobile.agent.edit.titlePlaceholder": "Ajanınızın ne yaptığını anlatın",
@@ -681,7 +681,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Masaüstü uygulamasının çalıştığından emin olun ve tekrar deneyin.",
   "mobile.agent.home.noServers": "Ulaşılabilir sunucu yok",
   "mobile.agent.home.noServersBody":
-    "Bilgisayarınızda Friday'u bu hesapla açın ve Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğini açın. Ya da uzak bir sunucuya katılın.",
+    "Bilgisayarınızda Maverick'i bu hesapla açın ve Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğini açın. Ya da uzak bir sunucuya katılın.",
   "mobile.agent.home.chooseServer": "Sunucu seçin",
   "mobile.agent.home.openServers": "Sunucu listesini aç",
   "mobile.agent.home.noChatOpen": "Açık sohbet yok",
@@ -690,7 +690,7 @@ export const messages = {
   "mobile.agent.home.waiting": "Bağlantı kurulması bekleniyor",
   "mobile.agent.home.waitingBody": "Bu sunucu bağlandığında ajan listesi yüklenir.",
   "mobile.agent.home.waitingOwnerBody":
-    "{name} sunucusunun bilgisayarının açık olduğundan ve üzerinde Friday'un açık olduğundan emin olun. Bu sunucu Friday masaüstü uygulamasında çalışıyorsa Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğinin açık olduğunu da kontrol edin.",
+    "{name} sunucusunun bilgisayarının açık olduğundan ve üzerinde Maverick'in açık olduğundan emin olun. Bu sunucu Maverick masaüstü uygulamasında çalışıyorsa Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğinin açık olduğunu da kontrol edin.",
   "mobile.agent.home.noAgents": "Bu sunucuda hiç ajan yok",
   "mobile.agent.home.noAgentsBody": "Telefonunuzdan iş yapmaya başlamak için bir ajan ekleyin.",
   "mobile.agent.home.chatOptions": "Sohbetle ilgili seçenekler",
@@ -737,7 +737,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} klasörü paylaşılan klasörde olduğu için {agent} onu zaten değiştirebilir",
   "mobile.agent.folders.inFolder": "{folder} klasörü, zaten eklenmiş olan {parent} klasörünün içinde",
   "mobile.agent.folders.protected":
-    "{folder} klasörü eklenemez: Friday verilerini veya diğer ajanların dosyalarını içeriyor",
+    "{folder} klasörü eklenemez: Maverick verilerini veya diğer ajanların dosyalarını içeriyor",
   "mobile.agent.folders.missing": "{folder} ana bilgisayarda bir klasör değil",
   "mobile.agent.folders.limit": {
     one: "En fazla {count} klasör ekleyebilirsiniz",
@@ -796,7 +796,7 @@ export const messages = {
   "mobile.agent.deleteHistory.footer": "Bu sohbetin mesajları silinir ve ajan onları unutur. Kurulumu kalır.",
   "mobile.agent.deleteHistory.confirmTitle": "{name} ile sohbet geçmişi silinsin mi?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Bu sohbetin tüm mesajları ve dosyaları Friday'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
+    "Bu sohbetin tüm mesajları ve dosyaları Maverick'ten silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
   "mobile.agent.deleteHistory.confirm": "Geçmişi sil",
   "mobile.agent.deleteHistory.failed": "Geçmiş silinemedi",
   "mobile.agent.deleteHistory.failedBody": "Ana makine geçmişi silemedi.",

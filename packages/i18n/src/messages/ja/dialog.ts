@@ -18,9 +18,9 @@ export const messages = {
   "dialog.saveExportSkill": "エクスポート用スキルを保存",
   "dialog.saveTransfer": "移行ファイルを保存",
   "dialog.chooseTransfer": "移行ファイルを選択",
-  "dialog.filter.transfer": "Friday 移行ファイル",
+  "dialog.filter.transfer": "Maverick 移行ファイル",
   "dialog.saveWorkflow": "ワークフローファイルを保存",
-  "dialog.filter.workflow": "Friday ワークフローファイル",
+  "dialog.filter.workflow": "Maverick ワークフローファイル",
   "dialog.chooseExternalLinkApp": "ブラウザーを選択",
   "dialog.filter.applications": "アプリケーション",
 } as const satisfies PartialTranslation<typeof source>;

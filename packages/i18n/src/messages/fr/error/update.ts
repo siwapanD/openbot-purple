@@ -5,43 +5,43 @@ export const messages = {
   "error.update.unsupported":
     "Les mises à jour sont disponibles dans les versions installées de l’application de bureau.",
   "error.update.notReady": "Une mise à jour n’est pas prête à être installée.",
-  "error.update.restartFailed": "Friday n’a pas pu redémarrer pour installer la mise à jour.",
+  "error.update.restartFailed": "Maverick n’a pas pu redémarrer pour installer la mise à jour.",
   "error.update.downloadStalled": "Le téléchargement de la mise à jour ne répond plus. Réessayez.",
   "error.update.downloadStopped":
     "Le téléchargement de la mise à jour s’est arrêté. Vérifiez la connexion Internet, puis réessayez.",
-  "error.update.installFailed": "Impossible d’installer la mise à jour. Quittez puis rouvrez Friday, et réessayez.",
+  "error.update.installFailed": "Impossible d’installer la mise à jour. Quittez puis rouvrez Maverick, et réessayez.",
   "error.update.notInstalled": "Le dernier redémarrage n’a pas installé la mise à jour. Redémarrez pour réessayer.",
   "error.update.notInstalledAgain":
-    "La mise à jour ne s’est toujours pas installée. Redémarrez pour ouvrir la page de téléchargement, puis installez Friday depuis cette page.",
+    "La mise à jour ne s’est toujours pas installée. Redémarrez pour ouvrir la page de téléchargement, puis installez Maverick depuis cette page.",
   "error.update.needsAdministrator":
-    "Friday n’a pas pu installer la mise à jour tout seul, car macOS demande un mot de passe administrateur pour remplacer Friday. Cliquez sur Redémarrer sur cet ordinateur, puis saisissez le mot de passe.",
+    "Maverick n’a pas pu installer la mise à jour tout seul, car macOS demande un mot de passe administrateur pour remplacer Maverick. Cliquez sur Redémarrer sur cet ordinateur, puis saisissez le mot de passe.",
   "error.update.downloadFailed": "Impossible de télécharger la mise à jour. Réessayez.",
   "error.update.signatureNotConfirmed":
-    "Friday n'a pas pu vérifier la mise à jour. Réessayez. Si l'erreur persiste, téléchargez Friday sur openbot.run/download.",
+    "Maverick n'a pas pu vérifier la mise à jour. Réessayez. Si l'erreur persiste, téléchargez Maverick sur openbot.run/download.",
   "error.update.checkFailed": "Impossible de rechercher des mises à jour. Réessayez.",
   "error.update.checkStalled": "La recherche de mise à jour ne répond plus. Réessayez.",
   "error.update.checkOffline":
     "Impossible de joindre le service de mise à jour. Vérifiez votre connexion Internet, puis réessayez.",
   "error.update.checkUnavailable":
-    "Le service de mise à jour n’a pas répondu. Friday réessaiera de lui-même dans quelques minutes.",
+    "Le service de mise à jour n’a pas répondu. Maverick réessaiera de lui-même dans quelques minutes.",
   "error.update.checkNoRelease":
-    "Aucune mise à jour publiée n’a été trouvée pour cette plateforme. Friday réessaiera de lui-même dans quelques minutes.",
-  "error.update.managedByNix": "Nix installe les mises à jour de cette copie d’Friday. Mettez-la à jour avec Nix.",
+    "Aucune mise à jour publiée n’a été trouvée pour cette plateforme. Maverick réessaiera de lui-même dans quelques minutes.",
+  "error.update.managedByNix": "Nix installe les mises à jour de cette copie d’Maverick. Mettez-la à jour avec Nix.",
   "error.update.managedByHost":
     "Sur ce Mac, l’hôte installe les mises à jour. La mise à jour reste prête jusqu’à la maintenance de l’hôte.",
   "error.update.siblingSession":
-    "Une autre session Friday utilise encore cette application. Quittez d’abord Friday dans tous les autres comptes utilisateur macOS, puis installez de nouveau la mise à jour.",
+    "Une autre session Maverick utilise encore cette application. Quittez d’abord Maverick dans tous les autres comptes utilisateur macOS, puis installez de nouveau la mise à jour.",
   "error.update.siblingSessionSameAccount":
-    "Un autre processus Friday est toujours en cours d’exécution dans ce compte utilisateur. Quittez-le, puis installez à nouveau la mise à jour.",
+    "Un autre processus Maverick est toujours en cours d’exécution dans ce compte utilisateur. Quittez-le, puis installez à nouveau la mise à jour.",
   "error.update.siblingCheckFailed":
-    "Impossible de vérifier les autres sessions Friday. Réessayez avant l’installation.",
+    "Impossible de vérifier les autres sessions Maverick. Réessayez avant l’installation.",
   "error.update.readOnlyLocation":
-    "Friday ne peut pas installer de mises à jour depuis cet emplacement. Quittez Friday. Dans le Finder, faites glisser Friday dans le dossier Applications (s’il y est déjà, sortez-le puis remettez-le). Ouvrez ensuite Friday et installez de nouveau la mise à jour.",
+    "Maverick ne peut pas installer de mises à jour depuis cet emplacement. Quittez Maverick. Dans le Finder, faites glisser Maverick dans le dossier Applications (s’il y est déjà, sortez-le puis remettez-le). Ouvrez ensuite Maverick et installez de nouveau la mise à jour.",
   "error.update.appImageMissing":
-    "Friday ne peut pas installer la mise à jour, car son fichier AppImage a été déplacé, renommé ou remplacé. Quittez Friday, puis rouvrez le fichier AppImage.",
+    "Maverick ne peut pas installer la mise à jour, car son fichier AppImage a été déplacé, renommé ou remplacé. Quittez Maverick, puis rouvrez le fichier AppImage.",
   "error.update.appImageReadOnly":
-    "Friday ne peut pas installer de mises à jour dans le dossier de son fichier AppImage. Quittez Friday, déplacez le fichier AppImage dans un dossier de votre dossier personnel, puis ouvrez-le et installez à nouveau la mise à jour.",
+    "Maverick ne peut pas installer de mises à jour dans le dossier de son fichier AppImage. Quittez Maverick, déplacez le fichier AppImage dans un dossier de votre dossier personnel, puis ouvrez-le et installez à nouveau la mise à jour.",
   "error.update.remoteDisabled": "Les mises à jour des administrateurs du serveur sont désactivées sur cet ordinateur.",
-  "error.update.restartStarted": "Friday redémarre déjà pour installer la mise à jour.",
-  "error.update.alreadyRestarting": "Friday redémarre déjà.",
+  "error.update.restartStarted": "Maverick redémarre déjà pour installer la mise à jour.",
+  "error.update.alreadyRestarting": "Maverick redémarre déjà.",
 } as const satisfies PartialTranslation<typeof source>;

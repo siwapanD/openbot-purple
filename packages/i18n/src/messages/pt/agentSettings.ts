@@ -43,7 +43,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} está na pasta compartilhada, então {agent} já pode alterá-la",
   "agentSettings.folders.inFolder": "{folder} está em {parent}, que já foi adicionada",
   "agentSettings.folders.protected":
-    "Não é possível adicionar {folder}: ela contém dados do Friday ou arquivos de outros agentes",
+    "Não é possível adicionar {folder}: ela contém dados do Maverick ou arquivos de outros agentes",
   "agentSettings.folders.missing": "{folder} não é uma pasta neste computador",
   "agentSettings.folders.limit": {
     one: "Você pode adicionar no máximo {count} pasta",
@@ -171,7 +171,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "O agente roda com acesso completo ao computador a partir do seu espaço de trabalho e da pasta compartilhada.",
   "agentSettings.runtime.askNote":
-    "Ele pergunta antes de usar uma ferramenta do Friday ou publicar um site, e quando o provedor pede aprovação.",
+    "Ele pergunta antes de usar uma ferramenta do Maverick ou publicar um site, e quando o provedor pede aprovação.",
   "agentSettings.runtime.fullNote": "Ele age sem perguntar, exceto pelas perguntas que faz a você.",
   "agentSettings.access.workspace": "Espaço de trabalho",
   "agentSettings.access.ask": "Perguntar antes",
@@ -205,12 +205,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Excluir",
   "agentSettings.deleteHistory.confirmTitle": "Excluir o histórico do chat com {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Todas as mensagens e arquivos deste chat são excluídos do Friday e o agente os esquece. Não é possível desfazer. Threads paralelas, instruções, modelo, ferramentas, memórias, espaço de trabalho e navegador não mudam.",
+    "Todas as mensagens e arquivos deste chat são excluídos do Maverick e o agente os esquece. Não é possível desfazer. Threads paralelas, instruções, modelo, ferramentas, memórias, espaço de trabalho e navegador não mudam.",
   "agentSettings.deleteHistory.confirm": "Excluir histórico",
   "agentSettings.deleteHistory.failed": "Não foi possível excluir o histórico.",
   "agentSettings.deleteAgent.title": "Excluir agente",
   "agentSettings.deleteAgent.description":
-    "O agente, o chat, as memórias, as rotinas e o espaço de trabalho dele saem do Friday.",
+    "O agente, o chat, as memórias, as rotinas e o espaço de trabalho dele saem do Maverick.",
   "agentSettings.deleteAgent.button": "Excluir",
   "agentSettings.fullAccess.title": "Dar acesso total a este agente?",
   "agentSettings.fullAccess.askTitle": "Deixar este agente trabalhar fora do espaço de trabalho?",
@@ -254,7 +254,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "A edição de um arquivo fora desses locais pede sua aprovação. Um comando não pode gravar fora desses locais.",
   "agentSettings.runtime.workspaceUnlimited":
-    "O Uso do computador e o navegador do Friday não têm limite; você pode desativar o Uso do computador abaixo.",
+    "O Uso do computador e o navegador do Maverick não têm limite; você pode desativar o Uso do computador abaixo.",
   "agentSettings.computerUse.title": "Uso do computador",
   "agentSettings.computerUse.description": "Permitir que este agente controle apps neste computador",
   "agentSettings.automation.title": "Scripts locais",
@@ -269,11 +269,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "O agente envia e-mails das suas contas sem um cartão de confirmação. Você vê cada e-mail enviado no chat.",
   "agentSettings.emailSendWithoutAsking.failed": "Não foi possível alterar a configuração de e-mail. Tente novamente.",
-  "agentSettings.builtinMemory.title": "Memória do Friday",
+  "agentSettings.builtinMemory.title": "Memória do Maverick",
   "agentSettings.builtinMemory.description":
     "O agente salva e lê as próprias memórias. Desative para usar só um app de memória, como o Mem0. As memórias salvas continuam.",
   "agentSettings.memorySource.title": "Memória",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Desativada",
   "agentSettings.memorySource.account": "Conta {name}",
   "agentSettings.memorySource.signedIn": "Conectado",
@@ -281,7 +281,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Entrando",
   "agentSettings.memorySource.signInTitle": "Entrar no {name} para {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} salva e encontra as memórias na sua conta {name}. Cada agente usa o próprio login. As memórias que o Friday salvou continuam.",
+    "{agent} salva e encontra as memórias na sua conta {name}. Cada agente usa o próprio login. As memórias que o Maverick salvou continuam.",
   "agentSettings.memorySource.readFailed": "Não foi possível ler a configuração de memória.",
   "agentSettings.browserProfile.label": "Perfil do navegador",
   "agentSettings.browserProfile.shared": "Compartilhado",

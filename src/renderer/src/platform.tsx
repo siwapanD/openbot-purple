@@ -32,7 +32,7 @@ const Platform = createSimpleContext({
           })
           .catch(() =>
             setAppInfo({
-              name: "Friday",
+              name: "Maverick",
               version: "unavailable",
               platform: "darwin",
               variant: "production",

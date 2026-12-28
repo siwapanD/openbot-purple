@@ -7,28 +7,29 @@ export const messages = {
   "mobile.shared.crop.hint": "Перетаскивайте, чтобы сдвинуть фото. Сводите пальцы, чтобы изменить масштаб.",
   "mobile.shared.splash.loading": "Аккаунт загружается",
   "mobile.shared.photo.openFailed": "Не удалось открыть это фото. Повторите попытку.",
-  "mobile.shared.photo.tooLarge": "Friday не смог уменьшить это фото до нужного размера. Выберите другое, попроще.",
+  "mobile.shared.photo.tooLarge": "Maverick не смог уменьшить это фото до нужного размера. Выберите другое, попроще.",
   "mobile.shared.save.changes": "Сохранить правки",
   "mobile.shared.permission.openSettings": "Открыть Настройки",
   "mobile.shared.permission.notNow": "Не сейчас",
   "mobile.shared.permission.camera.title": "Доступ к камере выключен",
   "mobile.shared.permission.camera.body":
-    "Включите камеру для Friday в Настройках, чтобы сканировать коды и делать фото.",
+    "Включите камеру для Maverick в Настройках, чтобы сканировать коды и делать фото.",
   "mobile.shared.permission.microphone.title": "Микрофон выключен",
-  "mobile.shared.permission.microphone.body": "Включите микрофон для Friday в Настройках, чтобы диктовать и говорить.",
+  "mobile.shared.permission.microphone.body":
+    "Включите микрофон для Maverick в Настройках, чтобы диктовать и говорить.",
   "mobile.shared.permission.photos.title": "Доступ к фото выключен",
   "mobile.shared.permission.photos.body":
-    "Включите доступ к фото для Friday в Настройках, чтобы сохранять и прикреплять фото.",
+    "Включите доступ к фото для Maverick в Настройках, чтобы сохранять и прикреплять фото.",
   "mobile.shared.permission.notifications.title": "Уведомления выключены",
   "mobile.shared.permission.notifications.body":
-    "Включите уведомления для Friday в Настройках, чтобы получать ответы и запросы.",
+    "Включите уведомления для Maverick в Настройках, чтобы получать ответы и запросы.",
   "mobile.shared.permission.location.title": "Доступ к геопозиции выключен",
   "mobile.shared.permission.location.body":
-    "Включите доступ к геопозиции для Friday в Настройках, чтобы делиться местоположением.",
+    "Включите доступ к геопозиции для Maverick в Настройках, чтобы делиться местоположением.",
   "mobile.shared.unavailable.permissionTitle": "Недоступно для вашей роли",
   "mobile.shared.unavailable.permissionBody": "Обратитесь к владельцу или администратору этого сервера.",
   "mobile.shared.unavailable.updateTitle": "Этот сервер нужно обновить",
-  "mobile.shared.unavailable.updateBody": "Обновите Friday на этом сервере, чтобы пользоваться этим на телефоне.",
+  "mobile.shared.unavailable.updateBody": "Обновите Maverick на этом сервере, чтобы пользоваться этим на телефоне.",
   "mobile.shared.unavailable.offlineTitle": "Этот сервер не в сети",
   "mobile.shared.unavailable.offlineBody": "Это появится, когда сервер подключится.",
 } as const satisfies PartialTranslation<typeof source>;

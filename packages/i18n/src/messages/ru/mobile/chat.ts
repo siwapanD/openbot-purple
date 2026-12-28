@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Доступ к микрофону отключён",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Чтобы диктовать сообщения, разрешите Friday использовать микрофон и распознавание речи в Настройках.",
+    "Чтобы диктовать сообщения, разрешите Maverick использовать микрофон и распознавание речи в Настройках.",
   "mobile.chat.dictation.stopped": "Диктовка прервана",
   "mobile.chat.dictation.tryAgain": "Попробуйте ещё раз.",
   "mobile.chat.dictation.unavailable": "Диктовка сейчас недоступна",
@@ -280,9 +280,9 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: выберите изображения, аудио MP3, видео MOV или MP4, архивы ZIP, PDF, документы Office, EML, текст, Markdown, данные или файлы с исходным кодом.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: хост не принимает файлы {type}. Обновите на нём Friday, чтобы прикреплять такие файлы.",
+    "{name}: хост не принимает файлы {type}. Обновите на нём Maverick, чтобы прикреплять такие файлы.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: хост не принимает эти файлы. Обновите на нём Friday, чтобы прикреплять их.",
+    "{name}: хост не принимает эти файлы. Обновите на нём Maverick, чтобы прикреплять их.",
   "mobile.chat.attachment.nameTooLong": "Выберите файл, у которого имя короче.",
   "mobile.chat.attachment.damaged": "Вложение повреждено. Выберите его снова.",
   "mobile.chat.attachment.tooLarge": "{name} больше {limit}.",
@@ -341,13 +341,13 @@ export const messages = {
   "mobile.chat.liveVoice.voiceServerFailed":
     "Голосовой сервер не смог прочитать ответ. Проверьте его в разделе «Настройки > Голос».",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Этот сервер не поддерживает GPT Live Voice. Обновите Friday на компьютере, где он работает.",
+    "Этот сервер не поддерживает GPT Live Voice. Обновите Maverick на компьютере, где он работает.",
   "mobile.chat.liveVoice.gptFailed": "Не удалось запустить GPT Live Voice. Включите микрофон, чтобы повторить.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice остановлен. Включите микрофон, чтобы запустить его снова.",
   "mobile.chat.liveVoice.gptFailedTitle": "Не удалось запустить GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice остановлен",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Разрешите Friday использовать микрофон в Настройках. Затем включите микрофон, чтобы повторить.",
+    "Разрешите Maverick использовать микрофон в Настройках. Затем включите микрофон, чтобы повторить.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "Живой голос GPT недоступен на этом сервере",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT не загружен на компьютер, на котором работает этот сервер, поэтому живой голос GPT не может запуститься. Этот чат использует голос этого телефона.",
@@ -408,7 +408,8 @@ export const messages = {
   "mobile.chat.sideQuestion.deleteTitle": "Удалить этот побочный вопрос?",
   "mobile.chat.sideQuestion.deleteBody": "Его вопросы и ответы есть только на этом телефоне. Восстановить их нельзя.",
   "mobile.chat.sideQuestion.notFound": "Этого агента больше нет на сервере.",
-  "mobile.chat.sideQuestion.unsupported": "Этот хост не может отвечать на побочные вопросы. Обновите Friday на хосте.",
+  "mobile.chat.sideQuestion.unsupported":
+    "Этот хост не может отвечать на побочные вопросы. Обновите Maverick на хосте.",
   "mobile.chat.pins.title": "Закреплённые сообщения",
   "mobile.chat.pins.emptyTitle": "Нет закреплённых сообщений",
   "mobile.chat.pins.emptyBody": "Нажмите и удерживайте сообщение, затем нажмите «Закрепить», чтобы оно было здесь.",
@@ -417,7 +418,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Открепить",
   "mobile.chat.pins.failed": "Закрепление не изменилось.",
   "mobile.chat.pins.loadFailed": "Не удалось загрузить закреплённые сообщения.",
-  "mobile.chat.pins.unsupported": "Этот хост не может закреплять сообщения. Обновите Friday на хосте.",
+  "mobile.chat.pins.unsupported": "Этот хост не может закреплять сообщения. Обновите Maverick на хосте.",
   "mobile.chat.pins.mainChat": "Основной чат",
   "mobile.chat.pins.thread": "Боковая ветка",
   "mobile.chat.pins.pinnedBy": "Закрепил(а): {name}",
@@ -555,28 +556,28 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Этот запрос на вход завершён. Попросите агента повторить попытку.",
   "mobile.chat.browserSecret.oneTimeCode": "Разовый код",
   "mobile.chat.browserSecret.takeoverTitle": "Перехват браузера",
-  "mobile.chat.browserSecret.takeoverBody": "Выполните этот шаг в браузере на компьютере, на котором запущен Friday.",
+  "mobile.chat.browserSecret.takeoverBody": "Выполните этот шаг в браузере на компьютере, на котором запущен Maverick.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Войдите на своём компьютере",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Этот сайт не принимает вход с сервера. Откройте этот чат в приложении Friday для компьютера и войдите там.",
+    "Этот сайт не принимает вход с сервера. Откройте этот чат в приложении Maverick для компьютера и войдите там.",
   "mobile.chat.browserSecret.takeoverReload":
-    "Friday не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз, пройдите проверку на странице, если она есть, и войдите. Затем обновите страницу и только потом нажмите «Готово».",
+    "Maverick не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз, пройдите проверку на странице, если она есть, и войдите. Затем обновите страницу и только потом нажмите «Готово».",
   "mobile.chat.browserSecret.takeoverFailed": "Запрос выполнить не удалось.",
   "mobile.chat.browserSecret.done": "Выполнено",
   "mobile.chat.browserSecret.submitOnce": "Однократно отправить на {origin}. Это значение не добавляется в чат.",
   "mobile.chat.browserSecret.submitFailed": "Запрос выполнить не удалось. Проверьте подключение и попробуйте ещё раз.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Friday не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этой странице. Чтобы их использовать, попросите агента перезагрузить страницу и попробовать снова.",
+    "Maverick не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этой странице. Чтобы их использовать, попросите агента перезагрузить страницу и попробовать снова.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Friday не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
+    "Maverick не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Friday не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
+    "Maverick не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Friday не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
+    "Maverick не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Friday не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
+    "Maverick не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Friday не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
+    "Maverick не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
   "mobile.chat.browserSecret.submit": "Подтвердить",
   "mobile.chat.browserSecret.takeOver": "Перехватить",
   "mobile.chat.starter.title": "Над чем поработаем сначала?",
@@ -678,14 +679,14 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "«Разрешить» даст {name} эти разрешения на {server}. «Отклонить» сохранит текущие разрешения.",
   "mobile.chat.approval.partial":
-    "{server} отправляет на телефон только начало этого запроса. Чтобы разрешить его, обновите Friday на {server} или откройте этот чат в приложении Friday для компьютера. Отклонить его можно здесь.",
+    "{server} отправляет на телефон только начало этого запроса. Чтобы разрешить его, обновите Maverick на {server} или откройте этот чат в приложении Maverick для компьютера. Отклонить его можно здесь.",
   "mobile.chat.approval.loading": "Загрузка полного запроса…",
   "mobile.chat.approval.loadFailed": "Не удалось загрузить полный запрос. Отклонить его можно здесь.",
   "mobile.chat.approval.retry": "Повторить",
   "mobile.chat.approval.report.bugHeadline": "Нашли ошибку? Давайте исправим.",
   "mobile.chat.approval.report.ideaHeadline": "Есть идея? Давайте воплотим.",
   "mobile.chat.approval.report.dontSend": "Не сейчас",
-  "mobile.chat.approval.report.send": "Отправить команде Friday",
+  "mobile.chat.approval.report.send": "Отправить команде Maverick",
   "mobile.chat.approval.report.phoneAdds": "Этот телефон добавляет в отчёт:",
   "mobile.chat.approval.allow": "Разрешить",
   "mobile.chat.approval.allowForRequest": "Разрешить для запроса",
@@ -798,7 +799,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Отправить сейчас можно только во время выполнения хода.",
   "mobile.chat.queue.stillHoldingTitle": "Сообщение пока у нас",
   "mobile.chat.queue.stillHoldingMessage":
-    "Friday не смог освободить это сообщение, поэтому агент продолжает его ждать. Повторите попытку, когда телефон снова подключится.",
+    "Maverick не смог освободить это сообщение, поэтому агент продолжает его ждать. Повторите попытку, когда телефон снова подключится.",
   "mobile.chat.queue.keepEditing": "Продолжить правку",
   "mobile.chat.queue.leaveAnyway": "Выйти в любом случае",
   "mobile.chat.queue.discardTitle": "Отбросить изменения?",
@@ -808,7 +809,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Агент уже получил это сообщение, поэтому его нельзя изменить. Когда вы закроете этот экран, ваш текст попадёт в поле сообщения.",
   "mobile.chat.queue.holding": "Удерживаю сообщение для вас…",
-  "mobile.chat.queue.holdFailed": "Friday не смог удержать это сообщение для правки.",
+  "mobile.chat.queue.holdFailed": "Maverick не смог удержать это сообщение для правки.",
   "mobile.chat.queue.messageLabel": "Сообщение",
   "mobile.chat.queue.messagePlaceholder": "Текст вашего сообщения",
   "mobile.chat.queue.save": "Сохранить сообщение в очереди",
@@ -854,12 +855,13 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Сохранить",
   "mobile.chat.threads.name": "Название ветки",
   "mobile.chat.threads.renameUnavailable":
-    "Сейчас нельзя переименовать эту ветку. Подключитесь к серверу или обновите Friday на хосте.",
+    "Сейчас нельзя переименовать эту ветку. Подключитесь к серверу или обновите Maverick на хосте.",
   "mobile.chat.threads.delete.action": "Удалить",
   "mobile.chat.threads.delete.title": "Удалить эту ветку?",
-  "mobile.chat.threads.delete.body": "Friday навсегда удалит ветку, её сообщения и файлы. Основной чат не изменится.",
-  "mobile.chat.threads.filesUnsupported": "Этот хост не принимает файлы в ветке. Обновите Friday на хосте.",
-  "mobile.chat.threads.unsupported": "Этот хост не может переименовывать или удалять ветки. Обновите Friday на хосте.",
+  "mobile.chat.threads.delete.body": "Maverick навсегда удалит ветку, её сообщения и файлы. Основной чат не изменится.",
+  "mobile.chat.threads.filesUnsupported": "Этот хост не принимает файлы в ветке. Обновите Maverick на хосте.",
+  "mobile.chat.threads.unsupported":
+    "Этот хост не может переименовывать или удалять ветки. Обновите Maverick на хосте.",
   "mobile.chat.threads.error.rename": "Не удалось переименовать ветку.",
   "mobile.chat.threads.error.delete": "Не удалось удалить ветку.",
   "mobile.chat.channelWork.working": "Работает в канале {channel}",
@@ -878,7 +880,7 @@ export const messages = {
   "mobile.chat.locationRequest.declined": "Не отправлено",
   "mobile.chat.locationRequest.unavailable": "Телефону не удалось определить местоположение. Попробуйте ещё раз.",
   "mobile.chat.locationRequest.denied":
-    "Чтобы поделиться местоположением, разрешите Friday доступ к нему в Настройках.",
+    "Чтобы поделиться местоположением, разрешите Maverick доступ к нему в Настройках.",
   "mobile.chat.healthRequest.appName": "Здоровье",
   "mobile.chat.healthRequest.share": "Поделиться один раз",
   "mobile.chat.healthRequest.save": "Сохранить один раз",
@@ -893,7 +895,7 @@ export const messages = {
   "mobile.chat.healthRequest.reading": "Читаем «Здоровье»…",
   "mobile.chat.healthRequest.saving": "Сохраняем в «Здоровье»…",
   "mobile.chat.healthRequest.readPrivate": "Телефон суммирует эти данные и один раз отправляет результат этому агенту.",
-  "mobile.chat.healthRequest.writePrivate": "Friday сохраняет эти записи в «Здоровье» на этом телефоне.",
+  "mobile.chat.healthRequest.writePrivate": "Maverick сохраняет эти записи в «Здоровье» на этом телефоне.",
   "mobile.chat.healthRequest.shared": "Данные о здоровье отправлены",
   "mobile.chat.healthRequest.saved": "Сохранено в «Здоровье»",
   "mobile.chat.healthRequest.declined": "Не отправлено",
@@ -902,7 +904,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "«Здоровье» не ответило. Попробуйте ещё раз.",
   "mobile.chat.healthRequest.deniedTitle": "Доступ к «Здоровью» выключен",
   "mobile.chat.healthRequest.denied":
-    "Некоторые записи не сохранены. Чтобы сохранить их, разрешите доступ Friday в настройках «Здоровья».",
+    "Некоторые записи не сохранены. Чтобы сохранить их, разрешите доступ Maverick в настройках «Здоровья».",
   "mobile.chat.healthRequest.openSettings": "Открыть Настройки",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

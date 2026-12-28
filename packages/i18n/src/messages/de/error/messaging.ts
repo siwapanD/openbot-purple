@@ -5,23 +5,23 @@ export const messages = {
   "error.messaging.notConnected": "Dieser Slack-Arbeitsbereich ist nicht verbunden.",
   "error.messaging.unsupported": "Dieser Computer kann keine Verbindung zu Slack herstellen.",
   "error.messaging.relayUnavailable":
-    "Friday kann auf diesem Computer keine Slack-Ereignisse empfangen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
+    "Maverick kann auf diesem Computer keine Slack-Ereignisse empfangen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
   "error.messaging.discordNotConnected": "Dieser Discord-Server ist nicht verbunden.",
   "error.messaging.discordUnsupported": "Dieser Computer kann keine Verbindung zu Discord herstellen.",
   "error.messaging.discordRelayUnavailable":
-    "Friday kann auf diesem Computer keine Discord-Ereignisse empfangen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
+    "Maverick kann auf diesem Computer keine Discord-Ereignisse empfangen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
   "error.messaging.discordRolesUnsupported":
-    "Friday kann die Discord-Rollen noch nicht auflisten. Versuche es später noch einmal.",
+    "Maverick kann die Discord-Rollen noch nicht auflisten. Versuche es später noch einmal.",
   "error.messaging.telegramNotConnected": "Dieser Telegram-Chat ist nicht verbunden.",
   "error.messaging.telegramUnsupported": "Dieser Computer kann keine Verbindung zu Telegram herstellen.",
   "error.messaging.telegramRelayUnavailable":
-    "Friday kann Telegram auf diesem Computer nicht erreichen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
+    "Maverick kann Telegram auf diesem Computer nicht erreichen. Melde dich an, gib diesem Computer einen Namen und versuche es erneut.",
   "error.messaging.telegramRelayUnreachable":
-    "Friday kann von diesem Computer aus keine Verbindung zu seinem Dienst herstellen. Prüfe die Internetverbindung, das VPN, den Proxy oder die Firewall und versuche es erneut.",
+    "Maverick kann von diesem Computer aus keine Verbindung zu seinem Dienst herstellen. Prüfe die Internetverbindung, das VPN, den Proxy oder die Firewall und versuche es erneut.",
   "error.messaging.telegramRelayCertificate":
-    "Friday kann von diesem Computer keine sichere Verbindung zu seinem Dienst herstellen. Ursache kann Sicherheitssoftware sein, die HTTPS-Verkehr prüft, oder ein falsches Datum und eine falsche Uhrzeit auf diesem Computer. Prüfe beides und versuche es erneut.",
+    "Maverick kann von diesem Computer keine sichere Verbindung zu seinem Dienst herstellen. Ursache kann Sicherheitssoftware sein, die HTTPS-Verkehr prüft, oder ein falsches Datum und eine falsche Uhrzeit auf diesem Computer. Prüfe beides und versuche es erneut.",
   "error.messaging.telegramServiceUnavailable":
-    "Friday kann Telegram gerade nicht verbinden. Versuche es später erneut.",
+    "Maverick kann Telegram gerade nicht verbinden. Versuche es später erneut.",
   "error.messaging.whatsappNotConnected": "Diese WhatsApp-Nummer ist nicht verbunden.",
   "error.messaging.whatsappUnsupported": "Dieser Computer kann keine Verbindung zu WhatsApp herstellen.",
   "error.messaging.whatsappTooManySenders": "Eine WhatsApp-Nummer kann bis zu 200 Kontakte und Gruppen zulassen.",

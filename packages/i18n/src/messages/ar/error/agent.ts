@@ -25,7 +25,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "لم تعمل الأداة. تحتاج {name} إلى كائن أو قائمة في {paths}، لكن كل عنصر من عناصر القائمة هذه وصل بقيمة null. أرسل الاستدعاء مرة أخرى وأعطِ كل عنصر منها كنص يحتوي على JSON الخاص به.",
   "error.agent.toolDescribeUnknownNames":
-    "لم يعثر tool_describe على أداة Friday باسم {names}. يصف فقط أدوات Friday والمتصفح التي يسردها openbot.tool_search، وليس أدوات MCP.",
+    "لم يعثر tool_describe على أداة Maverick باسم {names}. يصف فقط أدوات Maverick والمتصفح التي يسردها openbot.tool_search، وليس أدوات MCP.",
   "error.agent.toolDescribeDiscoveryNames": "استدعِ {names} مباشرةً. لا يصف tool_describe أدوات البحث.",
   "error.agent.routineScheduleArgumentsInvalid":
     "جدول المهمة الدورية غير صالح: {detail} صحّح الجدول وحاول مرة أخرى. يعطي openbot.tool_describe المخطط.",
@@ -45,7 +45,7 @@ export const messages = {
   "error.agent.promptAnswersTooLong": "الإجابات على المطالبة طويلة جدًا.",
   "error.agent.gone": "لم يعد هذا الوكيل موجودًا.",
   "error.agent.instructionsTooLarge": "ملف التعليمات أكبر من أن يُفتح هنا. اختصره في محرر نصوص.",
-  "error.agent.instructionsOutside": "يرتبط ملف التعليمات بمكان خارج مساحة العمل للوكيل، لذا لا يفتحه Friday.",
+  "error.agent.instructionsOutside": "يرتبط ملف التعليمات بمكان خارج مساحة العمل للوكيل، لذا لا يفتحه Maverick.",
   "error.agent.instructionsReadFailed": "تعذّرت قراءة ملف التعليمات.",
   "error.agent.instructionsSaveFailed": "تعذّر حفظ ملف التعليمات.",
   "error.agent.profileGenerationBusy": "إنشاء الملف التعريفي مشغول. أعد المحاولة بعد قليل.",
@@ -97,32 +97,32 @@ export const messages = {
   "error.agent.hostLimit": "يمكن أن يكون للمضيف {limit} وكيل كحد أقصى.",
   "error.agent.changedWhileDuplicating": "تغيّر الوكيل أثناء تكراره. أعد المحاولة.",
   "error.agent.duplicatedAgentGone": "لم يعد الوكيل المكرَّر موجودًا.",
-  "error.agent.stateCorrupt": "حالة الوكيل تالفة أو من نسخة أحدث من Friday؛ لن تتم الكتابة فوقها.",
+  "error.agent.stateCorrupt": "حالة الوكيل تالفة أو من نسخة أحدث من Maverick؛ لن تتم الكتابة فوقها.",
   "error.agent.oldRoleField":
-    "تستخدم الملفات التعريفية المخزّنة للوكلاء حقل الدور القديم؛ حدّث البيانات قبل تشغيل Friday.",
+    "تستخدم الملفات التعريفية المخزّنة للوكلاء حقل الدور القديم؛ حدّث البيانات قبل تشغيل Maverick.",
   "error.agent.duplicateIds": "تحتوي حالة الوكلاء على معرّفات وكلاء مكررة؛ لن تتم الكتابة فوقها.",
-  "error.agent.copyNameFailed": "تعذّر على Friday إنشاء اسم فريد لنسخة الوكيل.",
+  "error.agent.copyNameFailed": "تعذّر على Maverick إنشاء اسم فريد لنسخة الوكيل.",
   "error.agent.endpointRemoved": "أُزيلت نقطة النهاية التي استخدمها هذا الوكيل. اختر نموذجًا آخر له.",
   "error.agent.turnStalled":
-    "توقّف {provider} عن الاستجابة، لذا أنهى Friday هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
+    "توقّف {provider} عن الاستجابة، لذا أنهى Maverick هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
   "error.agent.stepStalled":
-    "لم تُظهر الخطوة «{detail}» أي تقدّم لمدة طويلة، لذا أنهى Friday هذا الدور. أرسل الرسالة مرة أخرى.",
+    "لم تُظهر الخطوة «{detail}» أي تقدّم لمدة طويلة، لذا أنهى Maverick هذا الدور. أرسل الرسالة مرة أخرى.",
   "error.agent.promptCancelled": "ألغى {provider} هذه الرسالة قبل أن تبدأ. أرسل الرسالة مرة أخرى.",
   "error.agent.toolLoopStopped":
-    "كرر {provider} خطوة فاشلة مرات كثيرة، لذلك أوقف Friday هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
+    "كرر {provider} خطوة فاشلة مرات كثيرة، لذلك أوقف Maverick هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
   "error.agent.repeatedStepStopped":
-    "كرر {provider} الخطوة نفسها مرات كثيرة، لذلك أوقف Friday هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
+    "كرر {provider} الخطوة نفسها مرات كثيرة، لذلك أوقف Maverick هذا الدور. أرسل الرسالة مرة أخرى، أو اختر نموذجًا آخر.",
   "error.agent.answerCutOff": "توقف الوكيل قبل أن ينهي إجابته، لذلك الإجابة غير كاملة. أرسل الرسالة مرة أخرى.",
   "error.agent.compactionConnectionLost":
     "توقف الاتصال أثناء ضغط الوكيل لسياقه، لذلك توقفت المهمة. تحقق من اتصالك بالإنترنت، ثم أرسل رسالة للمتابعة.",
   "error.agent.compactionConnectionLostAddress":
     "توقف الاتصال أثناء ضغط الوكيل لسياقه، لذلك توقفت المهمة. تحقق من اتصالك بالإنترنت. وتأكد أيضًا أن {variable} ضمن المتغيرات في إعدادات {provider} هو عنوان API لخدمة النموذج لديك، وغالبًا ما ينتهي بـ /v1. ثم أرسل رسالة.",
   "error.agent.compactionLoopStopped":
-    "ضغط {provider} السياق مرارًا، وبقي ممتلئًا جدًا في كل مرة فلم يستطع المتابعة، لذلك أوقف Friday هذا الدور. اختر نموذجًا بنافذة سياق أكبر. إذا غيّرت أنت أو الوكيل وقت ضغط {provider}، فتراجع عن هذا التغيير.",
+    "ضغط {provider} السياق مرارًا، وبقي ممتلئًا جدًا في كل مرة فلم يستطع المتابعة، لذلك أوقف Maverick هذا الدور. اختر نموذجًا بنافذة سياق أكبر. إذا غيّرت أنت أو الوكيل وقت ضغط {provider}، فتراجع عن هذا التغيير.",
   "error.agent.compactionLoopFreshSession":
-    "ضغط {provider} السياق مرارًا، وبقي ممتلئًا جدًا في كل مرة فلم يستطع المتابعة، لذلك أوقف Friday هذا الدور. رسالتك التالية تبدأ جلسة {provider} جديدة في هذه المحادثة. قد ينسى الوكيل بعض تفاصيل عمله السابق، لذا كرّر ما هو مهم.",
+    "ضغط {provider} السياق مرارًا، وبقي ممتلئًا جدًا في كل مرة فلم يستطع المتابعة، لذلك أوقف Maverick هذا الدور. رسالتك التالية تبدأ جلسة {provider} جديدة في هذه المحادثة. قد ينسى الوكيل بعض تفاصيل عمله السابق، لذا كرّر ما هو مهم.",
   "error.agent.compactionRepeatStopped":
-    "اضطر {provider} إلى تقصير هذه المحادثة مرة بعد مرة في دور واحد، لأن ملفًا أو نتيجة أداة لا تتسع في نافذة سياق النموذج. أوقف Friday هذا الدور. اطلب من الوكيل قراءة جزء أصغر من الملف، أو اختر نموذجًا بنافذة سياق أكبر.",
+    "اضطر {provider} إلى تقصير هذه المحادثة مرة بعد مرة في دور واحد، لأن ملفًا أو نتيجة أداة لا تتسع في نافذة سياق النموذج. أوقف Maverick هذا الدور. اطلب من الوكيل قراءة جزء أصغر من الملف، أو اختر نموذجًا بنافذة سياق أكبر.",
   "error.agent.selectedGone": "لم يعد الوكيل المحدد موجودًا.",
   "error.agent.profileEndpointsChanged": "تغيّرت نقاط النهاية المخصصة أثناء الإنشاء. أعد المحاولة.",
   "error.agent.profileInvalid": "أعاد المزوّد ملفًا تعريفيًا غير صالح. جرّب تعديل المطالبة.",
@@ -137,21 +137,21 @@ export const messages = {
   "error.agent.stopBeforeDelete": "أوقف الوكيل وألغِ رسائله في قائمة الانتظار قبل حذفه.",
   "error.agent.deleteIncomplete": "تعذّرت إزالة بيانات الوكيل بالكامل. أعد محاولة حذف الوكيل.",
   "error.agent.deleteFolderInUse":
-    "لا يزال عمل وكيل آخر يستخدم مجلد هذا الوكيل. احذف هذا الوكيل مرة أخرى عند انتهاء ذلك العمل، أو بعد إعادة تشغيل Friday.",
+    "لا يزال عمل وكيل آخر يستخدم مجلد هذا الوكيل. احذف هذا الوكيل مرة أخرى عند انتهاء ذلك العمل، أو بعد إعادة تشغيل Maverick.",
   "error.agent.deleteFolderLocked":
     "لا يزال برنامج آخر يستخدم مجلد هذا الوكيل، مثل برنامج بدأه الوكيل. أغلق ذلك البرنامج أو أعد تشغيل الكمبيوتر الذي يعمل عليه هذا الوكيل، ثم احذف الوكيل مرة أخرى.",
   "error.agent.deleteFolderNoPermission":
-    "لا يملك Friday إذنًا لإزالة بعض الملفات في مجلد هذا الوكيل. اطلب من مسؤول الكمبيوتر الذي يعمل عليه هذا الوكيل إزالتها، ثم احذف الوكيل مرة أخرى.",
+    "لا يملك Maverick إذنًا لإزالة بعض الملفات في مجلد هذا الوكيل. اطلب من مسؤول الكمبيوتر الذي يعمل عليه هذا الوكيل إزالتها، ثم احذف الوكيل مرة أخرى.",
   "error.agent.deleteWhenFolderFree":
-    "لا يزال عمل وكيل آخر يستخدم مجلد هذا الوكيل. يحذف Friday هذا الوكيل عند انتهاء ذلك العمل.",
+    "لا يزال عمل وكيل آخر يستخدم مجلد هذا الوكيل. يحذف Maverick هذا الوكيل عند انتهاء ذلك العمل.",
   "error.agent.duplicationBusy": "يجري تكرار هذا الوكيل بالفعل.",
   "error.agent.waitBeforeDuplicate": "انتظر انتهاء الوكيل وإفراغ قائمة انتظاره قبل تكراره.",
   "error.agent.saveOtherAgent": "عملية الحفظ هذه تخص وكيلًا آخر.",
   "error.agent.savedGone": "لم يعد الوكيل المحفوظ موجودًا.",
   "error.agent.storedProfileUnreadable":
-    "يحتوي ملف تعريفي مخزّن لوكيل على قيمة «{field}» غير مقروءة؛ حدّث البيانات قبل تشغيل Friday.",
+    "يحتوي ملف تعريفي مخزّن لوكيل على قيمة «{field}» غير مقروءة؛ حدّث البيانات قبل تشغيل Maverick.",
   "error.agent.storedProfileUnreadableId":
-    "يحتوي الملف التعريفي المخزّن للوكيل {id} على قيمة «{field}» غير مقروءة؛ حدّث البيانات قبل تشغيل Friday.",
+    "يحتوي الملف التعريفي المخزّن للوكيل {id} على قيمة «{field}» غير مقروءة؛ حدّث البيانات قبل تشغيل Maverick.",
   "error.agent.queueEditRejected": "رُفض تعديل قائمة الانتظار: {reason}",
   "error.agent.computerUseLocalOnly": "لا يمكن تغيير التحكم في الحاسوب إلا على الحاسوب الذي يشغّل الوكيل.",
   "error.agent.automationLocalOnly": "لا يمكن السماح بالسكربتات المحلية إلا على الحاسوب الذي يشغّل الوكيل.",
@@ -183,7 +183,7 @@ export const messages = {
     "ذاكرة هذا الخادم منخفضة. تنتظر رسالتك في قائمة الانتظار وتبدأ عند توفر الذاكرة. تمنح الخطة الأكبر الخادمَ ذاكرة أكثر.",
   "error.agent.lowMemoryServer": "ذاكرة هذا الخادم منخفضة. تنتظر رسالتك في قائمة الانتظار وتبدأ عند توفر الذاكرة.",
   "error.agent.workspaceOnlyToolMissing":
-    "يحتاج خيار «مساحة العمل فقط» إلى {tool}، ولم يجده Friday. ثبّته، أو اختر الوصول الكامل في إعدادات الوكيل.",
+    "يحتاج خيار «مساحة العمل فقط» إلى {tool}، ولم يجده Maverick. ثبّته، أو اختر الوصول الكامل في إعدادات الوكيل.",
   "error.agent.codexSandboxUnavailable":
     "يحتاج خيار «مساحة العمل فقط» إلى بيئة Codex المعزولة، ولا يستطيع Codex تشغيلها على هذا الحاسوب، لذلك تفشل أوامر الوكيل. اختر «السؤال أولًا» أو «وصول كامل» في إعدادات الوكيل.",
   "error.agent.codexSandboxLinkRefused":
@@ -201,7 +201,7 @@ export const messages = {
     "لا يعمل التقاط الشاشة في محادثة Slack أو Discord أو Telegram، لأن أشخاصًا آخرين يتلقون ملفاته.",
   "error.agent.screenCaptureDeclined": "لم يسمح المستخدم بالتقاط الشاشة هذا. لم يُلتقط شيء.",
   "error.agent.creditMediaDeclined": "لم يسمح المستخدم بعملية الإنشاء هذه. لم يُنفق أي رصيد.",
-  "error.agent.creditMediaNotSaved": "تم إنشاء الملف، لكن Friday لم يتمكن من حفظه في الدردشة.",
+  "error.agent.creditMediaNotSaved": "تم إنشاء الملف، لكن Maverick لم يتمكن من حفظه في الدردشة.",
   "error.agent.mcpServerDeclined": "لم يسمح المستخدم بتغيير خادم MCP هذا. لم يتغير شيء.",
   "error.agent.mcpToolDeclined": "لم يسمح المستخدم باستدعاء أداة MCP هذه. لم تعمل الأداة.",
   "error.agent.mcpServerNotSaved": "لم يستجب خادم MCP، لذا لم يُحفظ. {error}",
@@ -210,9 +210,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "يشغّل خادم MCP {name} أمرًا محليًا، لذا لا يقبل ترويسات. اطلب من المستخدم إدخال مفاتيحه في المتجر، التطبيقات، {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "يمكن لمستخدم Friday هذا فقط، في محادثة معك، أن يعطي مفاتيح خادم MCP {name}. اطلب من المستخدم إدخالها في المتجر، التطبيقات، {name}.",
+    "يمكن لمستخدم Maverick هذا فقط، في محادثة معك، أن يعطي مفاتيح خادم MCP {name}. اطلب من المستخدم إدخالها في المتجر، التطبيقات، {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} جزء من Friday، لذلك لا يمكن لأدوات MCP اختباره أو تشغيله أو إيقافه أو إزالته. يتحكم فيه المستخدم على الحاسوب الذي يشغّل Friday: اتصال GitHub في المتجر، التطبيقات، GitHub، والتحكم في الحاسوب في الإعدادات، التحكم في الحاسوب.",
+    "{name} جزء من Maverick، لذلك لا يمكن لأدوات MCP اختباره أو تشغيله أو إيقافه أو إزالته. يتحكم فيه المستخدم على الحاسوب الذي يشغّل Maverick: اتصال GitHub في المتجر، التطبيقات، GitHub، والتحكم في الحاسوب في الإعدادات، التحكم في الحاسوب.",
   "error.agent.mcpServerUnknown": "لا يوجد خادم MCP باسم {name}. استدعِ list_mcp_servers لمعرفة الأسماء.",
   "error.agent.screenCaptureWindowMissing":
     "تلك النافذة غير مفتوحة الآن. استدعِ list_capture_sources للحصول على معرّفات النوافذ الحالية.",
@@ -221,14 +221,14 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "المنطقة ليست داخل شاشة واحدة. استخدم نقاط سطح المكتب داخل حدود شاشة واحدة من list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "لا يملك Friday إذن «تسجيل الشاشة». اطلب من المستخدم فتح System Settings > Privacy & Security > Screen & System Audio Recording، وتشغيل Friday، ثم إنهاء Friday وفتحه مرة أخرى.",
+    "لا يملك Maverick إذن «تسجيل الشاشة». اطلب من المستخدم فتح System Settings > Privacy & Security > Screen & System Audio Recording، وتشغيل Maverick، ثم إنهاء Maverick وفتحه مرة أخرى.",
   "error.agent.screenCaptureListPermission":
-    "لا يملك Friday إذن «تسجيل الشاشة» بعد، لذا لا يمكنه سرد النوافذ. لالتقاط شاشة، استدعِ capture_screen مع target screen. يوافق المستخدم على الالتقاط أولًا، ثم قد يطلب macOS من المستخدم الإذن.",
+    "لا يملك Maverick إذن «تسجيل الشاشة» بعد، لذا لا يمكنه سرد النوافذ. لالتقاط شاشة، استدعِ capture_screen مع target screen. يوافق المستخدم على الالتقاط أولًا، ثم قد يطلب macOS من المستخدم الإذن.",
   "error.agent.screenCaptureEmptyWindows":
     "أعاد Windows صورة فارغة. اطلب من المستخدم إلغاء قفل الحاسوب وإغلاق المحتوى المحمي. يمكن أيضًا لسياسة المؤسسة إيقاف التقاط الشاشة.",
   "error.agent.screenCaptureFailed": "فشل التقاط الشاشة. أعد المحاولة.",
   "error.agent.screenCaptureDenied":
-    "لم يسمح سطح المكتب لـ Friday بالتقاط لقطة شاشة. اسمح بلقطات الشاشة لـ Friday في إعدادات الخصوصية لسطح المكتب، ثم أعد المحاولة.",
+    "لم يسمح سطح المكتب لـ Maverick بالتقاط لقطة شاشة. اسمح بلقطات الشاشة لـ Maverick في إعدادات الخصوصية لسطح المكتب، ثم أعد المحاولة.",
   "error.agent.terminalNoAgent": "مجلد هذا الوكيل ليس على هذا الكمبيوتر.",
   "error.agent.terminalFailed": "تعذّر تشغيل الطرفية.",
   "error.agent.retryUnavailable": "لا يمكن إعادة هذه الجولة الآن.",

@@ -9,7 +9,7 @@ export const messages = {
   "routine.kind.monthly": "毎月",
   "routine.kind.yearly": "毎年",
   "routine.kind.custom": "カスタム",
-  "routine.feed.calendarName": "Friday のルーティン",
+  "routine.feed.calendarName": "Maverick のルーティン",
   "routine.feed.eventAgent": "エージェント: {name}",
   "routine.feed.eventChannel": "チャンネル: {name}",
   "routine.feed.eventTimezone": "タイムゾーン: {timezone}",
@@ -138,7 +138,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "接続がオフか削除されています",
   "routine.delivery.reason.refused": "この場所には投稿できません",
   "routine.delivery.reason.sendFailed": "プラットフォームが受け付けませんでした",
-  "routine.delivery.reason.restart": "送信中に Friday が停止しました",
+  "routine.delivery.reason.restart": "送信中に Maverick が停止しました",
   "routine.delivery.reason.stopped": "この場所への送信がオフになりました",
   "routine.delivery.resend": "再送信",
   "routine.delivery.resending": "送信中…",
@@ -282,9 +282,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "ホストはオフラインです。接続するまで、このエンドポイントへのリクエストは失敗します。",
   "routine.webhook.hostRemoved":
-    "この Friday はアカウントから削除されたため、このエンドポイントは使えなくなりました。もう一度接続して新しいエンドポイントを取得し、送信元に設定してください。",
+    "この Maverick はアカウントから削除されたため、このエンドポイントは使えなくなりました。もう一度接続して新しいエンドポイントを取得し、送信元に設定してください。",
   "routine.webhook.connectAgain": "再接続",
-  "routine.webhook.connectAgainFailed": "この Friday を再接続できませんでした。もう一度お試しください。",
+  "routine.webhook.connectAgainFailed": "この Maverick を再接続できませんでした。もう一度お試しください。",
   "routine.webhook.events": "イベント",
   "routine.webhook.filterEvents": "イベントを絞り込む",
   "routine.webhook.eventsAll": "すべてのイベント",
@@ -307,7 +307,7 @@ export const messages = {
   "routine.webhook.secretUrl": "シークレット付き URL",
   "routine.webhook.copySecretUrl": "シークレット付き URL をコピー",
   "routine.webhook.secretUrlHint":
-    "Friday の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
+    "Maverick の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
   "routine.webhook.regenerateSecret": "署名シークレットを再生成",
   "routine.webhook.regenerateTitle": "署名シークレットを再生成しますか？",
   "routine.webhook.regenerateDescription":
@@ -336,15 +336,15 @@ export const messages = {
   "routine.settings.limitPolicy": "アカウントが上限に達している場合",
   "routine.settings.limitPolicy.wait": "待機してリセット後に実行",
   "routine.settings.limitPolicy.skip": "この実行をスキップ",
-  "routine.settings.missedPolicy": "予定時刻に Friday が閉じていた場合",
+  "routine.settings.missedPolicy": "予定時刻に Maverick が閉じていた場合",
   "routine.settings.missedPolicy.skip": "この実行をスキップ",
-  "routine.settings.missedPolicy.runOnce": "Friday を開いたときに 1 回実行",
+  "routine.settings.missedPolicy.runOnce": "Maverick を開いたときに 1 回実行",
   "routine.settings.runInThread": "別のスレッドで実行",
   "routine.settings.runInSaveFailed":
     "ルーティンは保存されましたが、別スレッドの設定は保存されていません。もう一度お試しください。",
   "routine.settings.checkScript.label": "チェックスクリプト",
   "routine.settings.checkScript.help":
-    "予定された各実行の前に、Friday はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
+    "予定された各実行の前に、Maverick はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
   "routine.settings.checkScript.remove": "スクリプトを削除",
   "routine.settings.checkScript.removeFailed": "チェックスクリプトを削除できませんでした。もう一度お試しください。",
   "routine.settings.resultDestination": "回答の送信先",

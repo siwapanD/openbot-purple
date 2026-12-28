@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "L’accesso al microfono è disattivato",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Per dettare un messaggio, consenti a Friday di usare il microfono e il riconoscimento vocale in Impostazioni.",
+    "Per dettare un messaggio, consenti a Maverick di usare il microfono e il riconoscimento vocale in Impostazioni.",
   "mobile.chat.dictation.stopped": "Dettato interrotto",
   "mobile.chat.dictation.tryAgain": "Riprova adesso.",
   "mobile.chat.dictation.unavailable": "Il dettato non è disponibile",
@@ -218,9 +218,9 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: scegli immagini, audio MP3, video MOV o MP4, archivi ZIP, PDF, documenti Office, EML, testo, Markdown, dati o file sorgente.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: il computer host non accetta file di tipo {type}. Per allegarli, aggiorna Friday su quel computer.",
+    "{name}: il computer host non accetta file di tipo {type}. Per allegarli, aggiorna Maverick su quel computer.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: il computer host non accetta questi file. Per allegarli, aggiorna Friday su quel computer.",
+    "{name}: il computer host non accetta questi file. Per allegarli, aggiorna Maverick su quel computer.",
   "mobile.chat.attachment.nameTooLong": "Scegli un file con un nome meno lungo.",
   "mobile.chat.attachment.damaged": "L’allegato è danneggiato. Selezionalo di nuovo.",
   "mobile.chat.attachment.tooLarge": "{name} supera i {limit}.",
@@ -280,13 +280,13 @@ export const messages = {
   "mobile.chat.liveVoice.voiceServerFailed":
     "Il tuo server vocale non è riuscito a leggere la risposta. Controllalo in Impostazioni > Voce.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Questo server non supporta GPT Live Voice. Aggiorna Friday sul computer che lo esegue.",
+    "Questo server non supporta GPT Live Voice. Aggiorna Maverick sul computer che lo esegue.",
   "mobile.chat.liveVoice.gptFailed": "Impossibile avviare GPT Live Voice. Riattiva il microfono per riprovare.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice si è fermato. Riattiva il microfono per avviarlo di nuovo.",
   "mobile.chat.liveVoice.gptFailedTitle": "Impossibile avviare GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice si è fermato",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Consenti a Friday di usare il microfono in Impostazioni. Poi riattiva il microfono per riprovare.",
+    "Consenti a Maverick di usare il microfono in Impostazioni. Poi riattiva il microfono per riprovare.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "La voce dal vivo GPT non è su questo server",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT non è scaricato sul computer che esegue questo server, quindi la voce dal vivo GPT non può avviarsi. Questa chat usa la voce di questo telefono.",
@@ -349,7 +349,7 @@ export const messages = {
     "Le sue domande e risposte sono solo su questo telefono. Non potrai recuperarle.",
   "mobile.chat.sideQuestion.notFound": "Questo agente non è più sul server.",
   "mobile.chat.sideQuestion.unsupported":
-    "Questo host non può rispondere alle domande a parte. Aggiorna Friday sull'host.",
+    "Questo host non può rispondere alle domande a parte. Aggiorna Maverick sull'host.",
   "mobile.chat.pins.title": "Messaggi fissati",
   "mobile.chat.pins.emptyTitle": "Nessun messaggio fissato",
   "mobile.chat.pins.emptyBody": "Tieni premuto un messaggio e tocca Fissa per tenerlo qui.",
@@ -358,7 +358,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Rimuovi",
   "mobile.chat.pins.failed": "Il messaggio fissato non è cambiato.",
   "mobile.chat.pins.loadFailed": "Impossibile caricare i messaggi fissati.",
-  "mobile.chat.pins.unsupported": "Questo host non può fissare i messaggi. Aggiorna Friday sull’host.",
+  "mobile.chat.pins.unsupported": "Questo host non può fissare i messaggi. Aggiorna Maverick sull’host.",
   "mobile.chat.pins.mainChat": "Chat principale",
   "mobile.chat.pins.thread": "Thread laterale",
   "mobile.chat.pins.pinnedBy": "Fissato da {name}",
@@ -486,12 +486,12 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Questa richiesta di accesso è terminata. Chiedi all’agente di riprovare.",
   "mobile.chat.browserSecret.oneTimeCode": "Codice una tantum",
   "mobile.chat.browserSecret.takeoverTitle": "Intervento nel browser",
-  "mobile.chat.browserSecret.takeoverBody": "Completa questo passaggio nel browser del computer su cui gira Friday.",
+  "mobile.chat.browserSecret.takeoverBody": "Completa questo passaggio nel browser del computer su cui gira Maverick.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Accedi dal tuo computer",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Questo sito non accetta un accesso dal server. Apri questa chat nell’app desktop di Friday sul tuo computer e accedi da lì.",
+    "Questo sito non accetta un accesso dal server. Apri questa chat nell’app desktop di Maverick sul tuo computer e accedi da lì.",
   "mobile.chat.browserSecret.takeoverReload":
-    "Friday non è riuscito a finire di inserire la password o il codice. I campi possono essere di nuovo vuoti. Inserisci di nuovo tutti i valori, completa qualsiasi verifica richiesta dalla pagina e accedi. Poi ricarica la pagina prima di scegliere «Ho finito».",
+    "Maverick non è riuscito a finire di inserire la password o il codice. I campi possono essere di nuovo vuoti. Inserisci di nuovo tutti i valori, completa qualsiasi verifica richiesta dalla pagina e accedi. Poi ricarica la pagina prima di scegliere «Ho finito».",
   "mobile.chat.browserSecret.takeoverFailed": "Non è stato possibile completare la richiesta.",
   "mobile.chat.browserSecret.done": "Ho finito",
   "mobile.chat.browserSecret.submitOnce":
@@ -499,17 +499,17 @@ export const messages = {
   "mobile.chat.browserSecret.submitFailed":
     "Non è stato possibile completare la richiesta. Controlla la connessione e riprova.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Friday non ha usato le tue credenziali salvate perché l’agente ha eseguito uno script in questa pagina. Per usarle, chiedi all’agente di ricaricare la pagina e riprovare.",
+    "Maverick non ha usato le tue credenziali salvate perché l’agente ha eseguito uno script in questa pagina. Per usarle, chiedi all’agente di ricaricare la pagina e riprovare.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Friday non ha usato le tue credenziali salvate perché l’agente ha scelto il campo sbagliato nella pagina.",
+    "Maverick non ha usato le tue credenziali salvate perché l’agente ha scelto il campo sbagliato nella pagina.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Friday non ha usato credenziali salvate perché l’agente non ha scelto nessuna delle credenziali salvate per questo sito. Di’ all’agente quale account usare.",
+    "Maverick non ha usato credenziali salvate perché l’agente non ha scelto nessuna delle credenziali salvate per questo sito. Di’ all’agente quale account usare.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Friday non ha usato le tue credenziali salvate perché non contengono una password per questo sito.",
+    "Maverick non ha usato le tue credenziali salvate perché non contengono una password per questo sito.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Friday non ha usato le tue credenziali salvate perché non contengono una chiave dell’autenticatore.",
+    "Maverick non ha usato le tue credenziali salvate perché non contengono una chiave dell’autenticatore.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Friday non ha usato credenziali salvate perché non è riuscito a leggere il tuo gestore di password.",
+    "Maverick non ha usato credenziali salvate perché non è riuscito a leggere il tuo gestore di password.",
   "mobile.chat.browserSecret.submit": "Invia",
   "mobile.chat.browserSecret.takeOver": "Intervieni",
   "mobile.chat.starter.title": "Da dove iniziamo?",
@@ -594,14 +594,14 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "«Consenti» dà a {name} questi permessi su {server}. «Nega» mantiene i permessi attuali.",
   "mobile.chat.approval.partial":
-    "{server} invia al telefono solo l’inizio di questa richiesta. Per consentirla, aggiorna Friday su {server}, oppure apri questa chat nell’app desktop di Friday. Qui puoi negarla.",
+    "{server} invia al telefono solo l’inizio di questa richiesta. Per consentirla, aggiorna Maverick su {server}, oppure apri questa chat nell’app desktop di Maverick. Qui puoi negarla.",
   "mobile.chat.approval.loading": "Caricamento della richiesta completa…",
   "mobile.chat.approval.loadFailed": "Impossibile caricare la richiesta completa. Qui puoi rifiutarla.",
   "mobile.chat.approval.retry": "Riprova",
   "mobile.chat.approval.report.bugHeadline": "Hai trovato un bug? Risolviamolo.",
   "mobile.chat.approval.report.ideaHeadline": "Hai un'idea? Realizziamola.",
   "mobile.chat.approval.report.dontSend": "Non ora",
-  "mobile.chat.approval.report.send": "Invia al team di Friday",
+  "mobile.chat.approval.report.send": "Invia al team di Maverick",
   "mobile.chat.approval.report.phoneAdds": "Questo telefono aggiunge alla segnalazione:",
   "mobile.chat.approval.allow": "Consenti",
   "mobile.chat.approval.allowForRequest": "Consenti per questa richiesta",
@@ -705,7 +705,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "«Invia ora» richiede un turno in corso.",
   "mobile.chat.queue.stillHoldingTitle": "Il messaggio è ancora bloccato",
   "mobile.chat.queue.stillHoldingMessage":
-    "Friday non è riuscito a rilasciare questo messaggio, quindi l’agente continua ad aspettarlo. Riprova dopo che il telefono si è riconnesso.",
+    "Maverick non è riuscito a rilasciare questo messaggio, quindi l’agente continua ad aspettarlo. Riprova dopo che il telefono si è riconnesso.",
   "mobile.chat.queue.keepEditing": "Continua la modifica",
   "mobile.chat.queue.leaveAnyway": "Esci lo stesso",
   "mobile.chat.queue.discardTitle": "Vuoi scartare le modifiche?",
@@ -715,7 +715,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "L’agente ha già ricevuto questo messaggio, quindi non può essere modificato. Quando chiudi questa schermata, il tuo testo va nella casella del messaggio.",
   "mobile.chat.queue.holding": "Trattengo il messaggio per te…",
-  "mobile.chat.queue.holdFailed": "Friday non è riuscito a bloccare questo messaggio per la modifica.",
+  "mobile.chat.queue.holdFailed": "Maverick non è riuscito a bloccare questo messaggio per la modifica.",
   "mobile.chat.queue.messageLabel": "Messaggio",
   "mobile.chat.queue.messagePlaceholder": "Testo da inviare",
   "mobile.chat.queue.save": "Salva il messaggio in coda",
@@ -751,13 +751,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Salva",
   "mobile.chat.threads.name": "Nome del thread",
   "mobile.chat.threads.renameUnavailable":
-    "Non puoi rinominare questo thread ora. Connettiti al server o aggiorna Friday sull’host.",
+    "Non puoi rinominare questo thread ora. Connettiti al server o aggiorna Maverick sull’host.",
   "mobile.chat.threads.delete.action": "Elimina",
   "mobile.chat.threads.delete.title": "Eliminare questo thread?",
   "mobile.chat.threads.delete.body":
-    "Friday elimina per sempre il thread, i suoi messaggi e i suoi file. La chat principale non cambia.",
-  "mobile.chat.threads.filesUnsupported": "Questo host non può ricevere file in un thread. Aggiorna Friday sull’host.",
-  "mobile.chat.threads.unsupported": "Questo host non può rinominare o eliminare i thread. Aggiorna Friday sull’host.",
+    "Maverick elimina per sempre il thread, i suoi messaggi e i suoi file. La chat principale non cambia.",
+  "mobile.chat.threads.filesUnsupported":
+    "Questo host non può ricevere file in un thread. Aggiorna Maverick sull’host.",
+  "mobile.chat.threads.unsupported":
+    "Questo host non può rinominare o eliminare i thread. Aggiorna Maverick sull’host.",
   "mobile.chat.threads.error.rename": "Impossibile rinominare il thread.",
   "mobile.chat.threads.error.delete": "Impossibile eliminare il thread.",
   "mobile.chat.channelWork.working": "Lavora in {channel}",
@@ -774,7 +776,7 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Posizione condivisa",
   "mobile.chat.locationRequest.declined": "Non condivisa",
   "mobile.chat.locationRequest.unavailable": "Il telefono non ha trovato la tua posizione. Riprova.",
-  "mobile.chat.locationRequest.denied": "Per condividere la posizione, consenti a Friday di usarla in Impostazioni.",
+  "mobile.chat.locationRequest.denied": "Per condividere la posizione, consenti a Maverick di usarla in Impostazioni.",
   "mobile.chat.healthRequest.appName": "Salute",
   "mobile.chat.healthRequest.share": "Condividi una volta",
   "mobile.chat.healthRequest.save": "Salva una volta",
@@ -789,7 +791,7 @@ export const messages = {
   "mobile.chat.healthRequest.saving": "Salvataggio in Salute…",
   "mobile.chat.healthRequest.readPrivate":
     "Il telefono somma questi dati e invia il risultato una volta a questo agente.",
-  "mobile.chat.healthRequest.writePrivate": "Friday salva queste voci in Salute su questo telefono.",
+  "mobile.chat.healthRequest.writePrivate": "Maverick salva queste voci in Salute su questo telefono.",
   "mobile.chat.healthRequest.shared": "Dati sulla salute condivisi",
   "mobile.chat.healthRequest.saved": "Salvato in Salute",
   "mobile.chat.healthRequest.declined": "Non condivisi",
@@ -798,7 +800,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Salute non ha risposto. Riprova.",
   "mobile.chat.healthRequest.deniedTitle": "L’accesso a Salute è disattivato",
   "mobile.chat.healthRequest.denied":
-    "Alcune voci non sono state salvate. Per salvarle, consenti Friday nelle impostazioni di Salute.",
+    "Alcune voci non sono state salvate. Per salvarle, consenti Maverick nelle impostazioni di Salute.",
   "mobile.chat.healthRequest.openSettings": "Apri Impostazioni",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

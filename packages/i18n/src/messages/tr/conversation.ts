@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "Friday'ta ara",
+  "conversation.globalSearch.title": "Maverick'te ara",
   "conversation.globalSearch.filter": "Sonuçları süz",
   "conversation.globalSearch.tab.all": "Hepsi",
   "conversation.globalSearch.tab.messages": "Mesajlar",
@@ -118,7 +118,7 @@ export const messages = {
   "conversation.threads.error.branch": "Sohbet dallandırılamadı.",
   "conversation.threads.error.send": "Mesaj, mesaj dizisine gönderilemedi.",
   "conversation.threads.error.files":
-    "Bu sunucu mesaj dizilerinde dosya kabul etmiyor. Sunucudaki Friday'u güncelleyin.",
+    "Bu sunucu mesaj dizilerinde dosya kabul etmiyor. Sunucudaki Maverick'i güncelleyin.",
   "conversation.threads.error.stop": "Mesaj dizisi durdurulamadı.",
   "conversation.threads.error.archive": "Mesaj dizisi arşivlenemedi.",
   "conversation.threads.error.restore": "Mesaj dizisi geri yüklenemedi.",

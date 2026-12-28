@@ -4,18 +4,18 @@
     "date": "2026-12-17",
     "notices": [
       "Update your joined server to 0.92.0 to use the new server features.",
-      "To let agents manage Discord forum posts in a Discord server that you connected before, give the Friday role the Manage Threads permission."
+      "To let agents manage Discord forum posts in a Discord server that you connected before, give the Maverick role the Manage Threads permission."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Friday can check in before a deadline that you mention in a main chat. Choose the servers and topics in Settings > Proactivity.",
+          "Maverick can check in before a deadline that you mention in a main chat. Choose the servers and topics in Settings > Proactivity.",
           "Connect more than one GitHub account in Connectors > GitHub. Agents use the account that can reach each repository.",
           "Email has All Inboxes. It shows the new mail of every mailbox in one list.",
           "An approval card for an app tool has \"Allow for this request\". The agent then does not ask again until its reply ends.",
           "Settings > Appearance has new text settings: Text weight, Letter spacing, Chat text size and Chat line spacing.",
-          "On macOS, turn off \"Show Friday in the Dock\" in Settings > App behavior to keep Friday only in the menu bar."
+          "On macOS, turn off \"Show Maverick in the Dock\" in Settings > App behavior to keep Maverick only in the menu bar."
         ]
       },
       {
@@ -48,7 +48,7 @@
       {
         "type": "added",
         "items": [
-          "Connect trusted apps and other Friday servers in Server Settings > MCP access. You choose the agents and actions for each key.",
+          "Connect trusted apps and other Maverick servers in Server Settings > MCP access. You choose the agents and actions for each key.",
           "Workflow runs of one trigger can run at the same time or wait in a queue. The Runs drawer on the canvas shows the open runs and the queued events.",
           "Agents can design Home Screen widgets for the phone app, with text, icons, charts and a background picture.",
           "You can let an agent send email without asking each time. Each email shows a short countdown, and \"Don't send\" stops it.",
@@ -68,7 +68,7 @@
       {
         "type": "fixed",
         "items": [
-          "Friday opens on Windows with Smart App Control on.",
+          "Maverick opens on Windows with Smart App Control on.",
           "The app no longer freezes for seconds at a time when agents have run a routine many times.",
           "Cursor connects again with Cursor CLI 2026.12.14 and later."
         ]
@@ -91,7 +91,7 @@
           "Agents on a joined server can use your own computer. Turn on \"Share this computer with agents\" in Server Settings > General.",
           "Agents on a joined server can also use Computer Use on your shared computer. They ask for your approval first, and Stop in the menu bar stops them.",
           "Turn on \"Check in on its own\" in an agent's settings. The agent looks four times a day for what needs you, and writes only when it finds something.",
-          "In a voice conversation, Friday can send your recording to a model that can hear audio. Turn on \"Send voice as audio\" for the provider in Server Settings > Providers."
+          "In a voice conversation, Maverick can send your recording to a model that can hear audio. Turn on \"Send voice as audio\" for the provider in Server Settings > Providers."
         ]
       },
       {
@@ -167,7 +167,7 @@
         "type": "fixed",
         "items": [
           "A long chat no longer gets slow after you scroll far up and back down.",
-          "When Friday restarts or crashes while an agent works on your message, the agent now continues."
+          "When Maverick restarts or crashes while an agent works on your message, the agent now continues."
         ]
       }
     ]
@@ -181,7 +181,7 @@
         "type": "added",
         "items": [
           "Add Gmail, Google Drive, Docs, Sheets, Slides and Calendar from the Marketplace. Sign in with your Google account; you do not need to set up Google Cloud.",
-          "Open Your Year with Friday from the sidebar card to see a short recap of your year on a server, and share it as a picture or a video.",
+          "Open Your Year with Maverick from the sidebar card to see a short recap of your year on a server, and share it as a picture or a video.",
           "A new thread now gets a short title from the agent's model."
         ]
       },
@@ -209,7 +209,7 @@
       {
         "type": "added",
         "items": [
-          "Connect up to 5 WhatsApp agents with their API keys in Marketplace › Apps › WhatsApp, and select the Friday agent that answers each one."
+          "Connect up to 5 WhatsApp agents with their API keys in Marketplace › Apps › WhatsApp, and select the Maverick agent that answers each one."
         ]
       },
       {
@@ -240,7 +240,7 @@
       {
         "type": "fixed",
         "items": [
-          "A routine that was due while Friday restarted for an update now runs after the restart.",
+          "A routine that was due while Maverick restarted for an update now runs after the restart.",
           "Server Transfer now keeps nested folders and the channels in them."
         ]
       }
@@ -256,18 +256,18 @@
       {
         "type": "added",
         "items": [
-          "While a Claude provider is busy, the chat shows when Friday tries again. When Friday stops trying, a card lets you retry the same turn, or retry it on another model of the agent.",
+          "While a Claude provider is busy, the chat shows when Maverick tries again. When Maverick stops trying, a card lets you retry the same turn, or retry it on another model of the agent.",
           "The tray or menu bar menu shows each agent that uses Computer Use, with an item that stops it. Only Computer Use stops: the agent, its turn and its chat stay.",
           "The image viewer has a new design. Swipe sideways on the trackpad to change photos, pull down to close the viewer, and double-click a photo to zoom in.",
           "The usage report shows the prompt cache hit rate, for all usage and for each model and agent.",
-          "On Windows, Settings › App behavior has a \"Use the graphics card\" switch. Turn it off when the Dynamic Island or the agent dock shows black spots, then restart Friday."
+          "On Windows, Settings › App behavior has a \"Use the graphics card\" switch. Turn it off when the Dynamic Island or the agent dock shows black spots, then restart Maverick."
         ]
       },
       {
         "type": "changed",
         "items": [
           "When an agent asks a question, asks for approval or needs you in its browser, the request now shows in one card above the message box. Press 1–9 to choose an answer and Enter to send.",
-          "Agents click, type and open pages faster in the Friday browser and in your Chrome. When an agent reads the same page again, it gets only the parts that changed, so it uses fewer tokens.",
+          "Agents click, type and open pages faster in the Maverick browser and in your Chrome. When an agent reads the same page again, it gets only the parts that changed, so it uses fewer tokens.",
           "On a joined server, a video in a chat starts to play before the full file downloads.",
           "Each agent that uses Computer Use at the same time gets its own window rim and cursor."
         ]
@@ -278,7 +278,7 @@
           "When an agent's turn fails before it writes a reply, the chat now keeps a row that tells why.",
           "A server with many agents no longer stops responding for some seconds when it opens chats, sends chat updates or chooses the next turn. A long message search no longer stops the app.",
           "A message that you send while an agent works on a request from another agent now waits in the queue and gets its own reply.",
-          "An OpenCode agent, or another agent that runs over ACP, no longer repeats the same step hundreds of times. Friday stops the turn after 8 identical steps.",
+          "An OpenCode agent, or another agent that runs over ACP, no longer repeats the same step hundreds of times. Maverick stops the turn after 8 identical steps.",
           "On a joined server, files that you attach to a message stay attached when the server restarts.",
           "On Windows, the mouse no longer lags while an agent uses an app on your computer.",
           "A long Claude reply now shows as one complete reply. Before, it could break into two parts in the middle of a word.",
@@ -319,7 +319,7 @@
           "A chat with many code blocks, tables or formulas opens much faster. Before, the window could freeze for 20 to 50 seconds.",
           "The app no longer freezes when you send a message in a long group chat, or when an agent starts or finishes work there.",
           "Typing in the email composer is fast again in a mailbox with many folders.",
-          "Hermes, Grok, Gemini (Antigravity), OpenCode and OMP agents no longer get the full Friday instructions again after a pause of 10 minutes or more, so they use fewer tokens.",
+          "Hermes, Grok, Gemini (Antigravity), OpenCode and OMP agents no longer get the full Maverick instructions again after a pause of 10 minutes or more, so they use fewer tokens.",
           "The message box keeps the cursor while an agent opens or loads pages in the browser.",
           "An agent's chat continues after the disk was full when a turn ended. Free disk space and send a new message, and your queued messages start.",
           "An agent can now send files to a person in a Slack direct message.",
@@ -343,7 +343,7 @@
           "Give each agent its own voice. Choose a female or male voice in the agent settings, or use \"Give each agent its own voice\" in Server Settings › Agents.",
           "Use four new speech recognition models for dictation: Parakeet Ultra, Qwen3-ASR, SenseVoice Small and Zipformer Thai. Choose your languages in Settings › Voice, and the models that know them well show first.",
           "Comment on elements in the full browser view. Click an element on the page, write a note about it, and send your notes to the agent from the message box.",
-          "The Chrome extension can sign in with the Friday app. Type your email in the extension, then tap the same number in the desktop app, the web app or the phone app."
+          "The Chrome extension can sign in with the Maverick app. Type your email in the extension, then tap the same number in the desktop app, the web app or the phone app."
         ]
       },
       {
@@ -358,8 +358,8 @@
       {
         "type": "fixed",
         "items": [
-          "On Windows, an update now closes the last Friday process before it replaces the files. When an update still cannot replace the earlier version, Friday opens again on the earlier version and shows \"Install failed\" with Restart. Before, Friday closed and did not come back.",
-          "On Windows, Friday now opens at normal speed after you restart or shut down the computer while it runs. Before, the next start checked the full database before the window showed.",
+          "On Windows, an update now closes the last Maverick process before it replaces the files. When an update still cannot replace the earlier version, Maverick opens again on the earlier version and shows \"Install failed\" with Restart. Before, Maverick closed and did not come back.",
+          "On Windows, Maverick now opens at normal speed after you restart or shut down the computer while it runs. Before, the next start checked the full database before the window showed.",
           "Agents now keep the reply language that their instructions name, also after a teammate's request and after a long chat is summarized. Before, their progress lines, questions and some answers often changed to English.",
           "An update of a Marketplace agent now keeps its routines as you set them. Before, a routine that you turned on could become paused and lose its schedule.",
           "On a slow connection to a joined server, opening many chats at once no longer makes the connection drop and reconnect about once a minute.",
@@ -374,15 +374,15 @@
     "date": "2026-12-02",
     "notices": [
       "Update each joined server to this version too. The agent limit setting, the NEAR crypto wallet, the agents that continue by themselves and many fixes below work on a server only when the server has this version.",
-      "Sign in again once to the websites that you use in the built-in browser. From now on, these sign-ins stay after Friday restarts or installs an update."
+      "Sign in again once to the websites that you use in the built-in browser. From now on, these sign-ins stay after Maverick restarts or installs an update."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Use a Terminal pane in the side panel of a local agent. It is a full terminal that starts in the agent's folder. The shell keeps running when you close the pane. It ends when you delete the agent or quit Friday.",
+          "Use a Terminal pane in the side panel of a local agent. It is a full terminal that starts in the agent's folder. The shell keeps running when you close the pane. It ends when you delete the agent or quit Maverick.",
           "Drag a side panel tab to change its order, to move it to another group, or to split a group. A dashed zone shows where the tab goes. The side panel has at most 3 groups.",
-          "Set how many agents a server can have. Owners and admins choose 1 to 500 in Server Settings › Agent defaults › Agents on this server. The default stays 100. While a server has more than 100 agents, Friday apps of an older version cannot connect to it until they update.",
+          "Set how many agents a server can have. Owners and admins choose 1 to 500 in Server Settings › Agent defaults › Agents on this server. The default stays 100. While a server has more than 100 agents, Maverick apps of an older version cannot connect to it until they update.",
           "Dictate in the message box of the web app. The server writes the text with its own speech recognition model, which finds the language that you speak. The server must be on version 0.78.0 or later.",
           "Set up the NEAR crypto wallet of a joined server. Owners and admins do this in Server settings › Vault › Crypto, in the desktop app or in the web client. The passkey signature opens in the browser of your own computer. Chat payment cards for that server also work.",
           "Change the plan of a hosted server in Billing. Choose \"Change plan\" in the menu of the server. An upgrade starts now, and you pay only for the days left in the period. A smaller plan starts at the renewal. After an upgrade, the server moves to a machine of the new plan when no one uses it, or when you choose \"Move now\"."
@@ -393,7 +393,7 @@
         "items": [
           "\"Load remote content in chats\" is on by default again. Agent pages run at once, and pictures, site icons and diagrams in chats load with no click, as before 0.81.0. If you turned the setting off, it stays off. Owners and admins can turn it off in Server Settings › General › Privacy.",
           "A muted agent shows no unread count. Its unread replies do not add to the folder counts, the Unread tab, the Unread filter or the agent dock. A question or an approval still shows. Unmute the agent to see its count again.",
-          "A joined server that you opened before shows its agents and chats at once when you switch to it. Friday loads the new data in the background and shows no loading screen.",
+          "A joined server that you opened before shows its agents and chats at once when you switch to it. Maverick loads the new data in the background and shows no loading screen.",
           "An account pool no longer moves agents between Gemini accounts. Google can suspend accounts that a tool switches automatically. Each Gemini agent stays on the account that you pick for it."
         ]
       },
@@ -404,9 +404,9 @@
           "An agent with open steps in its plan continues while it still works on them. Before, it stopped after a turn that did not mark a step as done, and you had to send a message or click \"Keep working\".",
           "An agent whose thread waits for your answer or approval now shows in \"Needs you\" in the sidebar. Click the agent to open that thread. Before, only questions in the main chat showed there, and you had to find the question on the Threads page.",
           "A chat no longer jumps back up to an old message when a new message comes in. Before, this occurred after you opened an old message from a pin, a search result, a reply link or a notification, when the chat could not show it. Now the chat goes to that place one time and then stays where you are.",
-          "On Windows, Friday no longer closes after a few GPU driver resets. Agents and routines continue. When the GPU keeps failing, Friday restarts once when the agents are idle and draws on the CPU until the next start.",
-          "On macOS, Friday no longer pulls you back to its Space when you swipe or switch to another Space. Before, the Dynamic Island or the agent dock made macOS go back to the Friday window a moment later, also from full screen.",
-          "Friday no longer freezes for seconds at a time after a start when you have long chats. The background clean-up of old chat events now works in short steps and starts 1 minute after the app opens. A server must be on this version to get the fix."
+          "On Windows, Maverick no longer closes after a few GPU driver resets. Agents and routines continue. When the GPU keeps failing, Maverick restarts once when the agents are idle and draws on the CPU until the next start.",
+          "On macOS, Maverick no longer pulls you back to its Space when you swipe or switch to another Space. Before, the Dynamic Island or the agent dock made macOS go back to the Maverick window a moment later, also from full screen.",
+          "Maverick no longer freezes for seconds at a time after a start when you have long chats. The background clean-up of old chat events now works in short steps and starts 1 minute after the app opens. A server must be on this version to get the fix."
         ]
       }
     ]
@@ -437,7 +437,7 @@
         "items": [
           "A Claude Code agent recovers when Claude Code cannot find the saved session of a chat. Before, each message failed with \"No conversation found with session ID\".",
           "On a joined server, an agent chat no longer stops updating after some prompts.",
-          "On Windows, Friday freezes less when agent programs start, stop or are checked, and in the first minutes after an update.",
+          "On Windows, Maverick freezes less when agent programs start, stop or are checked, and in the first minutes after an update.",
           "When Google locks the Gemini models of your plan until a reset time, an Antigravity agent waits until that time or moves to its backup model.",
           "A hosted server restarts by itself once when its agents did not start 15 minutes after the server started.",
           "Chat search is faster, and chat answers stream faster."
@@ -462,7 +462,7 @@
         "type": "changed",
         "items": [
           "A provider can now keep up to 100 accounts. Before, the limit was 20.",
-          "Your connections to servers stay open while a Friday Signal server restarts or stops for maintenance.",
+          "Your connections to servers stay open while a Maverick Signal server restarts or stops for maintenance.",
           "On a joined server, an MCP server that a member adds runs only in the agents that this member can manage. Members no longer see the secret values of MCP servers that they cannot manage."
         ]
       },
@@ -499,7 +499,7 @@
           "On a joined server, the desktop app and the web client keep agents, channels, routines, workflows and the newest messages up to date by themselves. The server sends only what changed.",
           "On a joined server, reactions, read marks, routine switches, channel commands and changes to queued messages show at once. Chats and channels open sooner.",
           "A server with many agents or a long message history uses much less CPU. With 70,000 messages, sending a message and opening a conversation are 5 to 30 times faster.",
-          "Most Friday credit prices for pictures and videos are lower, by up to 80%.",
+          "Most Maverick credit prices for pictures and videos are lower, by up to 80%.",
           "Menus, pickers, tooltips and the usage and credits cards are now frosted glass. When you turn off blur effects, they are solid."
         ]
       },
@@ -510,7 +510,7 @@
           "When the channel lead cannot route a message, the channel now says why and what to do next.",
           "Pictures in a chat on a joined server have their correct size before they load, so the chat does not move.",
           "On Windows, the app no longer stops for some seconds about every 5 minutes while it reads the Claude plan usage.",
-          "When the model's safety check refuses a Friday credits picture or video, the workflow and the agent now say why. No credits are used."
+          "When the model's safety check refuses a Maverick credits picture or video, the workflow and the agent now say why. No credits are used."
         ]
       }
     ]
@@ -525,11 +525,11 @@
       {
         "type": "added",
         "items": [
-          "Your server answers the Friday Apple Watch app directly. The watch works when Friday on iPhone is in the background or closed. The requests and answers are end to end encrypted between the watch and the server.",
+          "Your server answers the Maverick Apple Watch app directly. The watch works when Maverick on iPhone is in the background or closed. The requests and answers are end to end encrypted between the watch and the server.",
           "See the pointer and the selected step of each other person who has the same workflow open.",
           "Settings › Providers › Pool accounts has a new choice, Spread. It puts agents on the accounts with the most usage left, so all accounts get used. Fill first stays the default.",
           "Each NEAR wallet payment shows a card in the chat, with its state and a link to the transaction. When you set up the wallet or change its spending, you can type your own daily limit.",
-          "MAGI-2 makes 1080p video clips with sound for Friday credits. An agent that names no video model now uses it."
+          "MAGI-2 makes 1080p video clips with sound for Maverick credits. An agent that names no video model now uses it."
         ]
       },
       {
@@ -562,7 +562,7 @@
       {
         "type": "added",
         "items": [
-          "Agents can make images and videos with Friday credits, and edit your pictures. The approval card shows the model, the price and the prompt. You can choose another model before you allow it. The Credits item in the left rail shows your balance. An owner or an admin can turn \"Agents can use credits\" on or off.",
+          "Agents can make images and videos with Maverick credits, and edit your pictures. The approval card shows the model, the price and the prompt. You can choose another model before you allow it. The Credits item in the left rail shows your balance. An owner or an admin can turn \"Agents can use credits\" on or off.",
           "Agents can pay sites in crypto from a NEAR Intents wallet. Connect it in Server settings › Vault › Crypto with a passkey, then add funds. A payment waits for your approval in the chat, unless you select \"Always allow\" for that site. A daily budget limits what agents can spend. The wallet is only for this computer, and payments use real funds.",
           "Each account gets 10 free welcome credits. You can also redeem a credit code on the Credits page with Redeem code.",
           "An agent's browser tab can ask for your location. The chat asks you first, and you choose Block, Allow always or Allow. Before, the browser always blocked the request.",
@@ -583,8 +583,8 @@
           "The app freezes less, mostly on Windows. It keeps the results of slow checks for a short time and does the slow work in the background.",
           "When a Claude agent finishes a plan in plan mode, the chat now shows the plan with Approve and Stop planning. Before, no approval showed and the agent started to build.",
           "A message from another agent or a routine no longer stops the work of a busy Claude agent.",
-          "An alert from a website in an agent's browser tab no longer covers the Friday window until you click OK. The alert closes by itself and the agent gets its text.",
-          "On a Linux X11 desktop, typing in Friday no longer stops after an agent uses Computer Use in another app. If typing already stopped, log out and log in again once."
+          "An alert from a website in an agent's browser tab no longer covers the Maverick window until you click OK. The alert closes by itself and the agent gets its text.",
+          "On a Linux X11 desktop, typing in Maverick no longer stops after an agent uses Computer Use in another app. If typing already stopped, log out and log in again once."
         ]
       }
     ]
@@ -613,7 +613,7 @@
       {
         "type": "fixed",
         "items": [
-          "On a Mac, Connect and Add account for Claude now open the Claude sign-in page from Friday.",
+          "On a Mac, Connect and Add account for Claude now open the Claude sign-in page from Maverick.",
           "When the connection to a joined server stops sending data, the app now connects again by itself.",
           "Long channels on a joined server open and update faster.",
           "A workflow \"Notification\" output or a step that waits for approval now sends a phone notification.",
@@ -626,19 +626,19 @@
     "version": "0.77.0",
     "date": "2026-11-23",
     "notices": [
-      "Update each joined server to this version too. On a server, Friday credit models, paused and exported workflows, WhatsApp read-only chats, location requests and the Signal server choice work only when the server has this version.",
-      "After this update, an older version of Friday cannot open your data."
+      "Update each joined server to this version too. On a server, Maverick credit models, paused and exported workflows, WhatsApp read-only chats, location requests and the Signal server choice work only when the server has this version.",
+      "After this update, an older version of Maverick cannot open your data."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Buy Friday credits for yourself or for a server from the Credits button in the page rail or in Settings → Billing. A paid license also gives free credits each month.",
-          "Image and video steps in a workflow can use Friday models that your credits pay for, with no other sign-in. Set Batch on a step to make up to 4 results at the same time.",
+          "Buy Maverick credits for yourself or for a server from the Credits button in the page rail or in Settings → Billing. A paid license also gives free credits each month.",
+          "Image and video steps in a workflow can use Maverick models that your credits pay for, with no other sign-in. Set Batch on a step to make up to 4 results at the same time.",
           "Pause a workflow from the workflow menu. You can also export a workflow to a file and import it on another computer or server.",
           "Type {{ in a workflow step to add a field from an earlier step. Schedule, GitHub, Discord, Telegram and Slack triggers now give fields too.",
           "An agent can ask for your location when a request needs it, such as \"restaurants near me\". Nothing is sent until you answer.",
-          "Make an allowed WhatsApp contact or group read only. Your agents can read the chat, and Friday never writes in it."
+          "Make an allowed WhatsApp contact or group read only. Your agents can read the chat, and Maverick never writes in it."
         ]
       },
       {
@@ -646,7 +646,7 @@
         "items": [
           "An idle Claude or Pi chat with 200K or more tokens of context compacts itself before its 1 hour prompt cache expires. This costs less than reading the full context again. Turn it off in Server settings → Providers.",
           "Choose the Signal server of a server in Server settings → General. \"Automatic\" keeps the nearest one.",
-          "Gemini agents with Full access use Friday tools, such as memory, the browser and channels, without an approval card."
+          "Gemini agents with Full access use Maverick tools, such as memory, the browser and channels, without an approval card."
         ]
       },
       {
@@ -655,7 +655,7 @@
           "A message that you send to a Claude agent while it works now gets to the agent at once, also while it runs a subagent or a long tool.",
           "A ChatGPT (Codex) agent set to Ask first now asks you before it runs a command or changes a file.",
           "A hosted or self-hosted server that stops responding now starts again by itself after 10 minutes.",
-          "On macOS, the agent dock no longer makes Friday and the whole computer slow.",
+          "On macOS, the agent dock no longer makes Maverick and the whole computer slow.",
           "Long chats scroll smoothly. Before, a chat with more than 100 messages stuttered while you scrolled."
         ]
       }
@@ -665,8 +665,8 @@
     "version": "0.76.0",
     "date": "2026-11-21",
     "notices": [
-      "Update each joined server to this version too. On a server, tasks that run at the same time, the live voice account, the Friday memory switch, workflow folders, typed workflow answers and more than 10 accounts of one provider work only when the server has this version.",
-      "After this update, an older version of Friday cannot open your data."
+      "Update each joined server to this version too. On a server, tasks that run at the same time, the live voice account, the Maverick memory switch, workflow folders, typed workflow answers and more than 10 accounts of one provider work only when the server has this version.",
+      "After this update, an older version of Maverick cannot open your data."
     ],
     "groups": [
       {
@@ -705,23 +705,23 @@
     "date": "2026-11-20",
     "notices": [
       "Update each joined server to this version too. On a server, workflow step settings, Run from this step, owner transfer, the Update all button and many fixes for agents work only when the server has this version.",
-      "After this update, an older version of Friday cannot open your data."
+      "After this update, an older version of Maverick cannot open your data."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Talk to an agent with push to talk. Hold the talk button or the talk key while you speak. Friday sends what you said when you let go. Change the key in Settings > Voice.",
+          "Talk to an agent with push to talk. Hold the talk button or the talk key while you speak. Maverick sends what you said when you let go. Change the key in Settings > Voice.",
           "Start a workflow again from one step. In the step menu, select Run from this step. The steps before it keep their answers and do not run again.",
           "See the settings and inputs that made the result of a workflow step. Select Settings on the step, then Use these settings to run it again in the same way.",
-          "Give your server to another Friday account. In Server Settings > Members, enter the email of the new owner. The server changes hands when they accept.",
+          "Give your server to another Maverick account. In Server Settings > Members, enter the email of the new owner. The server changes hands when they accept.",
           "Update all providers at once. Settings > Providers shows Update all when one or more providers have an update."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "Friday updates the provider CLIs that it downloaded each hour, when a new version is available. The update waits until the agents are idle.",
+          "Maverick updates the provider CLIs that it downloaded each hour, when a new version is available. The update waits until the agents are idle.",
           "Each thread of an agent can use the browser tabs that the main chat or another thread of that agent opened.",
           "The Routines tab is gone from the sidebar. Routines still run. Manage them in the agent settings, on the Schedule page and in Server Settings > Routines."
         ]
@@ -729,7 +729,7 @@
       {
         "type": "fixed",
         "items": [
-          "Restart for a downloaded update now waits until the agents are idle, with Cancel restart. Before, Friday closed at once and stopped the agent's task.",
+          "Restart for a downloaded update now waits until the agents are idle, with Cancel restart. Before, Maverick closed at once and stopped the agent's task.",
           "An agent no longer stays \"working\" with its messages waiting after a restart or a usage limit. The stopped turn shows as interrupted, and the waiting messages start.",
           "A busy server with many agents and joined devices no longer runs out of memory, and no longer freezes when it selects the next turn.",
           "A message that you send after a pause no longer stays \"Not sent\" with \"Connect Claude to continue.\" when Claude is signed in.",
@@ -743,7 +743,7 @@
     "date": "2026-11-19",
     "notices": [
       "Update each joined server to this version too. On a server, small copies of the pictures on the Workflows canvas, Custom video lengths and agents that finish a request without a \"continue\" work only when the server has this version.",
-      "On Linux, if Friday is still slow after the upgrade, delete the file `~/.config/Friday/gpu-crash.json` and start Friday again.",
+      "On Linux, if Maverick is still slow after the upgrade, delete the file `~/.config/Friday/gpu-crash.json` and start Maverick again.",
       "If you set Thinking under Provider settings for a Mistral agent, select the level again in the Effort menu and reset the old Thinking row."
     ],
     "groups": [
@@ -769,9 +769,9 @@
       {
         "type": "fixed",
         "items": [
-          "A Claude or ChatGPT agent no longer stays on \"working\" for hours when the provider stops responding. After 15 minutes with no output (60 minutes while a tool runs), Friday ends the turn, and the queued messages continue.",
+          "A Claude or ChatGPT agent no longer stays on \"working\" for hours when the provider stops responding. After 15 minutes with no output (60 minutes while a tool runs), Maverick ends the turn, and the queued messages continue.",
           "With \"Use my Claude Code setup\" off, Claude agents no longer load your global Claude Code instructions and rules. Each turn is faster and costs less. To keep them, turn on \"Use my Claude Code setup\".",
-          "Your agents keep working while Friday downloads a provider update. A download that gets no data for one minute stops, and it continues from where it stopped when you try again.",
+          "Your agents keep working while Maverick downloads a provider update. A download that gets no data for one minute stops, and it continues from where it stopped when you try again.",
           "Agents send messages to their teammate agents directly again. Before, a card asked you to approve each handoff, and work stopped until you approved.",
           "An agent with automatic backup models moves to its next backup model in more cases, for example after a rate limit or when Gemini loses its connection to Google."
         ]
@@ -782,7 +782,7 @@
     "version": "0.73.0",
     "date": "2026-11-18",
     "notices": [
-      "After you install this version, you cannot go back to an older Friday version on this computer or server. This version makes the database smaller, and an older version cannot open it.",
+      "After you install this version, you cannot go back to an older Maverick version on this computer or server. This version makes the database smaller, and an older version cannot open it.",
       "Update each joined server to this version too. On a server, custom image sizes, the Sunra and Higgsfield models and prices, and the faster load of many agents work only when the server has this version."
     ],
     "groups": [
@@ -793,14 +793,14 @@
           "Filter the sidebar with the filter button at the end of the search field. Show only agents or channels, only unread chats or agents at work, or only the chats in the folders that you select.",
           "Give an image step on the workflow canvas a custom size in pixels, or use the 4:5 or 5:4 aspect ratio.",
           "The workflow canvas shows all the image and video models of Sunra and Higgsfield, and the Run button shows the price in credits.",
-          "Turn off Background blur and Moving agent faces in Settings > Appearance > Motion to make Friday faster on a slow computer."
+          "Turn off Background blur and Moving agent faces in Settings > Appearance > Motion to make Maverick faster on a slow computer."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Several people can edit one workflow at the same time. The canvas adds the changes of the other people as they save.",
-          "Friday uses much less CPU while many agents work, and you can type without delays.",
+          "Maverick uses much less CPU while many agents work, and you can type without delays.",
           "Agents finish a checkout when the bank asks for a 3-D Secure code. When the code is in an email or SMS that the agent can read, the agent types it.",
           "Server settings > Transfer > Copy to another server now also copies the workflows and routine flows of the agents."
         ]
@@ -808,11 +808,11 @@
       {
         "type": "fixed",
         "items": [
-          "The Friday database uses much less space. After the update, Friday removes old copies of chat messages in small steps.",
+          "The Maverick database uses much less space. After the update, Maverick removes old copies of chat messages in small steps.",
           "On Windows, an update shows its progress again.",
           "A joined server with many agents, and a large channel, open faster.",
           "Gemini chats with many images or a long history no longer stop working, and Gemini no longer asks you to sign in again when a new chat starts.",
-          "The desktop app connects again to a server on Friday v0.34.1 or older."
+          "The desktop app connects again to a server on Maverick v0.34.1 or older."
         ]
       }
     ]
@@ -838,7 +838,7 @@
       {
         "type": "changed",
         "items": [
-          "Settings have a new layout. Sections are in labeled groups, and Server settings has new Memory and Agent defaults sections. On macOS, Friday uses the system font.",
+          "Settings have a new layout. Sections are in labeled groups, and Server settings has new Memory and Agent defaults sections. On macOS, Maverick uses the system font.",
           "Add and edit custom MCP servers in Marketplace > Apps. Server settings no longer has an MCP section.",
           "In a chat with an agent, your bubbles now take the color of the agent's avatar. Change this in Settings > Appearance > Your bubbles.",
           "A voice conversation no longer opens the side panel. A small bar at the top of the chat shows the voice controls."
@@ -851,7 +851,7 @@
           "More agents move to their backup model when a usage limit or a provider error stops a turn, including Grok, Hermes and Claude agents.",
           "Agents can use a saved login in more places, such as a sign-in form in a frame.",
           "A routine stays on after a failed run, and a run that is due while the provider cannot start runs later.",
-          "Friday uses less CPU and battery: videos in the chat and in hidden browser tabs pause when you cannot see them."
+          "Maverick uses less CPU and battery: videos in the chat and in hidden browser tabs pause when you cannot see them."
         ]
       }
     ]
@@ -889,7 +889,7 @@
           "A Claude agent keeps the model in its profile when Claude Code changes its default model.",
           "When Claude stops a turn at the monthly spend limit, an agent with backup models continues on its next model.",
           "Agents get the full transcript of a video that has captions, such as a YouTube video.",
-          "Friday uses less CPU: browser tabs that you do not see slow down, and the moving light on an agent's activity line is lighter."
+          "Maverick uses less CPU: browser tabs that you do not see slow down, and the moving light on an agent's activity line is lighter."
         ]
       }
     ]
@@ -925,8 +925,8 @@
       {
         "type": "fixed",
         "items": [
-          "Friday opens faster when your chats are long.",
-          "On Windows and Linux, Friday asks before it quits while agents work. Select Keep Running to hide the window and let the agents finish.",
+          "Maverick opens faster when your chats are long.",
+          "On Windows and Linux, Maverick asks before it quits while agents work. Select Keep Running to hide the window and let the agents finish.",
           "Devices connect to a server again when the connection of one device stops during setup. The live view of an agent's browser on a joined server also stays open on a slow connection.",
           "When you ask an agent for a screenshot of a web page, it now attaches the image to its reply.",
           "OpenCode free models answer again when an OpenCode Go key is saved."
@@ -938,7 +938,7 @@
     "version": "0.69.0",
     "date": "2026-11-12",
     "notices": [
-      "Hidden agents now keep working. Friday turned off the routines of agents that you hid before this version, so turn on the routines that you want."
+      "Hidden agents now keep working. Maverick turned off the routines of agents that you hid before this version, so turn on the routines that you want."
     ],
     "groups": [
       {
@@ -959,15 +959,15 @@
           "A message that you send to an agent while it works now steers the running turn. To queue it as before, turn off Steer agents while they work in Settings > Agents.",
           "A hidden agent keeps working. It runs its routines, and it shows in Needs you when it waits for your answer.",
           "The open server shows as a logo at the bottom of the page rail. The New button is at the end of the sidebar search field.",
-          "Friday uses Electron 45.3.0 with Chromium 156, and more sites with a bot check load in the agent browser."
+          "Maverick uses Electron 45.3.0 with Chromium 156, and more sites with a bot check load in the agent browser."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Friday starts faster, most of all on Windows, and a slow computer stays usable after the start.",
-          "Friday stays responsive after a restart when you have many tasks or threads.",
-          "On Linux and Windows, Friday completes its shutdown when you close the main window.",
+          "Maverick starts faster, most of all on Windows, and a slow computer stays usable after the start.",
+          "Maverick stays responsive after a restart when you have many tasks or threads.",
+          "On Linux and Windows, Maverick completes its shutdown when you close the main window.",
           "Routines run on time after the computer clock is corrected.",
           "Text that you copy from a chat no longer has empty lines at its start or end."
         ]
@@ -1019,7 +1019,7 @@
         "items": [
           "Gemini installs and updates on Windows again. In 0.67.0, it stopped with an error about a link or special file.",
           "An agent that sends a message to a busy teammate now knows if the message went into the teammate's running task. When the message waits, the agent can tell you why.",
-          "During Computer Use, agents no longer say that their cursor is not available. Friday draws the cursor where the agent clicks, scrolls or moves."
+          "During Computer Use, agents no longer say that their cursor is not available. Maverick draws the cursor where the agent clicks, scrolls or moves."
         ]
       }
     ]
@@ -1047,7 +1047,7 @@
         "items": [
           "Chats with unread replies show first, in an Unread group. To change the order, select Sort chats in the menu of the chat list.",
           "On a joined server, such as a VPS, the desktop app and the browser app now have most of the features of this computer.",
-          "Agents add Friday as a co-author to their git commits. You stay the author. Turn it off in Your settings → Agents.",
+          "Agents add Maverick as a co-author to their git commits. You stay the author. Turn it off in Your settings → Agents.",
           "Agents finish browser tasks with fewer steps and about 18% fewer tokens.",
           "Gemini now runs on the Antigravity CLI. Your Google sign-in stays."
         ]
@@ -1056,8 +1056,8 @@
         "type": "fixed",
         "items": [
           "A Claude agent that you stop now stops in about 10 seconds, and its queued messages start.",
-          "On Windows, agents can use the browser while the Friday window is minimized or in the tray.",
-          "On macOS, Restart to update no longer closes Friday when it runs from its disk image. It tells you to move Friday to Applications.",
+          "On Windows, agents can use the browser while the Maverick window is minimized or in the tray.",
+          "On macOS, Restart to update no longer closes Maverick when it runs from its disk image. It tells you to move Maverick to Applications.",
           "In a voice conversation, a cough or a key press no longer stops the agent's reply."
         ]
       }
@@ -1076,7 +1076,7 @@
           "On Windows, the Dynamic Island and the agent dock show your agents, as on a Mac. The agent dock can also hold channels.",
           "Agents can watch public online videos, such as YouTube or TikTok links.",
           "Select many files in the Library to download or delete them at once.",
-          "Agents can send a bug report or a feature idea to the Friday team for you."
+          "Agents can send a bug report or a feature idea to the Maverick team for you."
         ]
       },
       {
@@ -1094,7 +1094,7 @@
         "items": [
           "An agent's queue no longer starts the same message again and again while the agent waits on its own question.",
           "A ChatGPT agent no longer compacts again and again, or stays on \"Compacting context\" with no end.",
-          "Agents on Cursor and some other providers keep their Friday tools after Friday restarts.",
+          "Agents on Cursor and some other providers keep their Maverick tools after Maverick restarts.",
           "Agents can use a remote MCP server that you signed in to, such as n8n, with the newest MCP version."
         ]
       }
@@ -1120,7 +1120,7 @@
         "type": "changed",
         "items": [
           "Agents use fewer tokens in each request on Claude, Codex, Pi, OpenCode, Grok and Hermes.",
-          "Friday uses less memory for browser tabs, idle agents and app windows.",
+          "Maverick uses less memory for browser tabs, idle agents and app windows.",
           "Agent browser tabs wait for bot checks that pass by themselves, and finish short tasks in fewer steps.",
           "Notifications have a new look."
         ]
@@ -1151,7 +1151,7 @@
           "Start a new conversation or compact the context of a channel from its settings.",
           "Members of a joined server can add their own MCP servers and connect apps such as Trello.",
           "Choose who can control this computer with remote desktop in Server settings → Remote desktop.",
-          "Use Friday in Hebrew, and connect GitLab, Omnisend and ElevenLabs in the Marketplace."
+          "Use Maverick in Hebrew, and connect GitLab, Omnisend and ElevenLabs in the Marketplace."
         ]
       },
       {
@@ -1169,8 +1169,8 @@
           "Mentions in Slack, Discord, Telegram and WhatsApp posts now notify the person.",
           "When a provider quota runs out, the agent continues the work on its first ready backup model.",
           "A chat that compacted again after each turn now stops automatic compactions after 2 in a row.",
-          "Friday no longer closes when an agent's browser action waits on a page that navigates.",
-          "Proton Pass logins work after Friday restarts."
+          "Maverick no longer closes when an agent's browser action waits on a page that navigates.",
+          "Proton Pass logins work after Maverick restarts."
         ]
       }
     ]
@@ -1201,7 +1201,7 @@
       {
         "type": "fixed",
         "items": [
-          "Claude stays signed in after Friday restarts or updates, and Claude agents use less of the 5-hour usage window.",
+          "Claude stays signed in after Maverick restarts or updates, and Claude agents use less of the 5-hour usage window.",
           "Older messages that you load in a long chat stay loaded. The chat no longer jumps back to the latest messages.",
           "Automatic compactions of a ChatGPT (Codex), Muse, Pi or Antigravity chat stop after 2 fail in a row, so the chat no longer uses up the plan limit.",
           "GPT voice works with every agent, also when the agent uses a Codex model.",
@@ -1219,7 +1219,7 @@
         "type": "added",
         "items": [
           "Give a browser profile its own proxy in Server settings → Browser profiles, or use your own computer as its proxy on a joined server.",
-          "Connect Proton Pass in the Marketplace. The browser fills the logins of the vault that you share with Friday.",
+          "Connect Proton Pass in the Marketplace. The browser fills the logins of the vault that you share with Maverick.",
           "Type @ in an agent's chat to tag one of its browser tabs or side threads.",
           "Settings → Voice has two more local dictation models: Parakeet Unified EN and Cohere Transcribe.",
           "A thread shows a blue dot when the agent wrote in it and you did not read it.",
@@ -1239,9 +1239,9 @@
       {
         "type": "fixed",
         "items": [
-          "Friday uses less energy when it is open with no task.",
+          "Maverick uses less energy when it is open with no task.",
           "Long chats scroll without stops and open faster.",
-          "Friday no longer stays on \"Connecting to Friday\" or on the server loading screen at start.",
+          "Maverick no longer stays on \"Connecting to Maverick\" or on the server loading screen at start.",
           "Routine runs have Computer Use again when it is on for the agent."
         ]
       }
@@ -1277,9 +1277,9 @@
         "type": "fixed",
         "items": [
           "A channel with a long history opens quickly again.",
-          "On Linux, Friday no longer asks you to sign in again after each restart when the keyring does not keep its key.",
+          "On Linux, Maverick no longer asks you to sign in again after each restart when the keyring does not keep its key.",
           "On Windows, channel leads route messages again, and you can create a server on this computer.",
-          "When an older Friday opens data that a newer version saved, it installs the latest version."
+          "When an older Maverick opens data that a newer version saved, it installs the latest version."
         ]
       }
     ]
@@ -1293,8 +1293,8 @@
         "type": "added",
         "items": [
           "Talk to your agents from WhatsApp. Link a number under Marketplace → Apps → WhatsApp. A separate number is safer, because WhatsApp can block numbers that it sees as automated.",
-          "Start a workflow when someone mentions Friday in Slack or in a Telegram group, and send its result back there.",
-          "Use Friday in Arabic. The layout mirrors from right to left.",
+          "Start a workflow when someone mentions Maverick in Slack or in a Telegram group, and send its result back there.",
+          "Use Maverick in Arabic. The layout mirrors from right to left.",
           "Turn models off in Server settings → Providers. The model picker shows the newest models first, and older models are under a fold.",
           "Server settings has an Audit log of member, role and agent access changes.",
           "Company sign-in: a server owner can connect Microsoft Entra ID, Okta, Google Workspace or another OpenID Connect provider in Members → Company sign-in. People with a company email then join with no invitation.",
@@ -1310,7 +1310,7 @@
           "Chat messages use more of a wide window.",
           "Each file that you open from a chat gets its own tab in the side panel.",
           "A text paste of more than 4,000 characters becomes a pasted-text.txt attachment, so the message keeps all of the text.",
-          "Friday is free for personal use, and first run says so."
+          "Maverick is free for personal use, and first run says so."
         ]
       },
       {
@@ -1332,10 +1332,10 @@
       {
         "type": "added",
         "items": [
-          "Kimi is a new provider. Friday downloads the Kimi Code CLI, and you sign in with your Kimi Code account.",
+          "Kimi is a new provider. Maverick downloads the Kimi Code CLI, and you sign in with your Kimi Code account.",
           "Use Hermes Agent from Nous Research as a provider, with your own memories, skills and sign-ins.",
-          "On a Mac, Friday has an icon in the menu bar. After you close the window, the Dock icon hides and tasks keep running.",
-          "Start a workflow when someone mentions Friday in Discord, and send its result back as a reply, a post or a reaction.",
+          "On a Mac, Maverick has an icon in the menu bar. After you close the window, the Dock icon hides and tasks keep running.",
+          "Start a workflow when someone mentions Maverick in Discord, and send its result back as a reply, a post or a reaction.",
           "Sidebar folders can hold folders, up to three levels. Drag a chat or a folder into a folder.",
           "Choose the None, Minimal and Ultra reasoning levels when a model offers them.",
           "Pinned agents and channels stay the same on each device that connects to a server.",
@@ -1356,10 +1356,10 @@
       {
         "type": "fixed",
         "items": [
-          "Slack mentions and direct messages reach Friday again when a computer with the Slack workspace is off.",
+          "Slack mentions and direct messages reach Maverick again when a computer with the Slack workspace is off.",
           "Phones and other devices can connect to your servers at once after the computer wakes from sleep.",
           "An upload to one chat no longer blocks Send in other chats.",
-          "Text that you copy from Friday pastes into other apps without the colors of the app."
+          "Text that you copy from Maverick pastes into other apps without the colors of the app."
         ]
       }
     ]
@@ -1373,8 +1373,8 @@
         "type": "added",
         "items": [
           "Start a workflow from GitHub: a GitHub trigger runs on new issues, comments, pull requests, reviews, failed checks or a mention of @openbotgit.",
-          "Change GitHub from a workflow: comment, label, assign, review, close or create an issue as the Friday GitHub App.",
-          "Marketplace has 17 new Friday agents, such as QA Tester, PR Shepherd and Chief of Staff, and 15 new skills for them.",
+          "Change GitHub from a workflow: comment, label, assign, review, close or create an issue as the Maverick GitHub App.",
+          "Marketplace has 17 new Maverick agents, such as QA Tester, PR Shepherd and Chief of Staff, and 15 new skills for them.",
           "Usage shows the OpenCode Go monthly limit as a third bar."
         ]
       },
@@ -1449,7 +1449,7 @@
       {
         "type": "changed",
         "items": [
-          "A provider uses the CLI that you installed when it is the same version as Friday's copy or newer.",
+          "A provider uses the CLI that you installed when it is the same version as Maverick's copy or newer.",
           "Your analytics answer follows your account to your other devices. If you turned analytics off before this version, it stays off on this computer until you change it here.",
           "Drag the grip of the Instructions field to make it taller."
         ]
@@ -1458,7 +1458,7 @@
         "type": "fixed",
         "items": [
           "Cloudflare checks pass in the built-in browser.",
-          "Each provider CLI uses about half the disk space: Friday keeps one version.",
+          "Each provider CLI uses about half the disk space: Maverick keeps one version.",
           "A message that you send to an agent at a usage limit tries the provider again at once.",
           "In the sidebar, a chat that you drag lands in the section below the pointer."
         ]
@@ -1469,7 +1469,7 @@
     "version": "0.55.0",
     "date": "2026-10-30",
     "notices": [
-      "In a Telegram group that you connected before this version, remove Friday from the group and connect the group again, or make Friday a group admin."
+      "In a Telegram group that you connected before this version, remove Maverick from the group and connect the group again, or make Maverick a group admin."
     ],
     "groups": [
       {
@@ -1529,8 +1529,8 @@
         "type": "fixed",
         "items": [
           "Remote desktop pairing on macOS 27 works again.",
-          "Friday keeps working when a page in the browser requests an address that it cannot read.",
-          "Gemini continues when one MCP server does not start. Friday tells you which server it left out.",
+          "Maverick keeps working when a page in the browser requests an address that it cannot read.",
+          "Gemini continues when one MCP server does not start. Maverick tells you which server it left out.",
           "A new Gemini account stays added when its first usage reading fails.",
           "The chat stays steady when you switch between agents that have queued messages.",
           "A side thread shows the agent's steps, as in the agent's own chat.",
@@ -1543,7 +1543,7 @@
     "version": "0.53.2",
     "date": "2026-10-28",
     "notices": [
-      "On Windows, if Friday was installed in the folder that holds your agents, it now runs from a new folder. If the taskbar pin no longer opens Friday, pin it again from the Start menu."
+      "On Windows, if Maverick was installed in the folder that holds your agents, it now runs from a new folder. If the taskbar pin no longer opens Maverick, pin it again from the Start menu."
     ],
     "groups": [
       {
@@ -1561,7 +1561,7 @@
       {
         "type": "fixed",
         "items": [
-          "On Windows, updates work again when Friday was installed in the folder that holds your agents. Your agents, Shared and Downloads stay where they are.",
+          "On Windows, updates work again when Maverick was installed in the folder that holds your agents. Your agents, Shared and Downloads stay where they are.",
           "The Windows installer no longer lets you choose the folder that holds your agents or your user data."
         ]
       }
@@ -1590,7 +1590,7 @@
           "The model picker shows the Gemini models also when Gemini starts slowly.",
           "Agent chats in the sidebar show their unread replies when the app starts before your account signs in.",
           "A group chat no longer shows a paused lead as working.",
-          "On macOS, the Computer Use rim no longer shows on top of the Friday window.",
+          "On macOS, the Computer Use rim no longer shows on top of the Maverick window.",
           "A message with a Markdown table is as wide as an agent table."
         ]
       }
@@ -1614,14 +1614,14 @@
         "type": "changed",
         "items": [
           "Settings → Mobile Connect shows your phones as cards. \"Add phone\" shows only the one QR code that you need.",
-          "When an agent names an output file by its path, Friday attaches the file to the answer.",
+          "When an agent names an output file by its path, Maverick attaches the file to the answer.",
           "The Timezone list and the \"Add backup model\" list have a search field."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Friday starts after an upgrade when its database has broken links between rows from an earlier version.",
+          "Maverick starts after an upgrade when its database has broken links between rows from an earlier version.",
           "When an agent asks a question in a side thread, the thread shows the question card and waits for your answer.",
           "On Windows, Remote Desktop starts again.",
           "On macOS, the Apple apps and Messages tools can ask for Automation access.",
@@ -1651,10 +1651,10 @@
           "The secure password card can save the password to the Vault of this computer or of a joined server.",
           "When an agent asks for a password, a code or browser control in a thread, the thread now shows the card.",
           "Text that you type in a side thread and do not send now stays in that thread.",
-          "Friday now quits when a file operation never finishes, so it opens again without a forced quit.",
+          "Maverick now quits when a file operation never finishes, so it opens again without a forced quit.",
           "A long context compaction with Codex or Pi now runs to its end.",
           "Connect Railway works again.",
-          "Friday publishes this computer’s server again when the first try at start fails."
+          "Maverick publishes this computer’s server again when the first try at start fails."
         ]
       }
     ]
@@ -1688,10 +1688,10 @@
       {
         "type": "fixed",
         "items": [
-          "Friday starts again when an update for a provider CLI is available.",
-          "A chat with queued messages no longer slows down Friday.",
+          "Maverick starts again when an update for a provider CLI is available.",
+          "A chat with queued messages no longer slows down Maverick.",
           "Pi, DeepSeek, Inception, OpenRouter and Cursor agents with Workspace only access on macOS work again.",
-          "A Pi agent keeps its Friday tools after Friday restarts.",
+          "A Pi agent keeps its Maverick tools after Maverick restarts.",
           "Muse agents on Windows can start a turn again.",
           "An agent with Full access no longer asks before each Computer Use action.",
           "Slack, Discord and Telegram connect on this computer without a manual server publish first."
@@ -1708,7 +1708,7 @@
         "type": "fixed",
         "items": [
           "DeepSeek, Inception and OpenRouter now download the Pi CLI when you save their API key.",
-          "On Linux, closing the Friday AppImage no longer shows a crash report.",
+          "On Linux, closing the Maverick AppImage no longer shows a crash report.",
           "On a Docker server with LXCFS, Gemini starts again.",
           "On a server, programs that Claude agents start now use the server's CPU limit.",
           "Agents on a shared server no longer tell you to open the chat on another device."
@@ -1741,13 +1741,13 @@
         "type": "changed",
         "items": [
           "Claude agents use Claude Code's own prompt cache time again. To keep the cache for 1 hour, choose \"1 hour\" on the Claude page in Server settings → Providers.",
-          "When Friday updates, it also updates the provider CLIs that it installed. A notice shows only when an update fails."
+          "When Maverick updates, it also updates the provider CLIs that it installed. A notice shows only when an update fails."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Friday starts the Codex app server again when it stops answering. Before, every agent turn and routine run failed.",
+          "Maverick starts the Codex app server again when it stops answering. Before, every agent turn and routine run failed.",
           "On Windows, Claude starts when the Claude Code CLI comes from npm.",
           "The Linux AppImage starts on Arch Linux, Omarchy and other systems with no libfuse2.",
           "On macOS 26 with the Dark icon style, the app icon shows its eyes again.",
@@ -1800,7 +1800,7 @@
           "An agent set to switch to a backup model now switches when its provider is overloaded or down.",
           "Gemini usage follows the limit of the model that an agent uses, and counts all tokens.",
           "A long channel keeps working when its history summary is too long.",
-          "An OpenCode agent with more than one chat keeps its Friday tools.",
+          "An OpenCode agent with more than one chat keeps its Maverick tools.",
           "When two or more notifications are open, you can reach each of them."
         ]
       }
@@ -1841,7 +1841,7 @@
           "A long chat keeps the older messages that you scrolled back to when a new message arrives.",
           "An hourly routine can run between two times that cross midnight.",
           "A failed Codex tool call no longer shows a ChatGPT error notice in each chat.",
-          "After an update installs, Friday deletes the downloaded update file.",
+          "After an update installs, Maverick deletes the downloaded update file.",
           "A long preview in a confirm card has a \"Show all\" button.",
           "In a channel, Open on a browser step card opens the page in the chat of the agent that asked."
         ]
@@ -1874,7 +1874,7 @@
       {
         "type": "fixed",
         "items": [
-          "Friday no longer quits on macOS when an agent opens a page that redirects while it loads.",
+          "Maverick no longer quits on macOS when an agent opens a page that redirects while it loads.",
           "An OpenCode turn that stops sending anything ends after 5 minutes with an error.",
           "MCP servers with a space in their name work with Gemini and other ACP agents."
         ]
@@ -1923,7 +1923,7 @@
         "items": [
           "An agent question that lets you pick more than one option shows check boxes and a Submit answer button.",
           "Agent chats stay at the latest message while a turn runs.",
-          "Claude usage counts each turn once after Friday resumes a session."
+          "Claude usage counts each turn once after Maverick resumes a session."
         ]
       }
     ]
@@ -1950,7 +1950,7 @@
       {
         "type": "fixed",
         "items": [
-          "Agents keep their provider sessions when Friday stops through a signal, for example from systemd or Docker.",
+          "Agents keep their provider sessions when Maverick stops through a signal, for example from systemd or Docker.",
           "In Discord, the agent gets the images and files of earlier messages.",
           "The Tasks page keeps the agent that you chose last."
         ]
@@ -1975,14 +1975,14 @@
         "type": "changed",
         "items": [
           "You can change the model of an agent while it works. The new model starts with the next turn.",
-          "Friday now installs OpenCode 2 as its own OpenCode CLI. Your threads keep their sessions.",
+          "Maverick now installs OpenCode 2 as its own OpenCode CLI. Your threads keep their sessions.",
           "Publish this server is now in Server settings → Members."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "On Linux desktops such as Hyprland, Sway, i3 and LXQt, Friday keeps your sign-in and API keys when a Secret Service runs.",
+          "On Linux desktops such as Hyprland, Sway, i3 and LXQt, Maverick keeps your sign-in and API keys when a Secret Service runs.",
           "A reply quote shows the Markdown of the original message.",
           "A remote session stays connected when Signal restarts."
         ]
@@ -1997,11 +1997,11 @@
       {
         "type": "added",
         "items": [
-          "Friday can read replies aloud. Turn on Read replies aloud in Settings → Voice → Spoken replies, and choose one of ten voices.",
+          "Maverick can read replies aloud. Turn on Read replies aloud in Settings → Voice → Spoken replies, and choose one of ten voices.",
           "Each agent message has a Read aloud button.",
           "Talk to an agent in the Voice pane of the side panel. Speak, and the agent reads its reply aloud. It also works with an agent on a remote server.",
           "A message that you speak in the Voice pane has a voice player. The recording stays on this computer.",
-          "Join the Friday community from a card at the bottom of the sidebar."
+          "Join the Maverick community from a card at the bottom of the sidebar."
         ]
       },
       {
@@ -2011,9 +2011,9 @@
       {
         "type": "fixed",
         "items": [
-          "On Windows and Linux, \"Keep Friday running in the background\" works, with an icon in the system tray.",
-          "\"Launch Friday at login\" opens Friday when you sign in to your computer.",
-          "Friday keeps your account sign-in when it cannot read it at one start.",
+          "On Windows and Linux, \"Keep Maverick running in the background\" works, with an icon in the system tray.",
+          "\"Launch Maverick at login\" opens Maverick when you sign in to your computer.",
+          "Maverick keeps your account sign-in when it cannot read it at one start.",
           "A question from a ChatGPT agent stays open until you answer it.",
           "An OpenCode agent continues in a new session when OpenCode cannot read its old session."
         ]
@@ -2033,17 +2033,17 @@
           "An agent can show its plan before a long task. Turn on \"Show the plan before long tasks\" in the agent's settings.",
           "The context meter in the composer has a New chat button.",
           "Ask side questions in the web client and on joined servers.",
-          "One Friday server can connect more than one Slack workspace or Discord server, and you can choose which Discord roles can use Friday."
+          "One Maverick server can connect more than one Slack workspace or Discord server, and you can choose which Discord roles can use Maverick."
         ]
       },
       {
         "type": "fixed",
         "items": [
           "A chat with unread messages opens at the \"NEW\" divider.",
-          "A Claude agent makes a routine in Friday when you ask for one, not a claude.ai cloud routine.",
+          "A Claude agent makes a routine in Maverick when you ask for one, not a claude.ai cloud routine.",
           "The Cline model picker shows Cline's free models, and a Cline agent runs on the model that you select.",
-          "An OpenCode agent uses the key that you paste into Friday, and an expired key shows an Update key button.",
-          "On Windows, Friday finds an OpenCode that you installed yourself, and a failed provider download shows why.",
+          "An OpenCode agent uses the key that you paste into Maverick, and an expired key shows an Update key button.",
+          "On Windows, Maverick finds an OpenCode that you installed yourself, and a failed provider download shows why.",
           "Renew in Settings → Billing works again for a cancelled server plan."
         ]
       }
@@ -2066,7 +2066,7 @@
         "items": [
           "The rail of a long chat stays smooth while you scroll.",
           "Side question in the composer + menu opens the side question pane.",
-          "An agent template that contains Friday's own skills installs again."
+          "An agent template that contains Maverick's own skills installs again."
         ]
       }
     ]
@@ -2107,8 +2107,8 @@
           "A provider account that is signing in has Cancel sign-in in its menu.",
           "A role change of a member no longer disconnects the server and every connected member.",
           "A message that runs again after a refused turn now runs to its end, and Claude agents accept new messages.",
-          "Claude agents can run tools from your shell PATH, such as Homebrew, when you open Friday from Finder or the Dock.",
-          "Friday starts when a power loss left a settings file empty, and a local file link over 100 MB opens the file panel."
+          "Claude agents can run tools from your shell PATH, such as Homebrew, when you open Maverick from Finder or the Dock.",
+          "Maverick starts when a power loss left a settings file empty, and a local file link over 100 MB opens the file panel."
         ]
       }
     ]
@@ -2132,7 +2132,7 @@
         "type": "changed",
         "items": [
           "The full browser view shows every tab in its top row. The composer floats over the page, so you can talk to the agent of the tab.",
-          "Agents no longer get the OAuth token of an MCP server. Friday adds the token to each call.",
+          "Agents no longer get the OAuth token of an MCP server. Maverick adds the token to each call.",
           "Save on a new HTTP MCP server tests it first, and signs in when the server asks for it.",
           "Agents with a long message history start queued work faster."
         ]
@@ -2168,8 +2168,8 @@
         "type": "changed",
         "items": [
           "Set what an agent may do with one Permissions setting in its agent settings: Workspace only, Ask first or Full access. It replaces Turbo mode and Auto approve. An agent keeps what it could do before.",
-          "Friday opens faster, and long chats stream, scroll and search with less work.",
-          "Friday keeps only the provider CLI version in use and one older version. Clean up on the Storage page removes old versions at once."
+          "Maverick opens faster, and long chats stream, scroll and search with less work.",
+          "Maverick keeps only the provider CLI version in use and one older version. Clean up on the Storage page removes old versions at once."
         ]
       },
       {
@@ -2230,9 +2230,9 @@
       {
         "type": "fixed",
         "items": [
-          "Friday starts faster after a clean stop when the database is large.",
-          "The database no longer grows each time you read a conversation. The first start after this update can take longer while Friday makes the file smaller.",
-          "Large chats open faster and no longer stall Friday.",
+          "Maverick starts faster after a clean stop when the database is large.",
+          "The database no longer grows each time you read a conversation. The first start after this update can take longer while Maverick makes the file smaller.",
+          "Large chats open faster and no longer stall Maverick.",
           "Agents with very long messages open from a remote device without reconnects.",
           "A hosted server stays on while you read it in a focused window, and the app waits while the server starts.",
           "Muse shows \"Connected\" after you sign in.",
@@ -2271,7 +2271,7 @@
         "items": [
           "Agents in Slack, Discord and Telegram no longer stop answering after a provider error or a restart.",
           "A paused, deleted or changed routine no longer starts its old run.",
-          "Custom agents that need Node start when you open Friday from Finder or the Dock.",
+          "Custom agents that need Node start when you open Maverick from Finder or the Dock.",
           "Gemini no longer fills the disk on Windows.",
           "A failed provider CLI update keeps your sign-in and shows a short reason.",
           "Large chats no longer stop the app for a second when old history is removed."
@@ -2362,7 +2362,7 @@
         "type": "fixed",
         "items": [
           "Gemini sign-in, quota and error messages are clearer, and a Gemini chat with a lost session starts a new one.",
-          "Open Friday on an invitation page now opens Friday on Windows.",
+          "Open Maverick on an invitation page now opens Maverick on Windows.",
           "Agents show in their sidebar sections when a server starts or reconnects.",
           "Opening or writing to a chat no longer shows \"Read state failed\" for a queued message."
         ]
@@ -2373,7 +2373,7 @@
     "version": "0.38.1",
     "date": "2026-10-13",
     "notices": [
-      "Put agents that work together in one sidebar section. Channels are no longer supported, and Friday archives and hides them. Your channel history stays on your computer for now. The next release removes channels and their data."
+      "Put agents that work together in one sidebar section. Channels are no longer supported, and Maverick archives and hides them. Your channel history stays on your computer for now. The next release removes channels and their data."
     ],
     "groups": [
       {
@@ -2398,7 +2398,7 @@
         "type": "fixed",
         "items": [
           "Claude background subagents keep running after the agent's turn ends, and the agent's answer after them shows in the chat.",
-          "Friday uses Electron 44.7.0, which can stop rare crashes while the app is idle on macOS.",
+          "Maverick uses Electron 44.7.0, which can stop rare crashes while the app is idle on macOS.",
           "Account sessions show a hosted server with its name, not as \"Desktop\"."
         ]
       }
@@ -2441,7 +2441,7 @@
         "type": "added",
         "items": [
           "Settings > Voice shows the dictation models. You can download Whisper large-v3 turbo and set a fixed dictation language, for example Hungarian.",
-          "A scheduled routine can skip a time that Friday missed while it was closed, or run once when Friday opens.",
+          "A scheduled routine can skip a time that Maverick missed while it was closed, or run once when Maverick opens.",
           "When a browser sign-in does not finish, you can log in with a code. Grok, Cursor, Cline and Muse also accept a code.",
           "Run openbot mobile-connect on a self-hosted or Docker server to connect the phone app to it."
         ]
@@ -2471,8 +2471,8 @@
       {
         "type": "added",
         "items": [
-          "Friday is now available in Polish. Choose Polski in Settings > General > Language.",
-          "With analytics on, Friday sends one daily summary of its memory and CPU use. It does not send process names, command lines or paths."
+          "Maverick is now available in Polish. Choose Polski in Settings > General > Language.",
+          "With analytics on, Maverick sends one daily summary of its memory and CPU use. It does not send process names, command lines or paths."
         ]
       },
       {
@@ -2561,7 +2561,7 @@
       {
         "type": "changed",
         "items": [
-          "The sidebar now shows \"Friday for mobile\". Open \"How to install\" for the iPhone and Android setup steps."
+          "The sidebar now shows \"Maverick for mobile\". Open \"How to install\" for the iPhone and Android setup steps."
         ]
       },
       {
@@ -2581,7 +2581,7 @@
           "See your routines on a canvas. Open an agent in Routines to see its next runs, past runs and results.",
           "Connect agents in a routine. Each agent can pass its answer to the next agent in the flow.",
           "Ask an agent to edit the routine canvas. Use the chat panel to add or change routines and their connections.",
-          "Use Friday in Russian, Spanish or German. Select the interface language in Settings."
+          "Use Maverick in Russian, Spanish or German. Select the interface language in Settings."
         ]
       },
       {

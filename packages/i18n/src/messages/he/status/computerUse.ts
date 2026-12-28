@@ -7,9 +7,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "מנהל ההתקן של שליטה במחשב לא השיב. {reason}",
   "status.computerUse.driverStopped": "מנהל ההתקן של שליטה במחשב נעצר.",
   "status.computerUse.unsupported": "שליטה במחשב זמינה ב-macOS, ב-Windows וב-Linux.",
-  "status.computerUse.driverMissing": "גרסת Friday הזו אינה כוללת מנהל התקן של שליטה במחשב.",
+  "status.computerUse.driverMissing": "גרסת Maverick הזו אינה כוללת מנהל התקן של שליטה במחשב.",
   "status.computerUse.inputRefused":
-    "בשולחן העבודה הזה Friday לא יכול להקליד או ללחוץ באפליקציות אחרות. למשימות באתרים, אפשר לבקש מהסוכן להשתמש בדפדפן של Friday.",
+    "בשולחן העבודה הזה Maverick לא יכול להקליד או ללחוץ באפליקציות אחרות. למשימות באתרים, אפשר לבקש מהסוכן להשתמש בדפדפן של Maverick.",
   "status.computerUse.progressActing": "משתמש באפליקציה במחשב הזה…",
   "status.computerUse.progressDeciding": "מחליט על הצעד הבא באפליקציה…",
 } as const satisfies PartialTranslation<typeof source>;

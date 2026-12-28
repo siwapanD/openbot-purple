@@ -18,9 +18,9 @@ export const messages = {
   "dialog.saveExportSkill": "Dışa aktarma becerisini kaydedin",
   "dialog.saveTransfer": "Aktarım dosyasını kaydet",
   "dialog.chooseTransfer": "Bir aktarım dosyası seçin",
-  "dialog.filter.transfer": "Friday aktarım dosyaları",
+  "dialog.filter.transfer": "Maverick aktarım dosyaları",
   "dialog.saveWorkflow": "İş akışı dosyasını kaydet",
-  "dialog.filter.workflow": "Friday iş akışı dosyaları",
+  "dialog.filter.workflow": "Maverick iş akışı dosyaları",
   "dialog.chooseExternalLinkApp": "Tarayıcı seçin",
   "dialog.filter.applications": "Uygulamalar",
 } as const satisfies PartialTranslation<typeof source>;

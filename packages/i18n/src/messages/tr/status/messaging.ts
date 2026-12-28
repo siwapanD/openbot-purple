@@ -7,11 +7,11 @@ export const messages = {
   "status.messaging.busy": "Çok fazla istek bekliyor. Daha sonra yeniden deneyin.",
   "status.messaging.requestRefused":
     "{name} kişisinden gelen bir mesaj aracıya ulaşmadı, çünkü çok fazla istek bekliyordu. Aracı boşaldığında tekrar gönderin.",
-  "status.messaging.failed": "Friday bu isteği tamamlayamadı. Ayrıntılar Friday ana makinesinde.",
+  "status.messaging.failed": "Maverick bu isteği tamamlayamadı. Ayrıntılar Maverick ana makinesinde.",
   "status.messaging.stalled":
-    "Ajan uzun süre ilerleme göstermedi, bu yüzden Friday bu isteği sonlandırdı. Mesajı yeniden gönderin.",
-  "status.messaging.noAnswer": "Friday yazılı bir yanıt vermeden bitirdi.",
-  "status.messaging.noAgent": "Burada henüz yanıt verebilecek bir ajan yok. Friday'ta Slack Orchestrator'ı ekleyin.",
+    "Ajan uzun süre ilerleme göstermedi, bu yüzden Maverick bu isteği sonlandırdı. Mesajı yeniden gönderin.",
+  "status.messaging.noAnswer": "Maverick yazılı bir yanıt vermeden bitirdi.",
+  "status.messaging.noAgent": "Burada henüz yanıt verebilecek bir ajan yok. Maverick'te Slack Orchestrator'ı ekleyin.",
   "status.messaging.delegated": "Bir ekip arkadaşı üzerinde çalışıyor. Yanıt buraya gelir.",
   "status.messaging.delegatedBehindOtherWork":
     "Bir ekip arkadaşı mevcut işini bitirince buna başlayacak. Yanıt buraya gelecek.",
@@ -20,7 +20,7 @@ export const messages = {
     "Ekip arkadaşı {agent} mevcut işini bitirince buna başlayacak. Yanıt buraya gelecek.",
   "status.messaging.stopped": "Durdu.",
   "status.messaging.stop": "Dur",
-  "status.messaging.approvalTitle": "Friday sürdürmek için izin istiyor.",
+  "status.messaging.approvalTitle": "Maverick sürdürmek için izin istiyor.",
   "status.messaging.approvalTitleTeammate": "Ekip arkadaşı {agent} devam etmek için onay istiyor.",
   "status.messaging.approvalCommand": "Komut çalıştır",
   "status.messaging.approvalFileChange": "Dosyalarda değişiklik yap",
@@ -29,40 +29,40 @@ export const messages = {
   "status.messaging.deny": "Geri çevir",
   "status.messaging.approvedBy": "{user} onayladı.",
   "status.messaging.deniedBy": "{user} reddetti.",
-  "status.messaging.answeredOnHost": "Friday ana makinesinden cevaplandı.",
+  "status.messaging.answeredOnHost": "Maverick ana makinesinden cevaplandı.",
   "status.messaging.requestInactive": "Bu isteğin süresi geçti.",
-  "status.messaging.onlyRequester": "Bunu yalnızca {user} yapabilir. Friday ana makinesi de yanıtlayabilir.",
-  "status.messaging.hostOnly": "Bu isteğe yalnızca Friday ana makinesinden cevap verilebilir.",
+  "status.messaging.onlyRequester": "Bunu yalnızca {user} yapabilir. Maverick ana makinesi de yanıtlayabilir.",
+  "status.messaging.hostOnly": "Bu isteğe yalnızca Maverick ana makinesinden cevap verilebilir.",
   "status.messaging.filesSkipped": "Şu dosyalar iletilmedi: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Slack'te yanıtlar ve ekibe sorar",
   "status.messaging.discordNoAgent":
-    "Henüz burada yanıt verebilecek bir ajan yok. Friday'ta Discord Düzenleyicisini ekleyin.",
+    "Henüz burada yanıt verebilecek bir ajan yok. Maverick'te Discord Düzenleyicisini ekleyin.",
   "status.messaging.discordOrchestratorName": "Discord Düzenleyicisi",
   "status.messaging.discordOrchestratorTitle": "Discord'da yanıt verir ve ekibe sorar",
   "status.messaging.integrationsSection": "Bağlantılı hizmetler",
-  "status.messaging.signInReceived": "Friday, Slack kurulumunu aldı. Bu sekmeyi kapatabilirsiniz.",
-  "status.messaging.signInUnknown": "Friday bu Slack kurulumunu başlatmadı. Friday'ta yeniden başlatın.",
+  "status.messaging.signInReceived": "Maverick, Slack kurulumunu aldı. Bu sekmeyi kapatabilirsiniz.",
+  "status.messaging.signInUnknown": "Maverick bu Slack kurulumunu başlatmadı. Maverick'te yeniden başlatın.",
   "status.messaging.telegramNoAgent":
-    "Henüz burada yanıt verebilecek bir ajan yok. Friday'ta Pazar yeri > Uygulamalar > Telegram'ı açın ve Ajan ekle'ye tıklayın.",
+    "Henüz burada yanıt verebilecek bir ajan yok. Maverick'te Pazar yeri > Uygulamalar > Telegram'ı açın ve Ajan ekle'ye tıklayın.",
   "status.messaging.telegramLinked":
-    "Friday bu sohbete bağlandı. Ajanlara sormak için {bot} adını anın veya Friday'un bir mesajını yanıtlayın.",
+    "Maverick bu sohbete bağlandı. Ajanlara sormak için {bot} adını anın veya Maverick'in bir mesajını yanıtlayın.",
   "status.messaging.telegramNotLinked":
-    'Friday bu sohbete bağlı değil. Bağlamak için Friday uygulamasını açın, Pazaryeri → Uygulamalar → Telegram\'a gidin ve "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
+    'Maverick bu sohbete bağlı değil. Bağlamak için Maverick uygulamasını açın, Pazaryeri → Uygulamalar → Telegram\'a gidin ve "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
   "status.messaging.telegramLinkTaken":
-    'Bu sohbete başka bir Friday hesabı bağlı. Sohbeti kendi Friday\'unuza bağlamak için önce diğer hesapta bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram → "Bağlantıyı kes".',
+    'Bu sohbete başka bir Maverick hesabı bağlı. Sohbeti kendi Maverick\'unuza bağlamak için önce diğer hesapta bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram → "Bağlantıyı kes".',
   "status.messaging.telegramLinkLimit":
-    "Bu Friday sunucusu en fazla Telegram sohbeti sayısına ulaştı. Bu sohbeti bağlamak için Friday'ta başka bir sohbetin bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram.",
+    "Bu Maverick sunucusu en fazla Telegram sohbeti sayısına ulaştı. Bu sohbeti bağlamak için Maverick'te başka bir sohbetin bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram.",
   "status.messaging.telegramLinkExpired":
-    'Bu bağlantının süresi doldu veya bağlantı zaten kullanıldı. Friday\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Doğrudan sohbet aç" veya "Bir gruba ekle" seçeneğini seçin.',
+    'Bu bağlantının süresi doldu veya bağlantı zaten kullanıldı. Maverick\'te Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Doğrudan sohbet aç" veya "Bir gruba ekle" seçeneğini seçin.',
   "status.messaging.telegramLinkFailed":
-    'Friday bu sohbeti bağlayamadı. Birkaç dakika bekleyin. Ardından Friday\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
+    'Maverick bu sohbeti bağlayamadı. Birkaç dakika bekleyin. Ardından Maverick\'te Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
   "status.messaging.telegramLinkRefusedGroup":
-    "Friday bu grubu bağlayamadı. Olası nedenler: bağlantının süresi doldu, Friday sunucusu en fazla sohbet sayısına ulaştı veya bu gruba başka bir Friday hesabı bağlı. Friday'ta Pazaryeri → Uygulamalar → Telegram'a gidin ve yeniden \"Bir gruba ekle\" seçeneğini seçin.",
+    "Maverick bu grubu bağlayamadı. Olası nedenler: bağlantının süresi doldu, Maverick sunucusu en fazla sohbet sayısına ulaştı veya bu gruba başka bir Maverick hesabı bağlı. Maverick'te Pazaryeri → Uygulamalar → Telegram'a gidin ve yeniden \"Bir gruba ekle\" seçeneğini seçin.",
   "status.messaging.telegramOrchestratorName": "Telegram Düzenleyicisi",
   "status.messaging.telegramOrchestratorTitle": "Telegram'da yanıt verir ve ekibe sorar",
   "status.messaging.whatsappNoAgent":
-    "Henüz burada yanıt verebilecek bir ajan yok. Friday'ta WhatsApp Düzenleyicisini ekleyin.",
+    "Henüz burada yanıt verebilecek bir ajan yok. Maverick'te WhatsApp Düzenleyicisini ekleyin.",
   "status.messaging.whatsappApprovalMenu": "Onaylamak için 1, reddetmek için 2 yazın.",
   "status.messaging.whatsappStopMenu": "Durdurmak için “stop” yazın.",
   "status.messaging.whatsappPairingCode":
@@ -70,13 +70,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Artık bu numaraya istek gönderebilirsiniz.",
   "status.messaging.whatsappOwnChat": "Kendine mesaj gönder",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *Friday bağlandı*\n\nAjanlarına sormak için buraya yaz. WhatsApp Orchestrator yanıtlar ya da işi doğru ajana verir.\n\nBir isteği durdurmak için *stop* gönder.",
+    "👋 *Maverick bağlandı*\n\nAjanlarına sormak için buraya yaz. WhatsApp Orchestrator yanıtlar ya da işi doğru ajana verir.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Friday bağlandı*\n\nFriday'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Friday'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
+    "👋 *Maverick bağlandı*\n\nMaverick'te izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Maverick'te İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappOtherOpenBot":
-    "Bu WhatsApp numarasına başka bir Friday da bağlı, bu yüzden iki yanıt alabilirsin. Düzeltmek için telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın Friday'tan çıkış yap.",
+    "Bu WhatsApp numarasına başka bir Maverick da bağlı, bu yüzden iki yanıt alabilirsin. Düzeltmek için telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın Maverick'ten çıkış yap.",
   "status.messaging.whatsappPaused":
-    "Friday burada 10 dakika yanıt vermeyi durdurdu: kısa sürede çok fazla mesaj geldi. Bu numaraya başka bir Friday da bağlıysa telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın Friday'tan çıkış yap.",
+    "Maverick burada 10 dakika yanıt vermeyi durdurdu: kısa sürede çok fazla mesaj geldi. Bu numaraya başka bir Maverick da bağlıysa telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın Maverick'ten çıkış yap.",
   "status.messaging.whatsappNotDelivered": "WhatsApp bu yanıtı kabul etmedi, bu yüzden kişi yanıtı almadı.",
   "status.messaging.whatsappPartlyDelivered":
     "WhatsApp bu yanıtın tamamını kabul etmedi, bu yüzden kişi yalnızca bir kısmını aldı.",

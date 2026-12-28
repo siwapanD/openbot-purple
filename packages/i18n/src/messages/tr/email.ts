@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "E-postalar posta sunucusunda kalır.",
   "email.scope.removeTitle": "{address} kaldırılsın mı?",
   "email.scope.removeBody":
-    "Friday bu posta kutusunu okumayı bırakır. Bu sunucudaki ajanlar ve üyeler erişimi kaybeder. E-postalar posta sunucusunda kalır.",
+    "Maverick bu posta kutusunu okumayı bırakır. Bu sunucudaki ajanlar ve üyeler erişimi kaybeder. E-postalar posta sunucusunda kalır.",
   "email.scope.removeConfirm": "Posta kutusunu kaldır",
   "email.aliases.menu": "Takma adlar",
   "email.aliases.title": "{address} takma adları",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "{address} için e-postalar yükleniyor",
   "email.toast.syncProgress": "{loaded}/{total}",
   "email.toast.limitedTitle": "E-posta sunucusu {address} hesabını sınırlıyor",
-  "email.toast.limitedRetry": "Friday {time} saatinde yeniden deneyecek",
+  "email.toast.limitedRetry": "Maverick {time} saatinde yeniden deneyecek",
 
   "email.compose.new": "Yeni e-posta",
   "email.compose.from": "Gönderen",
@@ -294,7 +294,7 @@ export const messages = {
   "email.connect.appPassword": "Uygulama şifresi",
   "email.connect.found": "{provider} ayarları bulundu.",
   "email.connect.foundServer": "Sunucu ayarları bulundu.",
-  "email.connect.notFound": "Friday sunucu ayarlarını bulamadı. Ayarları aşağıya girin.",
+  "email.connect.notFound": "Maverick sunucu ayarlarını bulamadı. Ayarları aşağıya girin.",
   "email.connect.appPasswordNeeded": "Bu hesap bir uygulama şifresi gerektiriyor.",
   "email.connect.appPasswordLink": "Uygulama şifresi oluştur",
   "email.connect.servers": "Sunucu ayarları",
@@ -316,7 +316,7 @@ export const messages = {
   "email.link.copied": "Bağlantı kopyalandı",
   "email.link.copyFailed": "Bağlantı kopyalanamadı.",
   "email.link.unavailable": "Bu e-postanın ileti kimliği yok, bu yüzden bağlantısı olamaz.",
-  "email.link.notFound": "Friday bu e-postayı bulamıyor. Silindi ya da göremediğin bir posta kutusunda.",
+  "email.link.notFound": "Maverick bu e-postayı bulamıyor. Silindi ya da göremediğin bir posta kutusunda.",
   "email.link.openFailed": "E-posta açılamadı.",
-  "email.link.noServer": "Bu e-postanın Friday sunucusunun üyesi değilsin.",
+  "email.link.noServer": "Bu e-postanın Maverick sunucusunun üyesi değilsin.",
 } as const satisfies PartialTranslation<typeof source>;

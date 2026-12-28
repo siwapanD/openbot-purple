@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Usa invece una chiave API",
   "mcp.connect.useSignIn": "Accedi invece",
   "mcp.connect.keyDescription":
-    "Incolla una credenziale dal tuo account {name}. Friday si connette con essa e la conserva su {host}.",
+    "Incolla una credenziale dal tuo account {name}. Maverick si connette con essa e la conserva su {host}.",
   "mcp.connect.thisComputer": "questo computer",
   "mcp.connect.noCredentialDescription":
-    "{name} non richiede nessuna credenziale. Friday si connette una volta per vedere quali strumenti offre.",
+    "{name} non richiede nessuna credenziale. Maverick si connette una volta per vedere quali strumenti offre.",
   "mcp.connect.connect": "Connetti",
   "mcp.connect.required": "Campo obbligatorio.",
   "mcp.connect.keptOn": "Resta salvata su {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Indirizzo",
   "mcp.local.docs": "Istruzioni di configurazione",
   "mcp.signIn.description":
-    "Accedi al tuo account {name}. Friday ottiene gli strumenti che quell'account può raggiungere, e nessuna password.",
+    "Accedi al tuo account {name}. Maverick ottiene gli strumenti che quell'account può raggiungere, e nessuna password.",
   "mcp.signIn.waiting": "Attendo il browser…",
   "mcp.signIn.continue": "Prosegui su {name}",
   "mcp.signIn.pageDescription": "Questa pagina è aperta nel browser su {host}. Accedi da lì.",
@@ -65,7 +65,7 @@ export const messages = {
   "mcp.panel.editTitle": "Modifica il server MCP",
   "mcp.panel.enable": "Abilita {name}",
   "mcp.panel.detailsTitle": "Dettagli",
-  "mcp.panel.detailsDescription": "Assegna un nome a questo server e scegli in che modo Friday lo raggiunge.",
+  "mcp.panel.detailsDescription": "Assegna un nome a questo server e scegli in che modo Maverick lo raggiunge.",
   "mcp.panel.transport": "Tipo di trasporto",
   "mcp.panel.name": "Nome",
   "mcp.panel.namePlaceholder": "Come si chiama il server MCP",
@@ -113,18 +113,18 @@ export const messages = {
   "mcp.panel.signInTo": "Accedi con {name}",
   "mcp.panel.noSignInNeeded": "{name} non richiede l’accesso. Funziona già.",
   "mcp.panel.signInWaiting": {
-    one: "Completa l’accesso nel browser. Friday smette di aspettare dopo {count} minuto.",
-    many: "Completa l’accesso nel browser. Friday smette di aspettare dopo {count} di minuti.",
-    other: "Completa l’accesso nel browser. Friday smette di aspettare dopo {count} minuti.",
+    one: "Completa l’accesso nel browser. Maverick smette di aspettare dopo {count} minuto.",
+    many: "Completa l’accesso nel browser. Maverick smette di aspettare dopo {count} di minuti.",
+    other: "Completa l’accesso nel browser. Maverick smette di aspettare dopo {count} minuti.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Sto aprendo la pagina di accesso su {host}. Friday smette di attendere dopo {count} minuto.",
-    many: "Sto aprendo la pagina di accesso su {host}. Friday smette di attendere dopo {count} di minuti.",
-    other: "Sto aprendo la pagina di accesso su {host}. Friday smette di attendere dopo {count} minuti.",
+    one: "Sto aprendo la pagina di accesso su {host}. Maverick smette di attendere dopo {count} minuto.",
+    many: "Sto aprendo la pagina di accesso su {host}. Maverick smette di attendere dopo {count} di minuti.",
+    other: "Sto aprendo la pagina di accesso su {host}. Maverick smette di attendere dopo {count} minuti.",
   },
   "mcp.panel.appTitle": "App per l’accesso",
   "mcp.panel.appDescription":
-    "Usa un'app OAuth che hai registrato presso il provider del server. Friday la usa quando il server non può registrare Friday da solo. Lasciala vuota per far registrare Friday.",
+    "Usa un'app OAuth che hai registrato presso il provider del server. Maverick la usa quando il server non può registrare Maverick da solo. Lasciala vuota per far registrare Maverick.",
   "mcp.panel.appSaveFirst": "Salva prima questo server. Poi potrai aggiungere un'app di accesso.",
   "mcp.panel.appUrlChanged": "Salva prima il nuovo URL del server. L'app di accesso appartiene all'URL salvato.",
   "mcp.panel.appLoadFailed": "Impossibile leggere l’app di accesso.",
@@ -146,18 +146,18 @@ export const messages = {
   "mcp.panel.removeApp": "Rimuovi app",
   "mcp.panel.appSaved": "L’app è stata salvata. Accedi per iniziare a usarla.",
   "mcp.panel.appRemoved": "L’app è stata rimossa.",
-  "mcp.signIn.relayDescription": "Accedi su {page} nel browser. Quando hai finito, Friday invia l'accesso a {host}.",
+  "mcp.signIn.relayDescription": "Accedi su {page} nel browser. Quando hai finito, Maverick invia l'accesso a {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Accedi su {page} nel tuo browser. Quando hai finito, incolla qui l’indirizzo che il browser mostra. Friday poi invia l’accesso a {host}.",
+    "Accedi su {page} nel tuo browser. Quando hai finito, incolla qui l’indirizzo che il browser mostra. Maverick poi invia l’accesso a {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Accedi su {page} nel tuo browser e completa l’accesso lì. {host} rileva l’accesso da solo.",
   "mcp.signIn.relayOpen": "Vai alla pagina di accesso",
   "mcp.signIn.relayCopy": "Copia link",
-  "mcp.signIn.relayPasteHint": "Se il browser non torna a Friday, copia l’indirizzo che mostra e incollalo qui.",
+  "mcp.signIn.relayPasteHint": "Se il browser non torna a Maverick, copia l’indirizzo che mostra e incollalo qui.",
   "mcp.signIn.relayPasteRequired":
-    "Friday non riesce a ottenere l'accesso dal browser da solo. Quando hai finito, copia l'indirizzo che mostra il browser e incollalo qui.",
+    "Maverick non riesce a ottenere l'accesso dal browser da solo. Quando hai finito, copia l'indirizzo che mostra il browser e incollalo qui.",
   "mcp.signIn.relayAddress": "Indirizzo mostrato dal browser",
   "mcp.signIn.relaySend": "Manda",
   "mcp.panel.callbackUrlRelayed":
-    "La pagina di accesso si apre nel browser, e Friday sul tuo computer invia l'accesso a {host}. Aggiungi questo URL esatto agli URL di reindirizzamento consentiti dell'app.",
+    "La pagina di accesso si apre nel browser, e Maverick sul tuo computer invia l'accesso a {host}. Aggiungi questo URL esatto agli URL di reindirizzamento consentiti dell'app.",
 } as const satisfies PartialTranslation<typeof source>;

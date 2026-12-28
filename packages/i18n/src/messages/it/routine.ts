@@ -9,7 +9,7 @@ export const messages = {
   "routine.kind.monthly": "Mensile",
   "routine.kind.yearly": "Annuale",
   "routine.kind.custom": "Su misura",
-  "routine.feed.calendarName": "Le routine di Friday",
+  "routine.feed.calendarName": "Le routine di Maverick",
   "routine.feed.eventAgent": "Agente: {name}",
   "routine.feed.eventChannel": "Canale: {name}",
   "routine.feed.eventTimezone": "Fuso orario: {timezone}",
@@ -144,7 +144,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "la connessione è disattivata o rimossa",
   "routine.delivery.reason.refused": "non può pubblicare in questo luogo",
   "routine.delivery.reason.sendFailed": "la piattaforma non l'ha accettato",
-  "routine.delivery.reason.restart": "Friday si è fermato durante l'invio",
+  "routine.delivery.reason.restart": "Maverick si è fermato durante l'invio",
   "routine.delivery.reason.stopped": "l'invio a questo luogo è stato disattivato",
   "routine.delivery.resend": "Invia di nuovo",
   "routine.delivery.resending": "Invio…",
@@ -296,9 +296,9 @@ export const messages = {
   "routine.webhook.relayOffline": "L’host è offline. Le richieste a questo endpoint falliscono finché non si connette.",
 
   "routine.webhook.hostRemoved":
-    "Questo Friday è stato rimosso dal tuo account, quindi questo endpoint non funziona più. Ricollegalo per ottenere un nuovo endpoint e dallo al mittente.",
+    "Questo Maverick è stato rimosso dal tuo account, quindi questo endpoint non funziona più. Ricollegalo per ottenere un nuovo endpoint e dallo al mittente.",
   "routine.webhook.connectAgain": "Ricollega",
-  "routine.webhook.connectAgainFailed": "Impossibile ricollegare questo Friday. Riprova.",
+  "routine.webhook.connectAgainFailed": "Impossibile ricollegare questo Maverick. Riprova.",
   "routine.webhook.events": "Eventi",
   "routine.webhook.filterEvents": "Filtra per evento",
   "routine.webhook.eventsAll": "Tutti gli eventi",
@@ -324,7 +324,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL con segreto",
   "routine.webhook.copySecretUrl": "Copia l’URL con segreto",
   "routine.webhook.secretUrlHint":
-    "Dai questo URL a un mittente che non può creare la firma di Friday, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
+    "Dai questo URL a un mittente che non può creare la firma di Maverick, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
   "routine.webhook.regenerateSecret": "Crea un nuovo segreto di firma",
   "routine.webhook.regenerateTitle": "Vuoi creare un nuovo segreto di firma?",
   "routine.webhook.regenerateDescription":
@@ -353,15 +353,15 @@ export const messages = {
   "routine.settings.limitPolicy": "Se l’account ha raggiunto il limite",
   "routine.settings.limitPolicy.wait": "Attendi ed esegui dopo il ripristino",
   "routine.settings.limitPolicy.skip": "Ignora questa esecuzione",
-  "routine.settings.missedPolicy": "Se Friday era chiuso all’ora prevista",
+  "routine.settings.missedPolicy": "Se Maverick era chiuso all’ora prevista",
   "routine.settings.missedPolicy.skip": "Ignora questa esecuzione",
-  "routine.settings.missedPolicy.runOnce": "Esegui una volta all’apertura di Friday",
+  "routine.settings.missedPolicy.runOnce": "Esegui una volta all’apertura di Maverick",
 
   "routine.settings.runInThread": "Esegui in un thread separato",
   "routine.settings.runInSaveFailed": "La routine è salvata, ma la sua impostazione del thread separato no. Riprova.",
   "routine.settings.checkScript.label": "Script di controllo",
   "routine.settings.checkScript.help":
-    "Prima di ogni esecuzione pianificata, Friday esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
+    "Prima di ogni esecuzione pianificata, Maverick esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
   "routine.settings.checkScript.remove": "Rimuovi script",
   "routine.settings.checkScript.removeFailed": "Lo script di controllo non è stato rimosso. Riprova.",
   "routine.settings.resultDestination": "Invia le risposte a",

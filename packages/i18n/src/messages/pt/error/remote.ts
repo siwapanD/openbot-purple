@@ -20,14 +20,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "A área de trabalho remota precisa do macOS {version} ou posterior no host. Atualize o macOS no host e tente novamente.",
   "error.remote.runtimeMissing":
-    "O ambiente de execução do Sunshine e do Moonlight Web está ausente ou não é compatível com este computador anfitrião. Instale a versão completa do Friday em um Mac, em um computador anfitrião Windows x64 ou Linux x64 e reinicie o Friday.",
+    "O ambiente de execução do Sunshine e do Moonlight Web está ausente ou não é compatível com este computador anfitrião. Instale a versão completa do Maverick em um Mac, em um computador anfitrião Windows x64 ou Linux x64 e reinicie o Maverick.",
   "error.remote.testActive": "Há um teste da área de trabalho remota ativo. Tente de novo quando ele terminar.",
   "error.remote.screenRecordingDenied":
-    "O computador anfitrião não permitiu que o Friday grave a tela dele. Conceda a gravação de tela no computador anfitrião e tente novamente.",
+    "O computador anfitrião não permitiu que o Maverick grave a tela dele. Conceda a gravação de tela no computador anfitrião e tente novamente.",
   "error.remote.windowsSessionDisconnected":
     "A sessão do Windows no computador anfitrião está desconectada, então não há tela para compartilhar. Entre no Windows na tela do computador anfitrião e tente novamente.",
   "error.remote.windowsCaptureDenied":
-    "O Windows no computador anfitrião não permite que o Friday grave a tela. Desbloqueie o Windows na tela do computador anfitrião, feche qualquer aviso de administrador e tente novamente. Se o problema continuar, reinicie o computador anfitrião.",
+    "O Windows no computador anfitrião não permite que o Maverick grave a tela. Desbloqueie o Windows na tela do computador anfitrião, feche qualquer aviso de administrador e tente novamente. Se o problema continuar, reinicie o computador anfitrião.",
   "error.remote.macScreenLocked":
     "O Mac está bloqueado, então não pode compartilhar a tela. Desbloqueie o Mac na tela dele e tente novamente.",
   "error.remote.streamTooSlowLowerQuality":
@@ -48,7 +48,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "O Moonlight Web não iniciou no computador anfitrião. Verifique os logs da área de trabalho remota no computador anfitrião e tente novamente.",
   "error.remote.pairingFailed":
-    "O Moonlight não conseguiu parear com o Sunshine no computador anfitrião. Tente novamente. Se o problema continuar, reinicie o Friday no computador anfitrião.",
+    "O Moonlight não conseguiu parear com o Sunshine no computador anfitrião. Tente novamente. Se o problema continuar, reinicie o Maverick no computador anfitrião.",
   "error.remote.runtimeStartFailed":
     "O ambiente de execução da área de trabalho remota não iniciou no computador anfitrião. Verifique os logs da área de trabalho remota no computador anfitrião e tente novamente.",
   "error.remote.hostUnreachable": "O computador anfitrião não está acessível.",
@@ -56,7 +56,7 @@ export const messages = {
   "error.remote.invalidData": "O anfitrião retornou dados inválidos.",
   "error.remote.unsafeData": "O computador anfitrião retornou dados que este app não conseguiu usar com segurança.",
   "error.remote.requestFailedStatus": "Falha na solicitação ao servidor remoto ({status}).",
-  "error.remote.appUpdateRequired": "Atualize este app Friday antes de se conectar ao computador anfitrião.",
+  "error.remote.appUpdateRequired": "Atualize este app Maverick antes de se conectar ao computador anfitrião.",
   "error.remote.identityNotVerified": "Falha ao verificar a identidade do servidor.",
   "error.remote.webRtcUnavailable": "Não há transporte WebRTC disponível.",
   "error.remote.invalidCompatibility": "O anfitrião retornou informações de compatibilidade inválidas.",
@@ -78,9 +78,9 @@ export const messages = {
     "A identidade do computador anfitrião do convite mudou enquanto ele era aceito.",
   "error.remote.localServerRemove": "Não é possível remover o servidor local.",
   "error.remote.desktopSetupHostUpdate":
-    "Atualize o Friday no anfitrião para verificar a configuração da área de trabalho remota.",
+    "Atualize o Maverick no anfitrião para verificar a configuração da área de trabalho remota.",
   "error.remote.desktopTestHostUpdate":
-    "Atualize o Friday no anfitrião para testar a configuração da área de trabalho remota.",
+    "Atualize o Maverick no anfitrião para testar a configuração da área de trabalho remota.",
   "error.remote.viewerProxyUnavailable": "Não há proxy local do visualizador remoto disponível.",
   "error.remote.viewerTransportInvalid": "O transporte do visualizador remoto não é válido.",
   "error.remote.viewerProxyNoPort": "O proxy local do visualizador remoto ficou sem porta.",
@@ -100,14 +100,14 @@ export const messages = {
   "error.remote.requestTimeout": "A solicitação remota excedeu o tempo limite.",
   "error.remote.requestFailed": "Falha na solicitação remota.",
   "error.remote.hostKeyMissing":
-    "O Friday não pode verificar este servidor porque a chave de segurança dele está ausente ou mudou. Peça ao proprietário do servidor para verificá-lo.",
+    "O Maverick não pode verificar este servidor porque a chave de segurança dele está ausente ou mudou. Peça ao proprietário do servidor para verificá-lo.",
   "error.remote.connectionNotStarted":
-    "O Friday não conseguiu iniciar a conexão com este servidor. Se isso continuar, feche o Friday e abra-o novamente.",
+    "O Maverick não conseguiu iniciar a conexão com este servidor. Se isso continuar, feche o Maverick e abra-o novamente.",
   "error.remote.connectionServiceUnreachable":
-    "Este computador não consegue acessar o serviço de conexão do Friday. Verifique a conexão com a internet. O Friday se reconecta automaticamente.",
+    "Este computador não consegue acessar o serviço de conexão do Maverick. Verifique a conexão com a internet. O Maverick se reconecta automaticamente.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Este dispositivo não consegue acessar o serviço de conexão do Friday. Verifique a conexão com a internet e a VPN. O Friday se reconecta automaticamente.",
-  "error.remote.serverAnswerTimeout": "O servidor não respondeu a tempo. O Friday se reconecta automaticamente.",
+    "Este dispositivo não consegue acessar o serviço de conexão do Maverick. Verifique a conexão com a internet e a VPN. O Maverick se reconecta automaticamente.",
+  "error.remote.serverAnswerTimeout": "O servidor não respondeu a tempo. O Maverick se reconecta automaticamente.",
   "error.remote.signInConnectionClosed":
     "A conexão com o servidor foi fechada durante o início da sessão. Se isso continuar, verifique se a data e a hora estão corretas no servidor e neste dispositivo.",
   "error.remote.connectionCancelled": "Conexão remota cancelada.",
@@ -164,12 +164,12 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Não é possível enviar convites permanentes por e-mail.",
   "error.remote.selfHostedInviteNoEmail":
     "Um convite de um serviço de conta auto-hospedado não pode ser enviado por e-mail. Copie o link.",
-  "error.remote.inviteOtherService": "Este convite é de outro serviço do Friday.",
+  "error.remote.inviteOtherService": "Este convite é de outro serviço do Maverick.",
   "error.remote.inviteFingerprintMismatch":
     "A identidade do computador anfitrião do convite não corresponde à impressão digital dele.",
   "error.remote.inviteHostKeyMissing": "A chave do anfitrião do convite está ausente.",
   "error.remote.inviteKeyConflict": "O convite entra em conflito com a chave de anfitrião confiável.",
-  "error.remote.serviceRequestFailed": "Falha na solicitação ao serviço do Friday.",
+  "error.remote.serviceRequestFailed": "Falha na solicitação ao serviço do Maverick.",
   "error.remote.downloadTimeout": "O download do anexo excedeu o tempo limite. Tente novamente.",
   "error.remote.attachmentConnectionClosed": "A conexão do anexo foi encerrada.",
   "error.remote.tooManyDownloads": "Downloads de anexos demais.",
@@ -195,7 +195,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "O Signal devolveu uma mensagem inválida.",
   "error.remote.sessionInvalid": "A sessão remota não é válida.",
   "error.remote.ticketInvalid": "O ticket de conexão é inválido.",
-  "error.remote.mobileUpdateRequired": "Atualize o Friday Mobile ou o app para computador antes de se conectar.",
+  "error.remote.mobileUpdateRequired": "Atualize o Maverick Mobile ou o app para computador antes de se conectar.",
   "error.remote.connectionStepFailed": "Não foi possível concluir esta etapa da conexão.",
   "error.remote.signalNotConnected": "O Signal está desconectado.",
   "error.remote.signalFrameUnreadable": "O Signal enviou um frame que este par não consegue ler.",
@@ -204,9 +204,9 @@ export const messages = {
   "error.remote.hostBusy": "O computador anfitrião está ocupado com outra conexão. Tente novamente em instantes.",
   "error.remote.signalPermissionDenied":
     "Sua conta não tem acesso a este computador anfitrião. Peça acesso ao proprietário.",
-  "error.remote.signalRateLimited": "Muitas tentativas de conexão. O Friday tenta novamente em {seconds} segundos.",
+  "error.remote.signalRateLimited": "Muitas tentativas de conexão. O Maverick tenta novamente em {seconds} segundos.",
   "error.remote.signalProtocolError":
-    "O Signal e este aplicativo usam protocolos de conexão incompatíveis. Atualize o Friday e tente novamente.",
+    "O Signal e este aplicativo usam protocolos de conexão incompatíveis. Atualize o Maverick e tente novamente.",
   "error.remote.signalRefused": "O Signal recusou a conexão.",
   "error.remote.signalClosed": "A conexão com o Signal foi fechada antes de o computador anfitrião responder.",
   "error.remote.relayUnavailable":
@@ -214,47 +214,47 @@ export const messages = {
   "error.remote.iceFailed":
     "Não foi possível estabelecer uma conexão direta com o computador anfitrião. Um firewall, VPN ou proxy pode bloqueá-la.",
   "error.remote.hostPrivateNetwork":
-    "O computador anfitrião ofereceu só endereços da rede privada (Tailscale ou o mesmo Wi-Fi), e este dispositivo não consegue alcançá-los. Conecte este dispositivo a essa rede. Se o anfitrião usa Rede privada, defina no anfitrião Mobile Connect > Como os dispositivos se conectam como Pelo Friday.",
+    "O computador anfitrião ofereceu só endereços da rede privada (Tailscale ou o mesmo Wi-Fi), e este dispositivo não consegue alcançá-los. Conecte este dispositivo a essa rede. Se o anfitrião usa Rede privada, defina no anfitrião Mobile Connect > Como os dispositivos se conectam como Pelo Maverick.",
   "error.remote.iceDisconnected": "A conexão direta com o computador anfitrião foi perdida.",
   "error.remote.webrtcBlocked":
-    "Este dispositivo bloqueia a conexão de que o Friday precisa. Se o Modo de Isolamento estiver ativado, desative-o para o Friday em Ajustes > Privacidade e Segurança > Modo de Isolamento.",
-  "error.remote.directoryUnreachable": "O Friday não conseguiu acessar o serviço do Friday. Verifique sua conexão.",
-  "error.remote.directoryTimeout": "O serviço do Friday não respondeu a tempo. Tente novamente.",
+    "Este dispositivo bloqueia a conexão de que o Maverick precisa. Se o Modo de Isolamento estiver ativado, desative-o para o Maverick em Ajustes > Privacidade e Segurança > Modo de Isolamento.",
+  "error.remote.directoryUnreachable": "O Maverick não conseguiu acessar o serviço do Maverick. Verifique sua conexão.",
+  "error.remote.directoryTimeout": "O serviço do Maverick não respondeu a tempo. Tente novamente.",
   "error.remote.inviteAlreadyUsed": "Este convite já foi usado. Peça um novo convite.",
   "error.remote.inviteNotFound": "Este convite não existe ou expirou. Peça um novo convite.",
   "error.remote.licenseUsersFull":
     "A licença do proprietário do servidor não tem usuários livres. Peça ao proprietário para adicionar um usuário à licença.",
   "error.remote.memberLimitReached":
     "Este computador anfitrião atingiu o limite de membros. Peça ao proprietário para liberar espaço.",
-  "error.remote.hostNotRegistered": "Este computador anfitrião não está mais registrado no serviço do Friday.",
+  "error.remote.hostNotRegistered": "Este computador anfitrião não está mais registrado no serviço do Maverick.",
   "error.remote.membershipEnded":
     "Você não é mais membro deste computador anfitrião. Peça um novo convite ao proprietário.",
   "error.remote.membershipChanged":
     "Outra pessoa alterou este membro ao mesmo tempo. Carregue os membros novamente e tente de novo.",
   "error.remote.accountSessionInactive": "Seu login não está mais ativo. Entre novamente.",
   "error.remote.hostOtherAccount": "Este computador anfitrião pertence a outra conta.",
-  "error.remote.remoteNotConfigured": "As conexões remotas não estão configuradas neste serviço do Friday.",
+  "error.remote.remoteNotConfigured": "As conexões remotas não estão configuradas neste serviço do Maverick.",
   "error.remote.hostRefused": "O computador anfitrião recusou a solicitação ({status}).",
   "error.remote.formUnavailable": "Este formulário não está mais disponível.",
   "error.remote.hostedServerRemoval": "Use a seção Cobrança para excluir um servidor hospedado.",
   "error.remote.hostRemoved": "O proprietário removeu este servidor da conta.",
   "error.remote.ownerTransferSelf": "Você já é o proprietário deste servidor. Digite o e-mail do novo proprietário.",
-  "error.remote.ownerTransferHosted": "Um servidor hospedado pela Friday não pode mudar de proprietário.",
+  "error.remote.ownerTransferHosted": "Um servidor hospedado pela Maverick não pode mudar de proprietário.",
   "error.remote.ownerTransferInvalid":
     "Esta transferência de propriedade não está mais disponível. Peça ao proprietário para enviá-la de novo.",
   "error.remote.channelsUnsupported": "Atualize este servidor no computador para usar canais.",
   "error.remote.channelDeleteUnsupported": "Atualize este servidor no computador para excluir canais.",
   "error.remote.historyRefreshFailed": "A mensagem foi enviada, mas não foi possível atualizar o histórico do chat.",
   "error.remote.taskHistoryRefreshFailed": "A tarefa foi alterada, mas não foi possível atualizar o histórico do chat.",
-  "error.remote.serverNotLoaded": "O Friday não conseguiu carregar o servidor. Tente novamente.",
+  "error.remote.serverNotLoaded": "O Maverick não conseguiu carregar o servidor. Tente novamente.",
   "error.remote.localServerNotStarted":
-    "O servidor neste computador não iniciou. Tente novamente. Se ele não iniciar, reinicie o Friday neste computador.",
+    "O servidor neste computador não iniciou. Tente novamente. Se ele não iniciar, reinicie o Maverick neste computador.",
   "error.remote.restoreConflict":
-    "Alguns arquivos do servidor estão ausentes ou foram alterados. O Friday não pode restaurar o servidor com segurança.",
+    "Alguns arquivos do servidor estão ausentes ou foram alterados. O Maverick não pode restaurar o servidor com segurança.",
   "error.remote.localServerShared":
-    "Outra conta usa este espaço de trabalho local. O Friday não pode excluí-lo por esta conta.",
+    "Outra conta usa este espaço de trabalho local. O Maverick não pode excluí-lo por esta conta.",
   "error.remote.localServerCleanupPending":
-    "O Friday não conseguiu mover todos os arquivos do servidor. Ele tentará de novo na próxima inicialização.",
+    "O Maverick não conseguiu mover todos os arquivos do servidor. Ele tentará de novo na próxima inicialização.",
   "error.remote.localServerBusy":
     "Aguarde a conclusão das tarefas dos agentes, dos fluxos de trabalho e das transferências de arquivos neste computador. Depois tente novamente.",
   "error.remote.localServerAccountRemovalFailed":

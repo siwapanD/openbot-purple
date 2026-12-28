@@ -6,21 +6,22 @@ export const messages = {
   "error.workflow.versionMissing": "Этой версии рабочего процесса больше нет.",
   "error.workflow.annotation": "У текста, заметок и фигур не может быть связей.",
   "error.workflow.port": "Шаг не может принимать такой тип входных данных.",
-  "error.workflow.unknownValue": "Этот Friday не знает настройку одного из шагов. Обновите Friday и повторите попытку.",
+  "error.workflow.unknownValue":
+    "Этот Maverick не знает настройку одного из шагов. Обновите Maverick и повторите попытку.",
   "error.workflow.branch": "Только у условия могут быть связи «да» и «нет».",
   "error.workflow.conditionBranch": "Каждая связь от условия должна быть «да» или «нет».",
   "error.workflow.duplicateEdge": "У этих двух шагов уже есть такая связь.",
   "error.workflow.serverTooOld":
-    "Этот сервер не поддерживает рабочие процессы. Обновите Friday на компьютере, на котором он работает.",
+    "Этот сервер не поддерживает рабочие процессы. Обновите Maverick на компьютере, на котором он работает.",
   "error.workflow.newerSteps":
-    "В этом рабочем процессе есть шаги из более новой версии Friday. Обновите Friday, чтобы изменить его.",
+    "В этом рабочем процессе есть шаги из более новой версии Maverick. Обновите Maverick, чтобы изменить его.",
   "error.workflow.nodeUnsupported":
-    "Эта версия Friday пока не может выполнять шаги с изображениями, файлами и сообщениями.",
+    "Эта версия Maverick пока не может выполнять шаги с изображениями, файлами и сообщениями.",
   "error.workflow.approvalAlone":
     "Шаг одобрения нельзя запустить отдельно. Запустите процесс целиком или запустите его с этого шага.",
-  "error.workflow.interrupted": "Friday остановился во время этого шага. Запустите его снова.",
+  "error.workflow.interrupted": "Maverick остановился во время этого шага. Запустите его снова.",
   "error.workflow.agentMissing": "Выберите агента для этого шага.",
-  "error.workflow.handoffFailed": "Friday не смог отправить этот шаг агенту.",
+  "error.workflow.handoffFailed": "Maverick не смог отправить этот шаг агенту.",
   "error.workflow.agentStepEnded": "Сообщение агенту было удалено до его ответа.",
   "error.workflow.agentStepStopped": "Агент остановился, не ответив на этот шаг. Запустите шаг снова.",
   "error.workflow.conditionUnclear": "Модель не ответила «да» или «нет».",
@@ -46,7 +47,7 @@ export const messages = {
   "error.workflow.modelUnavailable": "Модель этого шага недоступна. Выберите другую модель для этого шага.",
   "error.workflow.providerBusy": "Провайдер занят. Подождите несколько минут и запустите шаг снова.",
   "error.workflow.providerOffline":
-    "Friday не смог связаться с провайдером. Проверьте подключение к интернету и запустите шаг снова.",
+    "Maverick не смог связаться с провайдером. Проверьте подключение к интернету и запустите шаг снова.",
   "error.workflow.providerBilling":
     "На счёте нет средств, или тариф не включает эту модель. Проверьте тариф или выберите другую модель.",
   "error.workflow.modelRefused": "Провайдер не разрешает эту модель для этого аккаунта. Выберите другую модель.",
@@ -81,7 +82,7 @@ export const messages = {
   "error.workflow.noDecision": "Этот шаг не ждет решения.",
   "error.workflow.outputPlaceMissing": "Выберите место в мессенджере для этого вывода.",
   "error.workflow.outputChannelMissing": "Выберите канал для этого вывода.",
-  "error.workflow.outputChannelFailed": "Friday не смог опубликовать результат в канале. Запустите шаг снова.",
+  "error.workflow.outputChannelFailed": "Maverick не смог опубликовать результат в канале. Запустите шаг снова.",
   "error.workflow.discordNoMessage":
     "Этот вывод действует на сообщение Discord, которое запустило выполнение. Запустите его упоминанием в Discord или выберите «Опубликовать в канале».",
   "error.workflow.slackNoMessage":
@@ -94,7 +95,7 @@ export const messages = {
   "error.workflow.emailNoSubject": "Добавьте тему письма.",
   "error.workflow.emailMailboxGone": "Ящик этого вывода удалён. Выберите ящик снова.",
   "error.workflow.emailOff":
-    "Friday сейчас не может подключиться к ящику. Проверьте ящик в разделе «Почта» и повторите попытку.",
+    "Maverick сейчас не может подключиться к ящику. Проверьте ящик в разделе «Почта» и повторите попытку.",
   "error.workflow.emailRefused": "Почтовый сервер отклонил письмо. Проверьте адреса и размер письма.",
   "error.workflow.emailUncertain":
     "Письмо остановилось в пути. Возможно, оно отправлено. Проверьте папку «Отправленные», прежде чем пробовать снова.",
@@ -103,7 +104,7 @@ export const messages = {
   "error.workflow.outputConnectionOff":
     "Подключение мессенджера для этого вывода выключено или удалено. Выберите место снова.",
   "error.workflow.outputNotRunning": "Подключение мессенджера сейчас не работает. Повторите, когда оно заработает.",
-  "error.workflow.outputRefused": "Место отклонило публикацию. Убедитесь, что Friday может публиковать там.",
+  "error.workflow.outputRefused": "Место отклонило публикацию. Убедитесь, что Maverick может публиковать там.",
   "error.workflow.outputUncertain":
     "Публикация остановилась на полпути. Часть её может уже быть в этом месте. Проверьте перед повтором.",
   "error.workflow.tooLarge":
@@ -124,12 +125,12 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Модель не выбрала ни одной метки или человека из этого репозитория.",
   "error.workflow.githubNotConnected": "Подключите GitHub на компьютере, на котором работает этот рабочий процесс.",
   "error.workflow.githubNoAccess":
-    "Friday GitHub App не видит этот репозиторий или элемент. Откройте GitHub и дайте приложению доступ.",
+    "Maverick GitHub App не видит этот репозиторий или элемент. Откройте GitHub и дайте приложению доступ.",
   "error.workflow.githubNoWrite":
-    "Friday GitHub App не может изменять этот репозиторий. Откройте GitHub и дайте приложению доступ.",
+    "Maverick GitHub App не может изменять этот репозиторий. Откройте GitHub и дайте приложению доступ.",
   "error.workflow.githubLocked": "Это обсуждение заблокировано на GitHub.",
   "error.workflow.githubRefused": "GitHub отклонил изменение: {detail}",
-  "error.workflow.githubUnreachable": "Friday не удалось связаться с GitHub. Запустите шаг снова.",
+  "error.workflow.githubUnreachable": "Maverick не удалось связаться с GitHub. Запустите шаг снова.",
   "error.workflow.githubUncertain":
     "Изменение остановилось на полпути. Оно может уже быть на GitHub. Проверьте там, прежде чем запускать шаг снова.",
   "error.workflow.githubNoEvent": "На GitHub нет задачи или пул-реквеста, на которых запускается этот триггер.",
@@ -142,7 +143,7 @@ export const messages = {
     "Sunra принимает входные изображения только с личным аккаунтом. Выберите личный аккаунт в Sunra или удалите связи с изображениями.",
   "error.workflow.sunraFailed": "Sunra не удалось создать файл: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra не завершила файл вовремя. Проверьте проект Friday на sunra.ai, прежде чем запускать шаг снова.",
+    "Sunra не завершила файл вовремя. Проверьте проект Maverick на sunra.ai, прежде чем запускать шаг снова.",
   "error.workflow.higgsfieldSignIn":
     "Войдите в Higgsfield в разделе «Приложения», чтобы использовать модели Higgsfield.",
   "error.workflow.higgsfieldNoCredits":

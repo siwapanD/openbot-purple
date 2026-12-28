@@ -54,7 +54,7 @@ export const messages = {
     "Папка {folder} находится в рабочем пространстве, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inShared": "Папка {folder} находится в общей папке, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inFolder": "Папка {folder} находится в уже добавленной папке {parent}",
-  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные Friday или файлы других агентов",
+  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные Maverick или файлы других агентов",
   "agentSettings.folders.missing": "На этом компьютере нет папки {folder}",
   "agentSettings.folders.limit": {
     one: "Можно добавить не больше {count} папки",
@@ -196,7 +196,7 @@ export const messages = {
     "У агента полный доступ к компьютеру; он работает из своего рабочего пространства и общей папки.",
 
   "agentSettings.runtime.askNote":
-    "Агент спрашивает вас, прежде чем использовать инструмент Friday или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
+    "Агент спрашивает вас, прежде чем использовать инструмент Maverick или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
   "agentSettings.runtime.fullNote": "Он действует без подтверждений, кроме вопросов, которые задаёт вам.",
 
   "agentSettings.access.workspace": "Рабочее пространство",
@@ -232,12 +232,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Удалить",
   "agentSettings.deleteHistory.confirmTitle": "Удалить историю чата с {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Все сообщения и файлы этого чата будут удалены из Friday, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
+    "Все сообщения и файлы этого чата будут удалены из Maverick, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
   "agentSettings.deleteHistory.confirm": "Удалить историю",
   "agentSettings.deleteHistory.failed": "Не удалось удалить историю.",
   "agentSettings.deleteAgent.title": "Удалить агента",
   "agentSettings.deleteAgent.description":
-    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из Friday.",
+    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из Maverick.",
   "agentSettings.deleteAgent.button": "Удалить",
   "agentSettings.fullAccess.title": "Выдать этому агенту полный доступ?",
 
@@ -291,7 +291,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Изменение файла за пределами рабочего пространства сначала требует вашего подтверждения. Команда не может записывать за его пределами.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Управление компьютером и браузер Friday не ограничены. Управление компьютером можно отключить ниже.",
+    "Управление компьютером и браузер Maverick не ограничены. Управление компьютером можно отключить ниже.",
   "agentSettings.computerUse.title": "Управление компьютером",
   "agentSettings.computerUse.description": "Агент сможет управлять приложениями на этом компьютере",
   "agentSettings.automation.title": "Локальные скрипты",
@@ -306,11 +306,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "Агент отправляет письма с ваших аккаунтов без карточки подтверждения. Каждое отправленное письмо видно в чате.",
   "agentSettings.emailSendWithoutAsking.failed": "Не удалось изменить настройку почты. Попробуйте ещё раз.",
-  "agentSettings.builtinMemory.title": "Память Friday",
+  "agentSettings.builtinMemory.title": "Память Maverick",
   "agentSettings.builtinMemory.description":
     "Агент сохраняет и читает свою память. Выключите, чтобы использовать только приложение памяти, например Mem0. Сохранённая память остаётся.",
   "agentSettings.memorySource.title": "Память",
-  "agentSettings.memorySource.openbot": "Friday",
+  "agentSettings.memorySource.openbot": "Maverick",
   "agentSettings.memorySource.off": "Выключена",
   "agentSettings.memorySource.account": "Аккаунт {name}",
   "agentSettings.memorySource.signedIn": "Вход выполнен",
@@ -318,7 +318,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Вход…",
   "agentSettings.memorySource.signInTitle": "Вход в {name} для {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил Friday, остаётся.",
+    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил Maverick, остаётся.",
   "agentSettings.memorySource.readFailed": "Не удалось прочитать настройку памяти.",
   "agentSettings.browserProfile.label": "Профиль браузера",
   "agentSettings.browserProfile.shared": "Общий",

@@ -67,12 +67,12 @@ export const messages = {
   "agent.screenAsk.cover": "Masquer des détails",
   "agent.screenAsk.shortcut": "Cliquez sur les touches pour définir un raccourci utilisable dans toutes les apps.",
   "agent.screenAsk.taken": "{shortcut} est indisponible. Essayez un autre raccourci.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} n’ouvre pas Friday",
+  "agent.screenAsk.takenNotice.title": "{shortcut} n’ouvre pas Maverick",
   "agent.screenAsk.takenNotice.description":
     "Une autre app utilise {shortcut}. Choisissez un autre raccourci pour poser une question sur l’écran.",
   "agent.screenAsk.takenNotice.action": "Choisir un raccourci",
   "agent.screenAsk.permission":
-    "Dans Réglages Système, autorisez Friday à enregistrer l’écran. Quittez Friday, puis rouvrez-le.",
+    "Dans Réglages Système, autorisez Maverick à enregistrer l’écran. Quittez Maverick, puis rouvrez-le.",
   "agent.dock.label": "Dock des agents",
   "agent.dock.chatWith": "Discuter avec {name}",
   "agent.dock.add": "Ajouter au dock",

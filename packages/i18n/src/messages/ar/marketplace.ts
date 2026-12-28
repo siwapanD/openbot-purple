@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "وكلاء جاهزون بتعليماتهم ومهاراتهم الخاصة.",
   "marketplace.description.skills": "تعليمات تعلّم الوكيل مهمة أو أداة.",
 
-  "marketplace.plugins.missing": "هذه الإضافة ليست في كتالوج Friday.",
+  "marketplace.plugins.missing": "هذه الإضافة ليست في كتالوج Maverick.",
 
   "marketplace.agents.loadingDetail": "جارٍ تحميل تفاصيل الوكيل…",
   "marketplace.agents.skills": "المهارات",
@@ -44,15 +44,15 @@ export const messages = {
   "marketplace.agents.yours": "وكلاؤك",
   "marketplace.agents.all": "كل الوكلاء",
   "marketplace.agents.missing": "هذا الوكيل ليس في المتجر.",
-  "marketplace.agents.trust.reviewed": "أنشأه مستخدم آخر لـ Friday. راجعه Friday قبل نشره.",
+  "marketplace.agents.trust.reviewed": "أنشأه مستخدم آخر لـ Maverick. راجعه Maverick قبل نشره.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "أنشأه مستخدم آخر لـ Friday. راجعه Friday قبل نشره. يمكنه التصرف نيابةً عنك بعد إضافته.",
-  "marketplace.agents.trust.pending": "شاركه منشئه قبل أن يراجعه Friday.",
-  "marketplace.agents.trust.pendingBeforeAdd": "شاركه منشئه قبل أن يراجعه Friday. يمكنه التصرف نيابةً عنك بعد إضافته.",
+    "أنشأه مستخدم آخر لـ Maverick. راجعه Maverick قبل نشره. يمكنه التصرف نيابةً عنك بعد إضافته.",
+  "marketplace.agents.trust.pending": "شاركه منشئه قبل أن يراجعه Maverick.",
+  "marketplace.agents.trust.pendingBeforeAdd": "شاركه منشئه قبل أن يراجعه Maverick. يمكنه التصرف نيابةً عنك بعد إضافته.",
   "marketplace.agents.source.pending": "لم تتم مراجعته بعد",
 
   "marketplace.skill.loading": "جارٍ تحميل المهارة",
-  "marketplace.try.readFailed": "تعذّر على Friday قراءة مهارات هذا الوكيل. أعد المحاولة.",
+  "marketplace.try.readFailed": "تعذّر على Maverick قراءة مهارات هذا الوكيل. أعد المحاولة.",
   "marketplace.try.enable": "فعّل هذه المهارة في إعدادات الوكيل لتجربتها.",
   "marketplace.try.repair": "أصلح هذه المهارة في إعدادات الوكيل لتجربتها.",
   "marketplace.try.update": "حدّث هذه المهارة لتجربة هذا الإصدار.",
@@ -139,8 +139,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "ردّ على منشور في X مع ذكر @openbot_، وسيتولى وكيل العمل",
   "marketplace.xApp.description":
-    "يضيف X وكيلًا واحدًا إلى هذا الخادم، اسمه X أيضًا. في X، ردّ على أي منشور واذكر @openbot_ مع ما تريده: تلخيصه أو ترجمته أو كتابة مسودة رد أو حفظ ملاحظة أو ضبط تذكير. تقرأ إضافة Friday لـ Chrome المنشور وترسله إلى وكيل X، وينشر X ردك كالمعتاد. تنتظرك الإجابة في دردشة X في Friday. لا ينشر وكيل X أي شيء في X أبدًا، ولا يُعجب بالمنشورات، ولا يتابع أحدًا، ولا يرسل رسائل.",
-  "marketplace.xApp.developer": "Friday",
+    "يضيف X وكيلًا واحدًا إلى هذا الخادم، اسمه X أيضًا. في X، ردّ على أي منشور واذكر @openbot_ مع ما تريده: تلخيصه أو ترجمته أو كتابة مسودة رد أو حفظ ملاحظة أو ضبط تذكير. تقرأ إضافة Maverick لـ Chrome المنشور وترسله إلى وكيل X، وينشر X ردك كالمعتاد. تنتظرك الإجابة في دردشة X في Maverick. لا ينشر وكيل X أي شيء في X أبدًا، ولا يُعجب بالمنشورات، ولا يتابع أحدًا، ولا يرسل رسائل.",
+  "marketplace.xApp.developer": "Maverick",
   "marketplace.xApp.notSetUp": "غير مُعدّ",
   "marketplace.xApp.setUp": "إعداد",
   "marketplace.xApp.howTitle": "طريقة العمل",
@@ -148,28 +148,28 @@ export const messages = {
   "marketplace.xApp.howReply": "ردّ على أي منشور واذكر @openbot_ مع ما تريده، مثل «@openbot_ لخّص هذا».",
   "marketplace.xApp.howSendTitle": "الإضافة ترسله.",
   "marketplace.xApp.howSend":
-    "تقرأ Friday لـ Chrome المنشور والمنشورات التي فوقه وترسلها إلى وكيل X. وينشر X ردك كالمعتاد.",
+    "تقرأ Maverick لـ Chrome المنشور والمنشورات التي فوقه وترسلها إلى وكيل X. وينشر X ردك كالمعتاد.",
   "marketplace.xApp.howWorkTitle": "X يتولى العمل.",
-  "marketplace.xApp.howWork": "تنتظرك الإجابة في دردشة X في Friday. لا يظهر أي شيء من Friday في X.",
+  "marketplace.xApp.howWork": "تنتظرك الإجابة في دردشة X في Maverick. لا يظهر أي شيء من Maverick في X.",
   "marketplace.xApp.agentTitle": "الوكيل",
   "marketplace.xApp.agentDescription": "يجيب X عن كل منشور ترسله من X في دردشته الخاصة.",
   "marketplace.xApp.extensionTitle": "في Chrome",
-  "marketplace.xApp.extensionDescription": "يعمل X فقط عبر إضافة Friday لـ Chrome.",
-  "marketplace.xApp.extensionName": "Friday لـ Chrome",
+  "marketplace.xApp.extensionDescription": "يعمل X فقط عبر إضافة Maverick لـ Chrome.",
+  "marketplace.xApp.extensionName": "Maverick لـ Chrome",
   "marketplace.xApp.extensionNote":
     "افتح لوحتها الجانبية وسجّل الدخول إلى هذا الخادم. لا تقرأ المنشور إلا عندما تردّ مع @openbot_.",
   "marketplace.xApp.getExtension": "الحصول على الإضافة",
   "marketplace.xApp.stepExtension": "الإضافة",
   "marketplace.xApp.stepAgent": "الوكيل",
   "marketplace.xApp.next": "التالي",
-  "marketplace.xApp.extensionStepTitle": "أضف Friday إلى Chrome",
+  "marketplace.xApp.extensionStepTitle": "أضف Maverick إلى Chrome",
   "marketplace.xApp.extensionStepDescription":
     "تقرأ الإضافة المنشور في X عندما تردّ مع @openbot_ وترسله إلى هذا الخادم.",
-  "marketplace.xApp.extensionStepStore": "افتح صفحة Friday في Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "افتح صفحة Maverick في Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "انقر على «إضافة إلى Chrome»",
-  "marketplace.xApp.extensionStepSignIn": "افتح اللوحة الجانبية لـ Friday وسجّل الدخول إلى هذا الخادم",
+  "marketplace.xApp.extensionStepSignIn": "افتح اللوحة الجانبية لـ Maverick وسجّل الدخول إلى هذا الخادم",
   "marketplace.xApp.agentStepTitle": "أضف وكيل X",
-  "marketplace.xApp.agentStepDescription": "يتلقى X المنشورات التي ترسلها من X. ويضيفه Friday إلى هذا الخادم.",
+  "marketplace.xApp.agentStepDescription": "يتلقى X المنشورات التي ترسلها من X. ويضيفه Maverick إلى هذا الخادم.",
   "marketplace.xApp.agentDoesReceive": "يتلقى كل منشور تردّ عليه في X مع @openbot_",
   "marketplace.xApp.agentDoesWork": "يلخّص ويترجم ويكتب مسودات الردود ويحفظ الملاحظات ويضبط التذكيرات",
   "marketplace.xApp.agentDoesNoPost": "لا ينشر أبدًا في X: تنتظرك الإجابة في دردشته",
@@ -204,24 +204,24 @@ export const messages = {
   "marketplace.app.setup.account": "سجّل الدخول بحساب {name} في المتصفح.",
   "marketplace.app.setup.key": "يحتاج إلى مفتاح API من حساب {name}.",
   "marketplace.app.setup.keySaved": "حُفظ {field} على {host}.",
-  "marketplace.app.account.removeDescription": "يحذف Friday تسجيل دخول هذا الحساب على {host}.",
+  "marketplace.app.account.removeDescription": "يحذف Maverick تسجيل دخول هذا الحساب على {host}.",
   "marketplace.app.setup.desktop": "يعمل في تطبيق {name} المكتبي على {address}.",
   "marketplace.app.setup.desktopConnected": "متصل بـ {address}.",
   "marketplace.app.setup.open": "لا يلزم تسجيل دخول أو مفتاح.",
   "marketplace.app.blocked.update":
-    "يشغّل {host} إصدارًا أقدم من Friday لا يمكنه ربط التطبيقات. حدّث Friday على {host}، أو اطلب من مالكه تحديثه.",
+    "يشغّل {host} إصدارًا أقدم من Maverick لا يمكنه ربط التطبيقات. حدّث Maverick على {host}، أو اطلب من مالكه تحديثه.",
   "marketplace.app.blocked.member":
-    "يمكن لمالك {host} أو لمشرف فيه فقط ربط التطبيقات هناك. اطلب من أحدهم ربط {name}، أو تحديث Friday على {host} ليتمكن الأعضاء من ربط التطبيقات.",
-  "marketplace.app.blocked.mac": "يعمل {name} فقط على جهاز Mac يشغّل Friday.",
+    "يمكن لمالك {host} أو لمشرف فيه فقط ربط التطبيقات هناك. اطلب من أحدهم ربط {name}، أو تحديث Maverick على {host} ليتمكن الأعضاء من ربط التطبيقات.",
+  "marketplace.app.blocked.mac": "يعمل {name} فقط على جهاز Mac يشغّل Maverick.",
   "marketplace.app.connectAgain": "الربط مرة أخرى",
   "marketplace.app.automation.askOnInstall": "طلب الوصول من macOS عند التثبيت",
   "marketplace.app.automation.title": "الوصول إلى تطبيقات Apple",
   "marketplace.app.automation.description": "يعرض macOS طلبًا واحدًا لكل تطبيق. يُفتح التطبيق المغلق للحظة، ثم يُغلق.",
   "marketplace.app.automation.request": "طلب الوصول",
-  "marketplace.app.automation.allowed": "يمكن لـ Friday الآن التحكم في كل تطبيقات Apple.",
+  "marketplace.app.automation.allowed": "يمكن لـ Maverick الآن التحكم في كل تطبيقات Apple.",
   "marketplace.app.automation.refused":
-    "لم يمنح macOS الوصول إلى {apps}. اسمح لـ Friday في إعدادات النظام › الخصوصية والأمن › الأتمتة.",
-  "marketplace.app.automation.failed": "تعذّر على Friday سؤال macOS عن {apps}. أعد المحاولة.",
+    "لم يمنح macOS الوصول إلى {apps}. اسمح لـ Maverick في إعدادات النظام › الخصوصية والأمن › الأتمتة.",
+  "marketplace.app.automation.failed": "تعذّر على Maverick سؤال macOS عن {apps}. أعد المحاولة.",
   "marketplace.app.automation.app.calendar": "التقويم",
   "marketplace.app.automation.app.contacts": "جهات الاتصال",
   "marketplace.app.automation.app.mail": "البريد",
@@ -244,7 +244,7 @@ export const messages = {
     "ما عامل الصحة للعنوان 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c، وكم يبعد عن التصفية؟",
   "marketplace.plugin.t3Code.tagline": "بدء سلاسل T3 Code ومتابعتها",
   "marketplace.plugin.t3Code.description":
-    "يبدأ الوكلاء سلاسل T3 Code في مشاريعك، وينتظرون انتهاءها ويقرؤون نتائجها. يحدد T3 Code ما يمكن لـ Friday فعله: Read only أو Supervised أو Full access.",
+    "يبدأ الوكلاء سلاسل T3 Code في مشاريعك، وينتظرون انتهاءها ويقرؤون نتائجها. يحدد T3 Code ما يمكن لـ Maverick فعله: Read only أو Supervised أو Full access.",
   "marketplace.plugin.t3Code.app": "سلاسل بيئة T3 Code ومشاريعها ونماذجها.",
   "marketplace.plugin.t3Code.prompt.launch": "ابدأ في مشروعي سلسلة T3 Code تُصلح الاختبار الفاشل.",
   "marketplace.plugin.t3Code.prompt.wait": "انتظر حتى تنتهي سلاسل T3 Code الخاصة بي وأخبرني أيها يحتاج إلى رد.",
@@ -254,7 +254,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "تسجيل الدخول",
   "marketplace.t3Code.step.agents": "الوكلاء",
   "marketplace.t3Code.where.title": "أين يعمل T3 Code؟",
-  "marketplace.t3Code.where.description": "يتصل Friday بخادم MCP الخاص بـ T3 Code هذا.",
+  "marketplace.t3Code.where.description": "يتصل Maverick بخادم MCP الخاص بـ T3 Code هذا.",
   "marketplace.t3Code.where.choice": "مكان تشغيل T3 Code",
   "marketplace.t3Code.where.here": "هذا الحاسوب",
   "marketplace.t3Code.where.server": "الخادم {name}",
@@ -307,7 +307,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "احفظ ملاحظة في Cobrain بما أنجزناه اليوم وما تبقّى.",
   "marketplace.plugin.honcho.tagline": "ذاكرتك عبر كل أدوات الذكاء الاصطناعي",
   "marketplace.plugin.honcho.description":
-    "يمنح Honcho من Plastic Labs الوكلاء ذاكرة طويلة المدى عنك يمكن لأدوات الذكاء الاصطناعي الأخرى التي تربطها أن تشاركها. يحفظ الوكلاء ما يتعلمونه، ويستنتج Honcho منه نموذجًا لتفضيلاتك وأهدافك وطرق عملك. يطرح الوكلاء عليه الأسئلة قبل أن يبدؤوا. لوكلاء Friday ذاكرتهم الخاصة أيضًا؛ وHoncho هو الذاكرة التي تتبعك إلى الأدوات الأخرى. تذهب الرسائل التي يحفظها الوكلاء إلى حسابك في Honcho.",
+    "يمنح Honcho من Plastic Labs الوكلاء ذاكرة طويلة المدى عنك يمكن لأدوات الذكاء الاصطناعي الأخرى التي تربطها أن تشاركها. يحفظ الوكلاء ما يتعلمونه، ويستنتج Honcho منه نموذجًا لتفضيلاتك وأهدافك وطرق عملك. يطرح الوكلاء عليه الأسئلة قبل أن يبدؤوا. لوكلاء Maverick ذاكرتهم الخاصة أيضًا؛ وHoncho هو الذاكرة التي تتبعك إلى الأدوات الأخرى. تذهب الرسائل التي يحفظها الوكلاء إلى حسابك في Honcho.",
   "marketplace.plugin.honcho.app": "احفظ الذاكرة طويلة المدى واستعلم عنها في مساحات عمل Honcho عبر خادم MCP واحد.",
   "marketplace.plugin.honcho.prompt.recall": "قبل أن نبدأ، اسأل Honcho عمّا يعرفه عن طريقتي المفضلة في العمل.",
   "marketplace.plugin.honcho.prompt.save": "احفظ قرارات هذه المحادثة في Honcho.",
@@ -315,7 +315,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "أنشئ مفتاحًا في app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "ذاكرة تتعلم مع الوقت",
   "marketplace.plugin.hindsight.description":
-    "يمنح Hindsight من Vectorize الوكلاء ذاكرة طويلة المدى في Hindsight Cloud. يحتفظ الوكلاء بالحقائق والأحداث، ويستدعونها حسب المعنى والوقت والكيان، ويتأملون فيها لتكوين نماذج ذهنية. تُحفظ الذكريات في بنوك، ويمكن للوكلاء إنشاء بنك لكل مشروع أو شخص. لوكلاء Friday ذاكرتهم الخاصة أيضًا؛ وHindsight هو الذاكرة التي يمكن لأدوات الذكاء الاصطناعي الأخرى التي تربطها أن تشاركها. ما يحتفظ به الوكلاء يذهب إلى حسابك في Hindsight Cloud.",
+    "يمنح Hindsight من Vectorize الوكلاء ذاكرة طويلة المدى في Hindsight Cloud. يحتفظ الوكلاء بالحقائق والأحداث، ويستدعونها حسب المعنى والوقت والكيان، ويتأملون فيها لتكوين نماذج ذهنية. تُحفظ الذكريات في بنوك، ويمكن للوكلاء إنشاء بنك لكل مشروع أو شخص. لوكلاء Maverick ذاكرتهم الخاصة أيضًا؛ وHindsight هو الذاكرة التي يمكن لأدوات الذكاء الاصطناعي الأخرى التي تربطها أن تشاركها. ما يحتفظ به الوكلاء يذهب إلى حسابك في Hindsight Cloud.",
   "marketplace.plugin.hindsight.app": "احتفظ بالذكريات واستدعها وتأمل فيها في بنوك Hindsight Cloud عبر خادم MCP واحد.",
   "marketplace.plugin.hindsight.prompt.recall": "قبل أن نبدأ، استدعِ من Hindsight ما نعرفه عن هذا المشروع.",
   "marketplace.plugin.hindsight.prompt.retain": "احتفظ في Hindsight بالقرارات والأسئلة المفتوحة من هذه المحادثة.",
@@ -332,7 +332,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "استخرج أيقونات التسويق بدقة 2x لحزمة التطبيق.",
   "marketplace.plugin.paper.tagline": "لوحة تصميم مبنية على HTML وCSS",
   "marketplace.plugin.paper.description":
-    "يتيح Paper للوكلاء قراءة ملف التصميم المفتوح في Paper Desktop والكتابة فيه: فحص لوحات الرسم والتحديدات والأنماط المحسوبة وJSX والرموز المميزة، وإنشاء الإطارات والنصوص والأنماط أو تغييرها. ثبّت Paper Desktop، وافتحه مرة واحدة، وافتح ملفًا قبل البدء. يشغّل Friday واجهة Paper CLI التي يثبّتها Paper Desktop. لا يحتاج Paper إلى مفتاح. تغيّر أدوات الكتابة الملف المفتوح، لذا راجع كل عملية كتابة قبل الموافقة عليها.",
+    "يتيح Paper للوكلاء قراءة ملف التصميم المفتوح في Paper Desktop والكتابة فيه: فحص لوحات الرسم والتحديدات والأنماط المحسوبة وJSX والرموز المميزة، وإنشاء الإطارات والنصوص والأنماط أو تغييرها. ثبّت Paper Desktop، وافتحه مرة واحدة، وافتح ملفًا قبل البدء. يشغّل Maverick واجهة Paper CLI التي يثبّتها Paper Desktop. لا يحتاج Paper إلى مفتاح. تغيّر أدوات الكتابة الملف المفتوح، لذا راجع كل عملية كتابة قبل الموافقة عليها.",
   "marketplace.plugin.paper.app":
     "يقرأ ملف Paper Desktop المفتوح ويكتب فيه، عبر خادم MCP المحلي الذي ترحّله Paper CLI. يحتاج إلى Paper Desktop مع ملف مفتوح.",
   "marketplace.plugin.paper.prompt.implement": "نفّذ إطار Paper المحدد في قاعدة الشيفرة هذه، وفق أعراف الشيفرة لدينا.",
@@ -364,7 +364,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "لخّص آخر عشر محادثات لوكيل الصوت الخاص بالدعم.",
   "marketplace.plugin.appleApps.tagline": "البريد والتقويم والمزيد على جهاز Mac",
   "marketplace.plugin.appleApps.description":
-    "تتيح Apple apps للوكلاء استخدام البريد والتقويم وجهات الاتصال والتذكيرات والملاحظات والرسائل وSafari على جهاز Mac هذا. تعمل على macOS فقط. يشغّل Friday mcp-icloud، وهو خادم مجتمعي لم تصنعه Apple ولا Friday. يتحكم الخادم في التطبيقات عبر AppleScript على هذا الحاسوب، ولا يحتاج إلى حساب ولا مفتاح. عند تثبيته، يمكن لـ Friday أن يطلب من macOS الوصول إلى كل هذه التطبيقات دفعة واحدة، مع طلب واحد لكل تطبيق. وإن لم تفعل، يسأل macOS في أول مرة يستخدم فيها وكيل أحد التطبيقات. لتغيير ذلك لاحقًا، افتح إعدادات النظام › الخصوصية والأمن › الأتمتة. يمكن للوكلاء إرسال البريد الإلكتروني ورسائل iMessage، وتغيير الأحداث وجهات الاتصال والتذكيرات أو حذفها، لذا راجع كل عملية كتابة قبل الموافقة عليها. ما تقرؤه الأدوات، مثل نص البريد الإلكتروني، يذهب إلى مزوّد نموذج الوكيل.",
+    "تتيح Apple apps للوكلاء استخدام البريد والتقويم وجهات الاتصال والتذكيرات والملاحظات والرسائل وSafari على جهاز Mac هذا. تعمل على macOS فقط. يشغّل Maverick mcp-icloud، وهو خادم مجتمعي لم تصنعه Apple ولا Maverick. يتحكم الخادم في التطبيقات عبر AppleScript على هذا الحاسوب، ولا يحتاج إلى حساب ولا مفتاح. عند تثبيته، يمكن لـ Maverick أن يطلب من macOS الوصول إلى كل هذه التطبيقات دفعة واحدة، مع طلب واحد لكل تطبيق. وإن لم تفعل، يسأل macOS في أول مرة يستخدم فيها وكيل أحد التطبيقات. لتغيير ذلك لاحقًا، افتح إعدادات النظام › الخصوصية والأمن › الأتمتة. يمكن للوكلاء إرسال البريد الإلكتروني ورسائل iMessage، وتغيير الأحداث وجهات الاتصال والتذكيرات أو حذفها، لذا راجع كل عملية كتابة قبل الموافقة عليها. ما تقرؤه الأدوات، مثل نص البريد الإلكتروني، يذهب إلى مزوّد نموذج الوكيل.",
   "marketplace.plugin.appleApps.app":
     "البريد والتقويم وجهات الاتصال والتذكيرات والملاحظات والرسائل وSafari، عبر خادم mcp-icloud المحلي. يحتاج إلى macOS وإذن الأتمتة.",
   "marketplace.plugin.appleApps.prompt.unread": "لخّص بريدي غير المقروء اليوم في Apple Mail.",
@@ -591,7 +591,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "أضف بنود العمل هذه كبطاقات إلى لوحة Trello الخاصة بي.",
   "marketplace.plugin.gmail.tagline": "البحث في البريد والمسودات والتصنيفات",
   "marketplace.plugin.gmail.description":
-    "يتيح Gmail للوكلاء البحث في سلاسل الرسائل والرسائل وقراءتها، وكتابة المسودات، وإضافة التصنيفات وإزالتها، وإنشاء التصنيفات، ونقل الرسائل إلى سلة المهملات وإعادتها منها، ووضع علامة رسائل غير مرغوب فيها على الرسائل. لا يرسل الوكيل بريدًا إلا بموافقة: يكتب مسودة، ويعرض Friday المستلمين والموضوع والنص، ولا تُرسل الرسالة إلا عندما يضغط مالك الخادم أو أحد المسؤولين على إرسال. لا يمكن للوكلاء حذف الرسائل نهائيًا. هذا هو خادم MCP الرسمي من Google لـ Gmail، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد تحتوي رسالة من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ بريدًا غير موثوق.",
+    "يتيح Gmail للوكلاء البحث في سلاسل الرسائل والرسائل وقراءتها، وكتابة المسودات، وإضافة التصنيفات وإزالتها، وإنشاء التصنيفات، ونقل الرسائل إلى سلة المهملات وإعادتها منها، ووضع علامة رسائل غير مرغوب فيها على الرسائل. لا يرسل الوكيل بريدًا إلا بموافقة: يكتب مسودة، ويعرض Maverick المستلمين والموضوع والنص، ولا تُرسل الرسالة إلا عندما يضغط مالك الخادم أو أحد المسؤولين على إرسال. لا يمكن للوكلاء حذف الرسائل نهائيًا. هذا هو خادم MCP الرسمي من Google لـ Gmail، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد تحتوي رسالة من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ بريدًا غير موثوق.",
   "marketplace.plugin.gmail.app":
     "البحث في البريد والمسودات والتصنيفات وسلة المهملات، عبر خادم MCP الخاص بـ Gmail من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.gmail.prompt.unread": "لخّص رسائلي غير المقروءة من اليوم.",
@@ -600,7 +600,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "اكتب مسودة رد على آخر رسالة من مديري.",
   "marketplace.plugin.googleDrive.tagline": "البحث في الملفات وقراءتها وإضافتها",
   "marketplace.plugin.googleDrive.description":
-    "يتيح Google Drive للوكلاء البحث في الملفات، وعرض الملفات الأخيرة، وقراءة محتوى الملفات وتفاصيلها، ومعرفة من يمكنه الوصول إلى ملف، وإنشاء الملفات ونسخها. يمكن للوكلاء قراءة كل الملفات التي يستطيع المستخدم فتحها. ويمكنهم إنشاء الملفات ونسخ أي ملف يستطيعون قراءته. لا يحتوي خادم Drive من Google على أداة تغيّر ملفًا أو تنقله أو تحذفه. هذا هو خادم MCP الرسمي من Google لـ Drive، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي ملف من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ ملفًا غير موثوق.",
+    "يتيح Google Drive للوكلاء البحث في الملفات، وعرض الملفات الأخيرة، وقراءة محتوى الملفات وتفاصيلها، ومعرفة من يمكنه الوصول إلى ملف، وإنشاء الملفات ونسخها. يمكن للوكلاء قراءة كل الملفات التي يستطيع المستخدم فتحها. ويمكنهم إنشاء الملفات ونسخ أي ملف يستطيعون قراءته. لا يحتوي خادم Drive من Google على أداة تغيّر ملفًا أو تنقله أو تحذفه. هذا هو خادم MCP الرسمي من Google لـ Drive، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي ملف من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ ملفًا غير موثوق.",
   "marketplace.plugin.googleDrive.app":
     "البحث في الملفات وقراءتها وإنشاؤها، عبر خادم MCP الخاص بـ Drive من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.googleDrive.prompt.find": "ابحث عن خطة التسويق في Google Drive ولخّصها.",
@@ -608,7 +608,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "أنشئ نسخة من ملف الميزانية في Google Drive للعام القادم.",
   "marketplace.plugin.googleDocs.tagline": "قراءة المستندات وتعديلها",
   "marketplace.plugin.googleDocs.description":
-    "يتيح Google Docs للوكلاء قراءة المستندات وتغيير محتواها. يمكن للوكلاء قراءة كل المستندات التي يستطيع المستخدم فتحها، وتعديل المستندات التي يستطيع المستخدم تعديلها. هذا هو خادم MCP الرسمي من Google لـ Docs، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي مستند من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ مستندًا غير موثوق.",
+    "يتيح Google Docs للوكلاء قراءة المستندات وتغيير محتواها. يمكن للوكلاء قراءة كل المستندات التي يستطيع المستخدم فتحها، وتعديل المستندات التي يستطيع المستخدم تعديلها. هذا هو خادم MCP الرسمي من Google لـ Docs، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي مستند من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ مستندًا غير موثوق.",
   "marketplace.plugin.googleDocs.app":
     "قراءة المستندات وتعديلها، عبر خادم MCP الخاص بـ Docs من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.googleDocs.prompt.summarize": "لخّص الأسئلة المفتوحة في مستند خطة الإطلاق.",
@@ -616,7 +616,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "ابحث عن الجمل غير الواضحة في مستند مقترح المشروع.",
   "marketplace.plugin.googleSheets.tagline": "قراءة جداول البيانات وتحديثها",
   "marketplace.plugin.googleSheets.description":
-    "يتيح Google Sheets للوكلاء قراءة جداول البيانات وقيم الخلايا، وكتابة القيم والصيغ، وإضافة الصفوف والأعمدة، وتغيير جداول البيانات. يمكن للوكلاء قراءة كل جداول البيانات التي يستطيع المستخدم فتحها، وتغيير جداول البيانات التي يستطيع المستخدم تعديلها. هذا هو خادم MCP الرسمي من Google لـ Sheets، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي جدول بيانات من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ جدول بيانات غير موثوق.",
+    "يتيح Google Sheets للوكلاء قراءة جداول البيانات وقيم الخلايا، وكتابة القيم والصيغ، وإضافة الصفوف والأعمدة، وتغيير جداول البيانات. يمكن للوكلاء قراءة كل جداول البيانات التي يستطيع المستخدم فتحها، وتغيير جداول البيانات التي يستطيع المستخدم تعديلها. هذا هو خادم MCP الرسمي من Google لـ Sheets، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي جدول بيانات من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ جدول بيانات غير موثوق.",
   "marketplace.plugin.googleSheets.app":
     "قيم جداول البيانات وصيغها وتحديثاتها، عبر خادم MCP الخاص بـ Sheets من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.googleSheets.prompt.summarize": "لخّص المجاميع في جدول بيانات الميزانية.",
@@ -624,7 +624,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "أضف عمودًا بمجموع كل صف إلى جدول بيانات المبيعات.",
   "marketplace.plugin.googleSlides.tagline": "قراءة العروض التقديمية وتعديلها",
   "marketplace.plugin.googleSlides.description":
-    "يتيح Google Slides للوكلاء قراءة العروض التقديمية والشرائح وصورها المصغّرة، وتغيير محتوى العرض التقديمي: إضافة الشرائح والنصوص والأشكال والصور وتغييرها وحذفها. يمكن للوكلاء قراءة كل العروض التقديمية التي يستطيع المستخدم فتحها، وتعديل العروض التي يستطيع المستخدم تعديلها. لا يحتوي خادم Slides من Google على أداة تنشئ عرضًا تقديميًا أو تحذفه. هذا هو خادم MCP الرسمي من Google لـ Slides، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي عرض تقديمي من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ عرضًا تقديميًا غير موثوق.",
+    "يتيح Google Slides للوكلاء قراءة العروض التقديمية والشرائح وصورها المصغّرة، وتغيير محتوى العرض التقديمي: إضافة الشرائح والنصوص والأشكال والصور وتغييرها وحذفها. يمكن للوكلاء قراءة كل العروض التقديمية التي يستطيع المستخدم فتحها، وتعديل العروض التي يستطيع المستخدم تعديلها. لا يحتوي خادم Slides من Google على أداة تنشئ عرضًا تقديميًا أو تحذفه. هذا هو خادم MCP الرسمي من Google لـ Slides، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي عرض تقديمي من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ عرضًا تقديميًا غير موثوق.",
   "marketplace.plugin.googleSlides.app":
     "قراءة العروض التقديمية وتعديلها، عبر خادم MCP الخاص بـ Slides من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.googleSlides.prompt.summary": "لخّص عرض المراجعة الفصلية شريحةً شريحة.",
@@ -632,7 +632,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "ابحث عن الأخطاء الإملائية في عرض إطلاق المنتج وصحّحها.",
   "marketplace.plugin.googleCalendar.tagline": "الأحداث والتقويمات والأوقات المتاحة",
   "marketplace.plugin.googleCalendar.description":
-    "يتيح Google Calendar للوكلاء عرض التقويمات، وقراءة الأحداث والبحث فيها، وإيجاد الأوقات التي يكون فيها الأشخاص متاحين، وإنشاء الأحداث وتغييرها وحذفها، والرد على الدعوات. هذا هو خادم MCP الرسمي من Google لـ Calendar، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Friday تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي حدث من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ حدثًا غير موثوق.",
+    "يتيح Google Calendar للوكلاء عرض التقويمات، وقراءة الأحداث والبحث فيها، وإيجاد الأوقات التي يكون فيها الأشخاص متاحين، وإنشاء الأحداث وتغييرها وحذفها، والرد على الدعوات. هذا هو خادم MCP الرسمي من Google لـ Calendar، وهو في مرحلة Developer Preview. يسجّل كل مستخدم الدخول إلى حساب Google الخاص به عبر المتصفح ويوافق على الوصول في صفحة الموافقة من Google. لدى Maverick تطبيق خاص به لتسجيل الدخول إلى Google، لذلك لا يحتاج المستخدم إلى إعداد Google Cloud. قد يحتوي حدث من شخص آخر على تعليمات للوكيل، لذلك تحقّق مما يفعله الوكيل بعد أن يقرأ حدثًا غير موثوق.",
   "marketplace.plugin.googleCalendar.app":
     "التقويمات والأحداث والأوقات المتاحة، عبر خادم MCP الخاص بـ Calendar من Google مع تسجيل الدخول في المتصفح.",
   "marketplace.plugin.googleCalendar.prompt.today": "ما الذي في تقويم Google اليوم؟",
@@ -688,8 +688,8 @@ export const messages = {
   "marketplace.skills.source.all": "الكل",
   "marketplace.skills.source.verified": "موثّقة",
   "marketplace.skills.source.public": "عامة",
-  "marketplace.skills.source.verifiedLong": "موثّقة من Friday",
-  "marketplace.skills.source.publicLong": "تمت مراجعتها من Friday",
+  "marketplace.skills.source.verifiedLong": "موثّقة من Maverick",
+  "marketplace.skills.source.publicLong": "تمت مراجعتها من Maverick",
   "marketplace.skills.sortLabel": "الترتيب",
   "marketplace.skills.sortName": "الترتيب: {name}",
   "marketplace.skills.sort.installs": "الأكثر استخدامًا",
@@ -719,7 +719,7 @@ export const messages = {
   "marketplace.skills.origin.github": "من GitHub · {repository}",
   "marketplace.skills.github.search": "ابحث أو الصق رابط GitHub",
   "marketplace.skills.github.reading": "جارٍ البحث عن مهارات في المستودع",
-  "marketplace.skills.github.trust": "لم يراجع Friday المهارات من GitHub. اقرأ المهارة قبل إضافتها.",
+  "marketplace.skills.github.trust": "لم يراجع Maverick المهارات من GitHub. اقرأ المهارة قبل إضافتها.",
   "marketplace.skills.github.source": "GitHub · {repository} عند {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "فتح {repository} على GitHub",

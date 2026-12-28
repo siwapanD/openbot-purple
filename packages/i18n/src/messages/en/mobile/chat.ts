@@ -3,7 +3,7 @@ import { defineMessages } from "../../../message";
 export const messages = defineMessages("mobile.chat", {
   "mobile.chat.dictation.microphoneOffTitle": "Microphone access is off",
   "mobile.chat.dictation.microphoneOffMessage":
-    "To dictate a message, allow Friday to use the microphone and speech recognition in Settings.",
+    "To dictate a message, allow Maverick to use the microphone and speech recognition in Settings.",
   "mobile.chat.dictation.stopped": "Dictation stopped",
   "mobile.chat.dictation.tryAgain": "Try again.",
   "mobile.chat.dictation.unavailable": "Dictation is not available",
@@ -214,9 +214,9 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.attachment.unsupported":
     "{name}: choose images, MP3 audio, MOV or MP4 video, ZIP archives, PDF, Office documents, EML, text, Markdown, data, or source files.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: the host computer does not accept {type} files. Update Friday there to attach them.",
+    "{name}: the host computer does not accept {type} files. Update Maverick there to attach them.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: the host computer does not accept these files. Update Friday there to attach them.",
+    "{name}: the host computer does not accept these files. Update Maverick there to attach them.",
   "mobile.chat.attachment.nameTooLong": "Choose a file with a shorter name.",
   "mobile.chat.attachment.damaged": "The attachment is damaged. Select it again.",
   "mobile.chat.attachment.tooLarge": "{name} is larger than {limit}.",
@@ -275,12 +275,13 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.liveVoice.voiceServerFailed":
     "Your voice server could not read the reply. Check it in Settings > Voice.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "This server does not support GPT live voice. Update Friday on the computer that runs it.",
+    "This server does not support GPT live voice. Update Maverick on the computer that runs it.",
   "mobile.chat.liveVoice.gptFailed": "GPT live voice could not start. Unmute to try again.",
   "mobile.chat.liveVoice.gptEnded": "GPT live voice stopped. Unmute to start it again.",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT live voice could not start",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT live voice stopped",
-  "mobile.chat.liveVoice.gptMicrophoneOff": "Allow Friday to use the microphone in Settings. Then unmute to try again.",
+  "mobile.chat.liveVoice.gptMicrophoneOff":
+    "Allow Maverick to use the microphone in Settings. Then unmute to try again.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT live voice is not on this server",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT is not downloaded on the computer that runs this server, so GPT live voice cannot start. This chat uses the voice of this phone.",
@@ -341,7 +342,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.sideQuestion.deleteTitle": "Delete this side question?",
   "mobile.chat.sideQuestion.deleteBody": "Its questions and answers are only on this phone. You cannot get them back.",
   "mobile.chat.sideQuestion.notFound": "This agent is no longer on the server.",
-  "mobile.chat.sideQuestion.unsupported": "This host cannot answer side questions. Update Friday on the host.",
+  "mobile.chat.sideQuestion.unsupported": "This host cannot answer side questions. Update Maverick on the host.",
   "mobile.chat.pins.title": "Pinned messages",
   "mobile.chat.pins.emptyTitle": "No pinned messages",
   "mobile.chat.pins.emptyBody": "Touch and hold a message and tap Pin to keep it here.",
@@ -350,7 +351,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.pins.unpin": "Unpin",
   "mobile.chat.pins.failed": "The pin did not change.",
   "mobile.chat.pins.loadFailed": "Could not load the pinned messages.",
-  "mobile.chat.pins.unsupported": "This host cannot pin messages. Update Friday on the host.",
+  "mobile.chat.pins.unsupported": "This host cannot pin messages. Update Maverick on the host.",
   "mobile.chat.pins.mainChat": "Main chat",
   "mobile.chat.pins.thread": "Side thread",
   "mobile.chat.pins.pinnedBy": "Pinned by {name}",
@@ -476,28 +477,28 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.browserSecret.ended": "This sign-in request has ended. Ask the agent to try again.",
   "mobile.chat.browserSecret.oneTimeCode": "One-time code",
   "mobile.chat.browserSecret.takeoverTitle": "Browser takeover",
-  "mobile.chat.browserSecret.takeoverBody": "Complete this step in the browser on the computer running Friday.",
+  "mobile.chat.browserSecret.takeoverBody": "Complete this step in the browser on the computer running Maverick.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Sign in on your computer",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "This site does not accept a sign-in from the server. Open this chat in the Friday desktop app on your computer, and sign in there.",
+    "This site does not accept a sign-in from the server. Open this chat in the Maverick desktop app on your computer, and sign in there.",
   "mobile.chat.browserSecret.takeoverReload":
-    "Friday could not finish entering the password or code. The fields can be empty again. Type all values again, complete any check on the page, and sign in. Then reload the page before choosing I’m done.",
+    "Maverick could not finish entering the password or code. The fields can be empty again. Type all values again, complete any check on the page, and sign in. Then reload the page before choosing I’m done.",
   "mobile.chat.browserSecret.takeoverFailed": "The request could not be completed.",
   "mobile.chat.browserSecret.done": "I'm done",
   "mobile.chat.browserSecret.submitOnce": "Submit once to {origin}. This value is not added to chat.",
   "mobile.chat.browserSecret.submitFailed": "The request could not be completed. Check the connection and try again.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Friday did not use your saved login because the agent ran a script on this page. To use it, ask the agent to reload the page and try again.",
+    "Maverick did not use your saved login because the agent ran a script on this page. To use it, ask the agent to reload the page and try again.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Friday did not use your saved login because the agent selected the wrong field on the page.",
+    "Maverick did not use your saved login because the agent selected the wrong field on the page.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Friday did not use a saved login because the agent did not choose one of the saved logins for this site. Tell the agent which account to use.",
+    "Maverick did not use a saved login because the agent did not choose one of the saved logins for this site. Tell the agent which account to use.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Friday did not use your saved login because it has no password for this site.",
+    "Maverick did not use your saved login because it has no password for this site.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Friday did not use your saved login because it has no authenticator key.",
+    "Maverick did not use your saved login because it has no authenticator key.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Friday did not use a saved login because it could not read your password manager.",
+    "Maverick did not use a saved login because it could not read your password manager.",
   "mobile.chat.browserSecret.submit": "Submit",
   "mobile.chat.browserSecret.takeOver": "Take over",
   "mobile.chat.starter.title": "What should we work on first?",
@@ -573,14 +574,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.approval.effect.permissions":
     "Allow gives {name} these permissions on {server}. Deny keeps the current permissions.",
   "mobile.chat.approval.partial":
-    "{server} sends only the start of this request to the phone. To allow it, update Friday on {server}, or open this chat in the Friday desktop app. You can deny it here.",
+    "{server} sends only the start of this request to the phone. To allow it, update Maverick on {server}, or open this chat in the Maverick desktop app. You can deny it here.",
   "mobile.chat.approval.loading": "Loading the full request…",
   "mobile.chat.approval.loadFailed": "Could not load the full request. You can deny it here.",
   "mobile.chat.approval.retry": "Try again",
   "mobile.chat.approval.report.bugHeadline": "Found a bug? Let's get it fixed.",
   "mobile.chat.approval.report.ideaHeadline": "Have an idea? Let's make it real.",
   "mobile.chat.approval.report.dontSend": "Not now",
-  "mobile.chat.approval.report.send": "Send to the Friday team",
+  "mobile.chat.approval.report.send": "Send to the Maverick team",
   "mobile.chat.approval.report.phoneAdds": "This phone adds to the report:",
   "mobile.chat.approval.allow": "Allow",
   "mobile.chat.approval.allowForRequest": "Allow for this request",
@@ -684,7 +685,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.sendNowNeedsTurn": "Send now needs a running turn.",
   "mobile.chat.queue.stillHoldingTitle": "Still holding the message",
   "mobile.chat.queue.stillHoldingMessage":
-    "Friday could not release this message, so the agent keeps waiting for it. Try again after the phone reconnects.",
+    "Maverick could not release this message, so the agent keeps waiting for it. Try again after the phone reconnects.",
   "mobile.chat.queue.keepEditing": "Keep editing",
   "mobile.chat.queue.leaveAnyway": "Leave anyway",
   "mobile.chat.queue.discardTitle": "Discard changes?",
@@ -694,7 +695,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.alreadyReceivedKept":
     "The agent already received this message, so it cannot be changed. When you close this screen, your text goes to the message box.",
   "mobile.chat.queue.holding": "Holding the message for you…",
-  "mobile.chat.queue.holdFailed": "Friday could not hold this message for editing.",
+  "mobile.chat.queue.holdFailed": "Maverick could not hold this message for editing.",
   "mobile.chat.queue.messageLabel": "Message",
   "mobile.chat.queue.messagePlaceholder": "Message text",
   "mobile.chat.queue.save": "Save queued message",
@@ -728,13 +729,13 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.threads.renameSave": "Save",
   "mobile.chat.threads.name": "Thread name",
   "mobile.chat.threads.renameUnavailable":
-    "You cannot rename this thread now. Connect to the server, or update Friday on the host.",
+    "You cannot rename this thread now. Connect to the server, or update Maverick on the host.",
   "mobile.chat.threads.delete.action": "Delete",
   "mobile.chat.threads.delete.title": "Delete this thread?",
   "mobile.chat.threads.delete.body":
-    "Friday deletes the thread, its messages and its files for good. The main chat does not change.",
-  "mobile.chat.threads.filesUnsupported": "This host cannot take files in a thread. Update Friday on the host.",
-  "mobile.chat.threads.unsupported": "This host cannot rename or delete threads. Update Friday on the host.",
+    "Maverick deletes the thread, its messages and its files for good. The main chat does not change.",
+  "mobile.chat.threads.filesUnsupported": "This host cannot take files in a thread. Update Maverick on the host.",
+  "mobile.chat.threads.unsupported": "This host cannot rename or delete threads. Update Maverick on the host.",
   "mobile.chat.threads.error.rename": "Could not rename the thread.",
   "mobile.chat.threads.error.delete": "Could not delete the thread.",
   "mobile.chat.channelWork.working": "Working in {channel}",
@@ -760,7 +761,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.locationRequest.shared": "Location shared",
   "mobile.chat.locationRequest.declined": "Not shared",
   "mobile.chat.locationRequest.unavailable": "Your phone could not find your location. Try again.",
-  "mobile.chat.locationRequest.denied": "To share your location, allow Friday to use it in Settings.",
+  "mobile.chat.locationRequest.denied": "To share your location, allow Maverick to use it in Settings.",
   "mobile.chat.healthRequest.appName": "Apple Health",
   "mobile.chat.healthRequest.share": "Share once",
   "mobile.chat.healthRequest.save": "Save once",
@@ -775,7 +776,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.healthRequest.reading": "Reading Apple Health…",
   "mobile.chat.healthRequest.saving": "Saving to Apple Health…",
   "mobile.chat.healthRequest.readPrivate": "Your phone adds up this data and sends the result to this agent once.",
-  "mobile.chat.healthRequest.writePrivate": "Friday saves these entries in Apple Health on this phone.",
+  "mobile.chat.healthRequest.writePrivate": "Maverick saves these entries in Apple Health on this phone.",
   "mobile.chat.healthRequest.shared": "Health data shared",
   "mobile.chat.healthRequest.saved": "Saved to Apple Health",
   "mobile.chat.healthRequest.declined": "Not shared",
@@ -783,7 +784,8 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.healthRequest.unavailable": "Apple Health is not available on this device.",
   "mobile.chat.healthRequest.failed": "Apple Health did not answer. Try again.",
   "mobile.chat.healthRequest.deniedTitle": "Apple Health access is off",
-  "mobile.chat.healthRequest.denied": "Some entries were not saved. To save them, allow Friday in the Health settings.",
+  "mobile.chat.healthRequest.denied":
+    "Some entries were not saved. To save them, allow Maverick in the Health settings.",
   "mobile.chat.healthRequest.openSettings": "Open Settings",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

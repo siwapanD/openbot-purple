@@ -17,10 +17,10 @@ export const messages = {
   "notification.channelMessage": "Новое сообщение.",
   "notification.usageLimit.title": "Лимит аккаунта {provider} исчерпан",
   "notification.usageLimit.body": {
-    one: "{count} агент ждёт. Friday повторит попытку позже.",
-    few: "{count} агента ждут. Friday повторит попытку позже.",
-    many: "{count} агентов ждут. Friday повторит попытку позже.",
-    other: "{count} агента ждут. Friday повторит попытку позже.",
+    one: "{count} агент ждёт. Maverick повторит попытку позже.",
+    few: "{count} агента ждут. Maverick повторит попытку позже.",
+    many: "{count} агентов ждут. Maverick повторит попытку позже.",
+    other: "{count} агента ждут. Maverick повторит попытку позже.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} агент ждёт. Лимит обновится: {reset}.",
@@ -33,7 +33,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU загружен на {percent}",
   "notification.machineAlert.body": "Превышен порог оповещения {level}. См. «Настройки сервера» → «Хранилище».",
   "notification.test": "Уведомления работают исправно.",
-  "notification.welcome": "Здесь Friday сообщит, когда вы понадобитесь агенту.",
+  "notification.welcome": "Здесь Maverick сообщит, когда вы понадобитесь агенту.",
   "notification.toast.region": "Уведомления",
   "notification.toast.close": "Скрыть уведомление",
 } as const satisfies PartialTranslation<typeof source>;

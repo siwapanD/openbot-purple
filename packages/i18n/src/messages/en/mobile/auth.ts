@@ -1,7 +1,7 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("mobile.auth", {
-  "mobile.auth.logo.animate": "Animate Friday logo",
+  "mobile.auth.logo.animate": "Animate Maverick logo",
   "mobile.auth.logo.animateHint": "Makes the logo wink",
   "mobile.auth.scanQrCode": "Scan QR code",
   "mobile.auth.closeScanner": "Close scanner",
@@ -15,19 +15,19 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.scanner.verifying": "Verifying the one-time code.",
   "mobile.auth.scanner.checkingServer": "Checking the server identity.",
   "mobile.auth.scanner.keepCentered": "Keep the QR code centered inside the frame.",
-  "mobile.auth.scanner.connectFallback": "Friday could not connect this phone.",
+  "mobile.auth.scanner.connectFallback": "Maverick could not connect this phone.",
   "mobile.auth.scanner.cameraFailed": "Could not start the camera. Try again.",
   "mobile.auth.camera.pairingReason":
-    "Friday uses the camera only to scan the one-time QR code shown in the desktop app.",
-  "mobile.auth.camera.invitationReason": "Friday uses the camera only to scan the invitation QR code.",
+    "Maverick uses the camera only to scan the one-time QR code shown in the desktop app.",
+  "mobile.auth.camera.invitationReason": "Maverick uses the camera only to scan the invitation QR code.",
   "mobile.auth.signIn.title": "Your agents, anywhere.",
-  "mobile.auth.signIn.subtitle": "Connect to Friday on your computer.",
+  "mobile.auth.signIn.subtitle": "Connect to Maverick on your computer.",
   "mobile.auth.signIn.helpTitle": "Where is the QR code?",
-  "mobile.auth.signIn.helpStep1": "1. Open Friday on your computer.",
+  "mobile.auth.signIn.helpStep1": "1. Open Maverick on your computer.",
   "mobile.auth.signIn.helpStep2": "2. Go to Settings → Mobile Connect.",
   "mobile.auth.signIn.helpStep3": "3. Choose Add phone → Yes, sign in, then scan the code here.",
   "mobile.auth.signIn.helpEmail":
-    "If you use Friday in a browser or on a server, tap Continue with email. Use the email of your Friday account.",
+    "If you use Maverick in a browser or on a server, tap Continue with email. Use the email of your Maverick account.",
   "mobile.auth.signIn.emailButton": "Continue with email",
   "mobile.auth.done.title": "Connected",
   "mobile.auth.done.body": "You are signed in.",
@@ -69,25 +69,25 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.email.error.inviteCode": "Enter an invite link or an 8-character invite code.",
   "mobile.auth.email.error.wait": "Wait before you request another code.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "Friday could not confirm that the code was sent. Check delivery before you send another code.",
-  "mobile.auth.email.error.sendFailed": "Friday could not send the code. Try again.",
+    "Maverick could not confirm that the code was sent. Check delivery before you send another code.",
+  "mobile.auth.email.error.sendFailed": "Maverick could not send the code. Try again.",
   "mobile.auth.email.error.codeIncorrect": "That code is incorrect. Try again.",
   "mobile.auth.email.error.codeExpired": "This code has expired. Send a new code.",
   "mobile.auth.email.error.tooManyAttempts": "Too many incorrect codes. Send a new code.",
-  "mobile.auth.email.error.verifyFailed": "Friday could not verify the code. Try again.",
+  "mobile.auth.email.error.verifyFailed": "Maverick could not verify the code. Try again.",
   "mobile.auth.error.sessionEnded": "Your session has ended. Sign in again.",
   "mobile.auth.error.connectionInProgress": "Another connection is in progress. Wait for it to finish.",
-  "mobile.auth.error.invalidCode": "This is not a valid Friday Mobile Connect code.",
+  "mobile.auth.error.invalidCode": "This is not a valid Maverick Mobile Connect code.",
   "mobile.auth.error.codeOutdated": "Generate a new Mobile Connect code in an updated desktop app.",
   "mobile.auth.error.alreadySignedIn": "You are already signed in. Sign out before connecting another account.",
   "mobile.auth.error.desktopUnreachable":
-    "Friday could not reach your desktop. Keep both devices on the same Wi-Fi network and allow Local Network access.",
+    "Maverick could not reach your desktop. Keep both devices on the same Wi-Fi network and allow Local Network access.",
   "mobile.auth.error.accountServiceUnreachable":
-    "Friday could not reach the account service. Check your connection and try again.",
+    "Maverick could not reach the account service. Check your connection and try again.",
   "mobile.auth.error.codeExpired": "This Mobile Connect code is invalid or has expired.",
   "mobile.auth.error.revokePreviousFailed":
     "Could not revoke the previous mobile session. Check your connection and scan again.",
-  "mobile.auth.error.verifyFailed": "Friday could not verify this mobile session.",
+  "mobile.auth.error.verifyFailed": "Maverick could not verify this mobile session.",
   "mobile.auth.error.sessionsLoadFailed": "Could not load account sessions. Try again.",
   "mobile.auth.error.useSignOut": "Use Sign out to disconnect this device.",
   "mobile.auth.error.desktopSession": "Desktop sessions cannot be disconnected from mobile.",
@@ -115,9 +115,9 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.extensionSignIn.snoozeOff": "Until I turn it back on",
   "mobile.auth.extensionSignIn.snoozedTitle": "Sign-in requests snoozed",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "Friday denied this request. New extension sign-in requests stay hidden until {time}.",
+    "Maverick denied this request. New extension sign-in requests stay hidden until {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "Friday denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
+    "Maverick denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
   "mobile.auth.extensionSignIn.undo": "Undo",
   "mobile.auth.extensionSignIn.approvedTitle": "Extension signed in",
   "mobile.auth.extensionSignIn.approvedBody": "The extension uses {email} now.",
@@ -125,7 +125,7 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.extensionSignIn.blockedBody":
     "The number did not match, so nobody signed in. If you did not ask for this, you can ignore it.",
   "mobile.auth.extensionSignIn.failedTitle": "Could not answer",
-  "mobile.auth.extensionSignIn.failedBody": "Friday could not reach the account service. The extension still waits.",
+  "mobile.auth.extensionSignIn.failedBody": "Maverick could not reach the account service. The extension still waits.",
   "mobile.auth.extensionSignIn.expiredTitle": "Request expired",
   "mobile.auth.extensionSignIn.expiredBody": "The extension stopped waiting. Start again in the extension.",
 });

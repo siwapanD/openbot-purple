@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Bildschirmaufnahme",
-  "computerUse.permission.screenRecording.description": "Erlaubt Friday, App-Fenster zu sehen.",
+  "computerUse.permission.screenRecording.description": "Erlaubt Maverick, App-Fenster zu sehen.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Ist der Schalter schon an, entferne Friday mit − aus „Bildschirm- und Systemaudioaufnahme“ und füge es erneut hinzu. Starte Friday dann neu.",
+    "Ist der Schalter schon an, entferne Maverick mit − aus „Bildschirm- und Systemaudioaufnahme“ und füge es erneut hinzu. Starte Maverick dann neu.",
   "computerUse.permission.screenRecording.pane": "Bildschirm- und Systemaudioaufnahme",
   "computerUse.permission.accessibility.title": "Bedienungshilfen",
-  "computerUse.permission.accessibility.description": "Erlaubt Friday, zu klicken und zu tippen.",
+  "computerUse.permission.accessibility.description": "Erlaubt Maverick, zu klicken und zu tippen.",
   "computerUse.permission.accessibility.stillMissing":
-    "Ist der Schalter schon an, entferne Friday mit − aus „Bedienungshilfen“ und füge es erneut hinzu.",
+    "Ist der Schalter schon an, entferne Maverick mit − aus „Bedienungshilfen“ und füge es erneut hinzu.",
   "computerUse.permission.accessibility.pane": "Bedienungshilfen",
-  "computerUse.error.check": "Friday konnte die Computersteuerung nicht prüfen.",
-  "computerUse.error.openSettings": "Friday konnte die Systemeinstellungen nicht öffnen.",
-  "computerUse.error.startDriver": "Friday konnte den Treiber für die Computersteuerung nicht starten.",
+  "computerUse.error.check": "Maverick konnte die Computersteuerung nicht prüfen.",
+  "computerUse.error.openSettings": "Maverick konnte die Systemeinstellungen nicht öffnen.",
+  "computerUse.error.startDriver": "Maverick konnte den Treiber für die Computersteuerung nicht starten.",
   "computerUse.checkAgain": "Erneut prüfen",
   "computerUse.checking": "Computersteuerung wird geprüft",
   "computerUse.unavailable.title": "Computersteuerung ist noch nicht verfügbar",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "macOS verwaltet die Berechtigungen.",
   "computerUse.ready.title": "Die Computersteuerung ist bereit",
   "computerUse.ready.description":
-    "Friday kann Apps auf diesem Computer sehen und bedienen. Dieses System fordert keine zusätzliche Berechtigung an.",
+    "Maverick kann Apps auf diesem Computer sehen und bedienen. Dieses System fordert keine zusätzliche Berechtigung an.",
   "computerUse.limited.title": "Die Computersteuerung ist auf diesem Desktop eingeschränkt",
   "computerUse.openSettingsFailed.title": "Systemeinstellungen konnten nicht geöffnet werden",
   "computerUse.restartRequired.title": "Neustart erforderlich",
   "computerUse.restartRequired.description":
-    "macOS blockiert weiterhin Klicks und Eingaben. Wenn das nach einem Neustart wieder passiert, entferne Friday aus „Bedienungshilfen“ und füge es erneut hinzu.",
-  "computerUse.restartRequired.action": "Friday neu starten",
+    "macOS blockiert weiterhin Klicks und Eingaben. Wenn das nach einem Neustart wieder passiert, entferne Maverick aus „Bedienungshilfen“ und füge es erneut hinzu.",
+  "computerUse.restartRequired.action": "Maverick neu starten",
   "computerUse.compact.title": "Computersteuerung aktivieren",
-  "computerUse.compact.description": "Erlaube Friday, Apps auf diesem Computer zu sehen und zu bedienen.",
+  "computerUse.compact.description": "Erlaube Maverick, Apps auf diesem Computer zu sehen und zu bedienen.",
   "computerUse.granted": "Erteilt",
   "computerUse.opening": "Wird geöffnet…",
   "computerUse.manage": "Verwalten",
@@ -48,5 +48,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Im Finder anzeigen",
   "computerUse.help.revealFailed": "Die Anwendung konnte nicht im Finder angezeigt werden.",
   "computerUse.help.dragFailed": "Die Anwendung konnte nicht gezogen werden.",
-  "computerUse.highlight.working": "Friday arbeitet in {title}",
+  "computerUse.highlight.working": "Maverick arbeitet in {title}",
 } as const satisfies PartialTranslation<typeof source>;

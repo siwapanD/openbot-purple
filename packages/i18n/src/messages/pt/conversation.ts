@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "Pesquisar no Friday",
+  "conversation.globalSearch.title": "Pesquisar no Maverick",
   "conversation.globalSearch.filter": "Filtrar os resultados",
   "conversation.globalSearch.tab.all": "Todos",
   "conversation.globalSearch.tab.messages": "Mensagens",
@@ -117,7 +117,7 @@ export const messages = {
   "conversation.threads.error.start": "Não foi possível iniciar o tópico.",
   "conversation.threads.error.branch": "Não foi possível ramificar o chat.",
   "conversation.threads.error.send": "Não foi possível enviar a mensagem para o tópico.",
-  "conversation.threads.error.files": "Este servidor não aceita arquivos em tópicos. Atualize o Friday nele.",
+  "conversation.threads.error.files": "Este servidor não aceita arquivos em tópicos. Atualize o Maverick nele.",
   "conversation.threads.error.stop": "Não foi possível interromper o tópico.",
   "conversation.threads.error.archive": "Não foi possível arquivar o tópico.",
   "conversation.threads.error.restore": "Não foi possível restaurar o tópico.",

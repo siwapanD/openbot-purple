@@ -39,7 +39,8 @@ export const messages = {
   "email.scope.removed": "นำ {address} ออกแล้ว",
   "email.scope.removedHint": "อีเมลยังอยู่บนเซิร์ฟเวอร์อีเมล",
   "email.scope.removeTitle": "นำ {address} ออกไหม",
-  "email.scope.removeBody": "Friday จะหยุดอ่านกล่องจดหมายนี้ เอเจนต์และสมาชิกบนเซิร์ฟเวอร์นี้จะเข้าถึงไม่ได้อีก อีเมลยังอยู่บนเซิร์ฟเวอร์อีเมล",
+  "email.scope.removeBody":
+    "Maverick จะหยุดอ่านกล่องจดหมายนี้ เอเจนต์และสมาชิกบนเซิร์ฟเวอร์นี้จะเข้าถึงไม่ได้อีก อีเมลยังอยู่บนเซิร์ฟเวอร์อีเมล",
   "email.scope.removeConfirm": "นำกล่องจดหมายออก",
   "email.aliases.menu": "ชื่อแทน",
   "email.aliases.title": "ชื่อแทนของ {address}",
@@ -168,7 +169,7 @@ export const messages = {
   "email.toast.syncTitle": "กำลังโหลดอีเมลของ {address}",
   "email.toast.syncProgress": "{loaded} จาก {total}",
   "email.toast.limitedTitle": "เซิร์ฟเวอร์อีเมลจำกัด {address}",
-  "email.toast.limitedRetry": "Friday จะลองอีกครั้งเวลา {time}",
+  "email.toast.limitedRetry": "Maverick จะลองอีกครั้งเวลา {time}",
 
   "email.compose.new": "อีเมลใหม่",
   "email.compose.from": "จาก",
@@ -290,7 +291,7 @@ export const messages = {
   "email.connect.appPassword": "รหัสผ่านแอป",
   "email.connect.found": "พบการตั้งค่าสำหรับ {provider}",
   "email.connect.foundServer": "พบการตั้งค่าเซิร์ฟเวอร์",
-  "email.connect.notFound": "Friday ไม่พบการตั้งค่าเซิร์ฟเวอร์ ป้อนการตั้งค่าด้านล่าง",
+  "email.connect.notFound": "Maverick ไม่พบการตั้งค่าเซิร์ฟเวอร์ ป้อนการตั้งค่าด้านล่าง",
   "email.connect.appPasswordNeeded": "บัญชีนี้ต้องใช้รหัสผ่านแอป",
   "email.connect.appPasswordLink": "สร้างรหัสผ่านแอป",
   "email.connect.servers": "การตั้งค่าเซิร์ฟเวอร์",
@@ -312,7 +313,7 @@ export const messages = {
   "email.link.copied": "คัดลอกลิงก์แล้ว",
   "email.link.copyFailed": "คัดลอกลิงก์ไม่ได้",
   "email.link.unavailable": "อีเมลนี้ไม่มีรหัสข้อความ จึงสร้างลิงก์ไม่ได้",
-  "email.link.notFound": "Friday หาอีเมลนี้ไม่พบ อีเมลถูกลบ หรืออยู่ในกล่องจดหมายที่คุณมองไม่เห็น",
+  "email.link.notFound": "Maverick หาอีเมลนี้ไม่พบ อีเมลถูกลบ หรืออยู่ในกล่องจดหมายที่คุณมองไม่เห็น",
   "email.link.openFailed": "เปิดอีเมลไม่ได้",
-  "email.link.noServer": "คุณไม่ได้เป็นสมาชิกของเซิร์ฟเวอร์ Friday ของอีเมลนี้",
+  "email.link.noServer": "คุณไม่ได้เป็นสมาชิกของเซิร์ฟเวอร์ Maverick ของอีเมลนี้",
 } as const satisfies PartialTranslation<typeof source>;

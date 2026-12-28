@@ -25,7 +25,7 @@ export const messages = {
   "marketplace.description.apps": "Ajanlarınızın çalıştığı araçları ve hizmetleri bağlayın.",
   "marketplace.description.agents": "Kendi talimatları ve becerileri olan hazır ajanlar.",
   "marketplace.description.skills": "Bir ajana görev veya araç öğreten talimatlar.",
-  "marketplace.plugins.missing": "Bu eklenti Friday kataloğunda bulunmuyor.",
+  "marketplace.plugins.missing": "Bu eklenti Maverick kataloğunda bulunmuyor.",
   "marketplace.agents.loadingDetail": "Ajanın ayrıntıları getiriliyor…",
   "marketplace.agents.skills": "Becerileri",
   "marketplace.agents.routines": "Rutinleri",
@@ -37,15 +37,15 @@ export const messages = {
   "marketplace.agents.all": "Tüm ajanlar",
   "marketplace.agents.missing": "Bu ajan Pazaryerinde yok.",
   "marketplace.agents.trust.reviewed":
-    "Başka bir Friday kullanıcısı tarafından yapıldı. Friday yayınlanmadan önce inceledi.",
+    "Başka bir Maverick kullanıcısı tarafından yapıldı. Maverick yayınlanmadan önce inceledi.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Başka bir Friday kullanıcısı tarafından yapıldı. Friday yayınlanmadan önce inceledi. Eklendiğinde sizin adınıza işlem yapabilir.",
-  "marketplace.agents.trust.pending": "Friday incelemeden önce yapan kişi tarafından paylaşıldı.",
+    "Başka bir Maverick kullanıcısı tarafından yapıldı. Maverick yayınlanmadan önce inceledi. Eklendiğinde sizin adınıza işlem yapabilir.",
+  "marketplace.agents.trust.pending": "Maverick incelemeden önce yapan kişi tarafından paylaşıldı.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Friday incelemeden önce yapan kişi tarafından paylaşıldı. Eklendiğinde sizin adınıza işlem yapabilir.",
+    "Maverick incelemeden önce yapan kişi tarafından paylaşıldı. Eklendiğinde sizin adınıza işlem yapabilir.",
   "marketplace.agents.source.pending": "İnceleme bekliyor",
   "marketplace.skill.loading": "Beceri getiriliyor",
-  "marketplace.try.readFailed": "Friday bu ajanın becerilerini okuyamadı. Yeniden deneyin.",
+  "marketplace.try.readFailed": "Maverick bu ajanın becerilerini okuyamadı. Yeniden deneyin.",
   "marketplace.try.enable": "Denemek için bu beceriyi ajan ayarlarında etkinleştirin.",
   "marketplace.try.repair": "Denemek için bu beceriyi ajan ayarlarında onarın.",
   "marketplace.try.update": "Bu sürümü denemek için beceriyi güncelleyin.",
@@ -115,8 +115,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "X'te bir gönderiyi @openbot_ ile yanıtlayın, işi bir ajan yapsın",
   "marketplace.xApp.description":
-    "X, bu sunucuya yine X adlı bir ajan ekler. X'te herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @openbot_ hesabını etiketleyin: özetleme, çeviri, yanıt taslağı, not kaydetme veya hatırlatıcı kurma. Chrome için Friday uzantısı gönderiyi okur ve X ajanına gönderir; X de yanıtınızı her zamanki gibi yayınlar. Yanıt, Friday'taki X sohbetinde bekler. X ajanı X'te asla gönderi paylaşmaz, beğenmez, takip etmez veya mesaj göndermez.",
-  "marketplace.xApp.developer": "Friday",
+    "X, bu sunucuya yine X adlı bir ajan ekler. X'te herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @openbot_ hesabını etiketleyin: özetleme, çeviri, yanıt taslağı, not kaydetme veya hatırlatıcı kurma. Chrome için Maverick uzantısı gönderiyi okur ve X ajanına gönderir; X de yanıtınızı her zamanki gibi yayınlar. Yanıt, Maverick'teki X sohbetinde bekler. X ajanı X'te asla gönderi paylaşmaz, beğenmez, takip etmez veya mesaj göndermez.",
+  "marketplace.xApp.developer": "Maverick",
   "marketplace.xApp.notSetUp": "Ayarlanmadı",
   "marketplace.xApp.setUp": "Ayarla",
   "marketplace.xApp.howTitle": "Nasıl çalışır",
@@ -125,28 +125,28 @@ export const messages = {
     "Herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @openbot_ hesabını etiketleyin, örneğin “@openbot_ bunu özetle”.",
   "marketplace.xApp.howSendTitle": "Uzantı gönderir.",
   "marketplace.xApp.howSend":
-    "Chrome için Friday, gönderiyi ve üstündeki gönderileri okur ve X ajanına gönderir. X, yanıtınızı her zamanki gibi yayınlar.",
+    "Chrome için Maverick, gönderiyi ve üstündeki gönderileri okur ve X ajanına gönderir. X, yanıtınızı her zamanki gibi yayınlar.",
   "marketplace.xApp.howWorkTitle": "İşi X yapar.",
-  "marketplace.xApp.howWork": "Yanıt, Friday'taki X sohbetinde bekler. X'te Friday'tan hiçbir şey görünmez.",
+  "marketplace.xApp.howWork": "Yanıt, Maverick'teki X sohbetinde bekler. X'te Maverick'ten hiçbir şey görünmez.",
   "marketplace.xApp.agentTitle": "Ajan",
   "marketplace.xApp.agentDescription": "X, X'ten gönderdiğiniz her gönderiyi kendi sohbetinde yanıtlar.",
   "marketplace.xApp.extensionTitle": "Chrome'da",
-  "marketplace.xApp.extensionDescription": "X yalnızca Chrome için Friday uzantısıyla çalışır.",
-  "marketplace.xApp.extensionName": "Chrome için Friday",
+  "marketplace.xApp.extensionDescription": "X yalnızca Chrome için Maverick uzantısıyla çalışır.",
+  "marketplace.xApp.extensionName": "Chrome için Maverick",
   "marketplace.xApp.extensionNote":
     "Yan panelini açın ve bu sunucuda oturum açın. Bir gönderiyi yalnızca @openbot_ ile yanıtladığınızda okur.",
   "marketplace.xApp.getExtension": "Uzantıyı edinin",
   "marketplace.xApp.stepExtension": "Uzantı",
   "marketplace.xApp.stepAgent": "Ajan",
   "marketplace.xApp.next": "İleri",
-  "marketplace.xApp.extensionStepTitle": "Friday'u Chrome'a ekleyin",
+  "marketplace.xApp.extensionStepTitle": "Maverick'i Chrome'a ekleyin",
   "marketplace.xApp.extensionStepDescription":
     "Uzantı, @openbot_ ile yanıtladığınızda X'teki gönderiyi okur ve bu sunucuya gönderir.",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store'da Friday sayfasını açın",
+  "marketplace.xApp.extensionStepStore": "Chrome Web Store'da Maverick sayfasını açın",
   "marketplace.xApp.extensionStepAdd": "“Chrome'a ekle” düğmesini tıklayın",
-  "marketplace.xApp.extensionStepSignIn": "Friday yan panelini açın ve bu sunucuda oturum açın",
+  "marketplace.xApp.extensionStepSignIn": "Maverick yan panelini açın ve bu sunucuda oturum açın",
   "marketplace.xApp.agentStepTitle": "X ajanını ekleyin",
-  "marketplace.xApp.agentStepDescription": "X, X'ten gönderdiğiniz gönderileri alır. Friday onu bu sunucuya ekler.",
+  "marketplace.xApp.agentStepDescription": "X, X'ten gönderdiğiniz gönderileri alır. Maverick onu bu sunucuya ekler.",
   "marketplace.xApp.agentDoesReceive": "X'te @openbot_ ile yanıtladığınız her gönderiyi alır",
   "marketplace.xApp.agentDoesWork": "Özetler, çevirir, yanıt taslakları yazar, not kaydeder ve hatırlatıcı kurar",
   "marketplace.xApp.agentDoesNoPost": "X'te asla paylaşım yapmaz: yanıt kendi sohbetinde bekler",
@@ -184,25 +184,25 @@ export const messages = {
   "marketplace.app.setup.account": "Tarayıcıda {name} hesabınızla oturum açın.",
   "marketplace.app.setup.key": "{name} hesabınızdan bir API anahtarı gerekir.",
   "marketplace.app.setup.keySaved": "{field}, {host} üzerinde kayıtlı.",
-  "marketplace.app.account.removeDescription": "Friday bu hesabın oturum bilgilerini {host} üzerinde siler.",
+  "marketplace.app.account.removeDescription": "Maverick bu hesabın oturum bilgilerini {host} üzerinde siler.",
   "marketplace.app.setup.desktop": "{name} masaüstü uygulamasında {address} adresinde çalışır.",
   "marketplace.app.setup.desktopConnected": "{address} adresine bağlı.",
   "marketplace.app.setup.open": "Oturum açma veya anahtar gerekmez.",
   "marketplace.app.blocked.update":
-    "{host} uygulama bağlayamayan eski bir Friday sürümü çalıştırıyor. {host} üzerindeki Friday'u güncelleyin veya sahibinden güncellemesini isteyin.",
+    "{host} uygulama bağlayamayan eski bir Maverick sürümü çalıştırıyor. {host} üzerindeki Maverick'i güncelleyin veya sahibinden güncellemesini isteyin.",
   "marketplace.app.blocked.member":
-    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki Friday'u güncellemelerini isteyin.",
-  "marketplace.app.blocked.mac": "{name} yalnızca Friday çalıştıran bir Mac'te çalışır.",
+    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki Maverick'i güncellemelerini isteyin.",
+  "marketplace.app.blocked.mac": "{name} yalnızca Maverick çalıştıran bir Mac'te çalışır.",
   "marketplace.app.connectAgain": "Tekrar bağlan",
   "marketplace.app.automation.askOnInstall": "Yüklerken macOS'ten erişim iste",
   "marketplace.app.automation.title": "Apple uygulamalarına erişim",
   "marketplace.app.automation.description":
     "macOS her uygulama için bir istem gösterir. Kapalı bir uygulama kısa bir süre açılır, sonra kapanır.",
   "marketplace.app.automation.request": "Erişim iste",
-  "marketplace.app.automation.allowed": "Friday artık tüm Apple uygulamalarını kontrol edebilir.",
+  "marketplace.app.automation.allowed": "Maverick artık tüm Apple uygulamalarını kontrol edebilir.",
   "marketplace.app.automation.refused":
-    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da Friday'a izin verin.",
-  "marketplace.app.automation.failed": "Friday, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
+    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da Maverick'e izin verin.",
+  "marketplace.app.automation.failed": "Maverick, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
   "marketplace.app.automation.app.calendar": "Takvim",
   "marketplace.app.automation.app.contacts": "Kişiler",
   "marketplace.app.automation.app.mail": "Mail",
@@ -227,7 +227,7 @@ export const messages = {
     "0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c adresinin sağlık faktörü nedir ve tasfiyeye ne kadar uzak?",
   "marketplace.plugin.t3Code.tagline": "T3 Code dizilerini başlatma ve izleme",
   "marketplace.plugin.t3Code.description":
-    "Ajanlar projelerinizde T3 Code dizileri başlatır, bitmelerini bekler ve sonuçlarını okur. Friday'un ne yapabileceğine T3 Code karar verir: Read only, Supervised veya Full access.",
+    "Ajanlar projelerinizde T3 Code dizileri başlatır, bitmelerini bekler ve sonuçlarını okur. Maverick'in ne yapabileceğine T3 Code karar verir: Read only, Supervised veya Full access.",
   "marketplace.plugin.t3Code.app": "Bir T3 Code ortamının dizileri, projeleri ve modelleri.",
   "marketplace.plugin.t3Code.prompt.launch": "Projemde başarısız testi düzelten bir T3 Code dizisi başlat.",
   "marketplace.plugin.t3Code.prompt.wait":
@@ -238,7 +238,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "Giriş",
   "marketplace.t3Code.step.agents": "Ajanlar",
   "marketplace.t3Code.where.title": "T3 Code nerede çalışıyor?",
-  "marketplace.t3Code.where.description": "Friday o T3 Code'un MCP sunucusuna bağlanır.",
+  "marketplace.t3Code.where.description": "Maverick o T3 Code'un MCP sunucusuna bağlanır.",
   "marketplace.t3Code.where.choice": "T3 Code'un çalıştığı yer",
   "marketplace.t3Code.where.here": "Bu bilgisayar",
   "marketplace.t3Code.where.server": "{name} sunucusu",
@@ -297,7 +297,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "Bugün ne yaptığımızı ve neyin kaldığını Cobrain'e not olarak kaydet.",
   "marketplace.plugin.honcho.tagline": "Tüm yapay zekâ araçlarında hafızanız",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. Friday ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
+    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. Maverick ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
   "marketplace.plugin.honcho.app":
     "Tek bir MCP sunucusu üzerinden Honcho çalışma alanlarınızda uzun süreli hafızayı kaydedin ve sorgulayın.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -307,7 +307,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev adresinde bir anahtar oluşturun.",
   "marketplace.plugin.hindsight.tagline": "Zamanla öğrenen hafıza",
   "marketplace.plugin.hindsight.description":
-    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. Friday ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
+    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. Maverick ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
   "marketplace.plugin.hindsight.app":
     "Tek bir MCP sunucusu üzerinden Hindsight Cloud bankalarınızdaki anıları saklayın, hatırlayın ve üzerinde düşünün.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -326,7 +326,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Pazarlama simgelerini uygulama paketi için 2x boyutunda dışa aktar.",
   "marketplace.plugin.paper.tagline": "HTML ve CSS üzerine kurulu tasarım tuvali",
   "marketplace.plugin.paper.description":
-    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. Friday, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
+    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. Maverick, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
   "marketplace.plugin.paper.app":
     "Açık Paper Desktop dosyasını, Paper CLI'nin aktardığı yerel MCP sunucusu üzerinden okur ve yazar. Bir dosyası açık Paper Desktop gerektirir.",
   "marketplace.plugin.paper.prompt.implement":
@@ -363,7 +363,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "Destek sesli ajanımın son on konuşmasını özetle.",
   "marketplace.plugin.appleApps.tagline": "Mac'inizde Mail, Takvim ve daha fazlası",
   "marketplace.plugin.appleApps.description":
-    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. Friday, Apple veya Friday tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında Friday, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
+    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. Maverick, Apple veya Maverick tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında Maverick, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
   "marketplace.plugin.appleApps.app":
     "Yerel mcp-icloud sunucusu üzerinden Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari. macOS ve Otomasyon izni gerekir.",
   "marketplace.plugin.appleApps.prompt.unread": "Apple Mail'deki bugünkü okunmamış e-postalarımı özetle.",
@@ -604,7 +604,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Bu yapılacak maddeleri Trello panoma kart olarak ekle.",
   "marketplace.plugin.gmail.tagline": "E-posta arama, taslaklar ve etiketler",
   "marketplace.plugin.gmail.description":
-    "Gmail ile ajanlar e-posta ileti dizilerini ve iletileri arayıp okur, taslak yazar, etiket ekler ve kaldırır, etiket oluşturur, e-postaları çöp kutusuna taşır ve geri alır, e-postaları spam olarak işaretler. Ajanlar e-postayı yalnızca onayla gönderir: bir taslak yazarlar, Friday alıcıları, konuyu ve metni gösterir, e-posta da yalnızca sunucu sahibi veya bir yönetici Gönder'e bastığında gider. Ajanlar e-postaları kalıcı olarak silemez. Bu, Google'ın Gmail için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Friday'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-posta ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-postayı okuduktan sonra ne yaptığını kontrol edin.",
+    "Gmail ile ajanlar e-posta ileti dizilerini ve iletileri arayıp okur, taslak yazar, etiket ekler ve kaldırır, etiket oluşturur, e-postaları çöp kutusuna taşır ve geri alır, e-postaları spam olarak işaretler. Ajanlar e-postayı yalnızca onayla gönderir: bir taslak yazarlar, Maverick alıcıları, konuyu ve metni gösterir, e-posta da yalnızca sunucu sahibi veya bir yönetici Gönder'e bastığında gider. Ajanlar e-postaları kalıcı olarak silemez. Bu, Google'ın Gmail için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Maverick'in kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-posta ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-postayı okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.gmail.app":
     "E-posta arama, taslaklar, etiketler ve çöp kutusu, tarayıcıda giriş yapılan Google Gmail MCP sunucusu üzerinden.",
   "marketplace.plugin.gmail.prompt.unread": "Bugünkü okunmamış e-postalarımı özetle.",
@@ -613,7 +613,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Yöneticimden gelen en son e-postaya bir yanıt taslağı yaz.",
   "marketplace.plugin.googleDrive.tagline": "Dosya arama, okuma ve ekleme",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive ile ajanlar dosya arar, son dosyaları listeler, dosya içeriğini ve ayrıntılarını okur, bir dosyaya kimin erişimi olduğunu görür, dosya oluşturur ve kopyalar. Ajanlar kullanıcının açabildiği tüm dosyaları okuyabilir. Dosya oluşturabilir ve okuyabildikleri her dosyayı kopyalayabilirler. Google'ın Drive sunucusunda bir dosyayı değiştiren, taşıyan veya silen bir araç yoktur. Bu, Google'ın Google Drive için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Friday'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir dosya ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir dosyayı okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Drive ile ajanlar dosya arar, son dosyaları listeler, dosya içeriğini ve ayrıntılarını okur, bir dosyaya kimin erişimi olduğunu görür, dosya oluşturur ve kopyalar. Ajanlar kullanıcının açabildiği tüm dosyaları okuyabilir. Dosya oluşturabilir ve okuyabildikleri her dosyayı kopyalayabilirler. Google'ın Drive sunucusunda bir dosyayı değiştiren, taşıyan veya silen bir araç yoktur. Bu, Google'ın Google Drive için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Maverick'in kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir dosya ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir dosyayı okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleDrive.app":
     "Dosya arama, okuma ve dosya oluşturma, tarayıcıda giriş yapılan Google Drive MCP sunucusu üzerinden.",
   "marketplace.plugin.googleDrive.prompt.find": "Google Drive'ımdaki pazarlama planını bul ve özetle.",
@@ -622,7 +622,7 @@ export const messages = {
     "Google Drive'ımdaki bütçe dosyasının gelecek yıl için bir kopyasını oluştur.",
   "marketplace.plugin.googleDocs.tagline": "Belgeleri okuma ve düzenleme",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs ile ajanlar belgeleri okur ve içeriklerini değiştirir. Ajanlar kullanıcının açabildiği tüm belgeleri okuyabilir ve kullanıcının düzenleyebildiği belgeleri düzenleyebilir. Bu, Google'ın Google Docs için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Friday'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir belge ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir belgeyi okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Docs ile ajanlar belgeleri okur ve içeriklerini değiştirir. Ajanlar kullanıcının açabildiği tüm belgeleri okuyabilir ve kullanıcının düzenleyebildiği belgeleri düzenleyebilir. Bu, Google'ın Google Docs için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Maverick'in kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir belge ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir belgeyi okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleDocs.app":
     "Belge okuma ve düzenleme, tarayıcıda giriş yapılan Google Docs MCP sunucusu üzerinden.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Lansman planı belgemdeki açık soruları özetle.",
@@ -630,7 +630,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "Proje teklifi belgemdeki anlaşılması zor cümleleri bul.",
   "marketplace.plugin.googleSheets.tagline": "E-tabloları okuma ve güncelleme",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets ile ajanlar e-tabloları ve hücre değerlerini okur, değer ve formül yazar, satır ve sütun ekler ve e-tabloları değiştirir. Ajanlar kullanıcının açabildiği tüm e-tabloları okuyabilir ve kullanıcının düzenleyebildiği e-tabloları değiştirebilir. Bu, Google'ın Google Sheets için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Friday'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-tablo ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-tabloyu okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Sheets ile ajanlar e-tabloları ve hücre değerlerini okur, değer ve formül yazar, satır ve sütun ekler ve e-tabloları değiştirir. Ajanlar kullanıcının açabildiği tüm e-tabloları okuyabilir ve kullanıcının düzenleyebildiği e-tabloları değiştirebilir. Bu, Google'ın Google Sheets için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Maverick'in kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir e-tablo ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir e-tabloyu okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleSheets.app":
     "E-tablo değerleri, formüller ve güncellemeler, tarayıcıda giriş yapılan Google Sheets MCP sunucusu üzerinden.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Bütçe e-tablomdaki toplamları özetle.",
@@ -638,7 +638,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "Satış e-tabloma her satırın toplamını gösteren bir sütun ekle.",
   "marketplace.plugin.googleSlides.tagline": "Sunumları okuma ve düzenleme",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides, ajanların sunumları, slaytları ve slayt küçük resimlerini okumasını ve bir sunumun içeriğini değiştirmesini sağlar: slayt, metin, şekil ve görsel ekleyebilir, değiştirebilir ve silebilirler. Ajanlar, kullanıcının açabildiği tüm sunumları okuyabilir ve kullanıcının düzenleyebildiği sunumları düzenleyebilir. Google'ın Slides sunucusunda sunum oluşturan veya silen bir araç yoktur. Bu, Google'ın Google Slides için resmi MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabında oturum açar ve Google'ın izin sayfasında erişimi onaylar. Friday'un kendi Google oturum açma uygulaması vardır, bu yüzden kullanıcının Google Cloud'u ayarlaması gerekmez. Başka birinden gelen bir sunum ajan için talimatlar içerebilir, bu nedenle güvenilmeyen bir sunumu okuduktan sonra ajanın ne yaptığını kontrol edin.",
+    "Google Slides, ajanların sunumları, slaytları ve slayt küçük resimlerini okumasını ve bir sunumun içeriğini değiştirmesini sağlar: slayt, metin, şekil ve görsel ekleyebilir, değiştirebilir ve silebilirler. Ajanlar, kullanıcının açabildiği tüm sunumları okuyabilir ve kullanıcının düzenleyebildiği sunumları düzenleyebilir. Google'ın Slides sunucusunda sunum oluşturan veya silen bir araç yoktur. Bu, Google'ın Google Slides için resmi MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabında oturum açar ve Google'ın izin sayfasında erişimi onaylar. Maverick'in kendi Google oturum açma uygulaması vardır, bu yüzden kullanıcının Google Cloud'u ayarlaması gerekmez. Başka birinden gelen bir sunum ajan için talimatlar içerebilir, bu nedenle güvenilmeyen bir sunumu okuduktan sonra ajanın ne yaptığını kontrol edin.",
   "marketplace.plugin.googleSlides.app":
     "Google'ın Slides MCP sunucusuyla, tarayıcıda oturum açarak sunum okuma ve düzenleme.",
   "marketplace.plugin.googleSlides.prompt.summary": "Üç aylık değerlendirme sunumumu slayt slayt özetle.",
@@ -647,7 +647,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "Ürün lansmanı sunumumdaki yazım hatalarını bul ve düzelt.",
   "marketplace.plugin.googleCalendar.tagline": "Etkinlikler, takvimler ve boş zaman",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar ile ajanlar takvimleri listeler, etkinlikleri okuyup arar, kişilerin boş olduğu zamanları bulur, etkinlik oluşturur, değiştirir ve siler, davetlere yanıt verir. Bu, Google'ın Google Calendar için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Friday'un kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir etkinlik ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir etkinliği okuduktan sonra ne yaptığını kontrol edin.",
+    "Google Calendar ile ajanlar takvimleri listeler, etkinlikleri okuyup arar, kişilerin boş olduğu zamanları bulur, etkinlik oluşturur, değiştirir ve siler, davetlere yanıt verir. Bu, Google'ın Google Calendar için resmî MCP sunucusudur ve Developer Preview aşamasındadır. Her kullanıcı tarayıcıda kendi Google hesabına giriş yapar ve Google'ın onay ekranında erişime izin verir. Maverick'in kendi Google giriş uygulaması olduğu için kullanıcının Google Cloud'da bir şey ayarlaması gerekmez. Başka bir kişiden gelen bir etkinlik ajana yönelik talimatlar içerebilir, bu yüzden ajanın güvenilmeyen bir etkinliği okuduktan sonra ne yaptığını kontrol edin.",
   "marketplace.plugin.googleCalendar.app":
     "Takvimler, etkinlikler ve boş zaman, tarayıcıda giriş yapılan Google Calendar MCP sunucusu üzerinden.",
   "marketplace.plugin.googleCalendar.prompt.today": "Bugün Google Calendar'ımda neler var?",
@@ -706,8 +706,8 @@ export const messages = {
   "marketplace.skills.source.all": "Tümü",
   "marketplace.skills.source.verified": "Doğrulanmış",
   "marketplace.skills.source.public": "Herkese açık",
-  "marketplace.skills.source.verifiedLong": "Friday tarafından doğrulandı",
-  "marketplace.skills.source.publicLong": "Friday tarafından incelendi",
+  "marketplace.skills.source.verifiedLong": "Maverick tarafından doğrulandı",
+  "marketplace.skills.source.publicLong": "Maverick tarafından incelendi",
   "marketplace.skills.sortLabel": "Sırala",
   "marketplace.skills.sortName": "Sırala: {name}",
   "marketplace.skills.sort.installs": "En çok kullanılan",
@@ -730,7 +730,7 @@ export const messages = {
   "marketplace.skills.origin.github": "GitHub'dan · {repository}",
   "marketplace.skills.github.search": "Arayın veya bir GitHub bağlantısı yapıştırın",
   "marketplace.skills.github.reading": "Depoda beceriler aranıyor",
-  "marketplace.skills.github.trust": "Friday, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
+  "marketplace.skills.github.trust": "Maverick, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
   "marketplace.skills.github.source": "GitHub · {repository}, {commit} işlemesi",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "{repository} deposunu GitHub'da aç",
