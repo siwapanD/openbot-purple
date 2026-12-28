@@ -32,6 +32,7 @@ import {
   parseAgentAnalyticsInput,
   parseAgentVoiceChanges,
   parseAskSideQuestion,
+  parseChannelBoardCommand,
   parseChannelCommand,
   parseChannelRead,
   parseCreditsAskMutedInput,
@@ -158,6 +159,7 @@ import {
   BROWSER_SECRET_VAULT_CAPABILITY,
   BROWSER_SECRET_VAULT_ROUTES,
 } from "@openbot/contracts/team-protocol/browser-secret-vault-v1";
+import { CHANNEL_BOARD_CAPABILITY, CHANNEL_BOARD_ROUTES } from "@openbot/contracts/team-protocol/channel-board-v1";
 import {
   CHANNEL_COMPACT_AVAILABILITY_CAPABILITY,
   CHANNEL_COMPACT_AVAILABILITY_ROUTE,
@@ -310,6 +312,7 @@ import {
   decodeRemoteAgentThreadQueues,
   decodeRemoteAgentThreadRequests,
   decodeRemoteArchivedAgentTasks,
+  decodeRemoteChannelBoard,
   decodeRemoteSharedNote,
   decodeRemoteSharedNotes,
   decodeRemoteTaskConversation,
@@ -462,6 +465,10 @@ export function agentIpcHandlers({
   creditAsks,
   recapTimeZone,
 }: AgentIpcDependencies): Pick<IpcGroupHandlers, "agent"> {
+  const requireChannelBoard = (serverId: string) => {
+    if (!remoteServers.supportsCapability(serverId, CHANNEL_BOARD_CAPABILITY))
+      throw new Error(sourceText("error.team.channelsUnsupported"));
+  };
   const requireSharedNotes = (serverId: string) => {
     if (!remoteServers.supportsCapability(serverId, SHARED_NOTES_CAPABILITY))
       throw new Error(sourceText("error.backend.sharedNotesRemoteUnsupported"));
@@ -1033,6 +1040,29 @@ export function agentIpcHandlers({
           if (input.type === "read") closeChatNotifications(serverId, { channelId: input.channelId });
           return runCauseEffect(
             remoteServers.request(serverId, CHANNEL_ROUTES.command, decodeChannel, { method: "POST", body: input }),
+          );
+        },
+      }),
+      listChannelBoard: scopedQueryHandler({
+        local: () => ({ tasks: service.channels.boardTasks() }),
+        remote: (serverId) => {
+          requireChannelBoard(serverId);
+          return runCauseEffect(
+            remoteServers.request(serverId, CHANNEL_BOARD_ROUTES.list, decodeRemoteChannelBoard, {
+              method: "POST",
+              body: {},
+            }),
+          );
+        },
+      }),
+      channelBoardCommand: scopedHandler(parseChannelBoardCommand, {
+        local: async (input) => {
+          await runCauseEffect(service.channels.boardCommand(input, host.channelActor()));
+        },
+        remote: async (input, serverId) => {
+          requireChannelBoard(serverId);
+          await runCauseEffect(
+            remoteServers.request(serverId, CHANNEL_BOARD_ROUTES.command, decodeVoid, { method: "POST", body: input }),
           );
         },
       }),

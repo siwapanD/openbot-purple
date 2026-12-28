@@ -51,6 +51,7 @@ import { BROWSER_PROFILES_ROUTES } from "@openbot/contracts/team-protocol/browse
 import { BROWSER_USER_CONTROL_ROUTES } from "@openbot/contracts/team-protocol/browser-user-control-v1";
 import { BROWSING_MEMORY_ROUTES } from "@openbot/contracts/team-protocol/browsing-memory-v1";
 import { CACHE_EXPIRY_COMPACTION_ROUTES } from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
+import { CHANNEL_BOARD_ROUTES } from "@openbot/contracts/team-protocol/channel-board-v1";
 import { CHANNEL_COMPACT_AVAILABILITY_ROUTE } from "@openbot/contracts/team-protocol/channel-compact-availability-v1";
 import { CHANNEL_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/channel-folders-v1";
 import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
@@ -392,6 +393,7 @@ export const READ_POSTS: ReadonlySet<string> = new Set([
   CHANNEL_ROUTES.list,
   AGENT_ARCHIVED_THREADS_ROUTES.list,
   SHARED_NOTES_ROUTES.list,
+  CHANNEL_BOARD_ROUTES.list,
   SHARED_NOTES_ROUTES.read,
   AGENT_THREAD_PAGES_ROUTES.readOlder,
   MESSAGE_PINS_ROUTES.readThread,
@@ -432,7 +434,7 @@ const WORKFLOW_PATHS: ReadonlySet<string> = new Set(Object.values(WORKFLOWS_ROUT
 const WORKFLOW_PREFIXES = ["/v1/workflows/", "/v1/workflow-folders/", "/v1/workflow-builder/"] as const;
 const CRM_PATHS: ReadonlySet<string> = new Set(Object.values(CRM_ROUTES));
 const CRM_PREFIXES = ["/v1/crm/"] as const;
-const CHANNEL_PREFIXES = [`${CHANNEL_ROUTES.list}/`, "/v1/admin/channels/"] as const;
+const CHANNEL_PREFIXES = [`${CHANNEL_ROUTES.list}/`, CHANNEL_BOARD_ROUTES.command, "/v1/admin/channels/"] as const;
 const MESSAGE_PATHS: ReadonlySet<string> = new Set([
   ...Object.values(TEAM_API_ROUTES.respond),
   GEMINI_LIVE_VOICE_ROUTES.ask,

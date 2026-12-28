@@ -21,6 +21,8 @@ import {
   BROWSER_SECRET_RESPONSE_PATH,
   type BranchAgentTaskInput,
   type CancelQueuedMessageInput,
+  type ChannelBoardCommand,
+  type ChannelBoardSnapshot,
   type ConversationSnapshot,
   type CreateRoutineInput,
   decodeChannel,
@@ -53,6 +55,7 @@ import {
   isArchivedAgentMemory,
   isArchivedAgentTasksPage,
   isAttachmentSummary,
+  isChannelBoardSnapshot,
   isConversationSnapshot,
   isQueuedMessageReceipt,
   isRoutine,
@@ -131,6 +134,7 @@ import {
   decodeAttentionQueueResponse,
 } from "@openbot/contracts/team-protocol/attention-queue-v1";
 import { BROWSER_SECRET_VAULT_ROUTES } from "@openbot/contracts/team-protocol/browser-secret-vault-v1";
+import { CHANNEL_BOARD_ROUTES } from "@openbot/contracts/team-protocol/channel-board-v1";
 import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { CONTEXT_RESET_ROUTES } from "@openbot/contracts/team-protocol/context-reset-v1";
 import {
@@ -414,6 +418,21 @@ export const listArchivedAgentTasks = Effect.fn("TeamClient.listArchivedAgentTas
       before: before ? { updatedAt: before.updatedAt, threadId: before.threadId } : null,
     }),
   );
+});
+
+const decodeChannelBoard = guardedDecoder(isChannelBoardSnapshot, "team tasks response");
+
+export const listChannelBoard = Effect.fn("TeamClient.listChannelBoard")(function* (
+  request: TeamApiRequest,
+): Effect.fn.Return<ChannelBoardSnapshot, TeamRequestError> {
+  return yield* teamCall(() => request("POST", CHANNEL_BOARD_ROUTES.list, decodeChannelBoard, {}));
+});
+
+export const sendChannelBoardCommand = Effect.fn("TeamClient.sendChannelBoardCommand")(function* (
+  request: TeamApiRequest,
+  command: ChannelBoardCommand,
+): Effect.fn.Return<void, TeamRequestError> {
+  return yield* teamCall(() => request("POST", CHANNEL_BOARD_ROUTES.command, ignoreResponse, { ...command }));
 });
 
 const decodeSharedNotes = guardedDecoder(isSharedNotesSnapshot, "shared notes response");

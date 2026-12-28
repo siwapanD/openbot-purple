@@ -311,6 +311,7 @@ import type {
 } from "./ipc-browser-proxies";
 import type { LocalBrowserSecretResponse } from "./ipc-browser-secret";
 import type { CacheExpiryCompactionSetting } from "./ipc-cache-expiry-compaction";
+import type { ChannelBoardCommand, ChannelBoardSnapshot } from "./ipc-channel-board";
 import type {
   BrowseChannelFoldersInput,
   ChannelFolderChange,
@@ -1933,6 +1934,8 @@ export const IPC_ENDPOINTS = {
     listChannels: scopedQuery<ChannelSummary[]>()("agent:channels:list"),
     readChannel: scopedRequest<ChannelReadInput, ChannelPage>()("agent:channels:read"),
     channelCommand: scopedRequest<ChannelCommand, Channel>()("agent:channels:command"),
+    listChannelBoard: scopedQuery<ChannelBoardSnapshot>()("agent:channels:board"),
+    channelBoardCommand: scopedRequest<ChannelBoardCommand, void>()("agent:channels:board-command"),
     deleteChannel: scopedRequest<string, void>()("agent:channels:delete"),
     deleteChannelMessage: scopedRequest<DeleteChannelMessageInput, void>()("agent:channels:delete-message"),
     setChannelImage: scopedRequest<SetChannelImageInput, Channel>()("agent:channels:set-image"),

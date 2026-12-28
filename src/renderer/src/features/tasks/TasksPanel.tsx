@@ -24,6 +24,7 @@ import { createVoiceStore, VOICE_LEVEL_COUNT, type VoiceStoreDeps } from "../con
 import { voiceStopNoticeText } from "../conversation/voice-status";
 import { createServerResponseStyle } from "../servers/server-personality";
 import { useServers } from "../servers/servers-context";
+import { useDesktopTeamTasks } from "./desktop-team-tasks";
 import type { SharedNotesSource } from "./shared-notes-state";
 import { TasksView, type TasksVoiceAdapter, type TasksVoiceControls } from "./TasksView";
 import { desktopTasksSource } from "./tasks-port";
@@ -81,6 +82,7 @@ export function TasksPanel(props: TasksPanelProps) {
     },
   });
 
+  const teams = useDesktopTeamTasks();
   const notes: SharedNotesSource = {
     available: () => props.serverId === LOCAL_SERVER_ID || activeServerSupportsCapability(SHARED_NOTES_CAPABILITY),
     list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
@@ -103,6 +105,7 @@ export function TasksPanel(props: TasksPanelProps) {
       {...props}
       source={desktopTasksSource()}
       notes={notes}
+      teams={teams}
       failureText={props.serverId === LOCAL_SERVER_ID ? undefined : remoteAgentError}
       agents={agentList()}
       mediaApproval={mediaApproval}

@@ -91,7 +91,9 @@ import {
   browserProxyAddressText,
   type CacheExpiryCompactionSetting,
   type CentralAuthState,
+  CHANNEL_BOARD_TITLE_LIMIT,
   CHANNEL_FOLDER_LIMIT,
+  type ChannelBoardTask,
   type ChannelFolderChange,
   type ChannelFolderList,
   type ClaudeUserSetupSetting,
@@ -380,6 +382,7 @@ export interface MockOpenBotOptions
   runtimeSnapshot?: AgentRuntimeSnapshot;
   storyForeignAgent?: boolean;
   channels?: MockChannelSeed[];
+  channelBoard?: ChannelBoardTask[];
   sidebarLayout?: SidebarLayoutSnapshot;
   googleAppsUsage?: GoogleAppsUsage;
 }
@@ -568,6 +571,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     avatarUrls.delete(agentId);
   }
   const sharedNotes = options.sharedNotes ?? [];
+  const channelBoard = clone(options.channelBoard ?? []);
   const appInfo = clone(options.appInfo ?? STORY_APP_INFO);
   let setupState = clone<AppSetupState>(
     options.setupState ?? { completed: true, preferredProvider: "codex", preferredModel: null },
@@ -4113,6 +4117,26 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       listWaits: async (agentId) => ({ agentId, waits: [] }),
       cancelWait: async () => undefined,
       listTasks: async (agentId) => taskList(agentId),
+      listChannelBoard: async () => ({ tasks: clone(channelBoard) }),
+      channelBoardCommand: async (command) => {
+        const now = new Date().toISOString();
+        if (command.type === "start") {
+          channelBoard.unshift({
+            id: command.operationId,
+            channelId: command.channelId,
+            title: command.text.slice(0, CHANNEL_BOARD_TITLE_LIMIT),
+            state: "queued",
+            agentIds: [],
+            parts: [],
+            updatedAt: now,
+          });
+          return;
+        }
+        const task = channelBoard.find((candidate) => candidate.id === command.taskId);
+        if (!task) throw new Error("This task does not exist anymore.");
+        task.state = command.type === "pass" ? "passed" : command.type === "reopen" ? "completed" : "working";
+        task.updatedAt = now;
+      },
       listSharedNotes: async () => ({
         notes: sharedNotes.map(({ path, updatedAt, body }) => ({ path, updatedAt, links: sharedNoteLinks(body) })),
         truncated: false,

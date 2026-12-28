@@ -10,6 +10,7 @@ import type {
   AgentTasksSnapshot,
   AttachmentDataInput,
   AttachmentSummary,
+  ChannelBoardTask,
   ConversationSnapshot,
   DraftAttachment,
   ResponseStyle,
@@ -67,6 +68,7 @@ import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { createPageHeaderFrame } from "../window/page-header-frame";
 import { createSharedNotes, type SharedNotesSource } from "./shared-notes-state";
 import type { TaskEvent, TasksSource } from "./tasks-port";
+import { createTeamTasks, type TeamTasksSource } from "./team-tasks-state";
 
 const UNDO_MS = 6_000;
 const TASK_AGENT_STORAGE_KEY = "openbot:task-agent:v1";
@@ -106,6 +108,7 @@ interface TasksViewProps {
   onBack?: (() => void) | undefined;
   source: TasksSource;
   notes?: SharedNotesSource | undefined;
+  teams?: TeamTasksSource | undefined;
   agents: AgentProfile[];
   voice?: ((controls: TasksVoiceControls) => TasksVoiceAdapter) | undefined;
   onOpenLink: (url: string) => void;
@@ -140,6 +143,8 @@ interface TasksViewState {
   files: Record<string, DraftAttachment[]>;
   pending: AgentTask | null;
   agentId: string;
+  teamId: string | null;
+  teamFilterId: string | null;
   draft: string;
   focusRequest: number;
   startError: string | null;
@@ -167,6 +172,8 @@ export function TasksView(props: TasksViewProps) {
     files: {},
     pending: null,
     agentId: "",
+    teamId: null,
+    teamFilterId: null,
     draft: "",
     focusRequest: 0,
     startError: null,
@@ -181,6 +188,11 @@ export function TasksView(props: TasksViewProps) {
     ),
   });
   const { appFocused, appInfo } = usePlatform();
+  const teams = createTeamTasks({
+    source: () => props.teams,
+    serverId: () => props.serverId,
+    active: () => true,
+  });
   const showAgentSteps = useShowAgentSteps();
   const bubbleStyle = useChatBubbleStyle();
   let pending: PendingStart | null = null;
@@ -455,6 +467,12 @@ export function TasksView(props: TasksViewProps) {
         .map((file) => serializeAttachmentReference(file.name, file.id))
         .join(" ");
     const title = plainTaskTitle(expandAttachmentReferences(text));
+    const channelId = targetTeamId();
+    if (title && channelId) {
+      commitNow();
+      void startTeamTask(channelId, text);
+      return true;
+    }
     const owner = agentId();
     if (!title || !owner) return false;
     commitNow();
@@ -492,6 +510,56 @@ export function TasksView(props: TasksViewProps) {
       draft.startError = null;
     });
     return true;
+  }
+
+  const targetTeamId = () => (teams.channels().some((channel) => channel.id === state.teamId) ? state.teamId : null);
+
+  async function startTeamTask(channelId: string, text: string): Promise<void> {
+    const serverId = props.serverId;
+    const current = generation;
+    const attachments = takeFiles(START_FILES);
+    const attachmentDraftIds = attachments.map((file) => file.id);
+    const message = sendIds([serverId, channelId, text, attachmentDraftIds]);
+    setState((draft) => {
+      draft.draft = "";
+      draft.startError = null;
+      draft.took = null;
+    });
+    try {
+      await teams.command({ type: "start", operationId: message.id, channelId, text, attachmentDraftIds });
+    } catch (error) {
+      message.failed();
+      if (current !== generation) {
+        toastError(error, "conversation.tasks.error.start");
+        discardFiles(attachments, serverId);
+        return;
+      }
+      const { t, errorMessage } = currentText();
+      setState((draft) => {
+        draft.draft = draft.draft.trim() ? `${text}\n\n${draft.draft}` : text;
+        draft.teamId = channelId;
+        draft.focusRequest += 1;
+        draft.startError = errorMessage(error, t("conversation.tasks.error.start"));
+      });
+      returnFiles(START_FILES, attachments);
+    }
+  }
+
+  const reviewTeamTask = (type: "pass" | "reopen", task: ChannelBoardTask) =>
+    runAction(
+      () => teams.command({ type, operationId: crypto.randomUUID(), channelId: task.channelId, taskId: task.id }),
+      type === "pass" ? "conversation.tasks.error.pass" : "conversation.threads.error.restore",
+    );
+
+  async function reviseTeamTask(task: ChannelBoardTask, text: string): Promise<boolean> {
+    const message = sendIds([props.serverId, task.id, text, []]);
+    const sent = await runAction(
+      () =>
+        teams.command({ type: "revise", operationId: message.id, channelId: task.channelId, taskId: task.id, text }),
+      "conversation.tasks.error.send",
+    );
+    if (!sent) message.failed();
+    return sent;
   }
 
   function undo(): void {
@@ -697,6 +765,8 @@ export function TasksView(props: TasksViewProps) {
         draft.selectedId = null;
         draft.took = null;
         draft.agentId = "";
+        draft.teamId = null;
+        draft.teamFilterId = null;
       });
       listRequests.clear();
       readRequests.clear();
@@ -940,12 +1010,36 @@ export function TasksView(props: TasksViewProps) {
       }
       agents={props.agents}
       tasks={tasks()}
-      loaded={props.agents.length > 0 && props.agents.every((agent) => state.snapshots[agent.id] !== undefined)}
+      teams={{
+        channels: teams.channels(),
+        tasks: teams.tasks(),
+        filterId: state.teamFilterId,
+        onFilterChange: (id) =>
+          setState((draft) => {
+            draft.teamFilterId = id;
+            draft.teamId = id;
+          }),
+        targetId: targetTeamId(),
+        onTargetChange: (id) =>
+          setState((draft) => {
+            draft.teamId = id;
+          }),
+        onOpen: teams.open,
+        onPass: (task) => reviewTeamTask("pass", task),
+        onReopen: (task) => reviewTeamTask("reopen", task),
+        onRevise: reviseTeamTask,
+      }}
+      loaded={
+        teams.loaded() &&
+        props.agents.length > 0 &&
+        props.agents.every((agent) => state.snapshots[agent.id] !== undefined)
+      }
       agentId={agentId()}
       onAgentChange={(id) => {
         writeAgentSelection(TASK_AGENT_STORAGE_KEY, props.serverId, id);
         setState((draft) => {
           draft.agentId = id;
+          draft.teamId = null;
         });
       }}
       draft={state.draft}

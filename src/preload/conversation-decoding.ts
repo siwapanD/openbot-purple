@@ -9,6 +9,7 @@ import {
   type ArchivedAgentTasksPage,
   type AttachmentDownloadProgress,
   type AttachmentImportProgress,
+  type ChannelBoardSnapshot,
   type ConversationFileSearchPage,
   type ConversationMessage,
   type ConversationPage,
@@ -27,6 +28,7 @@ import {
   isAgentWaitsSnapshot,
   isArchivedAgentTasksPage,
   isAttachmentSummary,
+  isChannelBoardSnapshot,
   isConversationMessage,
   isConversationReadState,
   isConversationSnapshot,
@@ -252,6 +254,11 @@ export function decodeAgentTasks(value: unknown): AgentTasksSnapshot {
   if (!isAgentTasksSnapshot(value)) {
     throw new Error("Invalid task list response.");
   }
+  return value;
+}
+
+export function decodeChannelBoard(value: unknown): ChannelBoardSnapshot {
+  if (!isChannelBoardSnapshot(value)) throw new Error("Invalid team tasks response.");
   return value;
 }
 

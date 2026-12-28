@@ -38,6 +38,8 @@ import {
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
+import { useDesktopTeamTasks } from "../tasks/desktop-team-tasks";
+import { createTeamTasks } from "../tasks/team-tasks-state";
 import { useUpdates } from "../updates/updates-context";
 import { useWhatsNew } from "../updates/whats-new-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
@@ -89,9 +91,15 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const auth = useAuth();
   const { refreshHostAccountUsage, agentList } = useAgents();
   const agentTasks = useAgentTasks();
+  const teamTasksSource = useDesktopTeamTasks();
   const tasksToReview = createTasksToReview({
     tasks: () => agentTasks,
     agents: agentList,
+    active: () => !props.hidden,
+  });
+  const teamTasks = createTeamTasks({
+    source: () => teamTasksSource,
+    serverId: () => activeServer()?.id ?? null,
     active: () => !props.hidden,
   });
   async function refreshUsage() {
@@ -233,7 +241,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
       onSchedule={windowPage.openSchedule}
       onTasks={tasksAvailable() ? windowPage.openTasks : undefined}
-      tasksToReview={tasksToReview()}
+      tasksToReview={tasksToReview() + teamTasks.toReview()}
       onUsage={windowPage.openUsage}
       onResetCards={(button) => {
         windowPage.showAgents();

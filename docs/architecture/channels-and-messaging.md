@@ -649,6 +649,26 @@ answer keeps its commentary, because a turn that answers and then calls a tool h
 The member packet and the `channel_assign` tool say to do the assignment alone, and to assign only when
 the person asks for another member or for help, or when a part clearly needs another member's role.
 
+### Channel work on the Tasks board
+
+`src/backend/channel-board.ts` makes the cards from the channel tasks. It adds no table. The root tasks of
+one request are one card, and the card ID is the ID of the first root task. A request that started on the
+board (`ChannelTask.board`) always has a card. Another request has a card when two or more agents work on it.
+Archived channels have no cards, and the list has at most 100.
+
+- Pass and reopen write `ChannelTask.review` with the task revision to each root task. New work on a task
+  raises its revision, so the card needs a review again. Finished work with no review and no activity for 14
+  days shows in Done.
+- Feedback resumes all root tasks of the request with one channel message. When the feedback starts with an
+  @mention of some of its agents, only the tasks of these agents resume.
+- Work that starts on the board always makes a new request. The lead can divide it, but cannot add it to an
+  open request.
+
+The IPC endpoints are `listChannelBoard` and `channelBoardCommand`. A joined server uses
+`/v1/channel-board/list` and `/v1/channel-board/command` with the capability `channel-board-v1`, on protocol
+10 only. The routes use the same agent access as the channel routes. `/v1/channels/command` refuses the
+board commands. A client reads the list again when the revision of a channel changes.
+
 ### How a channel keeps context
 
 `ChannelHistory.prepare` (`src/backend/channel-history.ts`) makes the packet of each turn.

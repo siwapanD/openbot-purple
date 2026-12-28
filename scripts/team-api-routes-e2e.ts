@@ -356,6 +356,7 @@ import {
   CHANNEL_PICTURE_CAPABILITY,
   CHANNEL_PICTURE_ROUTES,
 } from "@openbot/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_BOARD_CAPABILITY, CHANNEL_BOARD_ROUTES } from "@openbot/contracts/team-protocol/channel-board-v1";
 import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@openbot/contracts/team-protocol/chat-history-v1";
@@ -17833,6 +17834,128 @@ try {
         pictures.store.get(channelId).parallelLimit === 4,
       [summary(limitUnsupported), summary(limitViewer), summary(limitInvalid), summary(limitSet)],
     );
+    {
+      const boardChannelId = "channel-board";
+      const nameOf = (id: string) => agents.find((agent) => agent.id === id)?.name ?? id;
+      pictures.store.update(
+        pictures.store.create(boardChannelId, {
+          name: "board",
+          title: "",
+          instructions: "",
+          members: [{ agentId: "agent-ada" }, { agentId: "agent-oc" }],
+          leadAgentId: null,
+        }),
+      );
+      const board = {
+        base: at,
+        token: bobToken,
+        protocol: TEAM_PROTOCOL_V10,
+        capabilities: [...pictured, CHANNEL_BOARD_CAPABILITY],
+      };
+      const send = (json: Record<string, unknown>, options: CallOptions = {}) =>
+        call("POST", CHANNEL_BOARD_ROUTES.command, {
+          ...board,
+          json: { operationId: randomUUID(), channelId: boardChannelId, ...json },
+          ...options,
+        });
+      const cards = async (options: CallOptions = {}) => {
+        const reply = await call("POST", CHANNEL_BOARD_ROUTES.list, { ...board, json: {}, ...options });
+        return list(field(reply.body, "tasks")).filter((task) => field(task, "channelId") === boardChannelId);
+      };
+      const setStates = (state: ChannelTask["state"]) =>
+        pictures.store.update(pictures.store.get(boardChannelId), {
+          tasks: pictures.store.tasks(boardChannelId).map((task) => ({ ...task, state })),
+        });
+      const v10 = await call("GET", TEAM_API_ROUTES.compatibility, { base: at, protocol: TEAM_PROTOCOL_V10 });
+      const v9 = await call("GET", TEAM_API_ROUTES.compatibility, { base: at, protocol: TEAM_PROTOCOL_V9 });
+      const noChannels = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+      const without = await call("POST", CHANNEL_BOARD_ROUTES.list, { ...board, capabilities: pictured, json: {} });
+      check(
+        "a host with channels advertises channel-board-v1 to protocol 10 only, and the list needs the capability",
+        list(field(v10.body, "capabilities")).includes(CHANNEL_BOARD_CAPABILITY) &&
+          !list(field(v9.body, "capabilities")).includes(CHANNEL_BOARD_CAPABILITY) &&
+          !list(field(noChannels.body, "capabilities")).includes(CHANNEL_BOARD_CAPABILITY) &&
+          errorIs(without, 400, sourceText("error.team.channelsUnsupported")),
+        [summary(v10), summary(v9), summary(without)],
+      );
+
+      const text = `@${nameOf("agent-ada")} @${nameOf("agent-oc")} TEST-team-work`;
+      accessLevels = { revision: 30, everyone: { "agent-ada": "view" }, roles: [] };
+      const startViewer = await send({ type: "start", text, attachmentDraftIds: [] });
+      accessLevels = { revision: 31, everyone: {}, roles: [] };
+      const started = await send({ type: "start", text, attachmentDraftIds: [] });
+      const [card] = await cards();
+      const taskId = String(field(card, "id"));
+      check(
+        "a member with chat access starts one card for two agents, and view access cannot start it",
+        startViewer.status === 403 &&
+          started.status === 204 &&
+          (await cards()).length === 1 &&
+          field(card, "title") === "TEST-team-work" &&
+          isDeepStrictEqual(list(field(card, "agentIds")).slice().sort(), ["agent-ada", "agent-oc"]) &&
+          list(field(card, "parts")).length === 2,
+        [summary(startViewer), summary(started), card],
+      );
+
+      setStates("running");
+      const passRunning = await send({ type: "pass", taskId });
+      setStates("completed");
+      const done = field((await cards())[0], "state");
+      accessLevels = { revision: 32, everyone: { "agent-ada": "view" }, roles: [] };
+      const passViewer = await send({ type: "pass", taskId });
+      accessLevels = { revision: 33, everyone: {}, roles: [] };
+      const pass = await send({ type: "pass", taskId });
+      const passed = field((await cards())[0], "state");
+      const reopen = await send({ type: "reopen", taskId });
+      const reopened = field((await cards())[0], "state");
+      check(
+        "a member passes and reopens finished team work, but not running work and not with view access",
+        passRunning.status >= 400 &&
+          done === "completed" &&
+          passViewer.status === 403 &&
+          pass.status === 204 &&
+          passed === "passed" &&
+          reopen.status === 204 &&
+          reopened === "completed",
+        [summary(passRunning), done, summary(passViewer), summary(pass), passed, reopened],
+      );
+
+      await send({ type: "pass", taskId });
+      const revised = await send({ type: "revise", taskId, text: "TEST-change-it" });
+      const afterRevision = await cards();
+      const resumed = pictures.store.tasks(boardChannelId);
+      check(
+        "feedback goes to both agents of the same card, and the card needs a new review",
+        revised.status === 204 &&
+          afterRevision.length === 1 &&
+          field(afterRevision[0], "id") === taskId &&
+          ["queued", "working"].includes(String(field(afterRevision[0], "state"))) &&
+          resumed.length === 2 &&
+          resumed.every((task) => task.state !== "completed" && task.revision > 0),
+        [summary(revised), afterRevision, resumed.map((task) => [task.state, task.revision])],
+      );
+
+      setStates("completed");
+      accessLevels = { revision: 34, everyone: { "agent-ada": "none" }, roles: [] };
+      const hiddenCards = await cards();
+      const hiddenPass = await send({ type: "pass", taskId });
+      accessLevels = { revision: 35, everyone: {}, roles: [] };
+      check(
+        "a member does not see the work of a hidden agent, and cannot review it",
+        hiddenCards.every((task) => !list(field(task, "agentIds")).includes("agent-ada")) && hiddenPass.status === 404,
+        [hiddenCards, summary(hiddenPass)],
+      );
+      const oldRoute = await call("POST", CHANNEL_ROUTES.command, {
+        ...board,
+        json: { type: "board-start", operationId: randomUUID(), channelId: boardChannelId, text },
+      });
+      const badText = await send({ type: "start", text: " ", attachmentDraftIds: [] });
+      check(
+        "the released channel command route refuses board commands, and empty work is refused",
+        oldRoute.status === 400 && badText.status === 400,
+        [summary(oldRoute), summary(badText)],
+      );
+    }
     pictures.store.commit("page-tasks", {
       channel: pictures.store.get(channelId),
       messages: [],

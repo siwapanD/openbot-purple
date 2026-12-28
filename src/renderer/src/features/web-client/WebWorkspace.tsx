@@ -476,6 +476,7 @@ import { createSettingsShortcut } from "../settings/settings-shortcut";
 import { createCommunityCardVisibility } from "../sidebar/community-card";
 import { createSidebarAlertCards, SidebarAlertCards } from "../sidebar/SidebarAlertCards";
 import { ServerUpgradeOffer } from "../sidebar/server-upgrade-offer";
+import { createTeamTasks } from "../tasks/team-tasks-state";
 import { isReaderAuthor } from "../team/reader-identity";
 import { prefetchUsageReport, USAGE_WARM_UP_DELAY_MS } from "../usage/usage-report-cache";
 import type { ServerVaultOptions } from "../vault/ServerVaultPanel";
@@ -545,6 +546,7 @@ import { webScheduleSource } from "./web-schedule";
 import { createWebServerSettings } from "./web-server-settings";
 import { webSharedNotesSource } from "./web-shared-notes";
 import { webTasksSource } from "./web-tasks";
+import { webTeamTasksSource } from "./web-team-tasks";
 import { createWebUsageLimits } from "./web-usage-limits";
 import { createWebUsagePort } from "./web-usage-port";
 import { webVaultCalls } from "./web-vault";
@@ -3285,6 +3287,15 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     waits: threadWaits,
   });
   createNewestThreadLoading({ tasks: () => agentThreads()?.tasks, agents: () => workspace.state.agents });
+  const teamTasksSource = webTeamTasksSource(workspace, hostRequest, {
+    list: () => channels.state.channels,
+    open: openChannel,
+  });
+  const teamTasks = createTeamTasks({
+    source: () => teamTasksSource,
+    serverId: () => workspace.state.host?.hostId ?? null,
+    active: () => workspace.state.status === "online",
+  });
   const tasksToReview = createTasksToReview({
     tasks: () => agentThreads()?.tasks,
     agents: () => workspace.state.agents,
@@ -3841,7 +3852,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               usagePace={{ shown: layout.usagePaceShown(), onChange: layout.setUsagePaceShown }}
               serverResources={serverResources()}
               onAgents={showAgentsPage}
-              tasksToReview={tasksToReview()}
+              tasksToReview={tasksToReview() + teamTasks.toReview()}
               onTasks={
                 tasksSupported()
                   ? (button) => {
@@ -4883,6 +4894,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       onBack={closeHostPage}
                       source={tasksSource}
                       notes={notesSource}
+                      teams={teamTasksSource}
                       failureText={remoteAgentError}
                       responseStyle={responseStyle()}
                       mediaSource={runtime.attachmentMedia}

@@ -94,7 +94,7 @@ function channelPageSize(
   return Math.max(24, unread + 1);
 }
 
-const NO_HIDDEN_AGENTS: ReadonlySet<string> = new Set();
+export const NO_HIDDEN_AGENTS: ReadonlySet<string> = new Set();
 
 export async function routeChannels(
   context: TeamApiRequestContext,
@@ -274,7 +274,7 @@ export function channelReadPage(
   }
 }
 
-function visibleTasks(
+export function visibleTasks(
   channels: Pick<ChannelService, "store">,
   channelId: string,
   tasks: readonly ChannelTask[],
@@ -520,7 +520,7 @@ function requireChatForTaskAgents(
   for (const agentId of agentIds) if (agentId !== null) requireChatAgent(context, agentId, hiddenAgentIds);
 }
 
-function agentsWithoutChat(
+export function agentsWithoutChat(
   context: TeamApiRequestContext,
   channels: ChannelService,
   channelId: string,
@@ -538,7 +538,11 @@ function agentsWithoutChat(
   );
 }
 
-function requireChatAgent(context: TeamApiRequestContext, agentId: string, hiddenAgentIds: ReadonlySet<string>): void {
+export function requireChatAgent(
+  context: TeamApiRequestContext,
+  agentId: string,
+  hiddenAgentIds: ReadonlySet<string>,
+): void {
   if (hiddenAgentIds.has(agentId)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireAgentLevel(context, agentId, "chat");
 }

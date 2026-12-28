@@ -16,6 +16,8 @@ import {
   CHANNEL_CHANGE_ITEM_TYPE,
   CHANNEL_WAIT_FOLDER_NAME_LIMIT,
   type Channel,
+  type ChannelBoardCommand,
+  type ChannelBoardTask,
   type ChannelCommand,
   type ChannelDraft,
   type ChannelMemory,
@@ -50,6 +52,7 @@ import { Deferred, Effect, Exit, Fiber, Result, Schema, Scope } from "effect";
 import { CHANNEL_LANGUAGE_RULE } from "./agent/openbot-personality";
 import { isNoUpdateMarkerText, isTextAnswer } from "./agent/routine-quiet-runs";
 import { setChannelFolderSource } from "./agent/workspace-sandbox";
+import { channelBoardTasks, channelRequestRoots, channelRequestTasks, groupState } from "./channel-board";
 import { type ChannelOperationError, channelFailure, channelResult, channelSync } from "./channel-effects";
 import {
   assignmentText,
@@ -192,7 +195,45 @@ interface ChannelHandoffCommand {
   historyScope?: ChannelHistoryScopeInput;
 }
 
-type ChannelServiceCommand = ChannelCommand | ChannelHandoffCommand;
+interface ChannelBoardStart {
+  type: "board-start";
+  operationId: string;
+  channelId: string;
+  text: string;
+  attachmentDraftIds: string[];
+}
+
+interface ChannelBoardRevision {
+  type: "board-revise";
+  operationId: string;
+  channelId: string;
+  taskId: string;
+  text: string;
+}
+
+interface ChannelBoardReview {
+  type: "board-review";
+  operationId: string;
+  channelId: string;
+  taskId: string;
+  passed: boolean;
+}
+
+type ChannelServiceCommand =
+  | ChannelCommand
+  | ChannelHandoffCommand
+  | ChannelBoardStart
+  | ChannelBoardRevision
+  | ChannelBoardReview;
+
+function boardServiceCommand(
+  command: ChannelBoardCommand,
+): ChannelBoardStart | ChannelBoardRevision | ChannelBoardReview {
+  if (command.type === "start") return { ...command, type: "board-start" };
+  if (command.type === "revise") return { ...command, type: "board-revise" };
+  const { operationId, channelId, taskId } = command;
+  return { type: "board-review", operationId, channelId, taskId, passed: command.type === "pass" };
+}
 
 export type ChannelActor = { id: string; name: string; unusableAgentIds?: ReadonlySet<string> };
 
@@ -284,6 +325,28 @@ export class ChannelService {
         : this.#serialize(command.channelId, operation);
     },
   );
+
+  readonly boardCommand = Effect.fn("ChannelService.boardCommand")(
+    (command: ChannelBoardCommand, actor: ChannelActor) =>
+      this.#serialize(command.channelId, this.apply(boardServiceCommand(command), actor)),
+  );
+
+  boardTasks(
+    shownTasks: (channelId: string, tasks: readonly ChannelTask[]) => readonly ChannelTask[] = (_id, tasks) => tasks,
+  ): ChannelBoardTask[] {
+    return channelBoardTasks(
+      this.store,
+      shownTasks,
+      this.hooks.agents().map((agent) => agent.name),
+    );
+  }
+
+  boardAgentIds(channelId: string, taskId: string): string[] {
+    const tasks = this.store.tasks(channelId);
+    return channelRequestTasks(tasks, channelRequestRoots(tasks, taskId)).flatMap((task) =>
+      task.ownerAgentId ? [task.ownerAgentId] : [],
+    );
+  }
 
   handoffTargets(archivedOnly = false): Array<{
     id: string;
@@ -840,23 +903,42 @@ export class ChannelService {
       yield* this.wake(channel.id);
       return result;
     }
-    if (command.type === "send") {
-      const recipientAgentId = command.recipientAgentId;
+    if (command.type === "board-review") {
+      const { result } = yield* channelSync(() => {
+        const all = this.store.tasks(channel.id);
+        const roots = channelRequestRoots(all, command.taskId);
+        if (!roots.length) throw new Error(sourceText("error.backend.channelTaskNotFound"));
+        const state = groupState(channelRequestTasks(all, roots));
+        if (state === "queued" || state === "working")
+          throw new Error(sourceText("error.backend.channelAssignmentChanged"));
+        const tasks = roots.map(
+          (task): ChannelTask => ({ ...task, review: { revision: task.revision, passed: command.passed } }),
+        );
+        return { result: this.store.update(channel, { tasks }, operationId) };
+      });
+      this.publish(channel.id);
+      return result;
+    }
+    if (command.type === "send" || command.type === "board-start" || command.type === "board-revise") {
+      const revisedTaskId = command.type === "board-revise" ? command.taskId : null;
+      const fromBoard = command.type === "board-start";
+      const recipientAgentId = command.type === "send" ? command.recipientAgentId : null;
+      const attachmentDraftIds = command.type === "board-revise" ? [] : command.attachmentDraftIds;
       if (recipientAgentId) yield* channelSync(() => this.requireMember(channel, recipientAgentId));
       const id = randomUUID();
-      const committed = command.attachmentDraftIds.length
+      const committed = attachmentDraftIds.length
         ? yield* this.mailbox
             .commitChannelAttachments({
               channelId: channel.id,
               messageId: id,
               text: command.text,
-              draftIds: command.attachmentDraftIds,
+              draftIds: attachmentDraftIds,
               assertOpen: () => this.#openChannel(channel.id),
             })
             .pipe(Effect.mapError(channelFailure))
         : null;
       const send = Effect.gen({ self: this }, function* () {
-        const { replyToMessageId } = command;
+        const replyToMessageId = command.type === "send" ? command.replyToMessageId : null;
         const { current, referenced, allTasks } = yield* channelSync(() => {
           const current = committed ? this.#openChannel(channel.id) : channel;
           const referenced = replyToMessageId ? this.store.message(current.id, replyToMessageId) : undefined;
@@ -864,9 +946,14 @@ export class ChannelService {
           return { current, referenced, allTasks: this.store.tasks(current.id) };
         });
         const text = committed?.text ?? command.text;
+        const revised = revisedTaskId === null ? null : channelRequestRoots(allTasks, revisedTaskId);
+        if (revised?.length === 0)
+          return yield* channelFailure(new Error(sourceText("error.backend.channelTaskNotFound")));
         const open = allTasks.filter((candidate) => !terminal(candidate));
         const eligible = this.eligibleMembers(current).filter((agentId) => !unusableBy(actor, agentId));
-        const recipients = this.#recipients(eligible, text, command.recipientAgentId);
+        const addressees = this.#recipients(eligible, text, recipientAgentId);
+        const recipients = revised ? [] : addressees;
+        const revisedByAddressee = (revised ?? []).filter((task) => addressees.includes(task.ownerAgentId ?? ""));
         const runningRequest = open.length === 1 && open[0]?.state === "running" ? open[0].requestMessageId : null;
         const runningRequestMessage = runningRequest
           ? yield* channelSync(() => this.store.message(current.id, runningRequest))
@@ -917,8 +1004,11 @@ export class ChannelService {
         const stoppedRequest = newestStopped ? stoppedTasks.filter((task) => sameRequest(task, newestStopped)) : [];
         const own = (tasks: ChannelTask[]) => newest(tasks.filter((task) => task.ownerAgentId === recipients[0]));
         const recipientStopped = own(paused) ?? own(failed);
-        const candidates: ChannelTask[] =
-          recipients.length > 1
+        const candidates: ChannelTask[] = revised
+          ? revisedByAddressee.length
+            ? revisedByAddressee
+            : revised
+          : fromBoard || recipients.length > 1
             ? []
             : referenced?.taskId
               ? allTasks.filter((task) => task.id === referenced.taskId)
@@ -961,11 +1051,12 @@ export class ChannelService {
             ownerAgentId: (index === 0 ? recipients[0] : undefined) ?? item.ownerAgentId,
           }),
         );
-        const task = resumed[0] ?? this.newTask(current.id, id, text, recipients[0] ?? repliedMember ?? null);
-        const others = [
-          ...resumed.slice(1),
-          ...recipients.slice(1).map((agentId) => this.newTask(current.id, id, text, agentId)),
-        ];
+        const requested = (agentId: string | null): ChannelTask => ({
+          ...this.newTask(current.id, id, text, agentId),
+          ...(fromBoard ? { board: true } : {}),
+        });
+        const task = resumed[0] ?? requested(recipients[0] ?? repliedMember ?? null);
+        const others = [...resumed.slice(1), ...recipients.slice(1).map(requested)];
         const message = this.message(current.id, task.id, { kind: "member", id: actor.id, name: actor.name }, text, id);
         message.message.replyToMessageId = replyToMessageId;
         if (committed !== null) message.message.attachments = committed.attachments;
@@ -1713,7 +1804,7 @@ export class ChannelService {
             person === null ||
             agentId === null ||
             agentAccessRank(this.hooks.personAgentLevel?.(person.id, agentId) ?? "manage") >= agentAccessRank("chat");
-          const continuedTaskId = "taskId" in decision && inScope === null ? decision.taskId : null;
+          const continuedTaskId = "taskId" in decision && inScope === null && !task.board ? decision.taskId : null;
           const openTasks =
             continuedTaskId === null
               ? []
@@ -1846,6 +1937,7 @@ export class ChannelService {
               ...this.newTask(channelId, task.requestMessageId, task.instruction, agentId),
               sourceMessageIds: [...task.sourceMessageIds],
               ...(task.historyScope ? { historyScope: task.historyScope } : {}),
+              ...(task.board ? { board: true } : {}),
             }),
           );
           channelResult(

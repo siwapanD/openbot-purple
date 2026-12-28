@@ -1,5 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentTask, DraftAttachment } from "@openbot/contracts/ipc";
+import type { AgentTask, ChannelBoardTask, DraftAttachment } from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import {
   plainTaskTitle,
@@ -8,7 +7,7 @@ import {
   taskSections,
   taskTone,
 } from "@openbot/team-client/agent-tasks";
-import { ArrowUp, Button, Check, LoaderCircle, Mic, SlidingTabs, Textarea, Undo2, X } from "@openbot/ui";
+import { ArrowUp, Button, LoaderCircle, Mic, SlidingTabs, X } from "@openbot/ui";
 import { PanelResizer } from "@openbot/ui/components/PanelResizer";
 import type { AgentProfile } from "@openbot/ui/data";
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
@@ -47,7 +46,9 @@ import {
   untrack,
 } from "solid-js";
 import { createComposerRowsResize } from "../conversation/createComposerRowsResize";
+import { TaskReview } from "./TaskReview";
 import { TasksEmptyBoard, TasksEmptyPitch } from "./TasksEmpty";
+import { type TaskTeams, TeamFilter, TeamTaskCard, TeamTaskTarget, teamOf, teamTaskSection } from "./TeamTasks";
 
 export interface TasksVoice {
   phase: VoicePhase;
@@ -72,6 +73,7 @@ interface TasksPageProps {
   frame?: PageHeaderFrame | undefined;
   agents: AgentProfile[];
   tasks: readonly AgentTask[];
+  teams?: TaskTeams | undefined;
   loaded?: boolean | undefined;
   notes?: JSX.Element;
   notesOpen?: boolean | undefined;
@@ -122,6 +124,12 @@ function TasksComposer(props: TasksPageProps) {
   const start = () => {
     if (canStart()) props.onStart();
   };
+  const addressable = () => {
+    const team = teamOf(props.teams, props.teams?.targetId);
+    return team
+      ? props.agents.filter((agent) => team.members.some((member) => member.agentId === agent.id))
+      : props.agents;
+  };
   const send = () => (
     <Button
       type="submit"
@@ -167,7 +175,7 @@ function TasksComposer(props: TasksPageProps) {
         <div class="composer-input-label" ref={draftRows.label}>
           <ComposerEditor
             agentId={undefined}
-            agents={props.agents}
+            agents={addressable()}
             value={props.draft}
             placeholder={t("conversation.tasks.page.ask")}
             ariaLabel={t("conversation.tasks.page.ask")}
@@ -183,14 +191,28 @@ function TasksComposer(props: TasksPageProps) {
         </div>
         <div class="composer-toolbar">
           <div class="tasks-page-composer-agent">
-            <AgentSearchSelect
-              agents={props.agents}
-              agentId={props.agentId}
-              label={t("conversation.tasks.page.agent", {
-                name: agentOf(props.agents, props.agentId)?.name ?? props.agentId,
-              })}
-              onChange={props.onAgentChange}
-            />
+            <Show
+              when={props.teams?.channels.length ? props.teams : undefined}
+              fallback={
+                <AgentSearchSelect
+                  agents={props.agents}
+                  agentId={props.agentId}
+                  label={t("conversation.tasks.page.agent", {
+                    name: agentOf(props.agents, props.agentId)?.name ?? props.agentId,
+                  })}
+                  onChange={props.onAgentChange}
+                />
+              }
+            >
+              {(teams) => (
+                <TeamTaskTarget
+                  teams={teams()}
+                  agents={props.agents}
+                  agentId={props.agentId}
+                  onAgentChange={props.onAgentChange}
+                />
+              )}
+            </Show>
           </div>
           <div class="composer-primary-actions">
             <Show when={props.voice} fallback={send()}>
@@ -279,116 +301,6 @@ function TaskTookLine(props: TasksPageProps & { took: TasksTook }) {
   );
 }
 
-function TaskReview(props: {
-  titleId: string;
-  onPass: () => Promise<boolean>;
-  onRevise: (feedback: string) => Promise<boolean>;
-}) {
-  const { t } = useText();
-  const [review, setReview] = createStore({ revising: false, feedback: "", busy: false });
-  let form: HTMLFormElement | undefined;
-  const run = async (action: () => Promise<boolean>) => {
-    if (review.busy) return;
-    setReview((draft) => {
-      draft.busy = true;
-    });
-    const done = await action();
-    setReview((draft) => {
-      draft.busy = false;
-      if (!done) return;
-      draft.revising = false;
-      draft.feedback = "";
-    });
-  };
-  const revise = (revising: boolean) =>
-    setReview((draft) => {
-      draft.revising = revising;
-    });
-  const send = () => {
-    const feedback = review.feedback.trim();
-    if (feedback) void run(() => props.onRevise(feedback));
-  };
-  return (
-    <Show
-      when={review.revising}
-      fallback={
-        <div class="tasks-card-actions">
-          <Button
-            type="button"
-            size="sm"
-            aria-describedby={props.titleId}
-            disabled={review.busy}
-            onClick={() => void run(props.onPass)}
-          >
-            <Check aria-hidden="true" />
-            {t("conversation.tasks.review.pass")}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            aria-describedby={props.titleId}
-            disabled={review.busy}
-            onClick={() => revise(true)}
-          >
-            <Undo2 aria-hidden="true" />
-            {t("conversation.tasks.review.revise")}
-          </Button>
-        </div>
-      }
-    >
-      <form
-        ref={(element) => {
-          form = element;
-        }}
-        class="tasks-card-feedback"
-        aria-describedby={props.titleId}
-        onSubmit={(event) => {
-          event.preventDefault();
-          send();
-        }}
-        onKeyDown={(event) => {
-          if (event.isComposing) return;
-          if (event.key === "Escape") {
-            event.preventDefault();
-            event.stopPropagation();
-            revise(false);
-          }
-          if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-            event.preventDefault();
-            form?.requestSubmit();
-          }
-        }}
-      >
-        <Textarea
-          ref={(element: HTMLTextAreaElement) => {
-            queueMicrotask(() => element.focus());
-          }}
-          rows={3}
-          maxlength={INPUT_LIMITS.messageText}
-          aria-label={t("conversation.tasks.review.feedback")}
-          placeholder={t("conversation.tasks.review.feedback")}
-          value={review.feedback}
-          disabled={review.busy}
-          onValueChange={(feedback) =>
-            setReview((draft) => {
-              draft.feedback = feedback;
-            })
-          }
-        />
-        <div class="tasks-card-actions">
-          <Button type="submit" size="sm" disabled={review.busy || review.feedback.trim() === ""}>
-            {t("conversation.tasks.review.send")}
-          </Button>
-          <Button type="button" variant="ghost" size="sm" disabled={review.busy} onClick={() => revise(false)}>
-            {t("common.cancel")}
-          </Button>
-        </div>
-      </form>
-    </Show>
-  );
-}
-
 function TaskCard(props: {
   task: AgentTask;
   agent: AgentProfile | undefined;
@@ -456,15 +368,36 @@ const COLUMN_TITLE = {
   closed: "conversation.tasks.section.done",
 } as const satisfies Record<(typeof BOARD_COLUMNS)[number], AppTextKey>;
 
+interface BoardCard {
+  id: string;
+  at: number;
+  task?: AgentTask;
+  team?: ChannelBoardTask;
+}
+
 function TasksBoard(props: TasksPageProps) {
   const { t } = useText();
   const ids = createUniqueId();
   const [view, setView] = createStore({ showAllDone: false });
   const waitOf = (task: AgentTask) => props.waitOf?.(task);
   const sections = createMemo(() => taskSections(props.tasks, true, undefined, (task) => waitOf(task) !== undefined));
-  const tasksIn = (id: TasksSectionId) => sections().find((section) => section.id === id)?.tasks ?? [];
+  const columns = createMemo(() => {
+    const filterId = props.teams?.filterId ?? null;
+    const teamTasks = (props.teams?.tasks ?? []).filter((task) => filterId === null || task.channelId === filterId);
+    return BOARD_COLUMNS.map((id) => {
+      const own = filterId === null ? (sections().find((section) => section.id === id)?.tasks ?? []) : [];
+      const cards: BoardCard[] = [
+        ...own.map((task) => ({ id: task.id, at: Date.parse(task.closedAt ?? task.updatedAt), task })),
+        ...teamTasks
+          .filter((team) => teamTaskSection(team) === id)
+          .map((team) => ({ id: team.id, at: Date.parse(team.updatedAt), team })),
+      ];
+      return { id, cards: cards.sort((left, right) => right.at - left.at) };
+    });
+  });
+  const cardsIn = (id: TasksSectionId) => columns().find((column) => column.id === id)?.cards ?? [];
   const shownIn = (id: TasksSectionId) =>
-    id === "closed" && !view.showAllDone ? tasksIn(id).slice(0, DONE_SHOWN) : tasksIn(id);
+    id === "closed" && !view.showAllDone ? cardsIn(id).slice(0, DONE_SHOWN) : cardsIn(id);
   return (
     <div class="tasks-board">
       <For each={BOARD_COLUMNS}>
@@ -472,31 +405,42 @@ function TasksBoard(props: TasksPageProps) {
           <section class="tasks-board-column" data-column={id} aria-labelledby={`${ids}-${id}`}>
             <h3 id={`${ids}-${id}`} class="tasks-page-section-heading">
               <span>{t(COLUMN_TITLE[id])}</span>
-              <span class="tasks-page-count">{tasksIn(id).length}</span>
+              <span class="tasks-page-count">{cardsIn(id).length}</span>
             </h3>
             <Show
               when={shownIn(id).length > 0}
               fallback={<p class="tasks-board-empty">{t("conversation.tasks.section.empty")}</p>}
             >
               <ul class="tasks-page-list">
-                <For each={shownIn(id)} keyed={(task) => task.id}>
-                  {(task) => (
-                    <li data-arrived={props.took?.task.id === task().id ? "" : undefined}>
-                      <TaskCard
-                        task={task()}
-                        agent={agentOf(props.agents, task().agentId)}
-                        selected={props.selectedId === task().id}
-                        wait={waitOf(task())}
-                        onOpen={() => props.onSelect(props.selectedId === task().id ? null : task().id)}
-                        onPass={() => props.onPass(task())}
-                        onRevise={(feedback) => props.onRevise(task(), feedback)}
-                      />
+                <For each={shownIn(id)} keyed={(card) => card.id}>
+                  {(card) => (
+                    <li data-arrived={props.took?.task.id === card().id ? "" : undefined}>
+                      <Show when={card().task}>
+                        {(task) => (
+                          <TaskCard
+                            task={task()}
+                            agent={agentOf(props.agents, task().agentId)}
+                            selected={props.selectedId === task().id}
+                            wait={waitOf(task())}
+                            onOpen={() => props.onSelect(props.selectedId === task().id ? null : task().id)}
+                            onPass={() => props.onPass(task())}
+                            onRevise={(feedback) => props.onRevise(task(), feedback)}
+                          />
+                        )}
+                      </Show>
+                      <Show when={card().team}>
+                        {(task) => (
+                          <Show when={props.teams}>
+                            {(teams) => <TeamTaskCard task={task()} teams={teams()} agents={props.agents} />}
+                          </Show>
+                        )}
+                      </Show>
                     </li>
                   )}
                 </For>
               </ul>
             </Show>
-            <Show when={id === "closed" && tasksIn(id).length > DONE_SHOWN}>
+            <Show when={id === "closed" && cardsIn(id).length > DONE_SHOWN}>
               <Button
                 type="button"
                 variant="ghost"
@@ -511,7 +455,7 @@ function TasksBoard(props: TasksPageProps) {
               >
                 {view.showAllDone
                   ? t("conversation.tasks.showLess")
-                  : t("conversation.tasks.showAll", { count: tasksIn(id).length })}
+                  : t("conversation.tasks.showAll", { count: cardsIn(id).length })}
               </Button>
             </Show>
           </section>
@@ -667,7 +611,8 @@ function markComposerStuck(scroll: HTMLElement): void {
 export function TasksPage(props: TasksPageProps) {
   const { t } = useText();
   const headingId = createUniqueId();
-  const empty = () => props.loaded === true && props.tasks.length === 0;
+  const empty = () =>
+    props.loaded === true && props.tasks.length === 0 && !props.teams?.tasks.length && !props.teams?.filterId;
   return (
     <section class="tasks-page" aria-labelledby={headingId} data-empty={empty() && !props.notesOpen ? "" : undefined}>
       <div class="tasks-page-scroll" onScroll={(event) => markComposerStuck(event.currentTarget)}>
@@ -680,6 +625,9 @@ export function TasksPage(props: TasksPageProps) {
             onBack={props.onBack}
             frame={props.frame}
           >
+            <Show when={!props.notesOpen && props.teams?.channels.length ? props.teams : undefined}>
+              {(teams) => <TeamFilter teams={teams()} agents={props.agents} />}
+            </Show>
             <Show when={props.onNotesOpenChange}>
               {(change) => (
                 <SlidingTabs.Root

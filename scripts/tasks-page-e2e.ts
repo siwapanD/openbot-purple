@@ -98,14 +98,14 @@ try {
   });
 
   await step("start the task from the page composer", async () => {
-    const chosen = text("conversation.tasks.page.agent", { name: agent.name });
-    const chooser = tasksPage.getByRole("button", {
-      name: new RegExp(`^${literal(text("conversation.tasks.page.agent", { name: "" }))}`),
-    });
-    if ((await chooser.getAttribute("aria-label")) !== chosen) {
+    const chooser = tasksPage.locator(".tasks-page-composer-agent").getByRole("button");
+    if (!(await chooser.getAttribute("aria-label"))?.endsWith(agent.name)) {
       await chooser.click();
       await page.getByRole("option", { name: agent.name, exact: true }).click();
-      await button(chosen).waitFor({ timeout: UI_WAIT_MS });
+      await tasksPage
+        .locator(".tasks-page-composer-agent")
+        .getByRole("button", { name: new RegExp(`${literal(agent.name)}$`) })
+        .waitFor({ timeout: UI_WAIT_MS });
     }
     await tasksPage.locator(".tasks-page-composer").getByRole("textbox").first().click();
     await page.keyboard.insertText(PROMPT);

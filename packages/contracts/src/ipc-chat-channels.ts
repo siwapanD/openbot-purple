@@ -153,6 +153,8 @@ export interface ChannelTask {
   error: string | null;
   seenDependencies?: string[];
   historyScope?: ChannelHistoryScope;
+  board?: true;
+  review?: { revision: number; passed: boolean };
 }
 
 export interface ChannelMessage {
@@ -428,7 +430,10 @@ export function isChannelTask(value: unknown): value is ChannelTask {
     (value.retry === undefined || isChannelRetry(value.retry)) &&
     (value.error === null || isBoundedString(value.error, INPUT_LIMITS.messageText)) &&
     (value.seenDependencies === undefined || identifiers(value.seenDependencies)) &&
-    (value.historyScope === undefined || isChannelHistoryScope(value.historyScope))
+    (value.historyScope === undefined || isChannelHistoryScope(value.historyScope)) &&
+    (value.board === undefined || value.board === true) &&
+    (value.review === undefined ||
+      (isDynamicRecord(value.review) && sequence(value.review.revision) && typeof value.review.passed === "boolean"))
   );
 }
 

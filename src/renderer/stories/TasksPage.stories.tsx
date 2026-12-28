@@ -1,4 +1,10 @@
-import type { AgentApproval, AgentTask, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type {
+  AgentApproval,
+  AgentTask,
+  ChannelBoardTask,
+  ChannelSummary,
+  ConversationSnapshot,
+} from "@openbot/contracts/ipc";
 import type { AgentProfile } from "@openbot/ui/data";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
@@ -192,7 +198,66 @@ const NOTES = [
   { path: "ลูกค้า/สรุปการประชุม.md", updatedAt: ago(900), body: "ลูกค้าต้องการใบเสนอราคาภายในวันศุกร์ ดู [[Budget 2027]]" },
 ];
 
+const team = (id: string, name: string, agentIds: string[]): ChannelSummary => ({
+  id,
+  name,
+  title: "",
+  instructions: "",
+  members: agentIds.map((agentId) => ({ agentId })),
+  leadAgentId: agentIds[0] ?? null,
+  revision: 1,
+  archived: false,
+  createdAt: ago(9_000),
+  unreadCount: 0,
+  activeTasks: 0,
+  lastMessage: null,
+});
+
+const TEAMS = [
+  team("launch", "Product launch", ["chief", "research", "sales"]),
+  team("office", "Office move", ["chief", "research"]),
+];
+
+const TEAM_TASKS: ChannelBoardTask[] = [
+  {
+    id: "team-launch-plan",
+    channelId: "launch",
+    title: "Prepare the launch plan, the press list and the first customer email",
+    state: "completed",
+    agentIds: ["chief", "research", "sales"],
+    parts: [
+      { id: "plan", agentId: "chief", title: "Launch plan", state: "completed" },
+      { id: "press", agentId: "research", title: "Press list", state: "completed" },
+      { id: "email", agentId: "sales", title: "Customer email", state: "completed" },
+    ],
+    updatedAt: ago(2),
+  },
+  {
+    id: "team-office",
+    channelId: "office",
+    title: "Compare the offices and the travel times",
+    state: "working",
+    agentIds: ["chief", "research"],
+    parts: [
+      { id: "offers", agentId: "chief", title: "Offers", state: "completed" },
+      { id: "travel", agentId: "research", title: "Travel times", state: "working" },
+    ],
+    updatedAt: ago(4),
+  },
+  {
+    id: "team-names",
+    channelId: "launch",
+    title: "Choose three product names",
+    state: "passed",
+    agentIds: ["chief", "sales"],
+    parts: [],
+    updatedAt: ago(90),
+  },
+];
+
 function TasksPageStory(props: {
+  teams?: ChannelSummary[];
+  teamTasks?: ChannelBoardTask[];
   tasks: readonly AgentTask[];
   approvals?: AgentApproval[];
   agents?: AgentProfile[];
@@ -206,6 +271,7 @@ function TasksPageStory(props: {
   const mock = createMockOpenBot({
     tasks,
     sharedNotes: props.sharedNotes ?? NOTES,
+    channelBoard: props.teamTasks ?? [],
     taskConversations: Object.fromEntries(props.tasks.map((task) => [task.id, conversationOf(task)])),
   });
   if (props.startFails) {
@@ -232,6 +298,13 @@ function TasksPageStory(props: {
             read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
             openFolder: fn(),
           }}
+          teams={{
+            available: () => true,
+            channels: () => props.teams ?? [],
+            list: (serverId) => window.openbot.agent.listChannelBoard(serverId),
+            command: (command, serverId) => window.openbot.agent.channelBoardCommand(command, serverId),
+            open: fn(),
+          }}
           agents={props.agents ?? TASK_AGENTS}
           onOpenLink={fn()}
           onAttachmentAction={fn()}
@@ -254,6 +327,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: () => <TasksPageStory tasks={TASKS} /> };
+export const Teams: Story = { render: () => <TasksPageStory tasks={TASKS} teams={TEAMS} teamTasks={TEAM_TASKS} /> };
 export const Empty: Story = { render: () => <TasksPageStory tasks={[]} /> };
 export const NoNotes: Story = { render: () => <TasksPageStory tasks={TASKS} sharedNotes={[]} /> };
 export const ManyAgents: Story = { render: () => <TasksPageStory tasks={[]} agents={MANY_AGENTS} /> };

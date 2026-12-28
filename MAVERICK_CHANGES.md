@@ -59,6 +59,9 @@ are still from OpenBot.
 - Tasks page (was Threads): a board with Queue, In progress, Awaiting review and Done. Pass archives a
   task, and Revise sends feedback into the same task. It uses the side threads of `agent-tasks-v1`
   (`packages/ui/src/features/tasks/TasksPage.tsx`, `src/renderer/src/features/agent-tasks/tasks-to-review.ts`).
+- Team work on the board: a request that several agents of a channel do, or that starts on the board, is
+  one card (`src/backend/channel-board.ts`, `packages/ui/src/features/tasks/TeamTasks.tsx`, capability
+  `channel-board-v1`). The phone app does not show it.
 - Shared notes: all agents of a server read and write linked Markdown notes in `~/Friday/Shared/Notes`.
   The Notes tab of the Tasks page shows them with their links and backlinks (`src/backend/shared-notes.ts`,
   `packages/ui/src/features/tasks/SharedNotes.tsx`, capability `shared-notes-v1`). The app does not edit
@@ -112,5 +115,5 @@ the full repository.
 - Android and iOS builds with the new name and icon.
 - The Windows installer on a Windows computer.
 - The full CI run, and the E2E scripts whose expected text changed.
-- The Notes tab in the web client and on a real joined server. The host routes are tested
+- The Notes tab and the team cards in the web client and on a real joined server. The host routes are tested
   (`scripts/team-api-routes-e2e.ts`).

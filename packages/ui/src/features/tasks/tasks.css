@@ -262,6 +262,45 @@
   white-space: nowrap;
 }
 
+.tasks-team-picture {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.tasks-team-picture .channel-avatar-cluster {
+  --channel-avatar-size: 20px;
+  --agent-avatar-outline-width: 1px;
+}
+
+.tasks-team-name {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tasks-team-progress {
+  margin-inline-start: auto;
+  color: var(--openbot-text-muted);
+  font-size: var(--openbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tasks-team-agents {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.tasks-team-agents .agent-avatar + .agent-avatar {
+  margin-inline-start: calc(-1 * var(--openbot-space-1));
+}
+
 .tasks-card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -554,6 +593,14 @@ html.panel-resizing .tasks-page-side {
 .tasks-page-tabs {
   flex: 0 0 auto;
   margin-inline-start: auto;
+}
+
+.tasks-team-filter.ui-button {
+  margin-inline-start: auto;
+}
+
+.tasks-team-filter + .tasks-page-tabs {
+  margin-inline-start: 0;
 }
 
 .shared-notes {

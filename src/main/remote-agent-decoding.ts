@@ -59,6 +59,7 @@ import {
   isAgentTaskWindow,
   isArchivedAgentTasksPage,
   isAttachmentSummary,
+  isChannelBoardSnapshot,
   isChannelFolderChange,
   isChannelFolderList,
   isChatColors,
@@ -106,6 +107,7 @@ export const decodeAgentNotificationLevelsFromHost = guardedDecoder(
 export const decodeNotificationRulesFromHost = guardedDecoder(isNotificationRules, "notification rules response");
 export const decodeRemoteAgentTasks = guardedDecoder(isAgentTasksSnapshot, "remote agent tasks");
 export const decodeRemoteArchivedAgentTasks = guardedDecoder(isArchivedAgentTasksPage, "remote archived threads");
+export const decodeRemoteChannelBoard = guardedDecoder(isChannelBoardSnapshot, "remote team tasks");
 export const decodeRemoteSharedNotes = guardedDecoder(isSharedNotesSnapshot, "remote shared notes");
 export const decodeRemoteSharedNote = guardedDecoder(isSharedNoteContent, "remote shared note");
 export const decodeRemoteAgentTask = guardedDecoder(isAgentTask, "remote agent task");

@@ -76,6 +76,7 @@ const LATEST_PREVIEW_WITHOUT_AGENTS_SQL = `SELECT m.message_json AS latest_json 
   ORDER BY m.sequence DESC, m.message_id DESC LIMIT 1`;
 
 const NO_HIDDEN_AGENTS: ReadonlySet<string> = new Set();
+const RECENT_WORK_MESSAGES = 1_000;
 
 const CHANNEL_SUMMARY_ROWS_SQL = `${CHANNEL_SUMMARY_SELECT} ORDER BY c.rowid`;
 
@@ -170,6 +171,12 @@ export interface ChannelAssignment {
   awaitedTaskIds: string[];
   pendingRevision: number | null;
   pendingOutcome: string | null;
+}
+
+export interface ChannelWorkMessage {
+  id: string;
+  taskId: string | null;
+  createdAt: string;
 }
 
 export interface ChannelContext {
@@ -697,6 +704,22 @@ export class ChannelStore {
       if (!isChannelTask(value)) throw new Error("Invalid stored channel task.");
       return value;
     });
+  }
+
+  recentWork(channelId: string): ChannelWorkMessage[] {
+    return databaseRows(
+      this.database.connection
+        .prepare(
+          `SELECT message_id, json_extract(message_json, '$.taskId') AS task_id,
+             json_extract(message_json, '$.message.createdAt') AS created_at
+           FROM projection_channel_messages WHERE channel_id = ? ORDER BY sequence DESC LIMIT ?`,
+        )
+        .all(channelId, RECENT_WORK_MESSAGES),
+    ).map((row) => ({
+      id: requiredStringColumn(row, "message_id"),
+      taskId: optionalStringColumn(row, "task_id"),
+      createdAt: optionalStringColumn(row, "created_at") ?? "",
+    }));
   }
 
   tasksInStates(channelId: string, states: readonly ChannelTask["state"][]): ChannelTask[] {
