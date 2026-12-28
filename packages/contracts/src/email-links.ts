@@ -37,7 +37,7 @@ export function emailLinkFromParts(serverId: string, accountId: string, messageI
 function assertedBare(link: EmailLink): string {
   const bare = bareMessageId(link.messageId);
   if (!isLinkId(link.serverId) || !isLinkId(link.accountId) || bare === null)
-    throw new Error("The OpenBot email link is invalid.");
+    throw new Error("The Maverick email link is invalid.");
   return bare;
 }
 

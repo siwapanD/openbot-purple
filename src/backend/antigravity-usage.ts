@@ -145,7 +145,7 @@ export const readAntigravityUsage = Effect.fn("AntigravityUsage.read")(function*
   const output = run.stdout;
   if (answerRanPrompt(output)) {
     executablesThatPrompt.add(options.executable);
-    logger.warn("The Antigravity CLI ran /usage as a prompt, so OpenBot stops reading the Gemini plan usage with it.");
+    logger.warn("The Antigravity CLI ran /usage as a prompt, so Maverick stops reading the Gemini plan usage with it.");
     return NO_USAGE;
   }
   const groups = usageGroups(output, requestedAt);

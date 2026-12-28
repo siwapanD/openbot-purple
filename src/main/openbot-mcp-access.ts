@@ -47,7 +47,7 @@ const mcpLinkGrantName = (hostId: string) => `link-${digest(hostId).slice(0, 24)
 
 function linkServerName(name: string): string {
   const trimmed = name.trim().slice(0, 80);
-  return trimmed.toLowerCase() === "openbot" || !trimmed ? "OpenBot server" : trimmed;
+  return trimmed.toLowerCase() === "openbot" || !trimmed ? "Maverick server" : trimmed;
 }
 const privateFile = { mode: 0o600, flag: "wx" };
 const invalid = () => mcpFailure(new Error("MCP access denied"));

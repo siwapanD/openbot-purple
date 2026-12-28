@@ -1369,7 +1369,7 @@ try {
     assert.ok(first);
     assert.equal(first.dueAt, `${thursday}:00.000Z`);
     const planGuidance = (...input: Parameters<typeof south.chatGuidance>) => south.chatGuidance(...input);
-    assert.ok(planGuidance("ada", "main-ada", owner, quote)?.startsWith("OpenBot Proactivity is on"));
+    assert.ok(planGuidance("ada", "main-ada", owner, quote)?.startsWith("Maverick Proactivity is on"));
     assert.equal(planGuidance("ada", "main-ada", owner, "ok"), null);
     assert.equal(planGuidance("ada", "main-ada", other, "Book the crew."), null);
     assert.ok(!planGuidance("ada", "main-ada", owner, "Book the crew."));

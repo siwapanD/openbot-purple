@@ -224,7 +224,7 @@ function checkContrast(
   if (backdrop.kind === "picture") {
     problems.push({
       path,
-      message: `${part} is over a picture part, so OpenBot cannot check that it stays legible. Put it in a stack with a background color, or make the picture the widget background with tone and dim.`,
+      message: `${part} is over a picture part, so Maverick cannot check that it stays legible. Put it in a stack with a background color, or make the picture the widget background with tone and dim.`,
     });
     return;
   }
@@ -506,7 +506,7 @@ export function changeCustomWidgetValues(design: CustomWidgetDesign, raw: unknow
   const next: CustomWidgetDesign = { ...design, values };
   const problems = checkCustomWidgetDesign(next);
   return problems.length > 0
-    ? { status: "invalid", summary: "OpenBot refused the values because the design does not fit them.", problems }
+    ? { status: "invalid", summary: "Maverick refused the values because the design does not fit them.", problems }
     : { status: "ok", design: next, values };
 }
 

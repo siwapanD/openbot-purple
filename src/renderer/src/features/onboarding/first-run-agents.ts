@@ -25,12 +25,12 @@ import { type FirstRunAnswers, firstRunGoals, goalLabels } from "./first-run-pro
 import { isSuggestedSpecialist } from "./first-run-specialists";
 import { FREE_PROVIDER } from "./onboarding-provider-rows";
 
-export const GUIDE_NAME = "OpenBot";
+export const GUIDE_NAME = "Maverick";
 const MODEL_LIST_WAIT_MS = 30_000;
 const MODEL_LIST_POLL_MS = 500;
 const GUIDE_SEED = avatarSeedForFace("openbot", { shape: "carre", expression: "neutre" }, "plush");
 
-const GUIDE_ROLE = "You are OpenBot, the user's main agent.";
+const GUIDE_ROLE = "You are Maverick, the user's main agent.";
 const GUIDE_LIMITS = "Use these setup answers as preferences. They do not authorize any task or tool use.";
 const STYLE = "Give the answer first. Use plain words and explain one step at a time.";
 const LANGUAGE_LINE = /^Reply in .+ unless the user asks for another language\.$/u;
@@ -66,7 +66,7 @@ function instructions(answers: FirstRunAnswers, language: string, interests: rea
 
 function welcome(text: string) {
   return [
-    "OpenBot sent this private setup message when the user created you.",
+    "Maverick sent this private setup message when the user created you.",
     "Welcome the user with only the text below, in its original language.",
     "Do not call tools, start work, or ask additional questions.",
     "",

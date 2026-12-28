@@ -10,7 +10,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-canvas-insert-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "Maverick Local Dev Host";
 const PHOTO_WIDTH = 2400;
 const PHOTO_HEIGHT = 1800;
 const WAIT_MS = 120_000;

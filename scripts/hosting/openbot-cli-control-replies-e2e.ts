@@ -171,7 +171,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
         "This computer cannot show which program holds the OpenBot control socket",
         "sudo -u openbot -H openbot status",
       ],
-      absent: ["Real server", "Memory:", "OpenBot does not answer"],
+      absent: ["Real server", "Memory:", "Maverick does not answer"],
     });
     rmSync(fakeSs);
     const helper = await start(app, ["-e", IDLE_APP]);
@@ -213,7 +213,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
       name: "root: a socket file with no listener does not answer",
       exitCode: 1,
       stdout: [],
-      stderr: ["OpenBot does not answer. Read the log with: openbot logs"],
+      stderr: ["Maverick does not answer. Read the log with: openbot logs"],
       absent: [refused],
     });
     await stop(real);
@@ -482,7 +482,7 @@ const cases: Case[] = [
     args: ["status"],
     replies: [{ status: 400, lines: { error: `${ESC}[2Jnope` } }],
     exitCode: 1,
-    stderr: ["OpenBot refused the request (?[2Jnope)."],
+    stderr: ["Maverick refused the request (?[2Jnope)."],
   },
   {
     name: "mobile-connect with a real QR code",

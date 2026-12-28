@@ -40,7 +40,7 @@ const ENDPOINT_ID = "lab";
 const MODEL = "lab-model";
 const TURNS = 3;
 const TURN_TEXT = "PREFIX_CACHE_TURN";
-const CONTINUATION_NOTE = "OpenBot note, not a message from the user";
+const CONTINUATION_NOTE = "Maverick note, not a message from the user";
 const LATER_STEP_ANSWER = "I read the notes. I will update the summary.";
 
 const harnessArgument = process.argv.indexOf("--harness");
@@ -121,7 +121,7 @@ function requestKind(messages: readonly unknown[]): RequestKind {
   if (isDynamicRecord(last) && last.role === "tool") return "tool-result";
   const text = messages.map(messageText).join("\n");
   if (text.includes("Choose one verdict")) return "finish-check";
-  if (text.includes("OpenBot thread title")) return "thread-title";
+  if (text.includes("Maverick thread title")) return "thread-title";
   if (messageText(last).includes(CONTINUATION_NOTE)) return "continuation";
   return messageText(last).includes(TURN_TEXT) ? "turn" : "other";
 }

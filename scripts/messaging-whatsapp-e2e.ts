@@ -857,7 +857,7 @@ async function run() {
           "OpenBot asked WhatsApp again about a contact it already checked on this connection.",
         );
         const contacts = messaging.whatsappOverview().accounts[0]?.allowedSenders.map((sender) => sender.id) ?? [];
-        assert.ok(contacts.includes(NO_COUNTRY_CODE), "OpenBot removed the saved contact.");
+        assert.ok(contacts.includes(NO_COUNTRY_CODE), "Maverick removed the saved contact.");
         return { refused: true, lookupsPerContact: 1 };
       } finally {
         phone.lookupFails = false;
@@ -954,7 +954,7 @@ async function run() {
       await until(() => received(agents, OWNER_JID, later.key.id ?? ""), "the later message");
       assert.equal(received(agents, OWNER_JID, own.id), false, "An own post was read as a request.");
       for (const other of otherPosts)
-        assert.equal(received(agents, OWNER_JID, other.key.id ?? ""), false, "Another OpenBot's post was a request.");
+        assert.equal(received(agents, OWNER_JID, other.key.id ?? ""), false, "Another Maverick's post was a request.");
       const told = () => phone.textsTo(OWNER_JID).filter((text) => text.startsWith("Another OpenBot is linked")).length;
       await until(() => told() === 1, "one notice about the other OpenBot");
       return { echoId: own.id, otherOpenBotNotices: told() };
@@ -1159,7 +1159,7 @@ async function run() {
         assert.equal(
           received(agents, OWNER_JID, otherReason.key.id ?? ""),
           false,
-          `Another OpenBot's reason was a request: ${otherReason.message?.conversation ?? ""}`,
+          `Another Maverick's reason was a request: ${otherReason.message?.conversation ?? ""}`,
         );
       for (let index = 1; mailbox.unresolvedMessagingDeliveries(link.linkId).length < 2; index += 1) {
         const again = message({ chat: OWNER_JID, fromMe: true, text: `request again ${index}` });

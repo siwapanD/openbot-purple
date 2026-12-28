@@ -175,7 +175,7 @@ const scenarios: Scenario[] = [
     faults: ["export-fails", "restart-fails"],
     exit: 1,
     host: OLD,
-    alerts: [["⚠️ **Move failed**", `OpenBot did not start again on ${OLD}`]],
+    alerts: [["⚠️ **Move failed**", `Maverick did not start again on ${OLD}`]],
   },
   {
     name: "an error before the server stops, in two runs",

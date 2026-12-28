@@ -239,7 +239,7 @@ function check(entry: Case, condition: boolean, text: string): void {
 }
 
 const metadataReadError =
-  "OpenBot could not read the sign-in information of this server. Check the server address and try again.";
+  "Maverick could not read the sign-in information of this server. Check the server address and try again.";
 
 async function checkDiscovery(): Promise<void> {
   const scenarios = [

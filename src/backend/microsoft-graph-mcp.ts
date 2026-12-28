@@ -1196,7 +1196,7 @@ const ensureIsDraft = Effect.fn("MicrosoftGraphMcp.ensureIsDraft")(function* (
   );
   if (booleanField(existing, "isDraft") !== true) {
     return yield* new GraphToolError({
-      message: "This message is not a draft. OpenBot only edits or deletes draft messages.",
+      message: "This message is not a draft. Maverick only edits or deletes draft messages.",
     });
   }
 });

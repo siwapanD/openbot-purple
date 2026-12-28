@@ -45,7 +45,7 @@ export function openCodeGoKeyPlugin(stateDirectory: string | undefined, cliVersi
     writeWhenChanged(folder, "index.js", PLUGIN_SOURCE);
     writeWhenChanged(folder, "package.json", PLUGIN_MANIFEST);
   } catch (cause) {
-    logger.warn("OpenBot could not write the plugin that makes OpenCode use the saved Go key.", toLogValue(cause));
+    logger.warn("Maverick could not write the plugin that makes OpenCode use the saved Go key.", toLogValue(cause));
     return null;
   }
   return pathToFileURL(folder).href;

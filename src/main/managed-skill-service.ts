@@ -38,10 +38,10 @@ class ManagedSkillService {
     private readonly sourcePath: string,
     private readonly slug: string,
     private readonly reportCollision: (target: string) => void = (target) => {
-      logger.warn(`OpenBot preserved an unowned managed-skill collision at ${target}.`);
+      logger.warn(`Maverick preserved an unowned managed-skill collision at ${target}.`);
     },
     private readonly reportFailure: (target: string, error: unknown) => void = (target, error) => {
-      logger.error(`OpenBot could not synchronize the managed skill at ${target}.`, toLogValue(error));
+      logger.error(`Maverick could not synchronize the managed skill at ${target}.`, toLogValue(error));
     },
   ) {}
 

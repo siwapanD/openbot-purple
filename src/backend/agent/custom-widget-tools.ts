@@ -60,7 +60,7 @@ export type AgentCustomWidgets = Pick<
   "snapshot" | "find" | "create" | "update" | "remove" | "removeAgent" | "readPicture" | "refreshNow"
 >;
 
-export const CUSTOM_WIDGET_TOOL_DESCRIPTION = `Make and update the user's Home Screen widgets of the OpenBot phone app (iOS and Android). Use it for every widget request; never build a page or file for one. For a custom look, give design: a background (color, gradient, or a picture you made with tone and dim) and one part tree for each of small, medium, large and extraLarge, with values for the data. The phone draws it natively inside the system margins. OpenBot checks each design for legible contrast, missing values and pictures, and size fit, and refuses it with the path of each problem. Always call preview and look at the images before create or a design update. pictures maps a picture key to a PNG, JPEG or WebP file up to 1 MB. values sets the values of a saved design; refresh updates them. Simple layouts without design: number, progress, list, text. list gives the widgets of the people who asked. create works only in your own chat. For the user's place, use openbot.request_location. After create, tell the user to add the OpenBot "Custom widget" from the Home Screen widget gallery and choose this widget (iPhone: touch and hold it, then Edit Widget), or to see it at Settings > Widgets.`;
+export const CUSTOM_WIDGET_TOOL_DESCRIPTION = `Make and update the user's Home Screen widgets of the Maverick phone app (iOS and Android). Use it for every widget request; never build a page or file for one. For a custom look, give design: a background (color, gradient, or a picture you made with tone and dim) and one part tree for each of small, medium, large and extraLarge, with values for the data. The phone draws it natively inside the system margins. Maverick checks each design for legible contrast, missing values and pictures, and size fit, and refuses it with the path of each problem. Always call preview and look at the images before create or a design update. pictures maps a picture key to a PNG, JPEG or WebP file up to 1 MB. values sets the values of a saved design; refresh updates them. Simple layouts without design: number, progress, list, text. list gives the widgets of the people who asked. create works only in your own chat. For the user's place, use openbot.request_location. After create, tell the user to add the Maverick "Custom widget" from the Home Screen widget gallery and choose this widget (iPhone: touch and hold it, then Edit Widget), or to see it at Settings > Widgets.`;
 
 const WIDGET_EXAMPLE = [
   'P={"type":"hstack","spacing":6,"children":[{"type":"icon","name":{"value":"icon"},"size":20,"color":"#FFFFFF"},{"type":"text","text":"{city}","style":"footnote","weight":"semibold","color":"#FFFFFF"}]}',
@@ -76,10 +76,10 @@ const inside = (family: WidgetDesignFamily) =>
 
 export const CUSTOM_WIDGET_GUIDANCE = [
   "List first and update a match instead of making a second widget. Write short labels in the user's language. Show no secrets or private data that the user did not ask for: the Home Screen shows it.",
-  `Follow the Apple and Android widget guidelines: one clear focus, read at a glance, real data, legible text, no decoration that hides the data. OpenBot adds the ${WIDGET_CONTENT_MARGIN} pt margins and ${WIDGET_CORNER_RADIUS} pt corners: add no outer padding, and keep inner radii at 16 or less. Space inside the margins, in pt: ${WIDGET_DESIGN_FAMILIES.map(inside).join(", ")}. Design all four sizes. extraLarge is tall (a full iPhone Home Screen page): use its height for more data, such as more rows or a second chart.`,
+  `Follow the Apple and Android widget guidelines: one clear focus, read at a glance, real data, legible text, no decoration that hides the data. Maverick adds the ${WIDGET_CONTENT_MARGIN} pt margins and ${WIDGET_CORNER_RADIUS} pt corners: add no outer padding, and keep inner radii at 16 or less. Space inside the margins, in pt: ${WIDGET_DESIGN_FAMILIES.map(inside).join(", ")}. Design all four sizes. extraLarge is tall (a full iPhone Home Screen page): use its height for more data, such as more rows or a second chart.`,
   "Parts: vstack, hstack, zstack (children, spacing, align, padding, background, radius, fill), text (text with {key} slots, style, weight, design, color, lines, align), date (date, display time, date, relative or timer), icon, picture, shape, chart (bar, line or area; points, labels), progress (bar or ring, label), spacer. Spacing is 8 when not given; vstack aligns at the start, hstack at the center; the root fills the space. Text styles go from caption2 (11 pt) to largeTitle (34 pt).",
   "A polished background is a gradient of 2 or 3 near colors, or a picture: ask generate_image for a scenic picture with no text, about 1000 px; give its tone (dark or light) and dim (0 to 0.7).",
-  "OpenBot checks contrast in light and dark mode: text below title3 needs 4.5:1, larger text, icons, charts and progress 3:1. Chart and progress labels use their part color. A picture counts as #595959 (tone dark) or #C8C8C8 (tone light), darkened by dim. primary, secondary and tertiary change with the mode: on a fixed color, a gradient or a picture use hex or {light, dark} colors. Put no text over a picture part.",
+  "Maverick checks contrast in light and dark mode: text below title3 needs 4.5:1, larger text, icons, charts and progress 3:1. Chart and progress labels use their part color. A picture counts as #595959 (tone dark) or #C8C8C8 (tone light), darkened by dim. primary, secondary and tertiary change with the mode: on a fixed color, a gradient or a picture use hex or {light, dark} colors. Put no text over a picture part.",
   'Put changing data in values: {key} in text, {"value": key} for a date, an icon name, chart points and labels, and a progress value.',
   'refresh keeps values current with no model: {command, everyMinutes}, last output line {"values": {...}}, test with action refresh; or {health} for Apple Health. Icon action refresh refreshes.',
   "Call preview, look at both images, fix each problem, then create with the same design and pictures. Without a custom look, the layouts number, progress, list and text also work.",
@@ -173,7 +173,7 @@ const LAYOUT_CONTENT: Record<FixedLayout, readonly ContentField[]> = {
 };
 
 const NEXT_AFTER_CREATE =
-  'Tell the user to add the OpenBot "Custom widget" from the Home Screen widget gallery and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the OpenBot app when a newer version is in the store.';
+  'Tell the user to add the Maverick "Custom widget" from the Home Screen widget gallery and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the Maverick app when a newer version is in the store.';
 
 const NEXT_WITHOUT_REFRESH =
   "If its data changes, offer to keep it current with refresh: a command, or Apple Health on iPhone. Offer a routine only when an update needs your judgment.";
@@ -326,7 +326,7 @@ function refreshIconProblem(design: CustomWidgetDesign | null, refreshes: boolea
 function refused(failure: StoredStateFailure) {
   return failure.cause instanceof CustomWidgetChangeRefused
     ? Effect.succeed(openBotToolFailure(failure.cause.message))
-    : Effect.fail(new StoredStateFailure({ cause: new Error("OpenBot could not save the widget.") }));
+    : Effect.fail(new StoredStateFailure({ cause: new Error("Maverick could not save the widget.") }));
 }
 
 function pictureType(bytes: Uint8Array): CustomWidgetPictureType | null {
@@ -434,7 +434,7 @@ function checkedDesign(input: DesignInput): DesignInput | OpenBotToolResponse {
   const problems = checkCustomWidgetDesign(input.design);
   if (problems.length === 0) return input;
   return designFailure(
-    "OpenBot refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
+    "Maverick refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
     problems,
   );
 }
@@ -452,7 +452,7 @@ function previewWidget(
   return Effect.gen(function* () {
     const capture = context.capture;
     if (!capture)
-      return openBotToolFailure("This OpenBot cannot draw a preview. Check the design by its problems only.");
+      return openBotToolFailure("This Maverick cannot draw a preview. Check the design by its problems only.");
     const saved = savedDesign(current);
     const raw = args.design ?? saved ?? undefined;
     if (raw === undefined)
@@ -689,7 +689,7 @@ function refreshResponse(result: CustomWidgetRefreshResult): OpenBotToolResponse
   if (result.status === "gone") return openBotToolFailure(NOT_FOUND);
   if (result.status === "stopped")
     return openBotToolFailure("The refresh stopped because the widget changed. Call refresh again.");
-  return openBotToolFailure("This OpenBot cannot run widget refresh commands.");
+  return openBotToolFailure("This Maverick cannot run widget refresh commands.");
 }
 
 export function runCustomWidgetTool(

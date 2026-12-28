@@ -220,7 +220,7 @@ const DYNAMIC_TOOLS = [
   {
     type: "namespace",
     name: "openbot_browser",
-    description: "OpenBot browser",
+    description: "Maverick browser",
     tools: [{ type: "function", name: "open", description: "Open a page", inputSchema: { type: "object" } }],
   },
 ];

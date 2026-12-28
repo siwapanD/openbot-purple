@@ -535,7 +535,7 @@ export class MuseAgentClient extends EventEmitter<ClientEvents> implements Agent
   }
   #notificationFailed(method: string, params: unknown, error: unknown): void {
     if (this.#stopping || !this.#running) return;
-    logger.warn("OpenBot could not handle a Muse event.", { method, reason: this.#failureReason(error) });
+    logger.warn("Maverick could not handle a Muse event.", { method, reason: this.#failureReason(error) });
     if (MUSE_WAITING_EVENTS.has(method)) this.#fail(error);
     else if (method === "turn/completed") this.#endFailedTurn(params, false);
     else if (method.startsWith("item/")) this.#endFailedTurn(params, true);

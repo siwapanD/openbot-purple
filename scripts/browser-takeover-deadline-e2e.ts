@@ -1294,14 +1294,14 @@ try {
     );
     assert.equal(
       answer.secureInput,
-      "OpenBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
+      "Maverick could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
     );
     return answer;
   });
 
   await step("a failed fill with another error tells the agent no page text", async () => {
     const answer = await failedFill("turn-10", new Error(`ERR_ABORTED loading https://example.test/?code=${SECRET}`));
-    assert.equal(answer.secureInput, "OpenBot could not finish entering the value. The page went to the user.");
+    assert.equal(answer.secureInput, "Maverick could not finish entering the value. The page went to the user.");
     return answer;
   });
 
@@ -1322,7 +1322,7 @@ try {
       cliInstall: null,
       openExternal: async () => {},
       createClient: async () => ({
-        vaults: { list: async () => [{ id: "test", title: "Shared with OpenBot" }] },
+        vaults: { list: async () => [{ id: "test", title: "Shared with Maverick" }] },
         items: {
           list: async () => [login],
           get: async () => {
@@ -1481,7 +1481,7 @@ try {
             token: "fixture-token",
             encryptionKey: "fixture-key",
             agentName: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with Maverick"],
             method: "key",
             expiresAt: 1,
             connectedAt: 0,
@@ -1510,7 +1510,7 @@ try {
         ...registryOptions,
         passwordVault: passwordVaultRouter([
           { prefix: "protonpass:", name: "Proton Pass", vault: protonPass },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: openBotVault },
+          { prefix: "openbot:", name: "the Maverick Vault", vault: openBotVault },
         ]),
       });
       try {
@@ -2126,7 +2126,7 @@ try {
       findCli: () => Effect.succeed({ executable: "/fixture/bw" }),
       runCli: async (_executable, args) => {
         if (args[0] === "sync") return "Sync complete.";
-        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with Maverick" }]);
         if (args[1] === "items") return JSON.stringify(items);
         if (args[1] === "item") return JSON.stringify(items.find((entry) => entry.id === args[2]));
         throw new Error(`Unexpected bw call: ${args.join(" ")}`);

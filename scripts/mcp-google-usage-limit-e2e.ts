@@ -383,7 +383,7 @@ try {
     return `${searchesInLimit + 1} searches and one OpenBot tool call refused by Google all got the Google message; the next search passed`;
   });
 
-  await step("OpenBot tool calls that fail before Google answers do not use the OpenBot limit", async () => {
+  await step("Maverick tool calls that fail before Google answers do not use the OpenBot limit", async () => {
     upstream.dropsToolCalls = true;
     for (let index = 0; index <= searchesInLimit; index += 1) {
       const outcome = await runCauseEffect(
@@ -400,7 +400,7 @@ try {
     return `${searchesInLimit + 1} dropped calls got a connection error, not the limit; the next call passed`;
   });
 
-  await step("OpenBot tool calls that Google answers with an error still use the OpenBot limit", async () => {
+  await step("Maverick tool calls that Google answers with an error still use the OpenBot limit", async () => {
     upstream.failsToolCalls = true;
     const before = upstream.toolCalls.length;
     for (let index = 0; index < searchesInLimit; index += 1) {

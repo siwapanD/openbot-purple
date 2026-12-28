@@ -2103,7 +2103,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
                       .map((node) => ({ node, graph })),
               );
           } catch (cause) {
-            logger.warn("OpenBot could not read the email triggers.", { cause: String(cause) });
+            logger.warn("Maverick could not read the email triggers.", { cause: String(cause) });
             return [];
           }
         };

@@ -50,7 +50,7 @@ module.exports = ({ config }) => {
         adaptiveIcon: {
           foregroundImage: "./assets/icons/maverick-adaptive.png",
           monochromeImage: "./assets/icons/maverick-monochrome.png",
-          backgroundColor: "#601529",
+          backgroundColor: "#0A1530",
         },
       },
       updates: { ...config.updates, enabled: false },

@@ -36,8 +36,8 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
-const CHECK_MARKER = "OpenBot finish check";
+const NOTE_MARKER = "Maverick note, not a message from the user";
+const CHECK_MARKER = "Maverick finish check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 const STREAM_DROPPED = "stream disconnected before completion: Connection reset by peer (os error 54)";
 
@@ -2976,7 +2976,7 @@ try {
     assert.equal(report.text, "Plan one costs 10. Plan two costs 12.", "The main chat shows the full last answer.");
     await waitFor("the shown answer to wake the agent", () =>
       turnsSince(mark).some(
-        (turn) => !turn.note && turn.text.includes("OpenBot already showed this answer to the user in your main chat"),
+        (turn) => !turn.note && turn.text.includes("Maverick already showed this answer to the user in your main chat"),
       ),
     );
     await waitFor("the side thread to end", () =>

@@ -141,7 +141,7 @@ type Listener = (
   alertCapability?: string,
 ) => void;
 const PROACTIVITY_NOTE =
-  "OpenBot Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
+  "Maverick Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
 const NO_PROMISE = `${PROACTIVITY_NOTE} Don't promise a check-in or say you saved a reminder.`;
 const POST_HISTORY = 20;
 const POST_ITEMS = 4;

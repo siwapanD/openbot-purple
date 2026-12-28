@@ -124,7 +124,7 @@ const answer = (message) => {
       write({ method: "turn/started", params: { threadId: params.threadId, turn: { id: turnId } } });
       const turn = { threadId: params.threadId, turnId, calls: [] };
       if (text.startsWith(${JSON.stringify(THREAD_TITLE_MARKER)})) return finish(turn, '{"title":"Work"}');
-      if (text.includes("OpenBot note, not a message from the user.")) {
+      if (text.includes("Maverick note, not a message from the user.")) {
         log({method:"check-in",text,result:turnId});
         if (text.includes("Visit the venue by taxi")) {
           return write({method:"turn/completed", params:{threadId:turn.threadId,turn:{id:turnId,status:"failed",error:{message:"Provider rejected the check-in."}}}});

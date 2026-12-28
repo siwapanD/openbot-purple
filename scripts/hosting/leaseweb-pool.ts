@@ -1901,7 +1901,7 @@ exit "$started"`,
       this.#undoMove(machine, host, server, failedBefore ? null : row.move_requested_at, true);
     } catch (undoError) {
       restarted = false;
-      logger.error(`OpenBot did not start again on ${machine.host} after the failed move.`, toLogValue(undoError));
+      logger.error(`Maverick did not start again on ${machine.host} after the failed move.`, toLogValue(undoError));
     }
     this.#reportedMoves.add(row.server_id);
     await this.#alert(
@@ -1909,7 +1909,7 @@ exit "$started"`,
         `⚠️ **Move failed** · ${row.plan} server · ${row.email === null ? "unknown account" : alertCode(row.email)}`,
         row.server_id.slice(0, 8),
         `${row.product} → ${PRODUCT_OF_PLAN[row.plan]}`,
-        restarted ? `${machine.host} runs it again` : `OpenBot did not start again on ${machine.host}`,
+        restarted ? `${machine.host} runs it again` : `Maverick did not start again on ${machine.host}`,
         row.move_requested_at !== null && !failedBefore
           ? "the next moves or sync tries one more time"
           : "examine it by hand",
@@ -2026,7 +2026,7 @@ loginctl disable-linger user 2>/dev/null || true
 systemctl stop "user@$(id -u user).service" 2>/dev/null || true`,
         );
       } catch (stopError) {
-        logger.error(`OpenBot did not stop on ${target.host}. Stop it by hand.`, toLogValue(stopError));
+        logger.error(`Maverick did not stop on ${target.host}. Stop it by hand.`, toLogValue(stopError));
       }
       await this.#failMove(row, machine, host, server, failedBefore, [
         `${target.host} has a copy of the server · run prepare --reinstall for it`,
@@ -2947,9 +2947,10 @@ ${compress ? INSTALL_ZSTD : ""}
       return;
     }
     if (unknown)
-      logger.info(`${id}: its state is not known; erase the disk, install OpenBot ${release.version}, and restart.`);
-    else if (erase) logger.info(`${id}: erase the disk, install OpenBot ${release.version}, and restart.`);
-    else if (upgrade) logger.info(`${id}: install OpenBot ${release.version} over ${state?.version}${bootstrapAgain}.`);
+      logger.info(`${id}: its state is not known; erase the disk, install Maverick ${release.version}, and restart.`);
+    else if (erase) logger.info(`${id}: erase the disk, install Maverick ${release.version}, and restart.`);
+    else if (upgrade)
+      logger.info(`${id}: install Maverick ${release.version} over ${state?.version}${bootstrapAgain}.`);
     else if (state?.user) {
       if (this.#isReady(id)) {
         logger.info(`${id} has OpenBot ${state.version || "of no known version"} and is ready for a new server.`);
@@ -2958,7 +2959,7 @@ ${compress ? INSTALL_ZSTD : ""}
       logger.info(
         `${id} has OpenBot ${state.version || "of no known version"}${bootstrapAgain}. Offer it for a new server.`,
       );
-    } else logger.info(`${id}: install OpenBot ${release.version}, run the bootstrap, and restart.`);
+    } else logger.info(`${id}: install Maverick ${release.version}, run the bootstrap, and restart.`);
     if (!this.#apply) return;
     const started = Date.now();
     const eraseKeys = erase ? await this.#eraseKeys(machine) : [];
@@ -3854,7 +3855,7 @@ systemd-run --quiet --collect --unit=openbot-move-export bash ${SANDBOX_MOVE}/ru
         active = this.#remote(machine, "systemctl is-active openbot.service || true", { capture: true }).trim();
       }
       if (active !== "active") throw new Error(`openbot.service is ${active} on ${vpsId} after 60 s.`);
-      lap("OpenBot started");
+      lap("Maverick started");
     } catch (error) {
       try {
         this.#remote(machine, "sed -i '/ openbot-move$/d' /root/.ssh/authorized_keys 2>/dev/null || true", {

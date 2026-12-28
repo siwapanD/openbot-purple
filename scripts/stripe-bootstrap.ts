@@ -357,7 +357,7 @@ async function ensurePrice(
 
 async function ensureCreditProduct(stripe: StripeAdmin): Promise<void> {
   const body = new URLSearchParams({
-    name: "OpenBot credits",
+    name: "Maverick credits",
     active: "true",
     [`metadata[${CREDIT_METADATA.kind}]`]: CREDIT_METADATA_KIND,
   });

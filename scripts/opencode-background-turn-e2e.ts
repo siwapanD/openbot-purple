@@ -486,7 +486,7 @@ try {
     (await readJsonl<{ event: string; session: string }>(held.log)).some(
       (entry) => entry.event === "resume" && entry.session === held.thread,
     ),
-    "OpenBot opens the chat again before it sends the message.",
+    "Maverick opens the chat again before it sends the message.",
   );
 
   const stuck = await heldReadThread("held-reopen", workspace, { FAKE_HANG_RESUME: "1" });

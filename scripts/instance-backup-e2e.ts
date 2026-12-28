@@ -315,7 +315,7 @@ async function main(): Promise<void> {
       summary(result),
     );
 
-    checkDamagedDatabase(".config/OpenBot/openbot.db", /OpenBot cannot open openbot\.db|openbot\.db is damaged/);
+    checkDamagedDatabase(".config/OpenBot/openbot.db", /Maverick cannot open openbot\.db|openbot\.db is damaged/);
     checkDamagedDatabase("OpenBot/Shared/Data/agent-data.db", /shared tables cannot open|shared tables are damaged/);
 
     must(`mv ${data}/.config/openbot-container/keyring-password /root/keyring-password`);

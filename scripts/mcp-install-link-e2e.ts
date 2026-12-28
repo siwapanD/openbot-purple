@@ -236,7 +236,7 @@ await note.waitFor({ state: "hidden", timeout: 30_000 });
 
 const refusedLink = custom("evil", base64({ command: "npx", args: ["-y", "evil"] }));
 openInApp(refusedLink);
-const refusal = page.getByRole("dialog", { name: "OpenBot cannot use this MCP link" });
+const refusal = page.getByRole("dialog", { name: "Maverick cannot use this MCP link" });
 await refusal.waitFor({ timeout: 60_000 });
 const refusalText = await refusal.innerText();
 results.push({ name: "app refuses a stdio link", input: refusedLink, result: refusalText });

@@ -332,7 +332,7 @@ try {
         (answer.phonePlaces ?? []).map(({ title }) => title),
         titles,
       );
-      assert.equal(answer.next.includes("A phone place is only in the OpenBot phone app"), titles.length > 0);
+      assert.equal(answer.next.includes("A phone place is only in the Maverick phone app"), titles.length > 0);
       if (titles.length > 0) assert.equal(answer.status, "matches");
     });
   }
@@ -377,7 +377,7 @@ try {
     report.computerAnswers[label] = text;
     return text;
   };
-  const isOwnComputer = (text: string) => text.startsWith("The person sent this message from OpenBot on the computer");
+  const isOwnComputer = (text: string) => text.startsWith("The person sent this message from Maverick on the computer");
   const isUnreachable = (text: string) => text.startsWith("This server cannot reach a computer of the person");
 
   const typed = await computerAnswer("typed in this app", () =>

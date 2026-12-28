@@ -321,7 +321,7 @@ async function startAndRead(start: () => void): Promise<{ run: Run; restored: bo
     }
     if (Date.now() > deadline) {
       throw new Error(
-        `OpenBot did not start in ${DEADLINE_MS} ms. Journal:\n${journalLines().slice(lines).join("\n")}`,
+        `Maverick did not start in ${DEADLINE_MS} ms. Journal:\n${journalLines().slice(lines).join("\n")}`,
       );
     }
     await delay(POLL_MS);

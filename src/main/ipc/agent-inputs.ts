@@ -255,7 +255,10 @@ export function parseSidebarLayoutAction(value: unknown): SidebarLayoutAction {
 
 export function parseCreateAgent(value: unknown): CreateAgentInput {
   if (!isObject(value)) throw new Error("Invalid agent creation request.");
-  if (value.setupGuide !== undefined && (value.setupGuide !== true || value.name !== "OpenBot")) {
+  if (
+    value.setupGuide !== undefined &&
+    (value.setupGuide !== true || (value.name !== "Maverick" && value.name !== "OpenBot"))
+  ) {
     throw new Error("Invalid setup agent.");
   }
   if (value.quietStart !== undefined && value.quietStart !== true) throw new Error("Invalid quiet start.");

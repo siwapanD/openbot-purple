@@ -44,7 +44,7 @@ export async function recoverFromBlockedWindow({ translate, updater }: BlockedWi
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating({ window: null, translate }, "startup.windowBlockedUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, null, "The OpenBot window was blocked at start.");
+    await installLatest(updater, quit, null, "The Maverick window was blocked at start.");
     progress.abort();
     if (quit.chosen) return;
   }
@@ -64,14 +64,14 @@ export async function recoverFromNewerDatabase(options: NewerDatabaseRecoveryOpt
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating(options, "startup.newerDataUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, loopVersion, "An older OpenBot started over newer data.");
+    await installLatest(updater, quit, loopVersion, "An older Maverick started over newer data.");
     progress.abort();
     if (quit.chosen) return;
     await Effect.runPromise(updater.stop());
   }
   if (loopVersion) {
     logger.warn(
-      `An older OpenBot started over newer data, and OpenBot ${loopVersion} did not start. Not installing it.`,
+      `An older Maverick started over newer data, and Maverick ${loopVersion} did not start. Not installing it.`,
     );
     await showLatestDidNotStart(options.translate, loopVersion);
   } else {

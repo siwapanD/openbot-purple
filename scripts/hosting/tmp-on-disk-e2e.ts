@@ -180,7 +180,7 @@ async function waitForOpenBot(): Promise<void> {
     if (state.code === 0) return;
     await delay(POLL_MS);
   }
-  throw new Error("OpenBot did not start.");
+  throw new Error("Maverick did not start.");
 }
 
 async function reboot(): Promise<void> {

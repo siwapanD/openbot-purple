@@ -82,28 +82,28 @@ export const restartWhenSetupIsStuck = Effect.fn("restartWhenSetupIsStuck")(func
     if (!options.setupPending()) return;
     const work = options.workBlockingRestart().join(", ");
     if (work === "") break;
-    if (work !== loggedWork) options.onDiagnostic(`${stuck} OpenBot waits to restart until this stops: ${work}.`);
+    if (work !== loggedWork) options.onDiagnostic(`${stuck} Maverick waits to restart until this stops: ${work}.`);
     loggedWork = work;
     yield* Effect.sleep(options.recheckInterval);
   }
   const bootId = yield* readBootId(options.bootIdPath);
   if (Option.isNone(bootId)) {
-    options.onDiagnostic(`${stuck} OpenBot cannot read the boot ID, so it does not restart.`);
+    options.onDiagnostic(`${stuck} Maverick cannot read the boot ID, so it does not restart.`);
     return;
   }
   const path = join(options.userDataPath, STUCK_SETUP_RESTART_FILE);
   if (yield* restartedInBoot(path, bootId.value)) {
     options.onDiagnostic(
-      `${stuck} OpenBot already restarted once since the computer started, so it does not restart again.`,
+      `${stuck} Maverick already restarted once since the computer started, so it does not restart again.`,
     );
     return;
   }
   if (!(yield* recordRestart(path, bootId.value))) {
-    options.onDiagnostic(`${stuck} OpenBot cannot record a restart, so it does not restart.`);
+    options.onDiagnostic(`${stuck} Maverick cannot record a restart, so it does not restart.`);
     return;
   }
   options.onDiagnostic(
-    `${stuck} OpenBot stops, and the service starts it again. This occurs once at most until the computer starts again.`,
+    `${stuck} Maverick stops, and the service starts it again. This occurs once at most until the computer starts again.`,
   );
   yield* options.restart;
 });

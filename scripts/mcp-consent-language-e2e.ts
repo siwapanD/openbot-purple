@@ -93,7 +93,7 @@ function askConsent(turnId: string): { id: number; question: AgentPromptQuestion
     },
   });
   const event = events.findLast((item) => item.type === "prompt" && item.requestId === id);
-  assert.ok(event && event.type === "prompt", "OpenBot did not show the MCP consent prompt");
+  assert.ok(event && event.type === "prompt", "Maverick did not show the MCP consent prompt");
   const question = event.questions.find((item) => item.id === MCP_ELICITATION_DECISION_QUESTION_ID);
   assert.ok(question?.options, "the MCP consent prompt has no choices");
   return { id, question };

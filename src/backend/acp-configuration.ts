@@ -526,7 +526,7 @@ export class AcpConfiguration {
         const stillLoading =
           cause instanceof RequestError && modelNotOffered?.(cause) === true && refusalMs >= loadingRefusalMs;
         if (!stillLoading || answeredAt + refusalMs > deadline) return yield* answer.failure;
-        logger.info("An agent still loads its models. OpenBot asks for the model of the turn again.", {
+        logger.info("An agent still loads its models. Maverick asks for the model of the turn again.", {
           provider,
           model,
           refusalMs,

@@ -159,7 +159,7 @@ try {
     assert.equal(result.prompted.length, 1, "The chat prompts one session.");
     assert.ok(
       result.prompted.every((id) => !result.deleted.includes(id)),
-      "OpenBot keeps the chat session when the client stops.",
+      "Maverick keeps the chat session when the client stops.",
     );
   }
 

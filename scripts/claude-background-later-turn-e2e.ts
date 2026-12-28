@@ -35,7 +35,7 @@ const STATUS_ANSWER = "Step 2 is still running. I will report the result when it
 const NEW_WORK_ANSWER = "I will write the notes file next.";
 const NEW_WORK_DONE = "I wrote the notes file.";
 const WAKE_ANSWER = "Step 2 finished. All tests passed.";
-const CHECK_MARKER = "OpenBot finish check";
+const CHECK_MARKER = "Maverick finish check";
 const WAITING_VERDICT = '|"waiting"';
 const SUBAGENT_WAIT = "its own background subagents";
 

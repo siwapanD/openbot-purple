@@ -101,9 +101,9 @@ export async function loadElectronUpdater(): Promise<UpdateAdapter | null> {
       return appImageUpdater;
     }
     if (adapter) return adapter;
-    logger.warn("OpenBot updates are disabled: electron-updater did not export autoUpdater");
+    logger.warn("Maverick updates are disabled: electron-updater did not export autoUpdater");
   } catch {
-    logger.warn("OpenBot updates are disabled: electron-updater failed to load");
+    logger.warn("Maverick updates are disabled: electron-updater failed to load");
   }
   return null;
 }
@@ -259,7 +259,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
     };
     if (options.notInstalledUpdate)
       logger.warn(
-        `The last update restart did not install OpenBot ${options.notInstalledUpdate.version} (attempt ${options.notInstalledUpdate.attempts}).`,
+        `The last update restart did not install Maverick ${options.notInstalledUpdate.version} (attempt ${options.notInstalledUpdate.attempts}).`,
       );
     this.#status = {
       phase: options.enabled ? "idle" : "unsupported",
@@ -321,7 +321,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       if (this.#operation === "install" && this.#installHandedOver && this.#isInstallLive()) {
         this.#installGeneration += 1;
         this.#activeInstall = null;
-        logUpdateFailure("OpenBot update install failed.", error);
+        logUpdateFailure("Maverick update install failed.", error);
         this.#setError("install_failed", INSTALL_FAILED_MESSAGE);
         return;
       }
@@ -584,7 +584,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
           ),
         );
         if (Result.isFailure(result) && this.#downloadGeneration === generation) {
-          logUpdateFailure("OpenBot update download failed.", result.failure.cause);
+          logUpdateFailure("Maverick update download failed.", result.failure.cause);
           this.#activeDownload = null;
           this.#setError("download_failed", downloadFailureMessage(result.failure.cause));
         }
@@ -617,10 +617,10 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
     return Effect.gen({ self: this }, function* () {
       const { openDownloadPage } = this.#options;
       if (!openDownloadPage || !this.#installKeepsFailing() || this.#status.phase !== "ready") return false;
-      logger.warn(`OpenBot ${this.#downloadedVersion} did not install again; opening the download page.`);
+      logger.warn(`Maverick ${this.#downloadedVersion} did not install again; opening the download page.`);
       const opened = yield* Effect.result(openDownloadPage());
       if (Result.isSuccess(opened)) return true;
-      logger.warn("The download page did not open, so OpenBot installs the update again.", toLogValue(opened.failure));
+      logger.warn("The download page did not open, so Maverick installs the update again.", toLogValue(opened.failure));
       return false;
     });
   }
@@ -630,7 +630,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const bundle = this.#options.platform === "darwin" ? this.#options.appBundlePath : undefined;
       if (!bundle || this.#managedByHost || (yield* isOnReadOnlyVolume(bundle))) return;
       if (!(yield* needsAdministratorToReplace(bundle))) return;
-      logger.warn("OpenBot update install refused: replacing the application needs an administrator password.");
+      logger.warn("Maverick update install refused: replacing the application needs an administrator password.");
       if (this.#status.phase === "ready") this.#setStatus({ message: NEEDS_ADMINISTRATOR_MESSAGE });
       return yield* new UpdateOperationFailure({ cause: new Error(NEEDS_ADMINISTRATOR_MESSAGE) });
     });
@@ -694,7 +694,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       if (this.#downloadedFile !== file || this.#downloadedVersion !== version || !this.#canInstall()) return false;
       if (this.#installStarted || this.#staging?.version === version) return false;
       logUpdateFailure(
-        `The downloaded update ${version} is missing or incomplete, so OpenBot downloads it again.`,
+        `The downloaded update ${version} is missing or incomplete, so Maverick downloads it again.`,
         Result.isFailure(found) ? found.failure.cause : { code: "size_changed" },
       );
       this.#downloadedAgainVersion = version;
@@ -729,7 +729,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       this.#staging = staging;
       return yield* Effect.suspend(stageInstall).pipe(
         Effect.catch(({ cause }) => {
-          logUpdateFailure("OpenBot could not stage the update.", cause);
+          logUpdateFailure("Maverick could not stage the update.", cause);
           const rejected =
             this.#options.platform === "darwin" &&
             cause instanceof Error &&
@@ -785,17 +785,17 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const bundle = this.#options.platform === "darwin" ? this.#options.appBundlePath : undefined;
       if (bundle && (yield* isOnReadOnlyVolume(bundle))) {
         if (yield* this.#restartFromInstalledCopy(bundle)) return;
-        logger.warn("OpenBot update install refused: the application runs from a read-only volume.");
+        logger.warn("Maverick update install refused: the application runs from a read-only volume.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.readOnlyLocation")) });
       }
       const appImage = this.#options.platform === "linux" ? this.#options.appImagePath : undefined;
       const appImageProblem = appImage ? yield* findAppImageInstallProblem(appImage) : null;
       if (appImageProblem === "missing") {
-        logger.warn("OpenBot update install refused: the AppImage file is missing.");
+        logger.warn("Maverick update install refused: the AppImage file is missing.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.appImageMissing")) });
       }
       if (appImageProblem === "readOnly") {
-        logger.warn("OpenBot update install refused: the AppImage folder is not writable.");
+        logger.warn("Maverick update install refused: the AppImage folder is not writable.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.appImageReadOnly")) });
       }
       if (this.#managedByHost) return yield* new UpdateOperationFailure({ cause: new Error(MANAGED_HOST_MESSAGE) });
@@ -846,7 +846,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
         }),
       );
       if (Result.isFailure(installed) && this.#installGeneration === generation) {
-        logUpdateFailure("OpenBot update install failed.", installed.failure.cause);
+        logUpdateFailure("Maverick update install failed.", installed.failure.cause);
         this.#setError("install_failed", INSTALL_FAILED_MESSAGE);
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.restartFailed")) });
       }
@@ -936,7 +936,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       this.#checkRequest = request;
       this.#rolloutMiss = null;
       return yield* updateIO(() => this.#updater.checkForUpdates()).pipe(
-        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("OpenBot update check failed.", cause))),
+        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("Maverick update check failed.", cause))),
         Effect.onExit((exit) =>
           Effect.gen({ self: this }, function* () {
             yield* Deferred.done(request, exit);
@@ -987,7 +987,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
     return Effect.gen({ self: this }, function* () {
       if (this.#cancellationToken && !this.#cancellationToken.cancelled) return this.#cancellationToken;
       const checked = yield* Effect.result(updateIO(() => this.#updater.checkForUpdates()));
-      if (Result.isFailure(checked)) logUpdateFailure("OpenBot update check failed.", checked.failure.cause);
+      if (Result.isFailure(checked)) logUpdateFailure("Maverick update check failed.", checked.failure.cause);
       this.#cancellationToken = Result.isSuccess(checked) ? (checked.success?.cancellationToken ?? null) : null;
       return this.#cancellationToken;
     });

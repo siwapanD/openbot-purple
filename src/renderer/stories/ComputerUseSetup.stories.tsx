@@ -116,5 +116,5 @@ export const ReadyWithoutInput: Story = {
 };
 
 export const Failure: Story = {
-  render: () => <MockedSetup error={new Error("OpenBot could not check Computer Use.")} />,
+  render: () => <MockedSetup error={new Error("Maverick could not check Computer Use.")} />,
 };

@@ -630,7 +630,7 @@ try {
     lists: (await readJsonl<LogEntry>(busyListLog)).filter((entry) => entry.event === "session/list").length,
     stopStatus: busyListStop.status,
   };
-  assert.ok(report.antigravityBusyList.lists >= 1, "OpenBot checks the silent Antigravity session.");
+  assert.ok(report.antigravityBusyList.lists >= 1, "Maverick checks the silent Antigravity session.");
   assert.equal(busyListEndedBeforeStop, false, "A session process that still writes output is kept.");
   assert.equal(busyListStop.status, "interrupted", "A stop still ends the turn of the busy session.");
 

@@ -193,7 +193,7 @@ function codexKeepsHostedWebSearch(client: AgentClient): Effect.Effect<boolean> 
   return readCodexKeepsHostedWebSearch(client, providerCheckTimeoutMs(CODEX_ROUTE_READ_TIMEOUT_MS)).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not give its model route. OpenBot keeps the Codex web search.", {
+        logger.warn("Codex did not give its model route. Maverick keeps the Codex web search.", {
           message: failure instanceof Error ? failure.message : String(failure),
         });
         return true;

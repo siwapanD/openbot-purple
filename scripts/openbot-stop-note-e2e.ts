@@ -214,7 +214,7 @@ try {
   await send(agent.id, "SECOND message after the OpenBot stop.");
   const second = await waitFor("the second prompt", () => promptFor("SECOND message"));
   report.secondPromptStopNote = hasStopNote(second);
-  assert.equal(report.secondPromptStopNote, false, "OpenBot sends the stop note only once.");
+  assert.equal(report.secondPromptStopNote, false, "Maverick sends the stop note only once.");
 
   await runCauseEffect(agents.sendMessage({ agentId: agent.id, text: "HOLD until the user stops it." }));
   await waitFor("the held prompt", () => promptFor("HOLD"));
@@ -231,7 +231,7 @@ try {
 
   const conversation = await runCauseEffect(agents.readConversation(agent.id));
   report.noteShownInChat = conversation.messages.some(
-    (message) => message.text.includes(STOP_NOTE_TAG) || message.text.includes("OpenBot stopped a recent turn"),
+    (message) => message.text.includes(STOP_NOTE_TAG) || message.text.includes("Maverick stopped a recent turn"),
   );
   assert.equal(report.noteShownInChat, false, "The chat does not show the stop note.");
   report.passed = true;

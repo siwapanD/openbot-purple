@@ -614,7 +614,7 @@ try {
   const never = await listAgent("never", { FAKE_OPEN_LIST: "never" });
   const missed = await runTurn(never.listClient, never.threadId, plain);
   report.turns.toolsNotListed = missed;
-  assert.equal(missed.status, "failed", "A turn without OpenBot's tools fails.");
+  assert.equal(missed.status, "failed", "A turn without Maverick's tools fails.");
   assert.match(missed.error ?? "", /without Maverick's tools/u, "The error says that the tools were missing.");
   assert.doesNotMatch(missed.error ?? "", /MCP|policy|admin/u, "The error has no protocol words.");
   assert.equal(missed.reply, "OK", "The answer of the turn stays.");

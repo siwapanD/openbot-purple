@@ -168,7 +168,7 @@ export async function checkOpenBotMcp(
     };
     await assert.rejects(
       manageGrant({ action: "create", ...sample, agentIds: Array.from({ length: 101 }, () => agentId) }),
-      /Invalid OpenBot MCP data/,
+      /Invalid Maverick MCP data/,
     );
     const issued = await manageGrant({ action: "create", ...sample });
     assert.ok(issued.connection);

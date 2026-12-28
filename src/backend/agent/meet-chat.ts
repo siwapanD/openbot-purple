@@ -118,7 +118,7 @@ export class MeetDiscussion {
 
 function mentioned(text: string, name: string) {
   if (!text.startsWith("@")) return;
-  for (const alias of [name.trim(), "OpenBot"]) {
+  for (const alias of [name.trim(), "Maverick", "OpenBot"]) {
     if (!alias || text.slice(1, alias.length + 1).toLowerCase() !== alias.toLowerCase()) continue;
     const tail = text.slice(1 + alias.length);
     if (/^[\s,.:;!?—-]/u.test(tail)) return tail.replace(/^[\s,.:;!?—-]+/u, "");

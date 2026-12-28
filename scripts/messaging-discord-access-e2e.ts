@@ -1074,7 +1074,7 @@ try {
               {
                 fields: [
                   { name: "What do you need?", value: "```Bug```", inline: false },
-                  { name: "OpenBot version", value: "```0.59.0```", inline: false },
+                  { name: "Maverick version", value: "```0.59.0```", inline: false },
                   { name: "\u200b", value: "\u200b" },
                 ],
               },

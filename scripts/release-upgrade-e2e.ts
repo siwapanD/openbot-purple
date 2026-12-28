@@ -483,7 +483,7 @@ async function quit(app: RunningApp, byWindowClose = process.platform === "win32
     stopLeftovers(app);
     return { clean: true, exitCode: outcome, runMarker: await readRunMarkerState() };
   }
-  logger.warn("OpenBot did not quit in time; it is killed.");
+  logger.warn("Maverick did not quit in time; it is killed.");
   forceKill(app.child);
   const exitCode = await app.exited;
   stopLeftovers(app);

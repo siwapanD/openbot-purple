@@ -55,7 +55,8 @@ const startTeammateNewChat = Effect.fn("StartNewChatTool.teammate")(function* (
       `${name} does not allow other agents to start a new chat for it. Ask the user to turn on "Agent starts new chats" in its settings, or to start a new chat there.`,
     );
   const outcome = yield* options.startFor(target.id);
-  if (outcome === "failed") return openBotToolFailure(`OpenBot could not start a new chat for ${name}. Tell the user.`);
+  if (outcome === "failed")
+    return openBotToolFailure(`Maverick could not start a new chat for ${name}. Tell the user.`);
   if (outcome === "started")
     return openBotToolResult({
       status: "started",

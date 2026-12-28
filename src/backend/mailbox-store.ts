@@ -491,7 +491,7 @@ export class MailboxStore {
         this.#state = normalizeStoredState(persisted.state);
         for (const row of persisted.skippedRows) if (row.kind === "draft" && row.id) skippedDraftIds.push(row.id);
         if (persisted.skippedRows.length > 0) {
-          logger.warn("Stored mailbox rows that OpenBot cannot read were left out.", {
+          logger.warn("Stored mailbox rows that Maverick cannot read were left out.", {
             skippedRows: persisted.skippedRows,
           });
         } else if (!sameJson(this.#state, stored)) {
@@ -3265,12 +3265,12 @@ export class MailboxStore {
       text: [
         "Status: blocked",
         workEvidence
-          ? `Result: OpenBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
+          ? `Result: Maverick note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
           : outcome === "failed"
-            ? `Result: OpenBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
+            ? `Result: Maverick note, not written by this teammate: the request failed before the teammate answered. ${reason}`
             : steered
-              ? "Result: OpenBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
-              : "Result: OpenBot note, not written by this teammate: the teammate's turn stopped when OpenBot or its provider restarted, before the teammate answered. Part of the work can be done.",
+              ? "Result: Maverick note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
+              : "Result: Maverick note, not written by this teammate: the teammate's turn stopped when Maverick or its provider restarted, before the teammate answered. Part of the work can be done.",
         `Evidence: ${workEvidence ? workEvidence.lines.join(" ") : "none"}`,
         workEvidence
           ? `Unblock: ${workEvidence.unblock}`

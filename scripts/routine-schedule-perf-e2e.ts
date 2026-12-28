@@ -47,7 +47,7 @@ assert.ok(Number.isInteger(webLatencyMs) && webLatencyMs >= 0, "--latency takes 
 const browserExecutable = argument("browser-executable");
 const allowMutations = process.argv.includes("--allow-mutations");
 const comparePath = argument("compare");
-const hostName = argument("host-name") ?? "OpenBot Local Dev Host";
+const hostName = argument("host-name") ?? "Maverick Local Dev Host";
 
 interface Sample {
   shownMs: number;

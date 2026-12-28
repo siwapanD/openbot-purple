@@ -49,8 +49,8 @@ function consent(response: ServerResponse, grant: McpTaskGrant, redirect: string
     "referrer-policy": "strict-origin",
     "x-content-type-options": "nosniff",
   });
-  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>OpenBot MCP</title>
-<h1>OpenBot MCP · ${t("prompt.approval.title.permissions")}</h1>
+  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>Maverick MCP</title>
+<h1>Maverick MCP · ${t("prompt.approval.title.permissions")}</h1>
 <p>${t("server.companySignIn.clientId")} · <bdi>${display(grant.name)}</bdi></p>
 <p>${t("server.companySignIn.redirectUrl")} · <bdi>${display(redirect)}</bdi></p>
 <p>${t("prompt.approval.permissions")} · <bdi>${display(grant.actions.join(", "))}</bdi></p>
@@ -71,7 +71,7 @@ export class OpenBotMcpRemote {
   static configure(origin: string, issue: Issue) {
     const url = URL.parse(origin);
     if (url?.protocol !== "https:" || url.origin !== origin || origin.length + INVITE.length > INPUT_LIMITS.mcpUrl) {
-      createOpenBotLogger("openbot-mcp").warn("The OpenBot MCP HTTPS origin is invalid. Remote access stays off.");
+      createOpenBotLogger("openbot-mcp").warn("The Maverick MCP HTTPS origin is invalid. Remote access stays off.");
       return undefined;
     }
     return new OpenBotMcpRemote(origin, issue);
@@ -98,7 +98,7 @@ export class OpenBotMcpRemote {
       /[\s\\]/u.test(redirectUri) ||
       ["code", "state", "iss", "error"].some((key) => url.searchParams.has(key))
     )
-      throw new Error("Invalid OpenBot MCP redirect.");
+      throw new Error("Invalid Maverick MCP redirect.");
     return this.#prepare(grant, { kind: "approval", redirect: redirectUri });
   }
 

@@ -383,7 +383,7 @@ try {
   report.workerDeliveries = deliveries(worker.id);
   assert.ok(
     !report.events.some((entry) => entry.event === "interrupt"),
-    "OpenBot does not stop the quiet turn while the worker's background subagent runs.",
+    "Maverick does not stop the quiet turn while the worker's background subagent runs.",
   );
   assert.ok(
     !report.events.some((entry) => entry.event === "background-stopped"),

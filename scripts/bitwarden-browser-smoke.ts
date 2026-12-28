@@ -77,7 +77,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
     { prefix: "bitwarden:", name: "Bitwarden", vault: connector },
     {
       prefix: "openbot:",
-      name: "the OpenBot Vault",
+      name: "the Maverick Vault",
       vault: {
         connected: () => true,
         loginsFor: () => Effect.succeed(vaultLogins),

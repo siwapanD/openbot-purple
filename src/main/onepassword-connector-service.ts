@@ -630,7 +630,7 @@ export class OnePasswordConnectorService implements PasswordVault {
           "create",
           SHARED_VAULT_NAME,
           "--description",
-          "Logins that OpenBot agents may use to sign in to sites.",
+          "Logins that Maverick agents may use to sign in to sites.",
           ...scope,
           "--format",
           "json",
@@ -641,7 +641,7 @@ export class OnePasswordConnectorService implements PasswordVault {
       [
         "service-account",
         "create",
-        `OpenBot on ${this.#hostName}`,
+        `Maverick on ${this.#hostName}`,
         "--vault",
         `${vaultId}:read_items`,
         ...scope,
