@@ -617,4 +617,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain}이(가) 웹훅 요청을 변경하지 않고 hooks.openbot.run으로 보내지 않습니다. 프록시를 확인한 후 다시 시도하세요.",
   "error.backend.dashboardPageChanged": "대시보드 페이지가 변경되었습니다. 확인하고 다시 시도하세요.",
+  "error.backend.sharedNoteMissing": "이 노트는 더 이상 없어요.",
+  "error.backend.sharedNotesRemoteUnsupported": "이 서버에는 아직 공유 노트가 없어요. 먼저 업데이트하세요.",
 } as const satisfies PartialTranslation<typeof source>;

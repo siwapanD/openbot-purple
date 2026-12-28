@@ -243,6 +243,7 @@ import {
 } from "@openbot/contracts/team-protocol/provider-accounts-v1";
 import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
 import { SERVER_RECAP_CAPABILITY, SERVER_RECAP_ROUTES } from "@openbot/contracts/team-protocol/server-recap-v1";
+import { SHARED_NOTES_CAPABILITY, SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import {
   decodeSideQuestionResponse,
   SIDE_QUESTION_CAPABILITY,
@@ -309,6 +310,8 @@ import {
   decodeRemoteAgentThreadQueues,
   decodeRemoteAgentThreadRequests,
   decodeRemoteArchivedAgentTasks,
+  decodeRemoteSharedNote,
+  decodeRemoteSharedNotes,
   decodeRemoteTaskConversation,
   decodeRemoteTaskPage,
   decodeRemoteTaskReadState,
@@ -355,6 +358,7 @@ import {
   parseReadAgentTaskPage,
   parseReadConversationPage,
   parseReadPendingApprovalInput,
+  parseReadSharedNote,
   parseRenameAgentTask,
   parseReorderQueue,
   parseRetryTurn,
@@ -458,6 +462,10 @@ export function agentIpcHandlers({
   creditAsks,
   recapTimeZone,
 }: AgentIpcDependencies): Pick<IpcGroupHandlers, "agent"> {
+  const requireSharedNotes = (serverId: string) => {
+    if (!remoteServers.supportsCapability(serverId, SHARED_NOTES_CAPABILITY))
+      throw new Error(sourceText("error.backend.sharedNotesRemoteUnsupported"));
+  };
   const remoteTaskRequest = <T>(serverId: string, path: string, decoder: ResponseDecoder<T>, body: RemoteTaskBody) => {
     if (!remoteServers.supportsCapability(serverId, AGENT_TASKS_CAPABILITY)) taskRemoteUnsupported();
     if (body.attachmentDraftIds?.length && !remoteServers.supportsCapability(serverId, AGENT_THREAD_FILES_CAPABILITY))
@@ -1825,6 +1833,30 @@ export function agentIpcHandlers({
             remoteServers.request(serverId, AGENT_ARCHIVED_THREADS_ROUTES.list, decodeRemoteArchivedAgentTasks, {
               method: "POST",
               body: { agentId: input.agentId, before: input.before },
+            }),
+          );
+        },
+      }),
+      listSharedNotes: scopedQueryHandler({
+        local: () => runCauseEffect(service.listSharedNotes()),
+        remote: (serverId) => {
+          requireSharedNotes(serverId);
+          return runCauseEffect(
+            remoteServers.request(serverId, SHARED_NOTES_ROUTES.list, decodeRemoteSharedNotes, {
+              method: "POST",
+              body: {},
+            }),
+          );
+        },
+      }),
+      readSharedNote: scopedHandler(parseReadSharedNote, {
+        local: ({ path }) => runCauseEffect(service.readSharedNote(path)),
+        remote: ({ path }, serverId) => {
+          requireSharedNotes(serverId);
+          return runCauseEffect(
+            remoteServers.request(serverId, SHARED_NOTES_ROUTES.read, decodeRemoteSharedNote, {
+              method: "POST",
+              body: { path },
             }),
           );
         },

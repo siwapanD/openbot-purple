@@ -65,6 +65,7 @@ import {
   type ReadAgentTaskPageInput,
   type ReadConversationPageInput,
   type ReadPendingApprovalInput,
+  type ReadSharedNoteInput,
   type RenameAgentTaskInput,
   type ReorderQueueInput,
   type RespondToApprovalInput,
@@ -700,6 +701,11 @@ export function parseRunQueuedMessageAsTask(value: unknown): RunQueuedMessageAsT
 export function parseReadAgentTask(value: unknown): AgentTaskInput & { openingChat?: true } {
   const task = parseAgentTask(value);
   return isObject(value) && value.openingChat === true ? { ...task, openingChat: true } : task;
+}
+
+export function parseReadSharedNote(value: unknown): ReadSharedNoteInput {
+  if (!isObject(value)) throw new Error("Invalid shared note request.");
+  return { path: requireString(value.path, "path", INPUT_LIMITS.path) };
 }
 
 export function parseAgentTask(value: unknown): AgentTaskInput {

@@ -642,4 +642,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} не отправляет запросы вебхуков без изменений на hooks.openbot.run. Проверьте прокси, затем повторите попытку.",
   "error.backend.dashboardPageChanged": "Страница панели изменилась. Проверьте её и повторите попытку.",
+  "error.backend.sharedNoteMissing": "Этой заметки больше нет.",
+  "error.backend.sharedNotesRemoteUnsupported": "На этом сервере пока нет общих заметок. Сначала обновите его.",
 } as const satisfies PartialTranslation<typeof source>;

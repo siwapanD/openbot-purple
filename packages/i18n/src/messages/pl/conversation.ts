@@ -256,4 +256,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "Powłoka zakończyła działanie z kodem {code}.",
   "conversation.terminal.restart": "Uruchom ponownie",
+  "conversation.notes.title": "Notatki",
+  "conversation.notes.search": "Szukaj notatek",
+  "conversation.notes.empty.title": "Nie ma jeszcze notatek",
+  "conversation.notes.empty.text":
+    "Agenci zapisują tu to, czego się dowiedzą, i łączą notatki przez [[nazwa notatki]]. Każdy agent na tym serwerze może je czytać i zmieniać.",
+  "conversation.notes.noMatch": "Żadna notatka nie pasuje do wyszukiwania.",
+  "conversation.notes.choose": "Wybierz notatkę, aby ją przeczytać.",
+  "conversation.notes.backlinks": "Linki z notatek",
+  "conversation.notes.openFolder": "Otwórz folder",
+  "conversation.notes.truncated": "Widać tu tylko najnowsze notatki.",
+  "conversation.notes.cut": "Ta notatka jest zbyt długa, aby pokazać ją w całości.",
+  "conversation.notes.error.list": "Nie udało się wczytać notatek.",
+  "conversation.notes.error.read": "Nie udało się otworzyć notatki.",
 } as const satisfies PartialTranslation<typeof source>;

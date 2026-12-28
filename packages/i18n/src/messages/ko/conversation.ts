@@ -254,4 +254,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "터미널",
   "conversation.terminal.exited": "셸이 코드 {code}(으)로 종료되었습니다.",
   "conversation.terminal.restart": "다시 시작",
+  "conversation.notes.title": "노트",
+  "conversation.notes.search": "노트 검색",
+  "conversation.notes.empty.title": "아직 노트가 없어요",
+  "conversation.notes.empty.text":
+    "에이전트가 알게 된 내용을 여기에 적고 [[노트 이름]]으로 연결해요. 이 서버의 모든 에이전트가 노트를 읽고 바꿀 수 있어요.",
+  "conversation.notes.noMatch": "검색과 일치하는 노트가 없어요.",
+  "conversation.notes.choose": "읽을 노트를 선택하세요.",
+  "conversation.notes.backlinks": "연결된 노트",
+  "conversation.notes.openFolder": "폴더 열기",
+  "conversation.notes.truncated": "최신 노트만 표시돼요.",
+  "conversation.notes.cut": "이 노트는 너무 길어서 전체를 표시할 수 없어요.",
+  "conversation.notes.error.list": "노트를 불러오지 못했어요.",
+  "conversation.notes.error.read": "노트를 열지 못했어요.",
 } as const satisfies PartialTranslation<typeof source>;

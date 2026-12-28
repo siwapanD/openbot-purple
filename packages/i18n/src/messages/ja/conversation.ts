@@ -254,4 +254,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "ターミナル",
   "conversation.terminal.exited": "シェルがコード {code} で終了しました。",
   "conversation.terminal.restart": "再起動",
+  "conversation.notes.title": "ノート",
+  "conversation.notes.search": "ノートを検索",
+  "conversation.notes.empty.title": "ノートはまだありません",
+  "conversation.notes.empty.text":
+    "エージェントは学んだことをここに書き、[[ノート名]] でリンクします。このサーバーのすべてのエージェントがノートを読んで変更できます。",
+  "conversation.notes.noMatch": "検索に一致するノートはありません。",
+  "conversation.notes.choose": "読むノートを選んでください。",
+  "conversation.notes.backlinks": "リンク元",
+  "conversation.notes.openFolder": "フォルダを開く",
+  "conversation.notes.truncated": "最新のノートだけを表示しています。",
+  "conversation.notes.cut": "このノートは長すぎるため、全体を表示できません。",
+  "conversation.notes.error.list": "ノートを読み込めませんでした。",
+  "conversation.notes.error.read": "ノートを開けませんでした。",
 } as const satisfies PartialTranslation<typeof source>;

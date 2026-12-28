@@ -1,4 +1,5 @@
 import { type AgentApproval, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
+import { SHARED_NOTES_CAPABILITY } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import { currentText } from "@openbot/ui/text";
 import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
 import { createEffect, createSignal, onCleanup } from "solid-js";
@@ -23,8 +24,20 @@ import { createVoiceStore, VOICE_LEVEL_COUNT, type VoiceStoreDeps } from "../con
 import { voiceStopNoticeText } from "../conversation/voice-status";
 import { createServerResponseStyle } from "../servers/server-personality";
 import { useServers } from "../servers/servers-context";
+import type { SharedNotesSource } from "./shared-notes-state";
 import { TasksView, type TasksVoiceAdapter, type TasksVoiceControls } from "./TasksView";
 import { desktopTasksSource } from "./tasks-port";
+
+const NOTES_FOLDER_PATH = "~/OpenBot/Shared/Notes";
+
+function openNotesFolder(): void {
+  window.openbot.agent
+    .openSharedFile({ path: NOTES_FOLDER_PATH, action: "reveal" }, LOCAL_SERVER_ID)
+    .catch((error: unknown) => {
+      const { t, errorMessage } = currentText();
+      actionToast.error(errorMessage(error, t("conversation.notes.error.list")));
+    });
+}
 
 const VOICE_TARGET_AGENT_ID = "tasks";
 
@@ -39,7 +52,7 @@ export function TasksPanel(props: TasksPanelProps) {
   const { approvals, pendingPrompts, respondToApprovalRequest } = useTurns();
   const threads = useAgentTasks();
   const mediaApproval = useDesktopMediaApproval();
-  const { servers } = useServers();
+  const { servers, activeServerSupportsCapability } = useServers();
   const { card: nearPaymentCard } = useNearPaymentApproval(() =>
     nearWalletApi(
       servers().find((server) => server.id === props.serverId),
@@ -68,6 +81,15 @@ export function TasksPanel(props: TasksPanelProps) {
     },
   });
 
+  const notes: SharedNotesSource = {
+    available: () => props.serverId === LOCAL_SERVER_ID || activeServerSupportsCapability(SHARED_NOTES_CAPABILITY),
+    list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
+    read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
+    get openFolder() {
+      return props.serverId === LOCAL_SERVER_ID ? openNotesFolder : undefined;
+    },
+  };
+
   const respondApproval = (approval: AgentApproval, decision: "accept" | "decline") =>
     respondToApprovalRequest(approval.agentId, approval.requestId, decision, {
       onError: (error) => {
@@ -80,6 +102,7 @@ export function TasksPanel(props: TasksPanelProps) {
     <TasksView
       {...props}
       source={desktopTasksSource()}
+      notes={notes}
       failureText={props.serverId === LOCAL_SERVER_ID ? undefined : remoteAgentError}
       agents={agentList()}
       mediaApproval={mediaApproval}

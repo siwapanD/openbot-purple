@@ -254,4 +254,17 @@ export const messages = defineMessages("conversation", {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "The shell stopped with code {code}.",
   "conversation.terminal.restart": "Restart",
+  "conversation.notes.title": "Notes",
+  "conversation.notes.search": "Search notes",
+  "conversation.notes.empty.title": "No notes yet",
+  "conversation.notes.empty.text":
+    "Agents write what they learn here, and link it with [[note name]]. Every agent on this server can read and change these notes.",
+  "conversation.notes.noMatch": "No notes match your search.",
+  "conversation.notes.choose": "Choose a note to read it.",
+  "conversation.notes.backlinks": "Linked from",
+  "conversation.notes.openFolder": "Open folder",
+  "conversation.notes.truncated": "Only the newest notes show here.",
+  "conversation.notes.cut": "This note is too long to show in full.",
+  "conversation.notes.error.list": "Could not load the notes.",
+  "conversation.notes.error.read": "Could not open the note.",
 });

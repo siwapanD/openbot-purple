@@ -8,7 +8,7 @@ import {
   taskSections,
   taskTone,
 } from "@openbot/team-client/agent-tasks";
-import { ArrowUp, Button, Check, LoaderCircle, Mic, Textarea, Undo2, X } from "@openbot/ui";
+import { ArrowUp, Button, Check, LoaderCircle, Mic, SlidingTabs, Textarea, Undo2, X } from "@openbot/ui";
 import { PanelResizer } from "@openbot/ui/components/PanelResizer";
 import type { AgentProfile } from "@openbot/ui/data";
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
@@ -73,6 +73,9 @@ interface TasksPageProps {
   agents: AgentProfile[];
   tasks: readonly AgentTask[];
   loaded?: boolean | undefined;
+  notes?: JSX.Element;
+  notesOpen?: boolean | undefined;
+  onNotesOpenChange?: ((open: boolean) => void) | undefined;
   agentId: string;
   onAgentChange: (agentId: string) => void;
   draft: string;
@@ -666,7 +669,7 @@ export function TasksPage(props: TasksPageProps) {
   const headingId = createUniqueId();
   const empty = () => props.loaded === true && props.tasks.length === 0;
   return (
-    <section class="tasks-page" aria-labelledby={headingId} data-empty={empty() ? "" : undefined}>
+    <section class="tasks-page" aria-labelledby={headingId} data-empty={empty() && !props.notesOpen ? "" : undefined}>
       <div class="tasks-page-scroll" onScroll={(event) => markComposerStuck(event.currentTarget)}>
         <div class="tasks-page-column">
           <PageHeader
@@ -676,22 +679,39 @@ export function TasksPage(props: TasksPageProps) {
             headingId={headingId}
             onBack={props.onBack}
             frame={props.frame}
-          />
-          <Show when={empty()}>
-            <TasksEmptyPitch />
-          </Show>
-          <TasksComposer {...props} />
-          <div class="tasks-page-took-slot" aria-live="polite">
-            <Show when={props.took}>{(took) => <TaskTookLine {...props} took={took()} />}</Show>
-          </div>
-          <Show when={empty()} fallback={<TasksBoard {...props} />}>
-            <TasksEmptyBoard agents={props.agents} />
+          >
+            <Show when={props.onNotesOpenChange}>
+              {(change) => (
+                <SlidingTabs.Root
+                  class="tasks-page-tabs"
+                  value={props.notesOpen ? "notes" : "tasks"}
+                  onChange={(value: string) => change()(value === "notes")}
+                >
+                  <SlidingTabs.List aria-label={t("conversation.tasks.title")}>
+                    <SlidingTabs.Trigger value="tasks">{t("conversation.tasks.title")}</SlidingTabs.Trigger>
+                    <SlidingTabs.Trigger value="notes">{t("conversation.notes.title")}</SlidingTabs.Trigger>
+                  </SlidingTabs.List>
+                </SlidingTabs.Root>
+              )}
+            </Show>
+          </PageHeader>
+          <Show when={!props.notesOpen} fallback={props.notes}>
+            <Show when={empty()}>
+              <TasksEmptyPitch />
+            </Show>
+            <TasksComposer {...props} />
+            <div class="tasks-page-took-slot" aria-live="polite">
+              <Show when={props.took}>{(took) => <TaskTookLine {...props} took={took()} />}</Show>
+            </div>
+            <Show when={empty()} fallback={<TasksBoard {...props} />}>
+              <TasksEmptyBoard agents={props.agents} />
+            </Show>
           </Show>
         </div>
       </div>
       <TasksSidePanel
         tasks={props.tasks}
-        taskId={props.selectedId}
+        taskId={props.notesOpen ? null : props.selectedId}
         panel={props.panel}
         onClose={() => props.onSelect(null)}
         width={props.sideWidth}

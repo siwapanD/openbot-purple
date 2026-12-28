@@ -265,4 +265,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "الطرفية",
   "conversation.terminal.exited": "توقفت الصدفة بالرمز {code}.",
   "conversation.terminal.restart": "إعادة التشغيل",
+  "conversation.notes.title": "الملاحظات",
+  "conversation.notes.search": "البحث في الملاحظات",
+  "conversation.notes.empty.title": "لا توجد ملاحظات بعد",
+  "conversation.notes.empty.text":
+    "يكتب الوكلاء هنا ما يتعلمونه ويربطونه بصيغة [[اسم الملاحظة]]. يمكن لكل وكيل على هذا الخادم قراءة هذه الملاحظات وتعديلها.",
+  "conversation.notes.noMatch": "لا توجد ملاحظات تطابق بحثك.",
+  "conversation.notes.choose": "اختر ملاحظة لقراءتها.",
+  "conversation.notes.backlinks": "مرتبطة من",
+  "conversation.notes.openFolder": "فتح المجلد",
+  "conversation.notes.truncated": "تظهر هنا أحدث الملاحظات فقط.",
+  "conversation.notes.cut": "هذه الملاحظة أطول من أن تُعرض كاملة.",
+  "conversation.notes.error.list": "تعذّر تحميل الملاحظات.",
+  "conversation.notes.error.read": "تعذّر فتح الملاحظة.",
 } as const satisfies PartialTranslation<typeof source>;

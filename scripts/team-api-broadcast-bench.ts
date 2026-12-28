@@ -377,6 +377,8 @@ const fakeAgents: TeamApiAgents = {
   markConversationUnread: unused("markConversationUnread"),
   prepareImportedAttachments: unused("prepareImportedAttachments"),
   discardDraftAttachment: unused("discardDraftAttachment"),
+  listSharedNotes: unused("listSharedNotes"),
+  readSharedNote: unused("readSharedNote"),
   resolveSharedFile: unused("resolveSharedFile"),
   resolveWorkspaceFile: unused("resolveWorkspaceFile"),
   resolveLocalWorkspaceFile: unused("resolveLocalWorkspaceFile"),

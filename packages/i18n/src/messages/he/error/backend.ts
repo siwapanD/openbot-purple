@@ -598,4 +598,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} לא שולח בקשות Webhook ללא שינוי אל hooks.openbot.run. בדוק את הפרוקסי, ונסה שוב.",
   "error.backend.dashboardPageChanged": "דף לוח הבקרה השתנה. יש לבדוק אותו ולנסות שוב.",
+  "error.backend.sharedNoteMissing": "הפתק הזה כבר לא קיים.",
+  "error.backend.sharedNotesRemoteUnsupported": "בשרת הזה עדיין אין פתקים משותפים. צריך לעדכן אותו קודם.",
 } as const satisfies PartialTranslation<typeof source>;

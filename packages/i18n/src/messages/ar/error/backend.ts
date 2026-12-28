@@ -607,4 +607,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "لا يرسل {domain} طلبات الويب هوك دون تغيير إلى hooks.openbot.run. تحقق من الوكيل، ثم حاول مرة أخرى.",
   "error.backend.dashboardPageChanged": "تغيرت صفحة لوحة المعلومات. راجعها وحاول مرة أخرى.",
+  "error.backend.sharedNoteMissing": "لم تعد هذه الملاحظة موجودة.",
+  "error.backend.sharedNotesRemoteUnsupported": "لا يدعم هذا الخادم الملاحظات المشتركة بعد. حدّثه أولًا.",
 } as const satisfies PartialTranslation<typeof source>;

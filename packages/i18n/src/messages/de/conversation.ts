@@ -258,4 +258,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "Die Shell wurde mit Code {code} beendet.",
   "conversation.terminal.restart": "Neu starten",
+  "conversation.notes.title": "Notizen",
+  "conversation.notes.search": "Notizen suchen",
+  "conversation.notes.empty.title": "Noch keine Notizen",
+  "conversation.notes.empty.text":
+    "Agenten halten hier fest, was sie lernen, und verknüpfen es mit [[Notizname]]. Jeder Agent auf diesem Server kann diese Notizen lesen und ändern.",
+  "conversation.notes.noMatch": "Keine Notiz passt zu deiner Suche.",
+  "conversation.notes.choose": "Wähle eine Notiz aus, um sie zu lesen.",
+  "conversation.notes.backlinks": "Verlinkt von",
+  "conversation.notes.openFolder": "Ordner öffnen",
+  "conversation.notes.truncated": "Hier stehen nur die neuesten Notizen.",
+  "conversation.notes.cut": "Diese Notiz ist zu lang, um sie ganz anzuzeigen.",
+  "conversation.notes.error.list": "Die Notizen konnten nicht geladen werden.",
+  "conversation.notes.error.read": "Die Notiz konnte nicht geöffnet werden.",
 } as const satisfies PartialTranslation<typeof source>;

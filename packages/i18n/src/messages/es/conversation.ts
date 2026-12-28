@@ -257,4 +257,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "La shell se detuvo con el código {code}.",
   "conversation.terminal.restart": "Reiniciar",
+  "conversation.notes.title": "Notas",
+  "conversation.notes.search": "Buscar notas",
+  "conversation.notes.empty.title": "Aún no hay notas",
+  "conversation.notes.empty.text":
+    "Los agentes escriben aquí lo que aprenden y lo enlazan con [[nombre de la nota]]. Todos los agentes de este servidor pueden leer y cambiar estas notas.",
+  "conversation.notes.noMatch": "Ninguna nota coincide con la búsqueda.",
+  "conversation.notes.choose": "Elige una nota para leerla.",
+  "conversation.notes.backlinks": "Enlazada desde",
+  "conversation.notes.openFolder": "Abrir carpeta",
+  "conversation.notes.truncated": "Aquí solo aparecen las notas más recientes.",
+  "conversation.notes.cut": "Esta nota es demasiado larga para mostrarla entera.",
+  "conversation.notes.error.list": "No se pudieron cargar las notas.",
+  "conversation.notes.error.read": "No se pudo abrir la nota.",
 } as const satisfies PartialTranslation<typeof source>;

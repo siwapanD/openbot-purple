@@ -117,6 +117,7 @@ export * from "./ipc-screen-ask";
 export * from "./ipc-selection-speech";
 export * from "./ipc-server-audit";
 export * from "./ipc-server-recap";
+export * from "./ipc-shared-notes";
 export * from "./ipc-shared-tables";
 export * from "./ipc-sidebar-layout";
 export * from "./ipc-sidebar-pins";

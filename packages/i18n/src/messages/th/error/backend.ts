@@ -583,4 +583,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} ไม่ได้ส่งคำขอเว็บฮุกไปยัง hooks.openbot.run โดยไม่เปลี่ยนแปลง ตรวจสอบพร็อกซีแล้วลองอีกครั้ง",
   "error.backend.dashboardPageChanged": "หน้าแดชบอร์ดมีการเปลี่ยนแปลง โปรดตรวจสอบแล้วลองอีกครั้ง",
+  "error.backend.sharedNoteMissing": "ไม่มีโน้ตนี้แล้ว",
+  "error.backend.sharedNotesRemoteUnsupported": "เซิร์ฟเวอร์นี้ยังไม่มีโน้ตที่ใช้ร่วมกัน โปรดอัปเดตก่อน",
 } as const satisfies PartialTranslation<typeof source>;

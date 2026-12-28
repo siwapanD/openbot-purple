@@ -309,6 +309,7 @@ import { SERVER_AUDIT_CAPABILITY } from "./server-audit-v1";
 import { SERVER_RECAP_CAPABILITY } from "./server-recap-v1";
 import { SERVER_SAFE_MODE_CAPABILITY } from "./server-safe-mode-v1";
 import { SETTING_LINK_MARKERS_CAPABILITY } from "./setting-link-markers-v1";
+import { SHARED_NOTES_CAPABILITY } from "./shared-notes-v1";
 import { SHARED_TABLES_CAPABILITY } from "./shared-tables-v1";
 import { SIDE_QUESTION_CAPABILITY, SIDE_QUESTION_THREADS_CAPABILITY } from "./side-question-v1";
 import { SIDEBAR_FOLDERS_CAPABILITY } from "./sidebar-folders-v1";
@@ -1205,6 +1206,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [AGENT_SETUP_GUIDE_CAPABILITY, V10],
   [AGENT_QUIET_START_CAPABILITY, V10],
   [TEAM_UI_BLOCK_ADMIN_ACTIONS_CAPABILITY, V10],
+  [SHARED_NOTES_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

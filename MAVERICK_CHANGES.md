@@ -56,6 +56,13 @@ are still from OpenBot.
 - Reset cards: overview page, order, recommendation, pinning and schedules
   (`src/main/reset-card-schedules.ts`, `packages/ui/src/features/account/reset-card-order.ts`,
   `apps/mobile/src/features/servers/screens/all-reset-cards-screen.tsx`).
+- Tasks page (was Threads): a board with Queue, In progress, Awaiting review and Done. Pass archives a
+  task, and Revise sends feedback into the same task. It uses the side threads of `agent-tasks-v1`
+  (`packages/ui/src/features/tasks/TasksPage.tsx`, `src/renderer/src/features/agent-tasks/tasks-to-review.ts`).
+- Shared notes: all agents of a server read and write linked Markdown notes in `~/Friday/Shared/Notes`.
+  The Notes tab of the Tasks page shows them with their links and backlinks (`src/backend/shared-notes.ts`,
+  `packages/ui/src/features/tasks/SharedNotes.tsx`, capability `shared-notes-v1`). The app does not edit
+  notes. The phone app does not show them.
 - Long-conversation setting, on desktop and mobile.
 - Different colors for the 5-hour and weekly usage rings.
 - Unsigned Windows installer workflow, and an iOS build with its own bundle ID and team.
@@ -105,3 +112,5 @@ the full repository.
 - Android and iOS builds with the new name and icon.
 - The Windows installer on a Windows computer.
 - The full CI run, and the E2E scripts whose expected text changed.
+- The Notes tab in the web client and on a real joined server. The host routes are tested
+  (`scripts/team-api-routes-e2e.ts`).

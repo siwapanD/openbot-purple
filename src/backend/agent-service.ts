@@ -133,6 +133,8 @@ import type {
   SetMessagePinnedInput,
   SetMessageReactionInput,
   SetWorkflowBuilderRuntimeInput,
+  SharedNoteContent,
+  SharedNotesSnapshot,
   SharedTable,
   SidebarLayoutSnapshot,
   SidebarSection,
@@ -523,6 +525,7 @@ import {
   routineHoldUntilStart,
 } from "./routine-store";
 import { type RoutineDueSource, RoutineTimer } from "./routine-timer";
+import { SharedNotes } from "./shared-notes";
 import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
 import { shortenDiagnostic } from "./stderr-diagnostics";
@@ -820,6 +823,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #pendingAgentCreates = new Map<string, Deferred.Deferred<AgentSummary, AgentLifecycleFailed>>();
   readonly #quietAgentCreates = new Map<string, { agentId: string; createdAt: number }>();
   readonly #store: AgentStore;
+  readonly #sharedNotes: SharedNotes;
   readonly #mailbox: MailboxStore;
   readonly #browser: AgentBrowserHost;
   readonly #meet: AgentMeet | undefined;
@@ -1017,6 +1021,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     this.#routineFlowTools = routineFlowTools;
     this.#workflowTools = workflowTools;
     this.#store = store;
+    this.#sharedNotes = new SharedNotes(store.sharedRoot);
     this.#mcp = new McpGateway({
       servers: new McpServerStore(store.database),
       credentials,
@@ -6834,6 +6839,22 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   resolveAvatar(agentId: string): { path: string; mimeType: AvatarImageInput["mimeType"]; version: string } | null {
     return this.#store.resolveAvatar(agentId);
+  }
+
+  listSharedNotes(): Effect.Effect<SharedNotesSnapshot, AgentLifecycleFailed> {
+    return this.#sharedNotes
+      .list()
+      .pipe(
+        Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "listSharedNotes", cause: failure.cause })),
+      );
+  }
+
+  readSharedNote(path: string): Effect.Effect<SharedNoteContent, AgentLifecycleFailed> {
+    return this.#sharedNotes
+      .read(path)
+      .pipe(
+        Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "readSharedNote", cause: failure.cause })),
+      );
   }
 
   resolveSharedFile(

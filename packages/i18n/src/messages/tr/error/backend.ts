@@ -630,4 +630,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain}, webhook isteklerini değiştirmeden hooks.openbot.run adresine göndermiyor. Proxy'yi denetleyip yeniden deneyin.",
   "error.backend.dashboardPageChanged": "Pano sayfası değişti. Kontrol edip tekrar deneyin.",
+  "error.backend.sharedNoteMissing": "Bu not artık yok.",
+  "error.backend.sharedNotesRemoteUnsupported": "Bu sunucuda henüz paylaşılan notlar yok. Önce sunucuyu güncelleyin.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -71,6 +71,8 @@ import {
   isQueueSnapshot,
   isRoutine,
   isRoutineRun,
+  isSharedNoteContent,
+  isSharedNotesSnapshot,
   isSidebarLayoutSnapshot,
   isSidebarPinsSnapshot,
 } from "@openbot/contracts/ipc";
@@ -104,6 +106,8 @@ export const decodeAgentNotificationLevelsFromHost = guardedDecoder(
 export const decodeNotificationRulesFromHost = guardedDecoder(isNotificationRules, "notification rules response");
 export const decodeRemoteAgentTasks = guardedDecoder(isAgentTasksSnapshot, "remote agent tasks");
 export const decodeRemoteArchivedAgentTasks = guardedDecoder(isArchivedAgentTasksPage, "remote archived threads");
+export const decodeRemoteSharedNotes = guardedDecoder(isSharedNotesSnapshot, "remote shared notes");
+export const decodeRemoteSharedNote = guardedDecoder(isSharedNoteContent, "remote shared note");
 export const decodeRemoteAgentTask = guardedDecoder(isAgentTask, "remote agent task");
 export const decodeRemoteAgentThreadBranches = guardedDecoder(isAgentThreadBranchLinks, "remote thread branches");
 export const decodeRemoteAgentThreadQueues = guardedDecoder(isAgentThreadQueues, "remote thread queues");

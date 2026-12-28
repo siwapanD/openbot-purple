@@ -673,4 +673,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} tidak meneruskan permintaan webhook secara utuh ke hooks.openbot.run. Periksa proksi, lalu coba lagi.",
   "error.backend.dashboardPageChanged": "Halaman Dasbor berubah. Tinjau dan coba lagi.",
+  "error.backend.sharedNoteMissing": "Catatan ini sudah tidak ada.",
+  "error.backend.sharedNotesRemoteUnsupported": "Server ini belum memiliki catatan bersama. Perbarui dahulu.",
 } as const satisfies PartialTranslation<typeof source>;

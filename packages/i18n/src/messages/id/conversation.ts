@@ -257,4 +257,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "Shell berhenti dengan kode {code}.",
   "conversation.terminal.restart": "Mulai ulang",
+  "conversation.notes.title": "Catatan",
+  "conversation.notes.search": "Cari catatan",
+  "conversation.notes.empty.title": "Belum ada catatan",
+  "conversation.notes.empty.text":
+    "Agen menulis hal yang mereka pelajari di sini dan menautkannya dengan [[nama catatan]]. Setiap agen di server ini dapat membaca dan mengubah catatan ini.",
+  "conversation.notes.noMatch": "Tidak ada catatan yang cocok.",
+  "conversation.notes.choose": "Pilih catatan untuk membacanya.",
+  "conversation.notes.backlinks": "Ditautkan dari",
+  "conversation.notes.openFolder": "Buka folder",
+  "conversation.notes.truncated": "Hanya catatan terbaru yang tampil di sini.",
+  "conversation.notes.cut": "Catatan ini terlalu panjang untuk ditampilkan seluruhnya.",
+  "conversation.notes.error.list": "Tidak dapat memuat catatan.",
+  "conversation.notes.error.read": "Tidak dapat membuka catatan.",
 } as const satisfies PartialTranslation<typeof source>;

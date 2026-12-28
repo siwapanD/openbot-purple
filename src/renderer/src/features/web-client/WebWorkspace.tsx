@@ -543,6 +543,7 @@ import { createWebProviderSettings, openWebDestination } from "./web-provider-ad
 import type { WebAdminRuntime } from "./web-runtime";
 import { webScheduleSource } from "./web-schedule";
 import { createWebServerSettings } from "./web-server-settings";
+import { webSharedNotesSource } from "./web-shared-notes";
 import { webTasksSource } from "./web-tasks";
 import { createWebUsageLimits } from "./web-usage-limits";
 import { createWebUsagePort } from "./web-usage-port";
@@ -1576,6 +1577,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const serverSettingsVisible = () => serverSettings.state.open && settingsPlacement("server") !== undefined;
   const scheduleSource = webScheduleSource(workspace, hostRequest);
   const tasksSource = webTasksSource(workspace, hostRequest);
+  const notesSource = webSharedNotesSource(workspace, hostRequest);
   const tasksSupported = () => workspace.state.capabilities.includes(AGENT_TASKS_CAPABILITY);
   createEffect(
     () => tasksOpen() && workspace.state.status === "online" && !tasksSupported(),
@@ -4880,6 +4882,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       hostName={target().name}
                       onBack={closeHostPage}
                       source={tasksSource}
+                      notes={notesSource}
                       failureText={remoteAgentError}
                       responseStyle={responseStyle()}
                       mediaSource={runtime.attachmentMedia}

@@ -658,4 +658,7 @@ export const messages = {
     "{domain} は Webhook リクエストを変更せずに hooks.openbot.run へ送っていません。プロキシを確認して、もう一度お試しください。",
   "error.backend.dashboardPageChanged":
     "ダッシュボードのページが変更されました。内容を確認してもう一度お試しください。",
+  "error.backend.sharedNoteMissing": "このノートはもうありません。",
+  "error.backend.sharedNotesRemoteUnsupported":
+    "このサーバーには共有ノートがまだありません。先にアップデートしてください。",
 } as const satisfies PartialTranslation<typeof source>;

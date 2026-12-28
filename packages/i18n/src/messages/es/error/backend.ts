@@ -656,4 +656,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} no envía las solicitudes de webhook sin cambios a hooks.openbot.run. Comprueba el proxy y vuelve a intentarlo.",
   "error.backend.dashboardPageChanged": "La página del panel ha cambiado. Revísala e inténtalo de nuevo.",
+  "error.backend.sharedNoteMissing": "Esta nota ya no existe.",
+  "error.backend.sharedNotesRemoteUnsupported": "Este servidor aún no tiene notas compartidas. Actualízalo primero.",
 } as const satisfies PartialTranslation<typeof source>;

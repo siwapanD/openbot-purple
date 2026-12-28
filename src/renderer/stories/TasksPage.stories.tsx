@@ -177,18 +177,35 @@ function conversationOf(task: AgentTask): ConversationSnapshot {
   };
 }
 
+const NOTES = [
+  {
+    path: "Office move.md",
+    updatedAt: ago(5),
+    body: "The lease ends on 31 March. See [[Lease offers|the three offers]] and [[Budget 2027]].\n\n- Chief compares the offers.\n- Research checks the travel times.\n\nNot written yet: [[Floor plan]].",
+  },
+  {
+    path: "Lease offers.md",
+    updatedAt: ago(40),
+    body: "| Office | Price |\n| --- | --- |\n| Harbour | 4,200 |\n| Station | 3,900 |\n\nPart of [[Office move]].",
+  },
+  { path: "Finance/Budget 2027.md", updatedAt: ago(600), body: "The limit for the office is 4,500 a month." },
+  { path: "ลูกค้า/สรุปการประชุม.md", updatedAt: ago(900), body: "ลูกค้าต้องการใบเสนอราคาภายในวันศุกร์ ดู [[Budget 2027]]" },
+];
+
 function TasksPageStory(props: {
   tasks: readonly AgentTask[];
   approvals?: AgentApproval[];
   agents?: AgentProfile[];
   waitsForAnswer?: (task: AgentTask) => boolean;
   startFails?: boolean;
+  sharedNotes?: { path: string; updatedAt: string; body: string }[];
 }) {
   const previousApi = window.openbot;
   const tasks: Record<string, AgentTask[]> = {};
   for (const task of props.tasks) tasks[task.agentId] = [...(tasks[task.agentId] ?? []), task];
   const mock = createMockOpenBot({
     tasks,
+    sharedNotes: props.sharedNotes ?? NOTES,
     taskConversations: Object.fromEntries(props.tasks.map((task) => [task.id, conversationOf(task)])),
   });
   if (props.startFails) {
@@ -209,6 +226,12 @@ function TasksPageStory(props: {
           hostName="This computer"
           onBack={fn()}
           source={desktopTasksSource()}
+          notes={{
+            available: () => true,
+            list: (serverId) => window.openbot.agent.listSharedNotes(serverId),
+            read: (path, serverId) => window.openbot.agent.readSharedNote({ path }, serverId),
+            openFolder: fn(),
+          }}
           agents={props.agents ?? TASK_AGENTS}
           onOpenLink={fn()}
           onAttachmentAction={fn()}
@@ -232,6 +255,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: () => <TasksPageStory tasks={TASKS} /> };
 export const Empty: Story = { render: () => <TasksPageStory tasks={[]} /> };
+export const NoNotes: Story = { render: () => <TasksPageStory tasks={TASKS} sharedNotes={[]} /> };
 export const ManyAgents: Story = { render: () => <TasksPageStory tasks={[]} agents={MANY_AGENTS} /> };
 export const StartError: Story = { render: () => <TasksPageStory tasks={TASKS} startFails /> };
 

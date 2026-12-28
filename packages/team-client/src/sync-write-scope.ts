@@ -139,6 +139,7 @@ import { ROUTINE_RUN_PLACE_ROUTES } from "@openbot/contracts/team-protocol/routi
 import { ROUTINES_ONCE_ROUTES } from "@openbot/contracts/team-protocol/routines-once-v1";
 import { SERVER_AUDIT_ROUTES } from "@openbot/contracts/team-protocol/server-audit-v1";
 import { SERVER_RECAP_ROUTES } from "@openbot/contracts/team-protocol/server-recap-v1";
+import { SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import { SHARED_TABLES_ROUTES } from "@openbot/contracts/team-protocol/shared-tables-v1";
 import { SIDEBAR_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
@@ -390,6 +391,8 @@ export const READ_POSTS: ReadonlySet<string> = new Set([
   AGENT_THREAD_UNREAD_ROUTE,
   CHANNEL_ROUTES.list,
   AGENT_ARCHIVED_THREADS_ROUTES.list,
+  SHARED_NOTES_ROUTES.list,
+  SHARED_NOTES_ROUTES.read,
   AGENT_THREAD_PAGES_ROUTES.readOlder,
   MESSAGE_PINS_ROUTES.readThread,
   THREAD_MESSAGE_SEARCH_ROUTES.search,

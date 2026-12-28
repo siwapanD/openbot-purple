@@ -717,6 +717,7 @@ import type {
 } from "./ipc-selection-speech";
 import type { ServerAuditLog } from "./ipc-server-audit";
 import type { ServerRecap, ServerRecapRequest } from "./ipc-server-recap";
+import type { ReadSharedNoteInput, SharedNoteContent, SharedNotesSnapshot } from "./ipc-shared-notes";
 import type { DeleteSharedTableInput, SharedTable } from "./ipc-shared-tables";
 import type { SidebarLayoutAction, SidebarLayoutSnapshot } from "./ipc-sidebar-layout";
 import type { SetSidebarPinsInput, SidebarPinsSnapshot } from "./ipc-sidebar-pins";
@@ -2014,6 +2015,8 @@ export const IPC_ENDPOINTS = {
     cancelWait: scopedRequest<CancelAgentWaitInput, void>()("agent:cancel-wait"),
     listPinnedMessages: scopedRequest<string, PinnedMessagesSnapshot>()("agent:list-pinned-messages"),
     setMessagePinned: scopedRequest<SetMessagePinnedInput, PinnedMessagesSnapshot>()("agent:set-message-pinned"),
+    listSharedNotes: scopedQuery<SharedNotesSnapshot>()("agent:list-shared-notes"),
+    readSharedNote: scopedRequest<ReadSharedNoteInput, SharedNoteContent>()("agent:read-shared-note"),
     listTasks: scopedRequest<string, AgentTasksSnapshot>()("agent:tasks:list"),
     listArchivedTasks: scopedRequest<ListArchivedAgentTasksInput, ArchivedAgentTasksPage>()(
       "agent:tasks:list-archived",

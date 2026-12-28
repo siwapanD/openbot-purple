@@ -550,3 +550,144 @@ html.panel-resizing .tasks-page-side {
     transition: none;
   }
 }
+
+.tasks-page-tabs {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.shared-notes {
+  display: grid;
+  align-items: start;
+  gap: var(--openbot-space-6);
+  grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+}
+
+.shared-notes-list > ul,
+.shared-notes-backlinks > ul {
+  display: grid;
+  gap: var(--openbot-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shared-notes-list {
+  display: grid;
+  gap: var(--openbot-space-2);
+  justify-items: start;
+}
+
+.shared-notes-list > ul,
+.shared-notes-list > .ui-input {
+  width: 100%;
+}
+
+.shared-notes-row.ui-button {
+  display: grid;
+  width: 100%;
+  height: auto;
+  justify-content: stretch;
+  gap: var(--openbot-space-0-5);
+  border-radius: var(--openbot-radius-lg);
+  padding: var(--openbot-space-2) var(--openbot-space-3);
+  line-height: 1.6;
+  text-align: start;
+  white-space: normal;
+}
+
+.shared-notes-row[aria-current="true"] {
+  background: var(--openbot-bg-surface);
+}
+
+.shared-notes-row-title {
+  color: var(--openbot-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.shared-notes-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--openbot-space-2);
+  color: var(--openbot-text-muted);
+  font-size: var(--openbot-text-sm);
+  font-weight: var(--openbot-weight-regular);
+}
+
+.shared-notes-reader {
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.shared-notes-reader-header {
+  display: flex;
+  align-items: center;
+  gap: var(--openbot-space-2);
+  margin-bottom: var(--openbot-space-3);
+}
+
+.shared-notes-reader-header > h3 {
+  margin: 0;
+  font-size: var(--openbot-text-xl);
+  font-weight: var(--openbot-weight-semibold);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.shared-notes-back {
+  display: none;
+}
+
+.shared-notes-status {
+  margin: 0;
+  padding: var(--openbot-space-2) 0;
+  color: var(--openbot-text-secondary);
+  font-size: var(--openbot-text-sm);
+  line-height: 1.6;
+}
+
+.shared-notes-backlinks {
+  margin-top: var(--openbot-space-6);
+  border-top: 1px solid var(--openbot-border);
+  padding-top: var(--openbot-space-4);
+}
+
+.shared-notes-backlinks > h4 {
+  margin: 0 0 var(--openbot-space-2);
+  color: var(--openbot-text-secondary);
+  font-size: var(--openbot-text-sm);
+}
+
+.shared-notes-empty {
+  display: grid;
+  max-width: 32rem;
+  justify-items: center;
+  gap: var(--openbot-space-2);
+  margin: var(--openbot-space-8) auto;
+  text-align: center;
+}
+
+.shared-notes-empty > h3,
+.shared-notes-empty > p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.shared-notes-empty > p {
+  color: var(--openbot-text-secondary);
+}
+
+@container tasks-page (max-width: 48rem) {
+  .shared-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shared-notes[data-reading] > .shared-notes-list,
+  .shared-notes:not([data-reading]) > .shared-notes-reader {
+    display: none;
+  }
+
+  .shared-notes-back {
+    display: inline-flex;
+  }
+}

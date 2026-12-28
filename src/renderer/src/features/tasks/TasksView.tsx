@@ -29,6 +29,7 @@ import {
 import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
 import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
 import { AgentThreadView, type AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
+import { SharedNotes } from "@openbot/ui/features/tasks/SharedNotes";
 import { TaskAnswerCard, TaskPanel } from "@openbot/ui/features/tasks/TaskPanel";
 import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@openbot/ui/features/tasks/TasksPage";
 import { currentText } from "@openbot/ui/text";
@@ -64,6 +65,7 @@ import { createTurnStreamHold } from "../conversation/turn-stream-hold";
 import { useTurnTrace } from "../conversation/turn-trace";
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { createPageHeaderFrame } from "../window/page-header-frame";
+import { createSharedNotes, type SharedNotesSource } from "./shared-notes-state";
 import type { TaskEvent, TasksSource } from "./tasks-port";
 
 const UNDO_MS = 6_000;
@@ -103,6 +105,7 @@ interface TasksViewProps {
   failureText?: ((error: string) => string) | undefined;
   onBack?: (() => void) | undefined;
   source: TasksSource;
+  notes?: SharedNotesSource | undefined;
   agents: AgentProfile[];
   voice?: ((controls: TasksVoiceControls) => TasksVoiceAdapter) | undefined;
   onOpenLink: (url: string) => void;
@@ -910,11 +913,31 @@ export function TasksView(props: TasksViewProps) {
   };
 
   const headerFrame = createPageHeaderFrame();
+  const notes = createSharedNotes({
+    source: () => props.notes,
+    serverId: () => props.serverId,
+    focused: appFocused,
+  });
   return (
     <TasksPage
       hostName={props.hostName}
       onBack={props.onBack}
       frame={headerFrame()}
+      notesOpen={notes.shown()}
+      onNotesOpenChange={notes.available() ? notes.setOpen : undefined}
+      notes={
+        <SharedNotes
+          snapshot={notes.snapshot()}
+          error={notes.error()}
+          selectedPath={notes.selectedPath()}
+          content={notes.content()}
+          contentError={notes.contentError()}
+          agents={props.agents}
+          onSelect={notes.select}
+          onOpenLink={props.onOpenLink}
+          onOpenFolder={props.notes?.openFolder}
+        />
+      }
       agents={props.agents}
       tasks={tasks()}
       loaded={props.agents.length > 0 && props.agents.every((agent) => state.snapshots[agent.id] !== undefined)}

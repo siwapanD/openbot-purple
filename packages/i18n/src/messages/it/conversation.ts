@@ -256,4 +256,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminale",
   "conversation.terminal.exited": "La shell si è chiusa con il codice {code}.",
   "conversation.terminal.restart": "Riavvia",
+  "conversation.notes.title": "Note",
+  "conversation.notes.search": "Cerca nelle note",
+  "conversation.notes.empty.title": "Ancora nessuna nota",
+  "conversation.notes.empty.text":
+    "Gli agenti scrivono qui ciò che imparano e lo collegano con [[nome della nota]]. Ogni agente su questo server può leggere e modificare queste note.",
+  "conversation.notes.noMatch": "Nessuna nota corrisponde alla ricerca.",
+  "conversation.notes.choose": "Scegli una nota per leggerla.",
+  "conversation.notes.backlinks": "Collegata da",
+  "conversation.notes.openFolder": "Apri cartella",
+  "conversation.notes.truncated": "Qui compaiono solo le note più recenti.",
+  "conversation.notes.cut": "Questa nota è troppo lunga per essere mostrata per intero.",
+  "conversation.notes.error.list": "Impossibile caricare le note.",
+  "conversation.notes.error.read": "Impossibile aprire la nota.",
 } as const satisfies PartialTranslation<typeof source>;

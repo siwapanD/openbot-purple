@@ -255,4 +255,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "De shell is gestopt met code {code}.",
   "conversation.terminal.restart": "Herstarten",
+  "conversation.notes.title": "Notities",
+  "conversation.notes.search": "Notities zoeken",
+  "conversation.notes.empty.title": "Nog geen notities",
+  "conversation.notes.empty.text":
+    "Agents schrijven hier wat ze leren en koppelen het met [[naam van notitie]]. Elke agent op deze server kan deze notities lezen en wijzigen.",
+  "conversation.notes.noMatch": "Geen notities gevonden.",
+  "conversation.notes.choose": "Kies een notitie om te lezen.",
+  "conversation.notes.backlinks": "Gelinkt vanuit",
+  "conversation.notes.openFolder": "Map openen",
+  "conversation.notes.truncated": "Hier staan alleen de nieuwste notities.",
+  "conversation.notes.cut": "Deze notitie is te lang om helemaal te tonen.",
+  "conversation.notes.error.list": "Kan de notities niet laden.",
+  "conversation.notes.error.read": "Kan de notitie niet openen.",
 } as const satisfies PartialTranslation<typeof source>;

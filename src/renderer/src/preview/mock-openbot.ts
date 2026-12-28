@@ -243,6 +243,7 @@ import {
   withAgentVoiceChange,
 } from "@openbot/contracts/ipc";
 import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
+import { sharedNoteLinks } from "@openbot/contracts/shared-note-links";
 import { ACTIVE_QUEUE_STATUSES } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
 import {
   defaultFollowUpSettings,
@@ -359,6 +360,7 @@ export interface MockOpenBotOptions
   queues?: Record<string, QueueDelivery[]>;
   tasks?: Record<string, AgentTask[]>;
   taskConversations?: Record<string, ConversationSnapshot>;
+  sharedNotes?: { path: string; updatedAt: string; body: string }[];
   pinnedMessages?: Record<string, (string | { messageId: string; pinnedBy: MessagePinner })[]>;
   taskUnread?: Record<string, number>;
   updateStatus?: UpdateStatus;
@@ -565,6 +567,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     if (url) URL.revokeObjectURL(url);
     avatarUrls.delete(agentId);
   }
+  const sharedNotes = options.sharedNotes ?? [];
   const appInfo = clone(options.appInfo ?? STORY_APP_INFO);
   let setupState = clone<AppSetupState>(
     options.setupState ?? { completed: true, preferredProvider: "codex", preferredModel: null },
@@ -4110,6 +4113,15 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       listWaits: async (agentId) => ({ agentId, waits: [] }),
       cancelWait: async () => undefined,
       listTasks: async (agentId) => taskList(agentId),
+      listSharedNotes: async () => ({
+        notes: sharedNotes.map(({ path, updatedAt, body }) => ({ path, updatedAt, links: sharedNoteLinks(body) })),
+        truncated: false,
+      }),
+      readSharedNote: async ({ path }) => {
+        const note = sharedNotes.find((candidate) => candidate.path === path);
+        if (!note) throw new Error("This note does not exist anymore.");
+        return { path, body: note.body, truncated: false };
+      },
       listArchivedTasks: async (input) => archivedTaskPage(input),
       readTask: async (input) => {
         const task = findTask(input.agentId, input.taskId);

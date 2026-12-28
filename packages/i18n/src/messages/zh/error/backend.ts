@@ -555,4 +555,6 @@ export const messages = {
   "error.backend.webhookDomainNotForwarded":
     "{domain} 没有将 Webhook 请求原样发送到 hooks.openbot.run。请检查代理，然后重试。",
   "error.backend.dashboardPageChanged": "仪表盘页面已更改。请检查后重试。",
+  "error.backend.sharedNoteMissing": "这条笔记已不存在。",
+  "error.backend.sharedNotesRemoteUnsupported": "此服务器还没有共享笔记。请先更新服务器。",
 } as const satisfies PartialTranslation<typeof source>;

@@ -258,4 +258,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "Le shell s’est arrêté avec le code {code}.",
   "conversation.terminal.restart": "Redémarrer",
+  "conversation.notes.title": "Notes",
+  "conversation.notes.search": "Rechercher des notes",
+  "conversation.notes.empty.title": "Aucune note pour l'instant",
+  "conversation.notes.empty.text":
+    "Les agents écrivent ici ce qu'ils apprennent et le relient avec [[nom de la note]]. Tous les agents de ce serveur peuvent lire et modifier ces notes.",
+  "conversation.notes.noMatch": "Aucune note ne correspond à la recherche.",
+  "conversation.notes.choose": "Choisissez une note pour la lire.",
+  "conversation.notes.backlinks": "Liée depuis",
+  "conversation.notes.openFolder": "Ouvrir le dossier",
+  "conversation.notes.truncated": "Seules les notes les plus récentes s'affichent ici.",
+  "conversation.notes.cut": "Cette note est trop longue pour être affichée en entier.",
+  "conversation.notes.error.list": "Impossible de charger les notes.",
+  "conversation.notes.error.read": "Impossible d'ouvrir la note.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -11,6 +11,7 @@ import {
   rmSync,
   statSync,
   writeFileSync,
+  symlinkSync,
 } from "node:fs";
 import { createServer, request as httpRequest } from "node:http";
 import { connect } from "node:net";
@@ -158,6 +159,7 @@ import {
   AGENT_ACTIVE_QUEUES_CAPABILITY,
   AGENT_ACTIVE_QUEUES_ROUTES,
 } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
+import { SHARED_NOTES_CAPABILITY, SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import {
   AGENT_ARCHIVED_THREADS_CAPABILITY,
   AGENT_ARCHIVED_THREADS_ROUTES,
@@ -931,6 +933,7 @@ import { OpenBotDatabase } from "../src/backend/openbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
+import { SharedNotes } from "../src/backend/shared-notes";
 import { TeamChatStore } from "../src/backend/team-chat-store";
 import {
   resolveSharedFile as resolveSharedFileOnDisk,
@@ -1384,6 +1387,16 @@ writeFileSync(attachmentPath, attachmentBytes);
 const sharedPath = join(files, "shared.txt");
 writeFileSync(sharedPath, "shared file bytes\n");
 const workspacePath = join(files, "notes.md");
+const notesRoot = join(files, "Notes");
+mkdirSync(join(notesRoot, "Finance"), { recursive: true });
+mkdirSync(join(notesRoot, ".obsidian"), { recursive: true });
+writeFileSync(join(notesRoot, "Office move.md"), "See [[Budget|the budget]] and `[[Not a link]]`.\n");
+writeFileSync(join(notesRoot, "Finance", "Budget.md"), "The limit is 4,500.\n");
+writeFileSync(join(notesRoot, ".obsidian", "hidden.md"), "hidden\n");
+writeFileSync(join(notesRoot, "picture.txt"), "not a note\n");
+writeFileSync(join(files, "outside.md"), "outside the notes\n");
+symlinkSync(join(files, "outside.md"), join(notesRoot, "linked.md"));
+const sharedNotesOnDisk = new SharedNotes(files);
 const folderLinkName = "reports";
 mkdirSync(join(files, folderLinkName), { recursive: true });
 writeFileSync(workspacePath, "# workspace notes\n");
@@ -2154,6 +2167,18 @@ const fakeAgents: TeamApiAgents = {
       }));
     }),
   discardDraftAttachment: (id) => Effect.sync(() => record("discardDraftAttachment", id)),
+  listSharedNotes: () => {
+    record("listSharedNotes");
+    return sharedNotesOnDisk
+      .list()
+      .pipe(Effect.mapError(({ cause }) => new AgentLifecycleFailed({ operation: "listSharedNotes", cause })));
+  },
+  readSharedNote: (path) => {
+    record("readSharedNote", path);
+    return sharedNotesOnDisk
+      .read(path)
+      .pipe(Effect.mapError(({ cause }) => new AgentLifecycleFailed({ operation: "readSharedNote", cause })));
+  },
   resolveSharedFile: (path) =>
     Effect.sync(() => {
       record("resolveSharedFile", path);
@@ -13465,6 +13490,60 @@ try {
   }
 
   {
+    const v10 = { token: bobToken, capabilities: [SHARED_NOTES_CAPABILITY], protocol: TEAM_PROTOCOL_V10 };
+    const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+    const older = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
+    check(
+      "the host advertises shared-notes-v1 to a protocol 10 peer only",
+      list(field(compatibility.body, "capabilities")).includes(SHARED_NOTES_CAPABILITY) &&
+        !list(field(older.body, "capabilities")).includes(SHARED_NOTES_CAPABILITY),
+      [summary(compatibility), summary(older)],
+    );
+    const unsupported = await call("POST", SHARED_NOTES_ROUTES.list, { token: bobToken, json: {} });
+    const signedOut = await call("POST", SHARED_NOTES_ROUTES.list, { ...v10, token: "wrong", json: {} });
+    check(
+      "shared notes need the capability and a signed-in member, and a refused request reads nothing",
+      errorIs(unsupported, 400, sourceText("error.backend.sharedNotesRemoteUnsupported")) &&
+        signedOut.status === 401 &&
+        callsOf("listSharedNotes").length === 0,
+      [summary(unsupported), summary(signedOut)],
+    );
+    const listed = await call("POST", SHARED_NOTES_ROUTES.list, { ...v10, json: {} });
+    const notes = list(field(listed.body, "notes"));
+    check(
+      "a member lists the notes and their links, without hidden folders, other files, linked files or code",
+      listed.status === 200 &&
+        isDeepStrictEqual(notes.map((note) => field(note, "path")).sort(), ["Finance/Budget.md", "Office move.md"]) &&
+        isDeepStrictEqual(
+          field(
+            notes.find((note) => field(note, "path") === "Office move.md"),
+            "links",
+          ),
+          ["Budget"],
+        ),
+      summary(listed),
+    );
+    const read = await call("POST", SHARED_NOTES_ROUTES.read, { ...v10, json: { path: "Finance/Budget.md" } });
+    check(
+      "a member reads a note",
+      read.status === 200 &&
+        field(read.body, "body") === "The limit is 4,500.\n" &&
+        field(read.body, "truncated") === false,
+      summary(read),
+    );
+    const refused = await Promise.all(
+      ["../outside.md", "linked.md", ".obsidian/hidden.md", "picture.txt", join(files, "outside.md"), "gone.md"].map(
+        (path) => call("POST", SHARED_NOTES_ROUTES.read, { ...v10, json: { path } }),
+      ),
+    );
+    check(
+      "a path outside the notes, a linked file, a hidden file, another file type and a missing note all get 404",
+      refused.every((reply) => errorIs(reply, 404, sourceText("error.backend.sharedNoteMissing"))),
+      refused.map(summary),
+    );
+  }
+
+  {
     const capabilities = [AGENT_ARCHIVED_THREADS_CAPABILITY];
     const v10 = { capabilities, protocol: TEAM_PROTOCOL_V10 };
     const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
@@ -22771,7 +22850,7 @@ try {
         field(lockedSetup, "model") === "models/gemini-4-live" &&
         functions.length === 1 &&
         field(functions[0], "name") === "ask_agent" &&
-        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('OpenBot agent "Ada"') &&
+        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('Maverick agent "Ada"') &&
         isDeepStrictEqual(clientSetup, { setup: lockedSetup }) &&
         !JSON.stringify(started.body).includes("gemini-test-key"),
       [summary(started), tokenRequest?.path, field(tokenRequest?.body, "uses")],

@@ -256,4 +256,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Terminal",
   "conversation.terminal.exited": "Kabuk {code} koduyla durdu.",
   "conversation.terminal.restart": "Yeniden başlat",
+  "conversation.notes.title": "Notlar",
+  "conversation.notes.search": "Notlarda ara",
+  "conversation.notes.empty.title": "Henüz not yok",
+  "conversation.notes.empty.text":
+    "Ajanlar öğrendiklerini buraya yazar ve [[not adı]] ile bağlar. Bu sunucudaki her ajan bu notları okuyabilir ve değiştirebilir.",
+  "conversation.notes.noMatch": "Aramanızla eşleşen not yok.",
+  "conversation.notes.choose": "Okumak için bir not seçin.",
+  "conversation.notes.backlinks": "Bağlantı veren notlar",
+  "conversation.notes.openFolder": "Klasörü aç",
+  "conversation.notes.truncated": "Burada yalnızca en yeni notlar görünür.",
+  "conversation.notes.cut": "Bu not tamamı gösterilemeyecek kadar uzun.",
+  "conversation.notes.error.list": "Notlar yüklenemedi.",
+  "conversation.notes.error.read": "Not açılamadı.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -251,4 +251,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "終端",
   "conversation.terminal.exited": "Shell 已退出，程式碼為 {code}。",
   "conversation.terminal.restart": "重新啟動",
+  "conversation.notes.title": "筆記",
+  "conversation.notes.search": "搜尋筆記",
+  "conversation.notes.empty.title": "還沒有筆記",
+  "conversation.notes.empty.text":
+    "助手會把了解到的內容寫在這裡，並用 [[筆記名稱]] 互相連結。此伺服器上的每個助手都可以閱讀和修改這些筆記。",
+  "conversation.notes.noMatch": "沒有匹配的筆記。",
+  "conversation.notes.choose": "選擇一條筆記來閱讀。",
+  "conversation.notes.backlinks": "連結到此處的筆記",
+  "conversation.notes.openFolder": "開啟資料夾",
+  "conversation.notes.truncated": "這裡只顯示最新的筆記。",
+  "conversation.notes.cut": "這條筆記太長，無法完整顯示。",
+  "conversation.notes.error.list": "無法載入筆記。",
+  "conversation.notes.error.read": "無法開啟筆記。",
 } as const satisfies PartialTranslation<typeof source>;

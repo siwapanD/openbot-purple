@@ -58,6 +58,8 @@ import {
   isRoutine,
   isRoutinePausedByRun,
   isRoutineRun,
+  isSharedNoteContent,
+  isSharedNotesSnapshot,
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
@@ -80,6 +82,8 @@ import {
   remoteBrowserSecretResponse,
   type SetAgentMemoryInclusionInput,
   type SetMessagePinnedInput,
+  type SharedNoteContent,
+  type SharedNotesSnapshot,
   type StartAgentTaskInput,
   type SteerQueuedMessageInput,
   type StopRoutineRunInput,
@@ -184,6 +188,7 @@ import {
   ROUTINE_RUN_PLACE_ROUTES,
   type RoutineRunPlaceEntry,
 } from "@openbot/contracts/team-protocol/routine-run-place-v1";
+import { SHARED_NOTES_ROUTES } from "@openbot/contracts/team-protocol/shared-notes-v1";
 import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
 import { VOICE_AGENT_PREPARE_ROUTE } from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
 import { WORKFLOW_BUILDER_ROUTES } from "@openbot/contracts/team-protocol/workflow-builder-v1";
@@ -409,6 +414,22 @@ export const listArchivedAgentTasks = Effect.fn("TeamClient.listArchivedAgentTas
       before: before ? { updatedAt: before.updatedAt, threadId: before.threadId } : null,
     }),
   );
+});
+
+const decodeSharedNotes = guardedDecoder(isSharedNotesSnapshot, "shared notes response");
+const decodeSharedNote = guardedDecoder(isSharedNoteContent, "shared note response");
+
+export const listSharedNotes = Effect.fn("TeamClient.listSharedNotes")(function* (
+  request: TeamApiRequest,
+): Effect.fn.Return<SharedNotesSnapshot, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SHARED_NOTES_ROUTES.list, decodeSharedNotes, {}));
+});
+
+export const readSharedNote = Effect.fn("TeamClient.readSharedNote")(function* (
+  request: TeamApiRequest,
+  path: string,
+): Effect.fn.Return<SharedNoteContent, TeamRequestError> {
+  return yield* teamCall(() => request("POST", SHARED_NOTES_ROUTES.read, decodeSharedNote, { path }));
 });
 
 export const readAgentTask = Effect.fn("TeamClient.readAgentTask")(function* (

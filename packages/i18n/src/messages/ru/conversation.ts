@@ -257,4 +257,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "Терминал",
   "conversation.terminal.exited": "Оболочка завершилась с кодом {code}.",
   "conversation.terminal.restart": "Перезапустить",
+  "conversation.notes.title": "Заметки",
+  "conversation.notes.search": "Поиск заметок",
+  "conversation.notes.empty.title": "Заметок пока нет",
+  "conversation.notes.empty.text":
+    "Агенты записывают сюда то, что узнали, и связывают заметки через [[название заметки]]. Каждый агент на этом сервере может читать и менять их.",
+  "conversation.notes.noMatch": "Нет заметок по вашему запросу.",
+  "conversation.notes.choose": "Выберите заметку, чтобы прочитать её.",
+  "conversation.notes.backlinks": "Ссылки из",
+  "conversation.notes.openFolder": "Открыть папку",
+  "conversation.notes.truncated": "Здесь показаны только самые новые заметки.",
+  "conversation.notes.cut": "Эта заметка слишком длинная, чтобы показать её целиком.",
+  "conversation.notes.error.list": "Не удалось загрузить заметки.",
+  "conversation.notes.error.read": "Не удалось открыть заметку.",
 } as const satisfies PartialTranslation<typeof source>;

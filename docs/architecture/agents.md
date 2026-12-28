@@ -1621,6 +1621,14 @@ approval of a side thread turn also shows in that thread. A provider
 error of a task turn goes to the task: `AgentTasks` stores the redacted text in the task's `error`
 column, and the next turn of the task clears it. The thread shows it after a restart too.
 
+All agents of a server share linked Markdown notes in `Shared/Notes` (`src/backend/shared-notes.ts`). The agent
+instructions tell each agent to search them before a task and to write there what others need. A link is
+`[[name]]`, where the name is the file name or the path without `.md` (`packages/contracts/src/shared-note-links.ts`).
+The optional `shared-notes-v1` capability (protocol 10 only, host route `src/main/team-api/route-shared-notes.ts`) adds
+`POST /v1/shared-notes/list` and `/v1/shared-notes/read`. Each member can read the notes, as with other shared
+files. The list has the newest 1,000 notes and at most 1 MiB, and a note shows its first 200,000 characters. Hidden
+folders and symbolic links are not listed or read. The files are the only copy: there is no index in the database.
+
 On desktop and the web, a task opens as a thread in the chat header. The Tasks rail page
 (`packages/ui/src/features/tasks/TasksPage.tsx`, `src/renderer/src/features/tasks/`) lists the tasks of all
 agents of the active server and opens a task beside the list in `AgentThreadView`, the view of a thread tab.

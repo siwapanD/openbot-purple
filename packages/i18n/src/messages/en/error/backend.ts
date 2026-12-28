@@ -653,4 +653,6 @@ export const messages = defineMessages("error.backend", {
   "error.backend.webhookDomainNotForwarded":
     "{domain} does not send webhook requests unchanged to hooks.openbot.run. Check the proxy, then try again.",
   "error.backend.dashboardPageChanged": "The Dashboard page changed. Review it and try again.",
+  "error.backend.sharedNoteMissing": "This note does not exist anymore.",
+  "error.backend.sharedNotesRemoteUnsupported": "This server does not have shared notes yet. Update it first.",
 });

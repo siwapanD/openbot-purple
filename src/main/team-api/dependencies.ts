@@ -199,6 +199,8 @@ type TeamApiAgentMethods = Pick<
   | "prepareImportedAttachments"
   | "discardDraftAttachment"
   | "resolveSharedFile"
+  | "listSharedNotes"
+  | "readSharedNote"
   | "resolveWorkspaceFile"
   | "resolveLocalWorkspaceFile"
   | "listWorkspaceDirectory"

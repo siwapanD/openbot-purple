@@ -259,4 +259,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "מסוף",
   "conversation.terminal.exited": "ה-Shell נעצר עם הקוד {code}.",
   "conversation.terminal.restart": "הפעלה מחדש",
+  "conversation.notes.title": "פתקים",
+  "conversation.notes.search": "חיפוש פתקים",
+  "conversation.notes.empty.title": "אין עדיין פתקים",
+  "conversation.notes.empty.text":
+    "הסוכנים כותבים כאן את מה שלמדו ומקשרים עם [[שם הפתק]]. כל סוכן בשרת הזה יכול לקרוא ולשנות את הפתקים האלה.",
+  "conversation.notes.noMatch": "אין פתקים שמתאימים לחיפוש.",
+  "conversation.notes.choose": "יש לבחור פתק כדי לקרוא אותו.",
+  "conversation.notes.backlinks": "מקושר מתוך",
+  "conversation.notes.openFolder": "פתיחת התיקייה",
+  "conversation.notes.truncated": "מוצגים כאן רק הפתקים החדשים ביותר.",
+  "conversation.notes.cut": "הפתק הזה ארוך מכדי להציג אותו במלואו.",
+  "conversation.notes.error.list": "לא ניתן לטעון את הפתקים.",
+  "conversation.notes.error.read": "לא ניתן לפתוח את הפתק.",
 } as const satisfies PartialTranslation<typeof source>;

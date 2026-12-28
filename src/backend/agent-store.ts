@@ -71,6 +71,7 @@ import {
   nearestAvatarHue,
   providerForLegacyModel,
   type SaveAgentProfileResult,
+  SHARED_NOTES_DIRECTORY,
   type SidebarLayoutSnapshot,
   type UpdateAgentInput,
 } from "@openbot/contracts/ipc";
@@ -338,7 +339,7 @@ export class AgentStore {
       yield* Effect.all(
         [
           storedIO(() => mkdir(this.#agentsRoot, { recursive: true, mode: 0o700 })),
-          storedIO(() => mkdir(this.#sharedRoot, { recursive: true, mode: 0o700 })),
+          storedIO(() => mkdir(join(this.#sharedRoot, SHARED_NOTES_DIRECTORY), { recursive: true, mode: 0o700 })),
           storedIO(() => mkdir(this.#downloadsRoot, { recursive: true, mode: 0o700 })),
           storedIO(() => mkdir(this.#avatarsRoot, { recursive: true, mode: 0o700 })),
           storedIO(() => mkdir(this.#duplicationsRoot, { recursive: true, mode: 0o700 })),

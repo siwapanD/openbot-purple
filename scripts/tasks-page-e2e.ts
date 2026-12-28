@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { AgentTask } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import { resolveLocale, translateFor } from "@openbot/i18n";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "tasks-page-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
 mkdirSync(OUT, { recursive: true });
 const UI_WAIT_MS = 15_000;
-const english = translateFor("en");
 const agentArgument = argument("agent");
 assert.ok(agentArgument, "Pass --agent=<agent id> of an agent whose provider is signed in.");
 const agentId: string = agentArgument;
@@ -32,16 +31,18 @@ interface Report {
 const report: Report = { agentId, tag, steps: [], screenshots: [], pageErrors: [], passed: false };
 const session = await connectChannelE2e(NAME);
 const { page } = session;
+const language = await page.evaluate(() => document.documentElement.lang);
+const text = translateFor(resolveLocale("system", language));
 page.on("pageerror", (error) => report.pageErrors.push(error.stack ?? error.message));
 let taskId: string | null = null;
 
-const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const literal = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const button = (name: string) => page.getByRole("button", { name, exact: true });
 const tasksPage = page.locator(".tasks-page");
 const SECTIONS = {
-  needsYou: english("conversation.tasks.section.needsYou"),
-  queue: english("conversation.tasks.section.waiting"),
-  done: english("conversation.tasks.section.done"),
+  needsYou: text("conversation.tasks.section.needsYou"),
+  queue: text("conversation.tasks.section.waiting"),
+  done: text("conversation.tasks.section.done"),
 };
 const section = (id: keyof typeof SECTIONS) =>
   tasksPage.getByRole("region", { name: new RegExp(`^${literal(SECTIONS[id])}`) });
@@ -81,35 +82,39 @@ const agent = await page.evaluate(async (id) => {
 
 try {
   await page.bringToFront();
-  const whatsNew = page.getByRole("dialog", { name: english("update.whatsNew.title") });
+  const whatsNew = page.getByRole("dialog", { name: text("update.whatsNew.title") });
   if (await whatsNew.isVisible()) {
-    await whatsNew.getByRole("button", { name: english("update.whatsNew.done") }).click();
+    await whatsNew.getByRole("button", { name: text("update.whatsNew.done") }).click();
     await whatsNew.waitFor({ state: "detached", timeout: UI_WAIT_MS });
   }
 
   await step("open the page from the rail", async () => {
-    await button(english("app.rail.tasks")).first().click();
+    await page
+      .getByRole("button", { name: new RegExp(`^${literal(text("app.rail.tasks"))}`) })
+      .first()
+      .click();
     await tasksPage.waitFor({ timeout: UI_WAIT_MS });
+    await tasksPage.getByRole("tab", { name: text("conversation.tasks.title"), exact: true }).click();
   });
 
   await step("start the task from the page composer", async () => {
-    const chosen = english("conversation.tasks.page.agent", { name: agent.name });
+    const chosen = text("conversation.tasks.page.agent", { name: agent.name });
     const chooser = tasksPage.getByRole("button", {
-      name: new RegExp(`^${literal(english("conversation.tasks.page.agent", { name: "" }))}`),
+      name: new RegExp(`^${literal(text("conversation.tasks.page.agent", { name: "" }))}`),
     });
     if ((await chooser.getAttribute("aria-label")) !== chosen) {
       await chooser.click();
-      await page.getByRole("menuitemradio", { name: agent.name, exact: true }).click();
+      await page.getByRole("option", { name: agent.name, exact: true }).click();
       await button(chosen).waitFor({ timeout: UI_WAIT_MS });
     }
     await tasksPage.locator(".tasks-page-composer").getByRole("textbox").first().click();
     await page.keyboard.insertText(PROMPT);
-    await button(english("conversation.tasks.page.start")).click();
-    await tasksPage.getByRole("button", { name: english("conversation.tasks.page.undo"), exact: true }).waitFor({
+    await button(text("conversation.tasks.page.start")).click();
+    await tasksPage.getByRole("button", { name: text("conversation.tasks.page.undo"), exact: true }).waitFor({
       timeout: UI_WAIT_MS,
     });
     await screenshot("1-undo-line");
-    await tasksPage.getByRole("button", { name: english("common.open"), exact: true }).click();
+    await tasksPage.getByRole("button", { name: text("common.open"), exact: true }).click();
     const started = await waitFor(
       page,
       "the task reaches the host",
@@ -122,7 +127,9 @@ try {
     report.taskId = started.id;
   });
 
-  const panel = page.getByRole("complementary", { name: /^Task / });
+  const panel = page.getByRole("complementary", {
+    name: new RegExp(`^${literal(text("conversation.tasks.panel.label", { title: "" }).trim())}`),
+  });
   await step("the panel shows the answer and the task moves to Awaiting review", async () => {
     await panel.waitFor({ timeout: UI_WAIT_MS });
     await waitFor(page, "the first turn ends", readTask, (task) => task?.state === "idle" && task.outcome !== null);
@@ -135,7 +142,7 @@ try {
     const before = await assistantReplies();
     await panel.getByRole("textbox").first().click();
     await page.keyboard.insertText(FOLLOW_UP);
-    await panel.getByRole("button", { name: english("composer.send.message"), exact: true }).click();
+    await panel.getByRole("button", { name: text("composer.send.message"), exact: true }).click();
     await waitFor(page, "the second answer", assistantReplies, (count) => count > before);
     await waitFor(page, "the second turn ends", readTask, (task) => task?.state === "idle");
     await panel.getByText(FOLLOW_UP, { exact: true }).waitFor({ timeout: UI_WAIT_MS });
@@ -144,12 +151,12 @@ try {
   await step("Revise on the card sends the feedback, and the task comes back for review", async () => {
     const before = await assistantReplies();
     await card()
-      .getByRole("button", { name: english("conversation.tasks.review.revise"), exact: true })
+      .getByRole("button", { name: text("conversation.tasks.review.revise"), exact: true })
       .click();
     await card().getByRole("textbox").fill(FEEDBACK);
     await screenshot("3-revise");
     await card()
-      .getByRole("button", { name: english("conversation.tasks.review.send"), exact: true })
+      .getByRole("button", { name: text("conversation.tasks.review.send"), exact: true })
       .click();
     await waitFor(page, "the revised answer", assistantReplies, (count) => count > before);
     await waitFor(page, "the revised turn ends", readTask, (task) => task?.state === "idle");
@@ -159,14 +166,14 @@ try {
 
   await step("Pass moves the task to Done, and Reopen moves it back", async () => {
     await card()
-      .getByRole("button", { name: english("conversation.tasks.review.pass"), exact: true })
+      .getByRole("button", { name: text("conversation.tasks.review.pass"), exact: true })
       .click();
     await row(section("done")).waitFor({ timeout: UI_WAIT_MS });
     assert.equal((await readTask())?.state, "closed");
     await screenshot("4-done");
-    await panel.getByRole("button", { name: english("conversation.tasks.review.reopen"), exact: true }).click();
+    await panel.getByRole("button", { name: text("conversation.tasks.review.reopen"), exact: true }).click();
     await row(section("needsYou")).waitFor({ timeout: UI_WAIT_MS });
-    await panel.getByRole("button", { name: english("conversation.tasks.review.pass"), exact: true }).waitFor({
+    await panel.getByRole("button", { name: text("conversation.tasks.review.pass"), exact: true }).waitFor({
       timeout: UI_WAIT_MS,
     });
   });
@@ -180,11 +187,11 @@ try {
   });
 
   await step("Open in chat opens the task as a thread tab", async () => {
-    await panel.getByRole("button", { name: english("conversation.tasks.panel.openInChat"), exact: true }).click();
+    await panel.getByRole("button", { name: text("conversation.tasks.panel.openInChat"), exact: true }).click();
     await tasksPage.waitFor({ state: "detached", timeout: UI_WAIT_MS });
     const title = (await readTask())?.title ?? "";
     await page
-      .getByRole("tablist", { name: english("conversation.threads.open") })
+      .getByRole("tablist", { name: text("conversation.threads.open") })
       .getByRole("tab", { name: new RegExp(`^${literal(title)}`), selected: true })
       .waitFor({ timeout: UI_WAIT_MS });
     await screenshot("5-open-in-chat");

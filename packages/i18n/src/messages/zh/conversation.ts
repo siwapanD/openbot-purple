@@ -250,4 +250,17 @@ export const messages = {
   "conversation.sidePanel.pane.terminal": "终端",
   "conversation.terminal.exited": "Shell 已退出，代码为 {code}。",
   "conversation.terminal.restart": "重新启动",
+  "conversation.notes.title": "笔记",
+  "conversation.notes.search": "搜索笔记",
+  "conversation.notes.empty.title": "还没有笔记",
+  "conversation.notes.empty.text":
+    "助手会把了解到的内容写在这里，并用 [[笔记名称]] 互相链接。此服务器上的每个助手都可以阅读和修改这些笔记。",
+  "conversation.notes.noMatch": "没有匹配的笔记。",
+  "conversation.notes.choose": "选择一条笔记来阅读。",
+  "conversation.notes.backlinks": "链接到此处的笔记",
+  "conversation.notes.openFolder": "打开文件夹",
+  "conversation.notes.truncated": "这里只显示最新的笔记。",
+  "conversation.notes.cut": "这条笔记太长，无法完整显示。",
+  "conversation.notes.error.list": "无法加载笔记。",
+  "conversation.notes.error.read": "无法打开笔记。",
 } as const satisfies PartialTranslation<typeof source>;

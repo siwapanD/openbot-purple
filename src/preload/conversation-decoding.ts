@@ -36,9 +36,13 @@ import {
   isPinnedMessagesSnapshot,
   isQueuedMessageReceipt,
   isQueueSnapshot,
+  isSharedNoteContent,
+  isSharedNotesSnapshot,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type QueueSnapshot,
+  type SharedNoteContent,
+  type SharedNotesSnapshot,
   WITHDRAW_FEEDBACK_STATUSES,
   type WithdrawFeedbackResult,
 } from "@openbot/contracts/ipc";
@@ -248,6 +252,16 @@ export function decodeAgentTasks(value: unknown): AgentTasksSnapshot {
   if (!isAgentTasksSnapshot(value)) {
     throw new Error("Invalid task list response.");
   }
+  return value;
+}
+
+export function decodeSharedNotes(value: unknown): SharedNotesSnapshot {
+  if (!isSharedNotesSnapshot(value)) throw new Error("Invalid shared notes response.");
+  return value;
+}
+
+export function decodeSharedNote(value: unknown): SharedNoteContent {
+  if (!isSharedNoteContent(value)) throw new Error("Invalid shared note response.");
   return value;
 }
 
