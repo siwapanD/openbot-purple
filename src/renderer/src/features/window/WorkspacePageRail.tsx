@@ -14,6 +14,8 @@ import { useLayout } from "../../layout";
 import { AgentUsagePanel, LibraryPanel, WorkflowsPage } from "../../lazy-views";
 import { usePlatform } from "../../platform";
 import { useAuth } from "../account/account-context";
+import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
+import { createTasksToReview } from "../agent-tasks/tasks-to-review";
 import { useAgents } from "../agents/agents-context";
 import { useCreditModels } from "../credits/credits-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
@@ -85,7 +87,13 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
     },
   );
   const auth = useAuth();
-  const { refreshHostAccountUsage } = useAgents();
+  const { refreshHostAccountUsage, agentList } = useAgents();
+  const agentTasks = useAgentTasks();
+  const tasksToReview = createTasksToReview({
+    tasks: () => agentTasks,
+    agents: agentList,
+    active: () => !props.hidden,
+  });
   async function refreshUsage() {
     const key = auth.accountUsageTargetKey();
     await Promise.all([refreshHostAccountUsage(), key && auth.refreshAccountUsage(key)]);
@@ -225,6 +233,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
       onSchedule={windowPage.openSchedule}
       onTasks={tasksAvailable() ? windowPage.openTasks : undefined}
+      tasksToReview={tasksToReview()}
       onUsage={windowPage.openUsage}
       onResetCards={(button) => {
         windowPage.showAgents();

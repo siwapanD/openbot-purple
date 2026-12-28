@@ -15,6 +15,7 @@ assert.ok(agentArgument, "Pass --agent=<agent id> of an agent whose provider is 
 const agentId: string = agentArgument;
 const tag = `e2e-${crypto.randomUUID().slice(0, 8)}`;
 const PROMPT = `Reply with the single word ready (${tag}). Do not use tools.`;
+const FEEDBACK = "Reply with the word ready and the word done. Do not use tools.";
 const FOLLOW_UP = "Reply with the single word again. Do not use tools.";
 
 interface Report {
@@ -39,11 +40,14 @@ const button = (name: string) => page.getByRole("button", { name, exact: true })
 const tasksPage = page.locator(".tasks-page");
 const SECTIONS = {
   needsYou: english("conversation.tasks.section.needsYou"),
-  archived: english("conversation.threads.archived"),
+  queue: english("conversation.tasks.section.waiting"),
+  done: english("conversation.tasks.section.done"),
 };
 const section = (id: keyof typeof SECTIONS) =>
   tasksPage.getByRole("region", { name: new RegExp(`^${literal(SECTIONS[id])}`) });
 const row = (scope: ReturnType<typeof section>) => scope.getByRole("button", { name: new RegExp(literal(tag)) });
+
+const card = () => section("needsYou").getByRole("article", { name: new RegExp(literal(tag)) });
 
 async function step(label: string, action: () => Promise<void>): Promise<void> {
   await action();
@@ -119,7 +123,7 @@ try {
   });
 
   const panel = page.getByRole("complementary", { name: /^Task / });
-  await step("the panel shows the answer and the task moves to Needs you", async () => {
+  await step("the panel shows the answer and the task moves to Awaiting review", async () => {
     await panel.waitFor({ timeout: UI_WAIT_MS });
     await waitFor(page, "the first turn ends", readTask, (task) => task?.state === "idle" && task.outcome !== null);
     await row(section("needsYou")).waitFor({ timeout: UI_WAIT_MS });
@@ -137,15 +141,32 @@ try {
     await panel.getByText(FOLLOW_UP, { exact: true }).waitFor({ timeout: UI_WAIT_MS });
   });
 
-  await step("Archive moves the task to Archived, and Restore moves it back", async () => {
-    await panel.getByRole("button", { name: english("conversation.threads.archive"), exact: true }).click();
-    await row(section("archived")).waitFor({ timeout: UI_WAIT_MS });
-    const restore = panel.getByRole("button", { name: english("conversation.threads.restore"), exact: true });
-    await restore.waitFor({ timeout: UI_WAIT_MS });
-    await screenshot("3-archived");
-    await restore.click();
+  await step("Revise on the card sends the feedback, and the task comes back for review", async () => {
+    const before = await assistantReplies();
+    await card()
+      .getByRole("button", { name: english("conversation.tasks.review.revise"), exact: true })
+      .click();
+    await card().getByRole("textbox").fill(FEEDBACK);
+    await screenshot("3-revise");
+    await card()
+      .getByRole("button", { name: english("conversation.tasks.review.send"), exact: true })
+      .click();
+    await waitFor(page, "the revised answer", assistantReplies, (count) => count > before);
+    await waitFor(page, "the revised turn ends", readTask, (task) => task?.state === "idle");
+    await panel.getByText(FEEDBACK, { exact: true }).waitFor({ timeout: UI_WAIT_MS });
     await row(section("needsYou")).waitFor({ timeout: UI_WAIT_MS });
-    await panel.getByRole("button", { name: english("conversation.threads.archive"), exact: true }).waitFor({
+  });
+
+  await step("Pass moves the task to Done, and Reopen moves it back", async () => {
+    await card()
+      .getByRole("button", { name: english("conversation.tasks.review.pass"), exact: true })
+      .click();
+    await row(section("done")).waitFor({ timeout: UI_WAIT_MS });
+    assert.equal((await readTask())?.state, "closed");
+    await screenshot("4-done");
+    await panel.getByRole("button", { name: english("conversation.tasks.review.reopen"), exact: true }).click();
+    await row(section("needsYou")).waitFor({ timeout: UI_WAIT_MS });
+    await panel.getByRole("button", { name: english("conversation.tasks.review.pass"), exact: true }).waitFor({
       timeout: UI_WAIT_MS,
     });
   });
@@ -166,7 +187,7 @@ try {
       .getByRole("tablist", { name: english("conversation.threads.open") })
       .getByRole("tab", { name: new RegExp(`^${literal(title)}`), selected: true })
       .waitFor({ timeout: UI_WAIT_MS });
-    await screenshot("4-open-in-chat");
+    await screenshot("5-open-in-chat");
   });
 
   assert.deepEqual(report.pageErrors, [], "The renderer threw.");

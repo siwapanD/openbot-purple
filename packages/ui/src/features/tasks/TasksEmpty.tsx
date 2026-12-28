@@ -2,7 +2,6 @@ import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
 import type { AgentTask } from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import { taskTone } from "@openbot/team-client/agent-tasks";
-import { buttonVariants } from "@openbot/ui";
 import { SwapLabel } from "@openbot/ui/components/SwapLabel";
 import type { AgentProfile } from "@openbot/ui/data";
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
@@ -59,9 +58,9 @@ const AGES: readonly Age[] = [0, 1, 2, 3];
 const MOOD: Record<Age, AvatarMood> = { 0: "waiting", 1: "working", 2: "responded", 3: "responded" };
 
 const SECTIONS = [
-  "conversation.tasks.section.needsYou",
-  "conversation.tasks.section.working",
   "conversation.tasks.section.waiting",
+  "conversation.tasks.section.working",
+  "conversation.tasks.section.needsYou",
 ] as const satisfies readonly AppTextKey[];
 
 export function TasksEmptyPitch() {
@@ -118,7 +117,7 @@ export function TasksEmptyBoard(props: { agents: readonly AgentProfile[] }) {
     <div class="tasks-page-empty-board" aria-hidden="true" inert>
       <For each={SECTIONS}>
         {(key) => (
-          <div class="tasks-page-section tasks-page-empty-section">
+          <div class="tasks-board-column">
             <p class="tasks-page-section-heading">
               <span>{t(key)}</span>
               <span class="tasks-page-count">1</span>
@@ -167,16 +166,23 @@ function SampleRow(props: { sample: SampleTask; age: Age; agent: AgentProfile | 
     <div
       class="tasks-page-empty-row"
       data-age={props.age}
-      style={{ "--tasks-page-empty-slot": String(2 - Math.min(props.age, 2)) }}
+      style={{ "--tasks-page-empty-slot": String(Math.min(props.age, 2)) }}
     >
-      <span class={`${buttonVariants({ variant: "ghost" })} tasks-page-row`}>
-        <AgentTaskMark task={task()} decorative />
-        <span class="tasks-page-row-title">{task().title}</span>
-        <span class="tasks-page-status" data-tone={taskTone(task())}>
-          <SwapLabel text={agentTaskStatus(task(), t)} />
-        </span>
-        <AgentAvatar agent={props.agent} mood={MOOD[props.age]} class="tasks-page-avatar" />
-      </span>
+      <div class="tasks-card">
+        <div class="tasks-card-open">
+          <span class="tasks-card-title">{task().title}</span>
+          <span class="tasks-card-status">
+            <AgentTaskMark task={task()} decorative />
+            <span class="tasks-page-status" data-tone={taskTone(task())}>
+              <SwapLabel text={agentTaskStatus(task(), t)} />
+            </span>
+          </span>
+          <span class="tasks-card-meta">
+            <AgentAvatar agent={props.agent} mood={MOOD[props.age]} class="tasks-page-avatar" />
+            <span class="tasks-card-agent">{props.agent?.name}</span>
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

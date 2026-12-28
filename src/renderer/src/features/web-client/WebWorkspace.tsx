@@ -347,6 +347,7 @@ import {
 import { WindowAmbientMotion } from "../../window-ambient-motion";
 import { ExtensionSignInPrompt, type ExtensionSignInPromptCalls } from "../account/ExtensionSignInPrompt";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
+import { createTasksToReview } from "../agent-tasks/tasks-to-review";
 import { serverAgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
 import { createPublishAgent } from "../agent-templates/PublishAgent";
 import { conversationThreads } from "../agent-threads/conversation-threads";
@@ -3282,6 +3283,11 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     waits: threadWaits,
   });
   createNewestThreadLoading({ tasks: () => agentThreads()?.tasks, agents: () => workspace.state.agents });
+  const tasksToReview = createTasksToReview({
+    tasks: () => agentThreads()?.tasks,
+    agents: () => workspace.state.agents,
+    active: () => workspace.state.status === "online",
+  });
   const hostUsageLimits = createMemo(() => {
     const hostId = workspace.state.host?.hostId;
     if (!hostId) return undefined;
@@ -3833,6 +3839,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               usagePace={{ shown: layout.usagePaceShown(), onChange: layout.setUsagePaceShown }}
               serverResources={serverResources()}
               onAgents={showAgentsPage}
+              tasksToReview={tasksToReview()}
               onTasks={
                 tasksSupported()
                   ? (button) => {

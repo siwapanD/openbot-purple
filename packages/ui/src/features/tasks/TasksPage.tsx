@@ -1,13 +1,14 @@
+import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { AgentTask, DraftAttachment } from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import {
   plainTaskTitle,
-  TASKS_CLOSED_SHOWN,
   type TasksSectionId,
+  taskNeedsYou,
   taskSections,
   taskTone,
 } from "@openbot/team-client/agent-tasks";
-import { ArrowUp, Button, LoaderCircle, Mic, X } from "@openbot/ui";
+import { ArrowUp, Button, Check, LoaderCircle, Mic, Textarea, Undo2, X } from "@openbot/ui";
 import { PanelResizer } from "@openbot/ui/components/PanelResizer";
 import type { AgentProfile } from "@openbot/ui/data";
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
@@ -34,7 +35,17 @@ import { PageHeader, type PageHeaderFrame } from "@openbot/ui/features/window/Pa
 import { useText } from "@openbot/ui/text";
 import { prefersReducedMotion } from "@openbot/ui/utils";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
+import {
+  createEffect,
+  createMemo,
+  createStore,
+  createUniqueId,
+  For,
+  onCleanup,
+  onSettled,
+  Show,
+  untrack,
+} from "solid-js";
 import { createComposerRowsResize } from "../conversation/createComposerRowsResize";
 import { TasksEmptyBoard, TasksEmptyPitch } from "./TasksEmpty";
 
@@ -85,6 +96,8 @@ interface TasksPageProps {
   onDismissTook: () => void;
   selectedId: string | null;
   onSelect: (taskId: string | null) => void;
+  onPass: (task: AgentTask) => Promise<boolean>;
+  onRevise: (task: AgentTask, feedback: string) => Promise<boolean>;
   panel: (taskId: string) => JSX.Element;
   sideWidth: number;
   onSideResize: (width: number) => void;
@@ -263,106 +276,245 @@ function TaskTookLine(props: TasksPageProps & { took: TasksTook }) {
   );
 }
 
-function TaskRow(props: {
+function TaskReview(props: {
+  titleId: string;
+  onPass: () => Promise<boolean>;
+  onRevise: (feedback: string) => Promise<boolean>;
+}) {
+  const { t } = useText();
+  const [review, setReview] = createStore({ revising: false, feedback: "", busy: false });
+  let form: HTMLFormElement | undefined;
+  const run = async (action: () => Promise<boolean>) => {
+    if (review.busy) return;
+    setReview((draft) => {
+      draft.busy = true;
+    });
+    const done = await action();
+    setReview((draft) => {
+      draft.busy = false;
+      if (!done) return;
+      draft.revising = false;
+      draft.feedback = "";
+    });
+  };
+  const revise = (revising: boolean) =>
+    setReview((draft) => {
+      draft.revising = revising;
+    });
+  const send = () => {
+    const feedback = review.feedback.trim();
+    if (feedback) void run(() => props.onRevise(feedback));
+  };
+  return (
+    <Show
+      when={review.revising}
+      fallback={
+        <div class="tasks-card-actions">
+          <Button
+            type="button"
+            size="sm"
+            aria-describedby={props.titleId}
+            disabled={review.busy}
+            onClick={() => void run(props.onPass)}
+          >
+            <Check aria-hidden="true" />
+            {t("conversation.tasks.review.pass")}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            aria-describedby={props.titleId}
+            disabled={review.busy}
+            onClick={() => revise(true)}
+          >
+            <Undo2 aria-hidden="true" />
+            {t("conversation.tasks.review.revise")}
+          </Button>
+        </div>
+      }
+    >
+      <form
+        ref={(element) => {
+          form = element;
+        }}
+        class="tasks-card-feedback"
+        aria-describedby={props.titleId}
+        onSubmit={(event) => {
+          event.preventDefault();
+          send();
+        }}
+        onKeyDown={(event) => {
+          if (event.isComposing) return;
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            revise(false);
+          }
+          if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+            event.preventDefault();
+            form?.requestSubmit();
+          }
+        }}
+      >
+        <Textarea
+          ref={(element: HTMLTextAreaElement) => {
+            queueMicrotask(() => element.focus());
+          }}
+          rows={3}
+          maxlength={INPUT_LIMITS.messageText}
+          aria-label={t("conversation.tasks.review.feedback")}
+          placeholder={t("conversation.tasks.review.feedback")}
+          value={review.feedback}
+          disabled={review.busy}
+          onValueChange={(feedback) =>
+            setReview((draft) => {
+              draft.feedback = feedback;
+            })
+          }
+        />
+        <div class="tasks-card-actions">
+          <Button type="submit" size="sm" disabled={review.busy || review.feedback.trim() === ""}>
+            {t("conversation.tasks.review.send")}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" disabled={review.busy} onClick={() => revise(false)}>
+            {t("common.cancel")}
+          </Button>
+        </div>
+      </form>
+    </Show>
+  );
+}
+
+function TaskCard(props: {
   task: AgentTask;
   agent: AgentProfile | undefined;
   selected: boolean;
   wait: AgentTaskWait;
   onOpen: () => void;
+  onPass: () => Promise<boolean>;
+  onRevise: (feedback: string) => Promise<boolean>;
 }) {
-  const { t } = useText();
+  const { t, format } = useText();
+  const titleId = createUniqueId();
   const status = () => agentTaskStatus(props.task, t, props.wait);
+  const agentName = () => props.agent?.name ?? props.task.agentId;
+  const changedAt = () => new Date(props.task.closedAt ?? props.task.updatedAt);
+  const when = () => {
+    const at = changedAt();
+    return at.toDateString() === new Date().toDateString()
+      ? format.date(at, { hour: "numeric", minute: "2-digit" })
+      : format.date(at, { day: "numeric", month: "short" });
+  };
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      class="tasks-page-row"
-      data-selected={props.selected ? "" : undefined}
-      aria-label={t("conversation.tasks.page.row", {
-        title: props.task.title,
-        agent: props.agent?.name ?? props.task.agentId,
-        status: status(),
-      })}
-      aria-pressed={props.selected ? "true" : "false"}
-      onClick={() => props.onOpen()}
-    >
-      <AgentTaskMark task={props.task} decorative />
-      <span class="tasks-page-row-title" title={props.task.title}>
-        {props.task.title}
-      </span>
-      <span class="tasks-page-status" data-tone={props.wait ? "attention" : taskTone(props.task)}>
-        {status()}
-      </span>
-      <AgentAvatar agent={props.agent} class="tasks-page-avatar" />
-    </Button>
+    <article class="tasks-card" data-selected={props.selected ? "" : undefined} aria-labelledby={titleId}>
+      <Button
+        type="button"
+        variant="ghost"
+        class="tasks-card-open"
+        aria-label={t("conversation.tasks.page.row", {
+          title: props.task.title,
+          agent: agentName(),
+          status: status(),
+        })}
+        aria-pressed={props.selected ? "true" : "false"}
+        onClick={() => props.onOpen()}
+      >
+        <span id={titleId} class="tasks-card-title" title={props.task.title}>
+          {props.task.title}
+        </span>
+        <span class="tasks-card-status">
+          <AgentTaskMark task={props.task} decorative />
+          <span class="tasks-page-status" data-tone={props.wait ? "attention" : taskTone(props.task)}>
+            {status()}
+          </span>
+        </span>
+        <span class="tasks-card-meta">
+          <AgentAvatar agent={props.agent} class="tasks-page-avatar" />
+          <span class="tasks-card-agent">{agentName()}</span>
+          <time datetime={changedAt().toISOString()}>{when()}</time>
+        </span>
+      </Button>
+      <Show when={taskNeedsYou(props.task)}>
+        <TaskReview titleId={titleId} onPass={props.onPass} onRevise={props.onRevise} />
+      </Show>
+    </article>
   );
 }
 
-const SECTION_TITLE = {
-  needsYou: "conversation.tasks.section.needsYou",
-  working: "conversation.tasks.section.working",
-  waiting: "conversation.tasks.section.waiting",
-  unread: "conversation.tasks.section.unread",
-  read: "conversation.tasks.section.read",
-  closed: "conversation.threads.archived",
-} as const satisfies Record<TasksSectionId, AppTextKey>;
+const DONE_SHOWN = 6;
 
-function TasksList(props: TasksPageProps) {
+const BOARD_COLUMNS = ["waiting", "working", "needsYou", "closed"] as const satisfies readonly TasksSectionId[];
+
+const COLUMN_TITLE = {
+  waiting: "conversation.tasks.section.waiting",
+  working: "conversation.tasks.section.working",
+  needsYou: "conversation.tasks.section.needsYou",
+  closed: "conversation.tasks.section.done",
+} as const satisfies Record<(typeof BOARD_COLUMNS)[number], AppTextKey>;
+
+function TasksBoard(props: TasksPageProps) {
   const { t } = useText();
   const ids = createUniqueId();
-  const [view, setView] = createStore({ showAllClosed: false });
+  const [view, setView] = createStore({ showAllDone: false });
   const waitOf = (task: AgentTask) => props.waitOf?.(task);
-  const sections = () => taskSections(props.tasks, view.showAllClosed, undefined, (task) => waitOf(task) !== undefined);
+  const sections = createMemo(() => taskSections(props.tasks, true, undefined, (task) => waitOf(task) !== undefined));
+  const tasksIn = (id: TasksSectionId) => sections().find((section) => section.id === id)?.tasks ?? [];
+  const shownIn = (id: TasksSectionId) =>
+    id === "closed" && !view.showAllDone ? tasksIn(id).slice(0, DONE_SHOWN) : tasksIn(id);
   return (
-    <For each={sections()} keyed={(section) => section.id}>
-      {(section) => (
-        <Show when={section().tasks.length > 0}>
-          <section
-            class="tasks-page-section"
-            data-closed={section().id === "closed" ? "" : undefined}
-            aria-labelledby={`${ids}-${section().id}`}
-          >
-            <h3 id={`${ids}-${section().id}`} class="tasks-page-section-heading">
-              <span>{t(SECTION_TITLE[section().id])}</span>
-              <span class="tasks-page-count">{section().count}</span>
+    <div class="tasks-board">
+      <For each={BOARD_COLUMNS}>
+        {(id) => (
+          <section class="tasks-board-column" data-column={id} aria-labelledby={`${ids}-${id}`}>
+            <h3 id={`${ids}-${id}`} class="tasks-page-section-heading">
+              <span>{t(COLUMN_TITLE[id])}</span>
+              <span class="tasks-page-count">{tasksIn(id).length}</span>
             </h3>
-            <ul class="tasks-page-list">
-              <For each={section().tasks} keyed={(task) => task.id}>
-                {(task) => (
-                  <li data-arrived={props.took?.task.id === task().id ? "" : undefined}>
-                    <TaskRow
-                      task={task()}
-                      agent={agentOf(props.agents, task().agentId)}
-                      selected={props.selectedId === task().id}
-                      wait={waitOf(task())}
-                      onOpen={() => props.onSelect(props.selectedId === task().id ? null : task().id)}
-                    />
-                  </li>
-                )}
-              </For>
-            </ul>
-            <Show when={section().id === "closed" && section().count > TASKS_CLOSED_SHOWN}>
+            <Show
+              when={shownIn(id).length > 0}
+              fallback={<p class="tasks-board-empty">{t("conversation.tasks.section.empty")}</p>}
+            >
+              <ul class="tasks-page-list">
+                <For each={shownIn(id)} keyed={(task) => task.id}>
+                  {(task) => (
+                    <li data-arrived={props.took?.task.id === task().id ? "" : undefined}>
+                      <TaskCard
+                        task={task()}
+                        agent={agentOf(props.agents, task().agentId)}
+                        selected={props.selectedId === task().id}
+                        wait={waitOf(task())}
+                        onOpen={() => props.onSelect(props.selectedId === task().id ? null : task().id)}
+                        onPass={() => props.onPass(task())}
+                        onRevise={(feedback) => props.onRevise(task(), feedback)}
+                      />
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </Show>
+            <Show when={id === "closed" && tasksIn(id).length > DONE_SHOWN}>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 class="tasks-page-show-all"
-                aria-expanded={view.showAllClosed ? "true" : "false"}
+                aria-expanded={view.showAllDone ? "true" : "false"}
                 onClick={() =>
                   setView((draft) => {
-                    draft.showAllClosed = !draft.showAllClosed;
+                    draft.showAllDone = !draft.showAllDone;
                   })
                 }
               >
-                {view.showAllClosed
+                {view.showAllDone
                   ? t("conversation.tasks.showLess")
-                  : t("conversation.tasks.showAll", { count: section().count })}
+                  : t("conversation.tasks.showAll", { count: tasksIn(id).length })}
               </Button>
             </Show>
           </section>
-        </Show>
-      )}
-    </For>
+        )}
+      </For>
+    </div>
   );
 }
 
@@ -532,8 +684,7 @@ export function TasksPage(props: TasksPageProps) {
           <div class="tasks-page-took-slot" aria-live="polite">
             <Show when={props.took}>{(took) => <TaskTookLine {...props} took={took()} />}</Show>
           </div>
-          <TasksList {...props} />
-          <Show when={empty()}>
+          <Show when={empty()} fallback={<TasksBoard {...props} />}>
             <TasksEmptyBoard agents={props.agents} />
           </Show>
         </div>

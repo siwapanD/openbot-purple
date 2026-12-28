@@ -525,6 +525,29 @@ export function TasksView(props: TasksViewProps) {
     }
   }
 
+  function passTask(task: AgentTask): Promise<boolean> {
+    const serverId = untrack(() => props.serverId);
+    return runAction(
+      () => props.source.close({ agentId: task.agentId, taskId: task.id }, serverId),
+      "conversation.tasks.error.pass",
+    );
+  }
+
+  async function reviseTask(task: AgentTask, feedback: string): Promise<boolean> {
+    const serverId = untrack(() => props.serverId);
+    const message = sendIds([serverId, task.id, feedback, []]);
+    const sent = await runAction(
+      () =>
+        props.source.send(
+          { agentId: task.agentId, taskId: task.id, text: feedback, clientMessageId: message.id },
+          serverId,
+        ),
+      "conversation.tasks.error.send",
+    );
+    if (!sent) message.failed();
+    return sent;
+  }
+
   async function sendToTask(taskId: string, text: string): Promise<boolean> {
     if (state.selectedId !== taskId) return false;
     const task = taskOf(taskId);
@@ -810,9 +833,8 @@ export function TasksView(props: TasksViewProps) {
             title={task()?.title ?? ""}
             wait={wait()}
             onArchive={() => {
-              const target = input();
-              if (target)
-                void runAction(() => props.source.close(target, props.serverId), "conversation.threads.error.archive");
+              const current = hosted();
+              if (current) void passTask(current);
             }}
             onRestore={() => {
               const target = input();
@@ -949,6 +971,8 @@ export function TasksView(props: TasksViewProps) {
       sendShortcut={props.sendShortcut}
       macWindowControls={appInfo()?.platform === "darwin"}
       onSelect={select}
+      onPass={passTask}
+      onRevise={reviseTask}
       panel={panel}
       sideWidth={state.sideWidth}
       onSideResize={(width) =>

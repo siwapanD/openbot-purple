@@ -305,6 +305,7 @@ export interface PageRailProps {
   onWorkflows?: (() => void) | undefined;
   onPreloadWorkflows?: (() => void) | undefined;
   onTasks?: ((button: HTMLElement) => void) | undefined;
+  tasksToReview?: number | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
   onResetCards?: ((button: HTMLElement) => void) | undefined;
@@ -342,6 +343,7 @@ interface RailPage {
   open: (button: HTMLElement) => void;
   preload?: (() => void) | undefined;
   menu?: readonly RailMenuItem[] | undefined;
+  count?: number | undefined;
 }
 
 function RailMoreMenu(props: {
@@ -492,7 +494,7 @@ function RailLogo(props: { variant: AppLogoVariant; href: string | undefined }) 
 }
 
 export function PageRail(props: PageRailProps) {
-  const { t } = useText();
+  const { t, format } = useText();
   const [moreOpen, setMoreOpen] = createSignal(false);
   const [ringSlots, setRingSlots] = createSignal(START_RING_PLACES);
   const [pageSlots, setPageSlots] = createSignal(Number.POSITIVE_INFINITY);
@@ -558,7 +560,13 @@ export function PageRail(props: PageRailProps) {
       });
     }
     if (onTasks) {
-      list.push({ id: "tasks", label: t("app.rail.tasks"), open: onTasks });
+      const count = props.tasksToReview ?? 0;
+      list.push({
+        id: "tasks",
+        label: count > 0 ? t("app.rail.tasksReview", { number: format.number(count) }) : t("app.rail.tasks"),
+        open: onTasks,
+        count,
+      });
     }
     if (onSchedule) {
       list.push({
@@ -653,6 +661,13 @@ export function PageRail(props: PageRailProps) {
                 onPreload={page().preload}
               >
                 <RailIcon name={page().id} />
+                <Show when={page().count}>
+                  {(count) => (
+                    <span class="window-rail-count" aria-hidden="true">
+                      {count() > 99 ? "99+" : format.number(count())}
+                    </span>
+                  )}
+                </Show>
               </RailButton>
             )}
           </For>

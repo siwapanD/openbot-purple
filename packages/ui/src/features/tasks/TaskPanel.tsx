@@ -1,6 +1,6 @@
 import type { AgentTask } from "@openbot/contracts/ipc";
-import { isAgentTaskActive } from "@openbot/team-client/agent-tasks";
-import { Archive, ArchiveRestore, Button, MessageSquare, X } from "@openbot/ui";
+import { isAgentTaskActive, taskNeedsYou } from "@openbot/team-client/agent-tasks";
+import { Archive, ArchiveRestore, Button, Check, MessageSquare, X } from "@openbot/ui";
 import { AgentTaskMark, type AgentTaskWait } from "@openbot/ui/features/conversation/AgentTasks";
 import { UiBlockCard } from "@openbot/ui/features/conversation/ui-blocks/UiBlockCard";
 import { useText } from "@openbot/ui/text";
@@ -32,25 +32,35 @@ export function TaskPanel(props: TaskPanelProps) {
               <Show
                 when={task().state === "closed"}
                 fallback={
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    class="browser-toolbar-button"
-                    aria-label={t("conversation.threads.archive")}
-                    title={t("conversation.threads.archive")}
-                    disabled={isAgentTaskActive(task())}
-                    onClick={() => props.onArchive()}
+                  <Show
+                    when={taskNeedsYou(task())}
+                    fallback={
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        class="browser-toolbar-button"
+                        aria-label={t("conversation.threads.archive")}
+                        title={t("conversation.threads.archive")}
+                        disabled={isAgentTaskActive(task())}
+                        onClick={() => props.onArchive()}
+                      >
+                        <Archive class="browser-toolbar-icon" aria-hidden="true" />
+                      </Button>
+                    }
                   >
-                    <Archive class="browser-toolbar-icon" aria-hidden="true" />
-                  </Button>
+                    <Button type="button" size="sm" onClick={() => props.onArchive()}>
+                      <Check aria-hidden="true" />
+                      {t("conversation.tasks.review.pass")}
+                    </Button>
+                  </Show>
                 }
               >
                 <Button
                   type="button"
                   variant="ghost"
                   class="browser-toolbar-button"
-                  aria-label={t("conversation.threads.restore")}
-                  title={t("conversation.threads.restore")}
+                  aria-label={t("conversation.tasks.review.reopen")}
+                  title={t("conversation.tasks.review.reopen")}
                   onClick={() => props.onRestore()}
                 >
                   <ArchiveRestore class="browser-toolbar-icon" aria-hidden="true" />
