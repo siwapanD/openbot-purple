@@ -5148,10 +5148,6 @@ export class BrowserHost {
     };
   }
 
-  #blockMainPinchZoom(blocked: boolean): void {
-    if (!this.#window.isDestroyed()) blockPinchZoom(this.#window.webContents, blocked);
-  }
-
   #syncAgentPinchZoom(state: BrowserControlState): void {
     for (const tab of this.#tabs.values()) {
       if (!tab.contents.isDestroyed()) blockPinchZoom(tab.contents, drivenByAgent(state, tab));
@@ -5174,7 +5170,6 @@ export class BrowserHost {
     ) {
       this.#hideAttachedView();
       this.#mainPageListener?.(null);
-      this.#blockMainPinchZoom(false);
       return;
     }
 
@@ -5200,7 +5195,6 @@ export class BrowserHost {
     tab.contents.invalidate();
     this.#raisePictureInPictureOverlay();
     this.#mainPageListener?.(this.#target === "main" ? { tabId: tab.id, bounds, zoomFactor } : null);
-    this.#blockMainPinchZoom(this.#target === "main");
     if (tab.focusOnVisible && !this.#inBackgroundWindow(tab.view)) {
       tab.focusOnVisible = false;
       tab.contents.focus();

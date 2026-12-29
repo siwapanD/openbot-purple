@@ -10,6 +10,12 @@ function applyLimits(contents: WebContents): void {
   void contents.setVisualZoomLevelLimits(1, max).catch(() => undefined);
 }
 
+export function preventPinchZoom(contents: WebContents): void {
+  blockedContents.add(contents);
+  applyLimits(contents);
+  contents.on("did-finish-load", () => applyLimits(contents));
+}
+
 export function allowPinchZoom(contents: WebContents): void {
   applyLimits(contents);
   contents.on("did-finish-load", () => applyLimits(contents));
