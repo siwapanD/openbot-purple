@@ -4,14 +4,14 @@ Read this file before you change this fork. It says what differs from OpenBot, a
 must stay.
 
 Maverick is a fork of [OpenBot](https://github.com/openbot-hub/openbot). It was called Friday until
-2026-12-28. This file describes version 0.95.3 on 2026-12-28. Maverick
-0.95.3 is a version of this fork. It has OpenBot 0.95.0 and is not OpenBot 0.95.3.
+2026-12-28. This file describes version 0.95.4 on 2026-12-29. Maverick
+0.95.4 is a version of this fork. It has OpenBot 0.95.0 and is not OpenBot 0.95.4.
 
 ## Branches
 
 | Branch or tag | Content |
 | --- | --- |
-| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0`, `maverick-0.95.1` and `maverick-0.95.3`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. `maverick-0.95.3` adds the task details, the Skill Hub, note writing and the phone board. 0.95.2 has no tag. |
+| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0`, `maverick-0.95.1`, `maverick-0.95.3` and `maverick-0.95.4`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. `maverick-0.95.3` adds the task details, the Skill Hub, note writing and the phone board. `maverick-0.95.4` stops the zoom of the app from a two-finger pinch. 0.95.2 has no tag. |
 | `maverick/rename-0.92.0` | The first rename, on 0.92.0. Its changes are in `maverick/v0.95.0`. |
 | `friday/upstream-v0.95.0` | OpenBot 0.95.0 merged into Friday, before the rename. |
 | `remaster` | The fork's main line. It is at 0.92.0 on GitHub and does not have the rename. |
