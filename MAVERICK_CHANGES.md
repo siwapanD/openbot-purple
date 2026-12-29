@@ -11,7 +11,7 @@ Maverick is a fork of [OpenBot](https://github.com/openbot-hub/openbot). It was 
 
 | Branch or tag | Content |
 | --- | --- |
-| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0` and `maverick-0.95.1`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. 0.95.2 and 0.95.3 have no tag. |
+| `maverick/v0.95.0` | Current work: OpenBot 0.95.0, the fork features and the Maverick name. Tags `maverick-0.95.0`, `maverick-0.95.1` and `maverick-0.95.3`. `maverick-0.95.1` adds the Tasks board, the shared notes and the team work on the board. `maverick-0.95.3` adds the task details, the Skill Hub, note writing and the phone board. 0.95.2 has no tag. |
 | `maverick/rename-0.92.0` | The first rename, on 0.92.0. Its changes are in `maverick/v0.95.0`. |
 | `friday/upstream-v0.95.0` | OpenBot 0.95.0 merged into Friday, before the rename. |
 | `remaster` | The fork's main line. It is at 0.92.0 on GitHub and does not have the rename. |
@@ -117,9 +117,18 @@ the full repository.
 - After each new build, macOS asks for access to "Friday Safe Storage". The user must type the Mac
   password and select Always Allow. The app waits until then.
 
+## Build the Android app
+
+- In `apps/mobile`, set `MAVERICK_REMASTER_APK=1` and `EXPO_PUBLIC_APP_ENV=production`. Run
+  `bunx expo prebuild --platform android --clean --no-install`, then `./gradlew :app:assembleRelease` in `android/`.
+- The app ID is `run.friday.remaster`. Increase `versionCode` in `apps/mobile/app.config.js` for each release.
+- The APK is signed with the public debug key of the React Native template. An APK with a different key does
+  not install over it.
+- The app gets no push notifications, because it has no Firebase file.
+
 ## Not verified
 
-- Android and iOS builds with the new name and icon.
+- The Android app on a phone, and the iOS build with the new name and icon.
 - The Windows installer on a Windows computer.
 - The full CI run, and the E2E scripts whose expected text changed.
 - The Tasks board and the notes of the phone app on a phone or a simulator. Only the types are checked.
