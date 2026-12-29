@@ -739,7 +739,7 @@ function attachAppInput(
     const sizeKeyInMenu = !input.shift && input.key !== "+";
     if (!(frameFocused && sizeKeyInMenu) && sizeStep && interfaceSize) {
       event.preventDefault();
-      Effect.runFork(interfaceSize.step(sizeStep));
+      if (sizeStep === "default") Effect.runFork(interfaceSize.step(sizeStep));
       return;
     }
     if (!frameFocused && isSelectAllShortcut(input)) {
@@ -1331,9 +1331,14 @@ function closeFocusedDevTools(): void {
     ?.closeDevTools();
 }
 
-function zoomFocusedContents(interfaceSize: InterfaceSizeService, step: InterfaceSizeStep): void {
+function zoomFocusedContents(
+  interfaceSize: InterfaceSizeService,
+  step: InterfaceSizeStep,
+  fromKeys: boolean | undefined,
+): void {
   const focused = webContents.getFocusedWebContents();
   if (!focused || focused.session === session.defaultSession) {
+    if (fromKeys && step !== "default") return;
     Effect.runFork(interfaceSize.step(step));
     return;
   }
@@ -1467,17 +1472,20 @@ export function configureApplicationMenu(
           {
             label: translate("menu.actualSize"),
             accelerator: "CommandOrControl+0",
-            click: () => zoomFocusedContents(interfaceSize, "default"),
+            click: (_item, _window, event) =>
+              zoomFocusedContents(interfaceSize, "default", event.triggeredByAccelerator),
           },
           {
             label: translate("menu.zoomIn"),
             accelerator: "CommandOrControl+=",
-            click: () => zoomFocusedContents(interfaceSize, "larger"),
+            click: (_item, _window, event) =>
+              zoomFocusedContents(interfaceSize, "larger", event.triggeredByAccelerator),
           },
           {
             label: translate("menu.zoomOut"),
             accelerator: "CommandOrControl+-",
-            click: () => zoomFocusedContents(interfaceSize, "smaller"),
+            click: (_item, _window, event) =>
+              zoomFocusedContents(interfaceSize, "smaller", event.triggeredByAccelerator),
           },
           ...fullScreenMenuItems(),
         ],

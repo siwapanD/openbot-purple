@@ -11,7 +11,6 @@ import { WindowBackdropBubbles } from "./features/window/backdrop-bubbles";
 import { readChatWindowTarget, readDashboardWindowTarget, readEmailWindowTarget } from "./features/window/chat-window";
 import { syncWindowButtonsScale } from "./interface-size";
 import { syncLogoColor } from "./logo-color";
-import { installPinchZoomGuard } from "./pinch-zoom-guard";
 import { startRendererTiming } from "./renderer-timing";
 import "./styles.css";
 
@@ -27,7 +26,6 @@ if (__OPENBOT_PERF_PROBES__) {
   installRendererPerfProbes();
 }
 installPointerFocusGuard();
-installPinchZoomGuard();
 syncAppearance({ windowGlass: true });
 syncLogoColor();
 syncWindowButtonsScale();

@@ -13,7 +13,6 @@ function applyLimits(contents: WebContents): void {
 export function preventPinchZoom(contents: WebContents): void {
   blockedContents.add(contents);
   applyLimits(contents);
-  contents.on("dom-ready", () => applyLimits(contents));
   contents.on("did-finish-load", () => applyLimits(contents));
 }
 
