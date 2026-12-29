@@ -74,7 +74,8 @@ are still from OpenBot.
 - Phone app: the Tasks board (`apps/mobile/src/features/servers/screens/server-board-screen.tsx`) and the
   shared notes (`apps/mobile/src/features/notes/`). It does not show the task details.
 - Long-conversation setting, on desktop and mobile.
-- App windows do not zoom with a trackpad pinch (`preventPinchZoom` in `src/backend/pinch-zoom.ts`). OpenBot lets
+- App windows do not zoom with a trackpad pinch (`preventPinchZoom` in `src/backend/pinch-zoom.ts`
+  and `src/renderer/src/pinch-zoom-guard.ts`). OpenBot lets
   them zoom up to 5 times. Browser tabs still zoom.
 - Different colors for the 5-hour and weekly usage rings.
 - Unsigned Windows installer workflow, and an iOS build with its own bundle ID and team.
